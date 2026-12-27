@@ -13,10 +13,11 @@ The Rev 5 supply turns one isolated, regulated 12 V DC input into seven fixed vo
 | Voltage ranges, individual current ceilings and shared power | [Pin table](output/pdf/Theory-of-Operation.md#p5) |
 | Energy flow, feedback and protection | [Supply walkthrough](output/pdf/Theory-of-Operation.md#p9) |
 | Noise, thermal limits and simulation evidence | [Failure modes](output/pdf/Theory-of-Operation.md#p23) |
-| Tester wiring and resistor combinations | [Rev B tester](output/pdf/Theory-of-Operation.md#p31) |
-| Supplier and instructor verification | [Checks, stop conditions and recording sheets](output/pdf/Theory-of-Operation.md#p36) |
-| Using split and single supplies | [Three op-amp examples](output/pdf/Theory-of-Operation.md#p48) |
-| Datasheets and tutorials | [Reading list](output/pdf/Theory-of-Operation.md#p54) |
+| Rev 5 with the Rev B tester under Base, Analog and Digital loads | [LTspice waveforms and results](output/pdf/Theory-of-Operation.md#p30) |
+| Tester wiring and resistor combinations | [Rev B tester](output/pdf/Theory-of-Operation.md#p40) |
+| Supplier and instructor verification | [Checks, stop conditions and recording sheets](output/pdf/Theory-of-Operation.md#p45) |
+| Using split and single supplies | [Three op-amp examples](output/pdf/Theory-of-Operation.md#p57) |
+| Datasheets and tutorials | [Reading list](output/pdf/Theory-of-Operation.md#p63) |
 
 ## Electrical boundaries
 
@@ -38,13 +39,23 @@ J3 provides four additional ground contacts. Keep measured output below 20 W and
 | Rev 5 | [KiCad project](rev5/kicad/) · [Schematic](rev5/12v-3a-to-8rail-rev5-schematic.pdf) · [Assembly map](rev5/renders/assembly-top.svg) | [Fabrication and assembly data](rev5/jlcpcb/) · [First-power record](rev5/first-power-up.md) |
 | Rev B | [KiCad project](rev5_tester_revB/kicad/) · [Schematic](rev5_tester_revB/kicad/rev5-load-tester-revB-schematic.pdf) · [Probe map](rev5_tester_revB/renders/tester-B-probe-points.png) | [Fabrication and assembly data](rev5_tester_revB/jlcpcb/) · [Mechanical drawings](rev5_tester_revB/mechanical/) · [Load sets](rev5_tester_revB/verification/load-sets.csv) |
 
-Open each project in KiCad 10 with the standard libraries and accompanying local tables. The PCB and assembly data alone do not define a ready-to-use order. The supplier must confirm capped and filled thermal vias, all through-hole work, headers, resistor clearances, feet, supports, fittings, guard, correct masks and complete electrical and mechanical testing. The adapter, leads and any enclosure work also need separate coverage. See [hardware requirements](output/pdf/Theory-of-Operation.md#p35).
+Open each project in KiCad 10 with the standard libraries and accompanying local tables. The PCB and assembly data alone do not define a ready-to-use order. The supplier must confirm capped and filled thermal vias, all through-hole work, headers, resistor clearances, feet, supports, fittings, guard, correct masks and complete electrical and mechanical testing. The adapter, leads and any enclosure work also need separate coverage. See [hardware requirements](output/pdf/Theory-of-Operation.md#p44).
 
 ![Rev B switched loads and measurement posts](rev5_tester_revB/renders/tester-B-probe-points.png)
 
-The tester mates to an open, supported supply. Check P3 continuity before every run. Only subsets of one [permitted profile](output/pdf/Theory-of-Operation.md#p42) may be selected. Never close all eleven switches. The load bank gets hot.
+The tester mates to an open, supported supply. Check P3 continuity before every run. Only subsets of one [permitted profile](output/pdf/Theory-of-Operation.md#p51) may be selected. Never close all eleven switches. The load bank gets hot.
 
 ## Simulation records
+
+The [paired LTspice model](rev5/simulation/ltspice/) connects the Rev 5 switching stages and linear regulators to all eleven Rev B branches. Open a profile deck with its local include files, then run the transient analysis. The [waveform guide](output/pdf/Theory-of-Operation.md#p30) explains the setup, predictions and solver warnings.
+
+| Load profile | J1 input | J2 output | Resistor bank |
+|---|---:|---:|---:|
+| [Base](rev5/simulation/ltspice/base.cir) | 16.25 W | 13.71 W | 13.70 W |
+| [Analog](rev5/simulation/ltspice/analog.cir) | 17.47 W | 15.03 W | 15.01 W |
+| [Digital](rev5/simulation/ltspice/digital.cir) | 18.43 W | 15.62 W | 15.60 W |
+
+These [modeled means](rev5/simulation/ltspice/profiles.csv) cover 49–50 ms at a nominal 12 V source and 27 °C. Behavioral IC models and estimated parasitics limit the accuracy of ripple, inrush and efficiency. The simulation cannot qualify hardware or set continuous ratings.
 
 Use LTspice for the [Rev 3 switching decks](.archive/rev3/simulation/) and [Rev 4 cutoff decks](.archive/rev4/simulation/). Read the first comment of each deck for its model assumptions. For the return-path comparison use cases 05 and 13 and plot V(o5,gm) and V(o33,gm). [Exported waveform samples](output/pdf/figures/ltspice-window.csv) support the plot in the guide.
 

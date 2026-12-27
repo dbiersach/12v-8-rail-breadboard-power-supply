@@ -1,0 +1,15 @@
+* Rev B only: ideal DC arithmetic cross-check for digital
+* S numbers in closing order: 6, 4, 7, 3, 9, 1, 10, 5, 8
+.param t1=6m t2=1000m t3=4m t4=2m t5=8m t6=1m t7=3m t8=9m t9=5m t10=7m t11=1000m
+.param contact=1u swres=1u
+.include tester.inc
+V9 p15v_out 0 15
+V8 p12v_out 0 12
+V6 p5v_out 0 5
+V5 p3v3_out 0 3.3
+V3 n5v_out 0 -5
+V2 n12v_out 0 -12
+V1 n15v_out 0 -15
+.tran 0 10m 0 10u
+.meas tran Pload AVG ((-V(p15v_out)*I(V9))+(-V(p12v_out)*I(V8))+(-V(p5v_out)*I(V6))+(-V(p3v3_out)*I(V5))+(-V(n5v_out)*I(V3))+(-V(n12v_out)*I(V2))+(-V(n15v_out)*I(V1))) FROM 9.5m TO 10m
+.end

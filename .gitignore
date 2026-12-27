@@ -39,6 +39,7 @@ _autosave-*
 *.out
 *.netlist
 *.asc.net
+/rev5/simulation/ltspice/*.db
 
 # Supplier correspondence, alternate partial builds and internal planning
 /rev5_tester_revB/Y10 assembly reference/
