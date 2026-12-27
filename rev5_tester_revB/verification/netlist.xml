@@ -1,0 +1,1612 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>../kicad/rev5-load-tester-revB.kicad_sch</source>
+    <date>2026-12-20T00:34:38</date>
+    <tool>Eeschema 10.0.9</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Rev5 switched load tester</title>
+        <company/>
+        <rev>B</rev>
+        <date>2026-12-20</date>
+        <source>rev5-load-tester-revB.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="P2">
+      <value>1x9 male right-angle</value>
+      <footprint>tester:PinHeader_1x09_P2.54mm_Horizontal_D110</footprint>
+      <description>XFCN PZ254R-11-09P</description>
+      <fields>
+        <field name="LCSC">C492417</field>
+        <field name="Footprint">tester:PinHeader_1x09_P2.54mm_Horizontal_D110</field>
+        <field name="Datasheet"/>
+        <field name="Description">XFCN PZ254R-11-09P</field>
+      </fields>
+      <libsource lib="tester" part="H9" description=""/>
+      <property name="LCSC" value="C492417"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b37e6ed8-0cdc-53f4-b99c-bfd40a4e544b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="P3">
+      <value>1x4 male right-angle</value>
+      <footprint>tester:PinHeader_1x04_P2.54mm_Horizontal_D110</footprint>
+      <description>XFCN PZ254R-11-04P</description>
+      <fields>
+        <field name="LCSC">C492412</field>
+        <field name="Footprint">tester:PinHeader_1x04_P2.54mm_Horizontal_D110</field>
+        <field name="Datasheet"/>
+        <field name="Description">XFCN PZ254R-11-04P</field>
+      </fields>
+      <libsource lib="tester" part="H4" description=""/>
+      <property name="LCSC" value="C492412"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a9e739f6-45c3-565b-b754-f579b935c414</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>100R 10W</value>
+      <footprint>tester:SQP_VO_10W_P60.96</footprint>
+      <description>SQP10W-100R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5807962</field>
+        <field name="Footprint">tester:SQP_VO_10W_P60.96</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP10W-100R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5807962"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>849ae61e-48f9-5e01-ad26-e670c0fddedb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>100R 10W</value>
+      <footprint>tester:SQP_VO_10W_P60.96</footprint>
+      <description>SQP10W-100R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5807962</field>
+        <field name="Footprint">tester:SQP_VO_10W_P60.96</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP10W-100R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5807962"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ceeaad61-aafd-5509-84da-6e3ab16b1dea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>100R 10W</value>
+      <footprint>tester:SQP_VO_10W_P60.96</footprint>
+      <description>SQP10W-100R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5807962</field>
+        <field name="Footprint">tester:SQP_VO_10W_P60.96</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP10W-100R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5807962"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>98a3c2c7-4ba2-5bce-95ea-42ea0c39f2a4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>150R 5W</value>
+      <footprint>tester:SQP_Yageo_5W_P30.48</footprint>
+      <description>YAGEO SQP500JB-150R</description>
+      <fields>
+        <field name="LCSC">C1364746</field>
+        <field name="Footprint">tester:SQP_Yageo_5W_P30.48</field>
+        <field name="Datasheet"/>
+        <field name="Description">YAGEO SQP500JB-150R</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C1364746"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>da0834f5-8b89-59f7-9e1f-51e866a364f2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>22R 5W</value>
+      <footprint>tester:SQP_VO_5W_P30.48</footprint>
+      <description>SQP5W-22R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5808007</field>
+        <field name="Footprint">tester:SQP_VO_5W_P30.48</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP5W-22R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5808007"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>642e7754-d5d7-527d-b4ab-68f002bf6cea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>47R 5W</value>
+      <footprint>tester:SQP_VO_5W_P30.48</footprint>
+      <description>SQP5W-47R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5808006</field>
+        <field name="Footprint">tester:SQP_VO_5W_P30.48</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP5W-47R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5808006"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5c6cd0cb-118e-53ff-bef1-9dd122fcee16</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>47R 5W</value>
+      <footprint>tester:SQP_VO_5W_P30.48</footprint>
+      <description>SQP5W-47R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5808006</field>
+        <field name="Footprint">tester:SQP_VO_5W_P30.48</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP5W-47R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5808006"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1cc03fd9-4b99-5c0d-bf21-5c633735bdae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>22R 5W</value>
+      <footprint>tester:SQP_VO_5W_P30.48</footprint>
+      <description>SQP5W-22R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5808007</field>
+        <field name="Footprint">tester:SQP_VO_5W_P30.48</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP5W-22R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5808007"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>88cda679-48c7-5cfd-a838-d5e28e2781f5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>22R 5W</value>
+      <footprint>tester:SQP_VO_5W_P30.48</footprint>
+      <description>SQP5W-22R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5808007</field>
+        <field name="Footprint">tester:SQP_VO_5W_P30.48</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP5W-22R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5808007"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ce82e786-38e0-55c9-9a2e-19f57f1cbefc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>47R 5W</value>
+      <footprint>tester:SQP_VO_5W_P30.48</footprint>
+      <description>SQP5W-47R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5808006</field>
+        <field name="Footprint">tester:SQP_VO_5W_P30.48</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP5W-47R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5808006"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e21c960e-d18e-58f9-8a92-01ca17be2c73</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>47R 5W</value>
+      <footprint>tester:SQP_VO_5W_P30.48</footprint>
+      <description>SQP5W-47R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5808006</field>
+        <field name="Footprint">tester:SQP_VO_5W_P30.48</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP5W-47R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5808006"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5b798b37-5721-5c92-8662-762ccd220a2e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>150R 5W</value>
+      <footprint>tester:SQP_Yageo_5W_P30.48</footprint>
+      <description>YAGEO SQP500JB-150R</description>
+      <fields>
+        <field name="LCSC">C1364746</field>
+        <field name="Footprint">tester:SQP_Yageo_5W_P30.48</field>
+        <field name="Datasheet"/>
+        <field name="Description">YAGEO SQP500JB-150R</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C1364746"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4ee95d6f-57d6-559e-8b8f-cb3ad5f56127</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R13">
+      <value>100R 10W</value>
+      <footprint>tester:SQP_VO_10W_P60.96</footprint>
+      <description>SQP10W-100R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5807962</field>
+        <field name="Footprint">tester:SQP_VO_10W_P60.96</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP10W-100R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5807962"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6918d7c3-8a06-5df9-8455-ad053818d76d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R14">
+      <value>100R 10W</value>
+      <footprint>tester:SQP_VO_10W_P60.96</footprint>
+      <description>SQP10W-100R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5807962</field>
+        <field name="Footprint">tester:SQP_VO_10W_P60.96</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP10W-100R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5807962"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aa92d937-c68d-5112-949f-92d19a6b0fce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R15">
+      <value>100R 10W</value>
+      <footprint>tester:SQP_VO_10W_P60.96</footprint>
+      <description>SQP10W-100R 5% cement</description>
+      <fields>
+        <field name="LCSC">C5807962</field>
+        <field name="Footprint">tester:SQP_VO_10W_P60.96</field>
+        <field name="Datasheet"/>
+        <field name="Description">SQP10W-100R 5% cement</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C5807962"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e5720bbb-6f93-5fb1-a4c4-495d9e008245</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R16">
+      <value>10R 1W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <description>UNI-ROYAL 25121WF100JT4E 1% 2512</description>
+      <fields>
+        <field name="LCSC">C47019</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">UNI-ROYAL 25121WF100JT4E 1% 2512</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C47019"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c9c96e35-486d-5ab1-a65a-c6b638beb64f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R17">
+      <value>10R 1W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <description>UNI-ROYAL 25121WF100JT4E 1% 2512</description>
+      <fields>
+        <field name="LCSC">C47019</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">UNI-ROYAL 25121WF100JT4E 1% 2512</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C47019"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>860d77d7-0e44-5b70-bd2f-6b0eb5fa981a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R18">
+      <value>10R 1W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <description>UNI-ROYAL 25121WF100JT4E 1% 2512</description>
+      <fields>
+        <field name="LCSC">C47019</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">UNI-ROYAL 25121WF100JT4E 1% 2512</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C47019"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36608ffc-2335-5fc6-9b49-3213f113e67a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R19">
+      <value>10R 1W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <description>UNI-ROYAL 25121WF100JT4E 1% 2512</description>
+      <fields>
+        <field name="LCSC">C47019</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">UNI-ROYAL 25121WF100JT4E 1% 2512</field>
+      </fields>
+      <libsource lib="tester" part="R" description=""/>
+      <property name="LCSC" value="C47019"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0ea50084-f49c-5a01-9a61-87f48615e2d1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S1">
+      <value>SS-12D10-G050</value>
+      <footprint>tester:SW_Slide_SS-12D10_Slot125</footprint>
+      <description>Slide switch SPDT 3 A 24 V DC</description>
+      <fields>
+        <field name="LCSC">C2848933</field>
+        <field name="Footprint">tester:SW_Slide_SS-12D10_Slot125</field>
+        <field name="Datasheet"/>
+        <field name="Description">Slide switch SPDT 3 A 24 V DC</field>
+      </fields>
+      <libsource lib="tester" part="SW" description=""/>
+      <property name="LCSC" value="C2848933"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>029bdfa8-e953-52d6-be89-9b244957e4c5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S2">
+      <value>SS-12D10-G050</value>
+      <footprint>tester:SW_Slide_SS-12D10_Slot125</footprint>
+      <description>Slide switch SPDT 3 A 24 V DC</description>
+      <fields>
+        <field name="LCSC">C2848933</field>
+        <field name="Footprint">tester:SW_Slide_SS-12D10_Slot125</field>
+        <field name="Datasheet"/>
+        <field name="Description">Slide switch SPDT 3 A 24 V DC</field>
+      </fields>
+      <libsource lib="tester" part="SW" description=""/>
+      <property name="LCSC" value="C2848933"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c38aae9-56fe-5f96-9b68-9d87361a93a6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S3">
+      <value>SS-12D10-G050</value>
+      <footprint>tester:SW_Slide_SS-12D10_Slot125</footprint>
+      <description>Slide switch SPDT 3 A 24 V DC</description>
+      <fields>
+        <field name="LCSC">C2848933</field>
+        <field name="Footprint">tester:SW_Slide_SS-12D10_Slot125</field>
+        <field name="Datasheet"/>
+        <field name="Description">Slide switch SPDT 3 A 24 V DC</field>
+      </fields>
+      <libsource lib="tester" part="SW" description=""/>
+      <property name="LCSC" value="C2848933"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2062bafc-f3ce-5d4d-be30-b19046174351</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S4">
+      <value>SS-12D10-G050</value>
+      <footprint>tester:SW_Slide_SS-12D10_Slot125</footprint>
+      <description>Slide switch SPDT 3 A 24 V DC</description>
+      <fields>
+        <field name="LCSC">C2848933</field>
+        <field name="Footprint">tester:SW_Slide_SS-12D10_Slot125</field>
+        <field name="Datasheet"/>
+        <field name="Description">Slide switch SPDT 3 A 24 V DC</field>
+      </fields>
+      <libsource lib="tester" part="SW" description=""/>
+      <property name="LCSC" value="C2848933"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>970c9945-36bb-5cd2-80c0-49acd36ffeda</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S5">
+      <value>SS-12D10-G050</value>
+      <footprint>tester:SW_Slide_SS-12D10_Slot125</footprint>
+      <description>Slide switch SPDT 3 A 24 V DC</description>
+      <fields>
+        <field name="LCSC">C2848933</field>
+        <field name="Footprint">tester:SW_Slide_SS-12D10_Slot125</field>
+        <field name="Datasheet"/>
+        <field name="Description">Slide switch SPDT 3 A 24 V DC</field>
+      </fields>
+      <libsource lib="tester" part="SW" description=""/>
+      <property name="LCSC" value="C2848933"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>69ea2f31-7693-51e2-acb2-662a723e042a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S6">
+      <value>SS-12D10-G050</value>
+      <footprint>tester:SW_Slide_SS-12D10_Slot125</footprint>
+      <description>Slide switch SPDT 3 A 24 V DC</description>
+      <fields>
+        <field name="LCSC">C2848933</field>
+        <field name="Footprint">tester:SW_Slide_SS-12D10_Slot125</field>
+        <field name="Datasheet"/>
+        <field name="Description">Slide switch SPDT 3 A 24 V DC</field>
+      </fields>
+      <libsource lib="tester" part="SW" description=""/>
+      <property name="LCSC" value="C2848933"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>866ad6cf-c567-51ad-a37d-f60e2e01ec4c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S7">
+      <value>SS-12D10-G050</value>
+      <footprint>tester:SW_Slide_SS-12D10_Slot125</footprint>
+      <description>Slide switch SPDT 3 A 24 V DC</description>
+      <fields>
+        <field name="LCSC">C2848933</field>
+        <field name="Footprint">tester:SW_Slide_SS-12D10_Slot125</field>
+        <field name="Datasheet"/>
+        <field name="Description">Slide switch SPDT 3 A 24 V DC</field>
+      </fields>
+      <libsource lib="tester" part="SW" description=""/>
+      <property name="LCSC" value="C2848933"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>932d725e-3ca8-5ef9-b8e6-789651d2b7fa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S8">
+      <value>SS-12D10-G050</value>
+      <footprint>tester:SW_Slide_SS-12D10_Slot125</footprint>
+      <description>Slide switch SPDT 3 A 24 V DC</description>
+      <fields>
+        <field name="LCSC">C2848933</field>
+        <field name="Footprint">tester:SW_Slide_SS-12D10_Slot125</field>
+        <field name="Datasheet"/>
+        <field name="Description">Slide switch SPDT 3 A 24 V DC</field>
+      </fields>
+      <libsource lib="tester" part="SW" description=""/>
+      <property name="LCSC" value="C2848933"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4cec860a-87c2-567d-9570-54e17b6a8133</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S9">
+      <value>SS-12D10-G050</value>
+      <footprint>tester:SW_Slide_SS-12D10_Slot125</footprint>
+      <description>Slide switch SPDT 3 A 24 V DC</description>
+      <fields>
+        <field name="LCSC">C2848933</field>
+        <field name="Footprint">tester:SW_Slide_SS-12D10_Slot125</field>
+        <field name="Datasheet"/>
+        <field name="Description">Slide switch SPDT 3 A 24 V DC</field>
+      </fields>
+      <libsource lib="tester" part="SW" description=""/>
+      <property name="LCSC" value="C2848933"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8fcfe066-3886-5155-8ee4-394607f54dee</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S10">
+      <value>SS-12D10-G050</value>
+      <footprint>tester:SW_Slide_SS-12D10_Slot125</footprint>
+      <description>Slide switch SPDT 3 A 24 V DC</description>
+      <fields>
+        <field name="LCSC">C2848933</field>
+        <field name="Footprint">tester:SW_Slide_SS-12D10_Slot125</field>
+        <field name="Datasheet"/>
+        <field name="Description">Slide switch SPDT 3 A 24 V DC</field>
+      </fields>
+      <libsource lib="tester" part="SW" description=""/>
+      <property name="LCSC" value="C2848933"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2e2f2919-01f0-5d85-8ff7-1f60a8e13473</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="S11">
+      <value>SS-12D10-G050</value>
+      <footprint>tester:SW_Slide_SS-12D10_Slot125</footprint>
+      <description>Slide switch SPDT 3 A 24 V DC</description>
+      <fields>
+        <field name="LCSC">C2848933</field>
+        <field name="Footprint">tester:SW_Slide_SS-12D10_Slot125</field>
+        <field name="Datasheet"/>
+        <field name="Description">Slide switch SPDT 3 A 24 V DC</field>
+      </fields>
+      <libsource lib="tester" part="SW" description=""/>
+      <property name="LCSC" value="C2848933"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>99710e74-f717-57d9-a520-78c38e49561d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST1">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ff93ca3c-7a4f-5bfb-8d63-e16bf3fd4bfd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST2">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae974795-e001-5e37-b358-0b8afb9110bc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST3">
+      <value>Keystone 5011</value>
+      <footprint>tester:Post_5011</footprint>
+      <description>Keystone 5011 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C238127</field>
+        <field name="Footprint">tester:Post_5011</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5011 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C238127"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31f10d4a-eee7-5a3a-bf1a-ebb41e0ec03c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST4">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ddad60ae-cba9-5414-9325-745f317e7f15</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST5">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>62fd8921-60b0-546c-9ee3-8c0a6c2c01b3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST6">
+      <value>Keystone 5011</value>
+      <footprint>tester:Post_5011</footprint>
+      <description>Keystone 5011 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C238127</field>
+        <field name="Footprint">tester:Post_5011</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5011 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C238127"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b43fd194-a3ef-502f-9fdf-839f55c81ac9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST7">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c16529ef-52ea-52d5-91ea-64d0148a0fa9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST8">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d536d2b-833d-5303-8bb7-7b540cf240c9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST9">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>26dfc7d0-f482-5073-82d8-6cfe1a17595c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST10">
+      <value>Keystone 5011</value>
+      <footprint>tester:Post_5011</footprint>
+      <description>Keystone 5011 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C238127</field>
+        <field name="Footprint">tester:Post_5011</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5011 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C238127"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dacec245-cfea-5925-8c9d-eee5f2d47017</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST11">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>21e68aff-62d9-535d-ad1a-713d855739d7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST12">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dd5abbb6-beff-5054-b514-147896afceac</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST13">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>343179d7-d40a-5243-88b0-a08200b0c82b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST14">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>93f9bd75-c987-5af2-8213-5e96676ffac4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST15">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1ff9d657-5cc5-5ed2-a605-87422a45e0c2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST16">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>666e9048-d0b5-57cd-8066-d1b8daa15431</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST17">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>00b8182e-c8a1-50cc-8ad2-1236c388ef29</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST18">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>afad44ce-efe9-5244-bd43-622f4576a2d5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST19">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1181343d-42d1-59dc-9eaa-201a7d22f84f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST20">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>814b1227-1433-5274-ac2a-ae2e951592ec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TST21">
+      <value>Keystone 5012</value>
+      <footprint>tester:Post_5012</footprint>
+      <description>Keystone 5012 multipurpose TH test point</description>
+      <fields>
+        <field name="LCSC">C2906766</field>
+        <field name="Footprint">tester:Post_5012</field>
+        <field name="Datasheet"/>
+        <field name="Description">Keystone 5012 multipurpose TH test point</field>
+      </fields>
+      <libsource lib="tester" part="TP" description=""/>
+      <property name="LCSC" value="C2906766"/>
+      <property name="Sheetname" value="rev5-load-tester-revB"/>
+      <property name="Sheetfile" value="rev5-load-tester-revB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e60c7c5b-df6a-5804-b282-4d98eca07506</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="tester" part="H4">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">H4</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="tester" part="H9">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">H9</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="tester" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="tester" part="SW">
+      <fields>
+        <field name="Reference">S</field>
+        <field name="Value">SW</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OFF" type="passive"/>
+        <pin num="2" name="COM" type="passive"/>
+        <pin num="3" name="ON" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="tester" part="TP">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="tester">
+      <uri>${KIPRJMOD}/tester.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="Default">
+      <node ref="P2" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="S6" pin="2" pinfunction="COM_2" pintype="passive"/>
+      <node ref="TST5" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="2" name="+5V" class="Default">
+      <node ref="P2" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="S4" pin="2" pinfunction="COM_2" pintype="passive"/>
+      <node ref="S5" pin="2" pinfunction="COM_2" pintype="passive"/>
+      <node ref="TST4" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="3" name="+12V" class="Default">
+      <node ref="P2" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="S3" pin="2" pinfunction="COM_2" pintype="passive"/>
+      <node ref="TST2" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="4" name="+15V" class="Default">
+      <node ref="P2" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="S1" pin="2" pinfunction="COM_2" pintype="passive"/>
+      <node ref="S2" pin="2" pinfunction="COM_2" pintype="passive"/>
+      <node ref="TST1" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="5" name="-5V" class="Default">
+      <node ref="P2" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="S7" pin="2" pinfunction="COM_2" pintype="passive"/>
+      <node ref="S8" pin="2" pinfunction="COM_2" pintype="passive"/>
+      <node ref="TST7" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="6" name="-12V" class="Default">
+      <node ref="P2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="S9" pin="2" pinfunction="COM_2" pintype="passive"/>
+      <node ref="TST8" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="7" name="-15V" class="Default">
+      <node ref="P2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="S10" pin="2" pinfunction="COM_2" pintype="passive"/>
+      <node ref="S11" pin="2" pinfunction="COM_2" pintype="passive"/>
+      <node ref="TST9" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="8" name="GND" class="Default">
+      <node ref="P3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="P3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="P3" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="P3" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="R1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R10" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R12" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R13" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R14" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R16" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R17" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R18" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R19" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R6" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R8" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R9" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="TST10" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="9" name="LOAD1" class="Default">
+      <node ref="R1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="S1" pin="3" pinfunction="ON_3" pintype="passive"/>
+      <node ref="TST11" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="10" name="LOAD2" class="Default">
+      <node ref="R3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="S2" pin="3" pinfunction="ON_3" pintype="passive"/>
+      <node ref="TST12" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="11" name="LOAD3" class="Default">
+      <node ref="R4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="S3" pin="3" pinfunction="ON_3" pintype="passive"/>
+      <node ref="TST13" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="12" name="LOAD4" class="Default">
+      <node ref="R5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="S4" pin="3" pinfunction="ON_3" pintype="passive"/>
+      <node ref="TST14" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="13" name="LOAD5" class="Default">
+      <node ref="R6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R7" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="S5" pin="3" pinfunction="ON_3" pintype="passive"/>
+      <node ref="TST15" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="14" name="LOAD6" class="Default">
+      <node ref="R8" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="S6" pin="3" pinfunction="ON_3" pintype="passive"/>
+      <node ref="TST16" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="15" name="LOAD7" class="Default">
+      <node ref="R9" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="S7" pin="3" pinfunction="ON_3" pintype="passive"/>
+      <node ref="TST17" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="16" name="LOAD8" class="Default">
+      <node ref="R10" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R11" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="S8" pin="3" pinfunction="ON_3" pintype="passive"/>
+      <node ref="TST18" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="17" name="LOAD9" class="Default">
+      <node ref="R12" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="S9" pin="3" pinfunction="ON_3" pintype="passive"/>
+      <node ref="TST19" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="18" name="LOAD10" class="Default">
+      <node ref="R13" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R14" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="S10" pin="3" pinfunction="ON_3" pintype="passive"/>
+      <node ref="TST20" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="19" name="LOAD11" class="Default">
+      <node ref="R15" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="S11" pin="3" pinfunction="ON_3" pintype="passive"/>
+      <node ref="TST21" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="20" name="SENSE_A" class="Default">
+      <node ref="P2" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="TST6" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="21" name="SENSE_B" class="Default">
+      <node ref="P2" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="TST3" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="22" name="TRIM16" class="Default">
+      <node ref="R16" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R3" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="23" name="TRIM17" class="Default">
+      <node ref="R15" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R17" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="24" name="TRIM18" class="Default">
+      <node ref="R18" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R7" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="25" name="TRIM19" class="Default">
+      <node ref="R11" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R19" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="26" name="unconnected-(S1-OFF-Pad1)" class="Default">
+      <node ref="S1" pin="1" pinfunction="OFF_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="27" name="unconnected-(S2-OFF-Pad1)" class="Default">
+      <node ref="S2" pin="1" pinfunction="OFF_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="28" name="unconnected-(S3-OFF-Pad1)" class="Default">
+      <node ref="S3" pin="1" pinfunction="OFF_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="29" name="unconnected-(S4-OFF-Pad1)" class="Default">
+      <node ref="S4" pin="1" pinfunction="OFF_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="30" name="unconnected-(S5-OFF-Pad1)" class="Default">
+      <node ref="S5" pin="1" pinfunction="OFF_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="31" name="unconnected-(S6-OFF-Pad1)" class="Default">
+      <node ref="S6" pin="1" pinfunction="OFF_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="32" name="unconnected-(S7-OFF-Pad1)" class="Default">
+      <node ref="S7" pin="1" pinfunction="OFF_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="33" name="unconnected-(S8-OFF-Pad1)" class="Default">
+      <node ref="S8" pin="1" pinfunction="OFF_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="34" name="unconnected-(S9-OFF-Pad1)" class="Default">
+      <node ref="S9" pin="1" pinfunction="OFF_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="35" name="unconnected-(S10-OFF-Pad1)" class="Default">
+      <node ref="S10" pin="1" pinfunction="OFF_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(S11-OFF-Pad1)" class="Default">
+      <node ref="S11" pin="1" pinfunction="OFF_1" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

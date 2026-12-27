@@ -1,0 +1,9 @@
+Use,Item,Quantity,Notes
+Bare board,"M3 x 10 mm nylon hex standoff, female-female",4,Under the four mounting holes
+Bare board,M3 x 6 mm pan-head screw,4,"From above, into the standoffs. Head 6 mm or smaller"
+Bare board,"Rubber foot with recessed screw hole, about 11 mm diameter x 4 mm",4,Under the standoffs
+Bare board,M3 x 6 mm screw for the feet,4,From below. Must not meet the upper screw inside the standoff
+Boxed,Hammond 1591XXSSBK box,1,Lid screws included
+Boxed,#4 x 1/4 in self-tapping screw,4,Holds the PCB to the box posts
+Boxed,"Stick-on rubber foot, about 12 mm diameter x 3 mm",4,"Under the box, 8 mm in from each corner"
+Both,"12 V DC 3 A adapter, 5.5 x 2.1 mm plug, center positive",1,Use a safety-certified one

@@ -1,0 +1,813 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1980" height="1674" viewBox="-2.5 -8 110 93" font-family="Arial,sans-serif" font-weight="bold">
+<rect x="-2.5" y="-8" width="110" height="93" fill="white"/>
+<path fill="#f3f7fa" stroke="#24364a" stroke-width=".17" d="M8.5 0H96.5V8.5H105V68.5H96.5V77H8.5V68.5H0V8.5H8.5Z"/>
+<text text-anchor="start" transform="translate(0 -5) rotate(0)" y="0.7875" font-size="2.25" fill="#163450">REV 5    /    TOP ASSEMBLY</text>
+<text text-anchor="end" transform="translate(105 -5) rotate(0)" y="0.46199999999999997" font-size="1.32" fill="#163450">12 V BREADBOARD SUPPLY     /     105 x 77 mm</text>
+<text text-anchor="start" transform="translate(0 -1.9) rotate(0)" y="0.378" font-size="1.08" fill="#163450">Input and switch face left.    Output sockets face right.    Hover for part details.    Pad centers only, simplified outlines.</text>
+<text text-anchor="start" transform="translate(0 80) rotate(0)" y="0.40249999999999997" font-size="1.15" fill="#ac4000">Orange dot   /   Pad 1 on ICs, transistors, L5, SW1 and connectors.   Cathode on LEDs and diodes.   Positive on electrolytics.</text>
+<text text-anchor="start" transform="translate(0 82.8) rotate(0)" y="0.385" font-size="1.1" fill="#163450">Teal   /   Test pad     |     Grey   /   Leave bare     |     Dark blue   /   Check orientation     |     Pale blue   /   Other fitted parts</text>
+<g id="C1"><title>C1  100uF 35V  C2836437</title>
+<rect x="17.39" y="47.89" width="6.22" height="6.22" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(20.5 51.0) rotate(0)" y="0.567" font-size="1.62" fill="white">C1</text>
+<circle cx="20.5" cy="53.7" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="C10"><title>C10  100nF 50V  C14663</title>
+<rect x="70.265" y="7.289999999999994" width="0.87" height="2.4200000000000115" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(70.7 8.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C10</text>
+</g>
+<g id="C11"><title>C11  4.7uF 16V  C86016</title>
+<rect x="73.065" y="11.789999999999994" width="0.87" height="2.4200000000000044" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(73.5 12.999999999999996) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C11</text>
+</g>
+<g id="C12"><title>C12  10uF 25V  C15850</title>
+<rect x="76.615" y="18.165000000000003" width="2.770000000000006" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(78.0 18.6) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C12</text>
+</g>
+<g id="C13"><title>C13  100nF 50V  C14663</title>
+<rect x="80.78999999999999" y="18.165000000000003" width="2.4200000000000115" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(82.0 18.6) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C13</text>
+</g>
+<g id="C14"><title>C14  10uF 50V  C13585</title>
+<rect x="34.69" y="30.265000000000004" width="3.820000000000003" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(36.6 30.700000000000003) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C14</text>
+</g>
+<g id="C15"><title>C15  10uF 50V  C13585</title>
+<rect x="34.69" y="32.665" width="3.820000000000003" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(36.6 33.1) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C15</text>
+</g>
+<g id="C16"><title>C16  100nF 50V  C14663</title>
+<rect x="37.49" y="34.565" width="2.4200000000000044" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(38.7 35.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C16</text>
+</g>
+<g id="C17"><title>C17  100pF 50V  C14858</title>
+<rect x="40.69" y="36.165" width="2.4199999999999973" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(41.9 36.6) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C17</text>
+</g>
+<g id="C18"><title>C18  100nF 50V  C14663</title>
+<rect x="39.464999999999996" y="31.540000000000003" width="0.87" height="2.4199999999999973" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(39.9 32.75) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C18</text>
+</g>
+<g id="C19"><title>C19  220uF 25V polymer  C46550464</title>
+<rect x="50.040000000000006" y="23.29" width="6.22" height="6.22" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(53.150000000000006 26.4) rotate(0)" y="0.567" font-size="1.62" fill="white">C19</text>
+<circle cx="50.45" cy="26.4" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="C2"><title>C2  10uF 50V  C13585</title>
+<rect x="33.665" y="11.090000000000005" width="0.87" height="3.819999999999996" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(34.1 13.000000000000004) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C2</text>
+</g>
+<g id="C20"><title>C20  22uF 25V  C12891</title>
+<rect x="44.464999999999996" y="24.59" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(44.9 26.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C20</text>
+</g>
+<g id="C21"><title>C21  22uF 25V  C12891</title>
+<rect x="46.815" y="24.59" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(47.25 26.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C21</text>
+</g>
+<g id="C22"><title>C22  22uF 25V  C12891</title>
+<rect x="68.065" y="24.59" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(68.5 26.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C22</text>
+</g>
+<g id="C23"><title>C23  100nF 50V  C14663</title>
+<rect x="70.265" y="25.290000000000003" width="0.87" height="2.4199999999999973" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(70.7 26.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C23</text>
+</g>
+<g id="C24"><title>C24  330nF 25V  C1615</title>
+<rect x="72.265" y="29.790000000000003" width="0.87" height="2.4199999999999973" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(72.7 31.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C24</text>
+</g>
+<g id="C25"><title>C25  10uF 25V  C15850</title>
+<rect x="73.615" y="35.565" width="2.770000000000006" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(75.0 36.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C25</text>
+</g>
+<g id="C26"><title>C26  100nF 50V  C14663</title>
+<rect x="73.565" y="37.54" width="0.87" height="2.4199999999999973" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(74.0 38.75) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C26</text>
+</g>
+<g id="C27"><title>C27  10uF 50V  C13585</title>
+<rect x="30.965" y="44.19" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(31.4 46.1) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C27</text>
+</g>
+<g id="C28"><title>C28  10uF 50V  C13585</title>
+<rect x="28.565" y="44.19" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(29.0 46.1) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C28</text>
+</g>
+<g id="C29"><title>C29  10uF 50V  C13585</title>
+<rect x="26.165000000000003" y="44.19" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(26.6 46.1) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C29</text>
+</g>
+<g id="C3"><title>C3  10uF 50V  C13585</title>
+<rect x="31.265" y="11.090000000000005" width="0.87" height="3.819999999999996" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(31.7 13.000000000000004) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C3</text>
+</g>
+<g id="C30"><title>C30  100nF 50V  C14663</title>
+<rect x="35.29" y="45.065" width="2.4199999999999973" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(36.5 45.5) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C30</text>
+</g>
+<g id="C31"><title>C31  22nF 50V  C21122</title>
+<rect x="44.69" y="49.165" width="2.4199999999999973" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(45.9 49.6) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C31</text>
+</g>
+<g id="C32"><title>C32  100pF 50V  C14858</title>
+<rect x="41.49" y="50.765" width="2.4200000000000044" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(42.7 51.2) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C32</text>
+</g>
+<g id="C33"><title>C33  220uF 25V polymer  C46550464</title>
+<rect x="59.79" y="40.989999999999995" width="6.22" height="6.22" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(62.9 44.099999999999994) rotate(0)" y="0.567" font-size="1.62" fill="white">C33</text>
+<circle cx="62.9" cy="41.4" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="C34"><title>C34  22uF 25V  C12891</title>
+<rect x="50.364999999999995" y="49.489999999999995" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(50.8 51.4) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C34</text>
+</g>
+<g id="C35"><title>C35  22uF 25V  C12891</title>
+<rect x="52.765" y="49.489999999999995" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(53.2 51.4) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C35</text>
+</g>
+<g id="C36"><title>C36  22uF 25V  C12891</title>
+<rect x="70.765" y="42.589999999999996" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(71.2 44.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C36</text>
+</g>
+<g id="C37"><title>C37  100nF 50V  C14663</title>
+<rect x="69.99" y="40.864999999999995" width="2.4199999999999973" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(71.19999999999999 41.3) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C37</text>
+</g>
+<g id="C38"><title>C38  1uF 50V  C15849</title>
+<rect x="72.265" y="47.79" width="0.87" height="2.4199999999999973" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(72.7 49.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C38</text>
+</g>
+<g id="C39"><title>C39  10uF 25V  C15850</title>
+<rect x="74.565" y="54.114999999999995" width="0.87" height="2.770000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(75.0 55.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C39</text>
+</g>
+<g id="C4"><title>C4  100nF 50V  C14663</title>
+<rect x="41.665" y="9.989999999999997" width="0.87" height="2.4199999999999973" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(42.1 11.199999999999996) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C4</text>
+</g>
+<g id="C40"><title>C40  100nF 50V  C14663</title>
+<rect x="72.565" y="54.29" width="0.87" height="2.4199999999999973" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(73.0 55.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C40</text>
+</g>
+<g id="C41"><title>C41  10uF 50V  C13585</title>
+<rect x="30.965" y="62.18999999999999" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(31.4 64.1) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C41</text>
+</g>
+<g id="C42"><title>C42  10uF 50V  C13585</title>
+<rect x="28.565" y="62.18999999999999" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(29.0 64.1) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C42</text>
+</g>
+<g id="C43"><title>C43  10uF 50V  C13585</title>
+<rect x="26.165000000000003" y="62.18999999999999" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(26.6 64.1) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C43</text>
+</g>
+<g id="C44"><title>C44  100nF 50V  C14663</title>
+<rect x="35.29" y="63.065" width="2.4199999999999973" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(36.5 63.5) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C44</text>
+</g>
+<g id="C45"><title>C45  22nF 50V  C21122</title>
+<rect x="44.69" y="67.16499999999999" width="2.4199999999999973" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(45.9 67.6) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C45</text>
+</g>
+<g id="C46"><title>C46  100pF 50V  C14858</title>
+<rect x="41.49" y="68.765" width="2.4200000000000044" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(42.7 69.2) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C46</text>
+</g>
+<g id="C47"><title>C47  220uF 25V polymer  C46550464</title>
+<rect x="59.79" y="58.989999999999995" width="6.22" height="6.22" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(62.9 62.099999999999994) rotate(0)" y="0.567" font-size="1.62" fill="white">C47</text>
+<circle cx="62.9" cy="59.4" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="C48"><title>C48  22uF 25V  C12891</title>
+<rect x="50.364999999999995" y="67.49000000000001" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(50.8 69.4) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C48</text>
+</g>
+<g id="C49"><title>C49  22uF 25V  C12891</title>
+<rect x="52.765" y="67.49000000000001" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(53.2 69.4) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C49</text>
+</g>
+<g id="C5"><title>C5  100nF 50V  C14663</title>
+<rect x="35.665" y="11.789999999999994" width="0.87" height="2.4200000000000044" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(36.1 12.999999999999996) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C5</text>
+</g>
+<g id="C50"><title>C50  22uF 25V  C12891</title>
+<rect x="70.765" y="60.589999999999996" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(71.2 62.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C50</text>
+</g>
+<g id="C51"><title>C51  100nF 50V  C14663</title>
+<rect x="69.99" y="58.864999999999995" width="2.4199999999999973" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(71.19999999999999 59.3) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C51</text>
+</g>
+<g id="C52"><title>C52  10uF 50V  C13585</title>
+<rect x="11.565" y="19.09" width="0.87" height="3.820000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(12.0 21.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C52</text>
+</g>
+<g id="C53"><title>C53  10uF 50V  C13585</title>
+<rect x="21.34" y="19.565" width="3.820000000000003" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(23.25 20.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C53</text>
+</g>
+<g id="C54"><title>C54  10uF 50V  C13585</title>
+<rect x="19.315" y="2.8400000000000056" width="0.87" height="3.8199999999999887" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(19.75 4.75) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C54</text>
+</g>
+<g id="C55"><title>C55  4.7nF 50V  C1621</title>
+<rect x="53.79" y="30.565" width="2.4199999999999973" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(55.0 31.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C55</text>
+</g>
+<g id="C56"><title>C56  100nF 50V  C14663</title>
+<rect x="54.79" y="33.565" width="2.4199999999999973" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(56.0 34.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C56</text>
+</g>
+<g id="C57"><title>C57  1nF 50V  C1588</title>
+<rect x="35.39" y="7.3649999999999975" width="2.4199999999999973" height="0.87" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(36.6 7.799999999999997) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#69737a">C57</text>
+</g>
+<g id="C58"><title>C58  1nF 50V  C1588</title>
+<rect x="44.39" y="19.565" width="2.4199999999999973" height="0.87" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(45.6 20.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#69737a">C58</text>
+</g>
+<g id="C59"><title>C59  1nF 50V  C1588</title>
+<rect x="38.69" y="41.214999999999996" width="2.4199999999999973" height="0.87" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(39.9 41.65) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#69737a">C59</text>
+</g>
+<g id="C6"><title>C6  100pF 50V  C14858</title>
+<rect x="40.39" y="17.565" width="2.4199999999999973" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(41.6 18.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C6</text>
+</g>
+<g id="C60"><title>C60  1nF 50V  C1588</title>
+<rect x="38.69" y="59.214999999999996" width="2.4199999999999973" height="0.87" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(39.9 59.65) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#69737a">C60</text>
+</g>
+<g id="C61"><title>C61  1uF 50V  C15849</title>
+<rect x="10.79" y="14.065" width="2.420000000000001" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(12.0 14.5) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C61</text>
+</g>
+<g id="C62"><title>C62  22uF 25V  C12891</title>
+<rect x="79.84" y="35.315" width="3.8199999999999887" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(81.75 35.75) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C62</text>
+</g>
+<g id="C63"><title>C63  22uF 25V  C12891</title>
+<rect x="79.84" y="37.815" width="3.8199999999999887" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(81.75 38.25) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C63</text>
+</g>
+<g id="C64"><title>C64  100uF 35V  C2836437</title>
+<rect x="2.0400000000000005" y="24.189999999999998" width="6.22" height="6.22" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(5.15 27.299999999999997) rotate(0)" y="0.567" font-size="1.62" fill="white">C64</text>
+<circle cx="7.85" cy="27.299999999999997" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="C65"><title>C65  100nF 50V  C14663</title>
+<rect x="33.515" y="42.69" width="0.87" height="2.4199999999999973" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(33.95 43.9) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C65</text>
+</g>
+<g id="C66"><title>C66  100nF 50V  C14663</title>
+<rect x="33.515" y="60.69" width="0.87" height="2.4199999999999973" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(33.95 61.9) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C66</text>
+</g>
+<g id="C67"><title>C67  4.7nF 50V  C1621</title>
+<rect x="74.34000000000002" y="4.215000000000006" width="2.4199999999999973" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(75.55000000000001 4.650000000000006) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C67</text>
+</g>
+<g id="C68"><title>C68  100nF 50V  C14663</title>
+<rect x="74.34000000000002" y="6.914999999999995" width="2.4199999999999973" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(75.55000000000001 7.349999999999994) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">C68</text>
+</g>
+<g id="C7"><title>C7  22uF 25V  C12891</title>
+<rect x="57.765" y="8.090000000000005" width="0.87" height="3.8199999999999887" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(58.2 10.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C7</text>
+</g>
+<g id="C8"><title>C8  22uF 25V  C12891</title>
+<rect x="60.165" y="8.090000000000005" width="0.87" height="3.8199999999999887" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(60.6 10.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C8</text>
+</g>
+<g id="C9"><title>C9  22uF 25V  C12891</title>
+<rect x="68.065" y="6.590000000000005" width="0.87" height="3.8199999999999887" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(68.5 8.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">C9</text>
+</g>
+<g id="D1"><title>D1  SS54C  C16103</title>
+<rect x="16.665000000000003" y="26.75" width="7.669999999999997" height="2.2" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(20.5 27.85) rotate(0)" y="0.5389999999999999" font-size="1.54" fill="white">D1</text>
+<circle cx="17.1" cy="27.85" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D10"><title>D10  SS34  C8678</title>
+<rect x="73.565" y="23.4" width="4.87" height="2.2" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(76.0 24.5) rotate(0)" y="0.5389999999999999" font-size="1.54" fill="white">D10</text>
+<circle cx="74.0" cy="24.5" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D11"><title>D11  SS34  C8678</title>
+<rect x="86.815" y="2.9" width="4.87" height="2.2" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(89.25 4.0) rotate(0)" y="0.5389999999999999" font-size="1.54" fill="white">D11</text>
+<circle cx="87.25" cy="4.0" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D12"><title>D12  SS34  C8678</title>
+<rect x="80.9" y="21.315" width="2.2" height="4.87" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(82.0 23.75) rotate(-90)" y="0.5389999999999999" font-size="1.54" fill="white">D12</text>
+<circle cx="82.0" cy="25.75" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D13"><title>D13  SMBJ5.0A  C113974</title>
+<rect x="79.41499999999999" y="2.9" width="5.1700000000000115" height="2.2" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(82.0 4.0) rotate(0)" y="0.5389999999999999" font-size="1.54" fill="white">D13</text>
+<circle cx="79.85" cy="4.0" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D14"><title>D14  BZT52C15  C173427</title>
+<rect x="13.715000000000002" y="22.0" width="4.169999999999999" height="1.7" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(15.8 22.85) rotate(0)" y="0.4165" font-size="1.19" fill="white">D14</text>
+<circle cx="14.15" cy="22.85" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D2"><title>D2  SMBJ24A  C123819</title>
+<rect x="11.25" y="25.915000000000003" width="2.2" height="5.169999999999997" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(12.35 28.5) rotate(-90)" y="0.5389999999999999" font-size="1.54" fill="white">D2</text>
+<circle cx="12.35" cy="26.35" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D3"><title>D3  SS34  C8678</title>
+<rect x="40.85" y="22.865" width="2.2" height="4.87" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(41.95 25.299999999999997) rotate(-90)" y="0.5389999999999999" font-size="1.54" fill="white">D3</text>
+<circle cx="41.95" cy="23.299999999999997" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D4"><title>D4  SS36 SMA  C49420323</title>
+<rect x="39.165" y="43.3" width="4.87" height="2.2" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(41.6 44.4) rotate(0)" y="0.5389999999999999" font-size="1.54" fill="white">D4</text>
+<circle cx="43.6" cy="44.4" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D5"><title>D5  SS34  C8678</title>
+<rect x="57.464999999999996" y="50.3" width="4.87" height="2.2" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(59.9 51.4) rotate(0)" y="0.5389999999999999" font-size="1.54" fill="white">D5</text>
+<circle cx="57.9" cy="51.4" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D6"><title>D6  SS34  C8678</title>
+<rect x="77.565" y="53.5" width="4.87" height="2.2" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(80.0 54.6) rotate(0)" y="0.5389999999999999" font-size="1.54" fill="white">D6</text>
+<circle cx="78.0" cy="54.6" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D7"><title>D7  SS34  C8678</title>
+<rect x="39.165" y="61.3" width="4.87" height="2.2" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(41.6 62.4) rotate(0)" y="0.5389999999999999" font-size="1.54" fill="white">D7</text>
+<circle cx="43.6" cy="62.4" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D8"><title>D8  SS34  C8678</title>
+<rect x="57.464999999999996" y="68.30000000000001" width="4.87" height="2.2" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(59.9 69.4) rotate(0)" y="0.5389999999999999" font-size="1.54" fill="white">D8</text>
+<circle cx="57.9" cy="69.4" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="D9"><title>D9  SS34  C8678</title>
+<rect x="70.15" y="34.565" width="2.2" height="4.87" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(71.25 37.0) rotate(-90)" y="0.5389999999999999" font-size="1.54" fill="white">D9</text>
+<circle cx="71.25" cy="39.0" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="F1"><title>F1  3A 33V PTC  C18203127</title>
+<rect x="19.565" y="36.925" width="0.87" height="3.15" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(20.0 38.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">F1</text>
+</g>
+<g id="F3"><title>F3  1.5A 33V PTC  C883154</title>
+<rect x="74.4275" y="41.425" width="5.145000000000006" height="3.15" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(77.0 43.0) rotate(0)" y="0.567" font-size="1.62" fill="#163450">F3</text>
+</g>
+<g id="F4"><title>F4  1.5A 33V PTC  C883154</title>
+<rect x="73.4275" y="61.425" width="5.145000000000006" height="3.15" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(76.0 63.0) rotate(0)" y="0.567" font-size="1.62" fill="#163450">F4</text>
+</g>
+<g id="FB1"><title>FB1  220R@100MHz 3A  C56066</title>
+<rect x="63.5025" y="7.775" width="2.995" height="1.45" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(65.0 8.5) rotate(0)" y="0.35524999999999995" font-size="1.015" fill="#163450">FB1</text>
+</g>
+<g id="FB2"><title>FB2  220R@100MHz 3A  C56066</title>
+<rect x="63.5025" y="25.775" width="2.995" height="1.45" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(65.0 26.5) rotate(0)" y="0.35524999999999995" font-size="1.015" fill="#163450">FB2</text>
+</g>
+<g id="FB3"><title>FB3  220R@100MHz 3A  C56066</title>
+<rect x="66.7525" y="43.775" width="2.995" height="1.45" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(68.25 44.5) rotate(0)" y="0.35524999999999995" font-size="1.015" fill="#163450">FB3</text>
+</g>
+<g id="FB4"><title>FB4  220R@100MHz 3A  C56066</title>
+<rect x="66.7525" y="61.775" width="2.995" height="1.45" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(68.25 62.5) rotate(0)" y="0.35524999999999995" font-size="1.015" fill="#163450">FB4</text>
+</g>
+<circle cx="15.85" cy="66.95" r="1.75" fill="white" stroke="#b0bec8" stroke-width=".14"/>
+<text text-anchor="middle" transform="translate(15.85 66.95) rotate(0)" y="0.301" font-size="0.86" fill="#163450">H1</text>
+<circle cx="89.15" cy="66.95" r="1.75" fill="white" stroke="#b0bec8" stroke-width=".14"/>
+<text text-anchor="middle" transform="translate(89.15 66.95) rotate(0)" y="0.301" font-size="0.86" fill="#163450">H2</text>
+<circle cx="15.85" cy="10.049999999999997" r="1.75" fill="white" stroke="#b0bec8" stroke-width=".14"/>
+<text text-anchor="middle" transform="translate(15.85 10.049999999999997) rotate(0)" y="0.301" font-size="0.86" fill="#163450">H3</text>
+<circle cx="89.15" cy="10.049999999999997" r="1.75" fill="white" stroke="#b0bec8" stroke-width=".14"/>
+<text text-anchor="middle" transform="translate(89.15 10.049999999999997) rotate(0)" y="0.301" font-size="0.86" fill="#163450">H4</text>
+<g id="J1"><title>J1  DC-005-A200 2.0mm pin  C720557</title>
+<rect x="0.39999999999999947" y="34.599999999999994" width="14.4" height="9.4" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(7.6 39.3) rotate(0)" y="0.567" font-size="1.62" fill="white">J1</text>
+<circle cx="13.8" cy="38.5" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="J2"><title>J2  1x9 female right-angle  C22438150</title>
+<rect x="93.95" y="26.010000000000005" width="10.6" height="22.44" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(99.9 47.39) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J2.1    -15V</text>
+<text text-anchor="middle" transform="translate(99.9 44.85) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J2.2    -12V</text>
+<text text-anchor="middle" transform="translate(99.9 42.31) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J2.3    -5V</text>
+<text text-anchor="middle" transform="translate(99.9 39.77) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J2.4    GND</text>
+<text text-anchor="middle" transform="translate(99.9 37.23) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J2.5    +3.3V</text>
+<text text-anchor="middle" transform="translate(99.9 34.69) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J2.6    +5V</text>
+<text text-anchor="middle" transform="translate(99.9 32.15) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J2.7    GND</text>
+<text text-anchor="middle" transform="translate(99.9 29.61) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J2.8    +12V</text>
+<text text-anchor="middle" transform="translate(99.9 27.07) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J2.9    +15V</text>
+<circle cx="94.8" cy="47.39" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="J3"><title>J3  1x4 female right-angle  C22373928</title>
+<rect x="93.95" y="14.580000000000002" width="10.6" height="9.739999999999997" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(99.9 23.259999999999998) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J3.1    GND</text>
+<text text-anchor="middle" transform="translate(99.9 20.72) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J3.2    GND</text>
+<text text-anchor="middle" transform="translate(99.9 18.18) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J3.3    GND</text>
+<text text-anchor="middle" transform="translate(99.9 15.64) rotate(0)" y="0.32899999999999996" font-size="0.94" fill="white">J3.4    GND</text>
+<circle cx="94.8" cy="23.259999999999998" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="L1"><title>L1  10uH 10A  C17700185</title>
+<rect x="44.765" y="4.099999999999997" width="10.37" height="9.4" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(49.95 8.799999999999997) rotate(0)" y="0.567" font-size="1.62" fill="#163450">L1</text>
+</g>
+<g id="L2"><title>L2  10uH 10A  C17700185</title>
+<rect x="27.915000000000003" y="19.45" width="10.37" height="9.4" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(33.1 24.15) rotate(0)" y="0.567" font-size="1.62" fill="#163450">L2</text>
+</g>
+<g id="L3"><title>L3  10uH 10A  C17700185</title>
+<rect x="47.015" y="38.699999999999996" width="10.37" height="9.4" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(52.2 43.4) rotate(0)" y="0.567" font-size="1.62" fill="#163450">L3</text>
+</g>
+<g id="L4"><title>L4  10uH 10A  C17700185</title>
+<rect x="47.015" y="56.699999999999996" width="10.37" height="9.4" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(52.2 61.4) rotate(0)" y="0.567" font-size="1.62" fill="#163450">L4</text>
+</g>
+<g id="L5"><title>L5  700R 4A common-mode  C78246</title>
+<rect x="22.065" y="6.0649999999999995" width="7.37" height="3.87" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(25.75 8.0) rotate(0)" y="0.567" font-size="1.62" fill="white">L5</text>
+<circle cx="22.5" cy="6.5" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="L6"><title>L6  2.2uH 9.5A  C408445</title>
+<rect x="22.540000000000003" y="12.45" width="6.919999999999997" height="5.6" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(26.0 15.25) rotate(0)" y="0.567" font-size="1.62" fill="#163450">L6</text>
+</g>
+<g id="LED1"><title>LED1  Green LED  C2986030</title>
+<rect x="90.2775" y="46.8" width="2.4449999999999887" height="1.18" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(91.68 47.39) rotate(0)" y="0.20523897058823382" font-size="0.5863970588235252" fill="white">LED1</text>
+<circle cx="90.7125" cy="47.39" r="0.2" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="LED2"><title>LED2  Green LED  C2986030</title>
+<rect x="90.2775" y="44.26" width="2.4449999999999887" height="1.18" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(91.68 44.85) rotate(0)" y="0.20523897058823382" font-size="0.5863970588235252" fill="white">LED2</text>
+<circle cx="90.7125" cy="44.85" r="0.2" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="LED3"><title>LED3  Green LED  C2986030</title>
+<rect x="90.2775" y="41.72" width="2.4449999999999887" height="1.18" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(91.68 42.31) rotate(0)" y="0.20523897058823382" font-size="0.5863970588235252" fill="white">LED3</text>
+<circle cx="90.7125" cy="42.31" r="0.2" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="LED4"><title>LED4  Green LED  C2986030</title>
+<rect x="90.2775" y="36.63999999999999" width="2.4449999999999887" height="1.18" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(91.68 37.23) rotate(0)" y="0.20523897058823382" font-size="0.5863970588235252" fill="white">LED4</text>
+<circle cx="90.7125" cy="37.23" r="0.2" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="LED5"><title>LED5  Green LED  C2986030</title>
+<rect x="90.2775" y="34.099999999999994" width="2.4449999999999887" height="1.18" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(91.68 34.69) rotate(0)" y="0.20523897058823382" font-size="0.5863970588235252" fill="white">LED5</text>
+<circle cx="90.7125" cy="34.69" r="0.2" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="LED6"><title>LED6  Green LED  C2986030</title>
+<rect x="90.2775" y="29.02" width="2.4449999999999887" height="1.18" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(91.68 29.61) rotate(0)" y="0.20523897058823382" font-size="0.5863970588235252" fill="white">LED6</text>
+<circle cx="90.7125" cy="29.61" r="0.2" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="LED7"><title>LED7  Green LED  C2986030</title>
+<rect x="90.2775" y="26.48" width="2.4449999999999887" height="1.18" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(91.68 27.07) rotate(0)" y="0.20523897058823382" font-size="0.5863970588235252" fill="white">LED7</text>
+<circle cx="90.7125" cy="27.07" r="0.2" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="LED8"><title>LED8  Red LED  C2286</title>
+<rect x="68.7775" y="29.16" width="2.4449999999999887" height="1.18" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(70.18 29.75) rotate(0)" y="0.20523897058823382" font-size="0.5863970588235252" fill="white">LED8</text>
+<circle cx="69.2125" cy="29.75" r="0.2" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="Q1"><title>Q1  AO4421  C33484</title>
+<rect x="14.09" y="16.66" width="5.820000000000001" height="4.680000000000002" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(17.0 19.0) rotate(0)" y="0.567" font-size="1.62" fill="white">Q1</text>
+<circle cx="14.525" cy="17.095" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="Q2"><title>Q2  MMBT3906  C2143</title>
+<rect x="14.365" y="2.6275" width="2.7699999999999987" height="2.745" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(15.75 4.0) rotate(0)" y="0.26249999999999996" font-size="0.75" fill="white">Q2</text>
+<circle cx="14.8" cy="4.9375" r="0.2" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="R1"><title>R1  75k 1%  C23242</title>
+<rect x="40.339999999999996" y="15.964999999999998" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(41.599999999999994 16.4) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R1</text>
+</g>
+<g id="R10"><title>R10  33k 1%  C4216</title>
+<rect x="41.440000000000005" y="49.165" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(42.7 49.6) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R10</text>
+</g>
+<g id="R11"><title>R11  200k 1%  C25811</title>
+<rect x="31.839999999999996" y="70.565" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(33.099999999999994 71.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R11</text>
+</g>
+<g id="R12"><title>R12  52.3k 1%  C23198</title>
+<rect x="35.440000000000005" y="70.565" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(36.7 71.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R12</text>
+</g>
+<g id="R13"><title>R13  10k 0.1%  C190610</title>
+<rect x="38.64000000000001" y="70.565" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(39.900000000000006 71.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R13</text>
+</g>
+<g id="R14"><title>R14  10k 1%  C25804</title>
+<rect x="41.440000000000005" y="67.16499999999999" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(42.7 67.6) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R14</text>
+</g>
+<g id="R15"><title>R15  82k 1%  C23254</title>
+<rect x="54.739999999999995" y="35.565" width="2.520000000000006" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(56.0 36.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R15</text>
+</g>
+<g id="R16"><title>R16  10k 1%  C25804</title>
+<rect x="58.065" y="34.739999999999995" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(58.5 36.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R16</text>
+</g>
+<g id="R17"><title>R17  113k 1%  C22862</title>
+<rect x="59.815" y="34.739999999999995" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(60.25 36.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R17</text>
+</g>
+<g id="R18"><title>R18  10k 1%  C25804</title>
+<rect x="61.565" y="34.739999999999995" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(62.0 36.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R18</text>
+</g>
+<g id="R19"><title>R19  113k 1%  C22862</title>
+<rect x="63.315" y="33.989999999999995" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(63.75 35.25) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R19</text>
+</g>
+<g id="R2"><title>R2  10k 0.1%  C190610</title>
+<rect x="37.14000000000001" y="15.964999999999998" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(38.400000000000006 16.4) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R2</text>
+</g>
+<g id="R20"><title>R20  47k 1%  C25819</title>
+<rect x="11.565" y="15.739999999999997" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(12.0 17.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R20</text>
+</g>
+<g id="R21"><title>R21  10k 1%  C25804</title>
+<rect x="7.74" y="16.565" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(9.0 17.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R21</text>
+</g>
+<g id="R22"><title>R22  10R 0805  C17415</title>
+<rect x="38.552499999999995" y="7.3649999999999975" width="2.695000000000003" height="0.87" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(39.9 7.799999999999997) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#69737a">R22</text>
+</g>
+<g id="R23"><title>R23  10R 0805  C17415</title>
+<rect x="40.9525" y="19.565" width="2.694999999999996" height="0.87" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(42.3 20.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#69737a">R23</text>
+</g>
+<g id="R24"><title>R24  10R 0805  C17415</title>
+<rect x="41.852500000000006" y="41.214999999999996" width="2.694999999999996" height="0.87" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(43.2 41.65) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#69737a">R24</text>
+</g>
+<g id="R25"><title>R25  10R 0805  C17415</title>
+<rect x="41.852500000000006" y="59.214999999999996" width="2.694999999999996" height="0.87" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(43.2 59.65) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#69737a">R25</text>
+</g>
+<g id="R26"><title>R26  10k 1%  C25804</title>
+<rect x="85.74" y="49.315" width="2.520000000000006" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(87.0 49.75) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R26</text>
+</g>
+<g id="R27"><title>R27  10k 1%  C25804</title>
+<rect x="85.74" y="51.065" width="2.520000000000006" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(87.0 51.5) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R27</text>
+</g>
+<g id="R28"><title>R28  2k 1%  C22975</title>
+<rect x="89.065" y="49.239999999999995" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(89.5 50.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R28</text>
+</g>
+<g id="R29"><title>R29  1k 1%  C21190</title>
+<rect x="83.065" y="39.739999999999995" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(83.5 41.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R29</text>
+</g>
+<g id="R3"><title>R3  113k 0.1%  C705718</title>
+<rect x="43.940000000000005" y="36.165" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(45.2 36.6) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R3</text>
+</g>
+<g id="R30"><title>R30  2k 1%  C22975</title>
+<rect x="81.315" y="39.739999999999995" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(81.75 41.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R30</text>
+</g>
+<g id="R31"><title>R31  10k 1%  C25804</title>
+<rect x="68.065" y="38.739999999999995" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(68.5 40.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R31</text>
+</g>
+<g id="R32"><title>R32  10k 1%  C25804</title>
+<rect x="84.315" y="22.74" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(84.75 24.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R32</text>
+</g>
+<g id="R33"><title>R33  10k 1%  C25804</title>
+<rect x="66.065" y="27.74" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(66.5 29.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R33</text>
+</g>
+<g id="R34"><title>R34  27k 1%  C22967</title>
+<rect x="8.99" y="9.065" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(10.25 9.5) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R34</text>
+</g>
+<g id="R35"><title>R35  10k 1%  C25804</title>
+<rect x="8.99" y="7.315" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(10.25 7.75) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R35</text>
+</g>
+<g id="R36"><title>R36  100k 1%  C25803</title>
+<rect x="13.99" y="14.565" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(15.25 15.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R36</text>
+</g>
+<g id="R37"><title>R37  47k 1%  C25819</title>
+<rect x="12.815" y="3.489999999999997" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(13.25 4.75) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R37</text>
+</g>
+<g id="R38"><title>R38  10k 1%  C25804</title>
+<rect x="8.99" y="2.315" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(10.25 2.75) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R38</text>
+</g>
+<g id="R39"><title>R39  10k 1%  C25804</title>
+<rect x="17.740000000000002" y="1.065" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(19.0 1.5) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R39</text>
+</g>
+<g id="R4"><title>R4  10k 0.1%  C190610</title>
+<rect x="43.940000000000005" y="34.565" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(45.2 35.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R4</text>
+</g>
+<g id="R40"><title>R40  10k 1%  C25804</title>
+<rect x="21.315" y="1.739999999999997" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(21.75 3.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R40</text>
+</g>
+<g id="R41"><title>R41  178k 1%  C22823</title>
+<rect x="35.565" y="15.739999999999997" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(36.0 17.0) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R41</text>
+</g>
+<g id="R42"><title>R42  27k 1%  C22967</title>
+<rect x="37.239999999999995" y="17.565" width="2.520000000000006" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(38.5 18.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R42</text>
+</g>
+<g id="R43"><title>R43  178k 1%  C22823</title>
+<rect x="31.565" y="67.24" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(32.0 68.5) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R43</text>
+</g>
+<g id="R44"><title>R44  27k 1%  C22967</title>
+<rect x="30.315" y="70.49" width="0.87" height="2.520000000000006" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(30.75 71.75) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R44</text>
+</g>
+<g id="R45"><title>R45  2.2k 1%  C17520</title>
+<rect x="76.065" y="37.352500000000006" width="0.87" height="2.694999999999996" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(76.5 38.7) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R45</text>
+</g>
+<g id="R46"><title>R46  2.2k 1%  C17520</title>
+<rect x="77.20250000000001" y="57.114999999999995" width="2.695000000000003" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(78.55000000000001 57.55) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R46</text>
+</g>
+<g id="R47"><title>R47  33k 1%  C4216</title>
+<rect x="66.89000000000001" y="1.065" width="2.5199999999999916" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(68.15 1.5) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R47</text>
+</g>
+<g id="R48"><title>R48  5.1k 1%  C23186</title>
+<rect x="66.89000000000001" y="2.9149999999999943" width="2.5199999999999916" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(68.15 3.3499999999999943) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R48</text>
+</g>
+<g id="R49"><title>R49  10k 1%  C25804</title>
+<rect x="66.89000000000001" y="4.765000000000003" width="2.5199999999999916" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(68.15 5.200000000000003) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R49</text>
+</g>
+<g id="R5"><title>R5  75k 1%  C23242</title>
+<rect x="46.14000000000001" y="31.365" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(47.400000000000006 31.799999999999997) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R5</text>
+</g>
+<g id="R50"><title>R50  2.2k 1%  C17520</title>
+<rect x="74.20250000000001" y="2.2150000000000056" width="2.695000000000003" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(75.55000000000001 2.6500000000000057) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R50</text>
+</g>
+<g id="R51"><title>R51  2.2k 1%  C17520</title>
+<rect x="63.565" y="2.052499999999997" width="0.87" height="2.695000000000003" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(64.0 3.3999999999999986) rotate(-90)" y="0.21314999999999998" font-size="0.609" fill="#163450">R51</text>
+</g>
+<g id="R6"><title>R6  5.1k 1%  C23186</title>
+<rect x="40.64000000000001" y="34.565" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(41.900000000000006 35.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R6</text>
+</g>
+<g id="R7"><title>R7  200k 1%  C25811</title>
+<rect x="31.839999999999996" y="52.565" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(33.099999999999994 53.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R7</text>
+</g>
+<g id="R8"><title>R8  178k 1%  C22823</title>
+<rect x="35.440000000000005" y="52.565" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(36.7 53.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R8</text>
+</g>
+<g id="R9"><title>R9  10k 0.1%  C190610</title>
+<rect x="38.64000000000001" y="52.565" width="2.5199999999999987" height="0.87" rx=".22" fill="#bfd8ed"/>
+<text text-anchor="middle" transform="translate(39.900000000000006 53.0) rotate(0)" y="0.21314999999999998" font-size="0.609" fill="#163450">R9</text>
+</g>
+<g id="SH1"><title>SH1  Shield solder pad  </title>
+<rect x="28.925" y="55.45" width="2.15" height="1.1" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(30.0 56.0) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="#69737a">SH1</text>
+</g>
+<g id="SH2"><title>SH2  Shield solder pad  </title>
+<rect x="42.175" y="55.45" width="2.15" height="1.1" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(43.25 56.0) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="#69737a">SH2</text>
+</g>
+<g id="SH3"><title>SH3  Shield solder pad  </title>
+<rect x="60.175" y="54.95" width="2.15" height="1.1" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(61.25 55.5) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="#69737a">SH3</text>
+</g>
+<g id="SH4"><title>SH4  Shield solder pad  </title>
+<rect x="65.425" y="35.95" width="2.15" height="1.1" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(66.5 36.5) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="#69737a">SH4</text>
+</g>
+<g id="SH5"><title>SH5  Shield solder pad  </title>
+<rect x="58.925" y="20.95" width="2.15" height="1.1" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(60.0 21.5) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="#69737a">SH5</text>
+</g>
+<g id="SH6"><title>SH6  Shield solder pad  </title>
+<rect x="44.925" y="16.7" width="2.15" height="1.1" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(46.0 17.25) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="#69737a">SH6</text>
+</g>
+<g id="SH7"><title>SH7  Shield solder pad  </title>
+<rect x="27.925" y="30.7" width="2.15" height="1.1" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(29.0 31.25) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="#69737a">SH7</text>
+</g>
+<g id="SH8"><title>SH8  Shield solder pad  </title>
+<rect x="27.925" y="37.45" width="2.15" height="1.1" rx=".22" fill="#e1e6e8"/>
+<text text-anchor="middle" transform="translate(29.0 38.0) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="#69737a">SH8</text>
+</g>
+<g id="SW1"><title>SW1  OS102011MA1QN1  C226259</title>
+<rect x="0.7000000000000002" y="13.95" width="4" height="6.1" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(2.7 17.0) rotate(-90)" y="0.567" font-size="1.62" fill="white">SW1</text>
+<circle cx="2.7" cy="15.0" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="TP1"><title>TP1  +12V_D  </title>
+<rect x="8.475000000000001" y="21.849999999999998" width="2.15" height="1.1" rx=".22" fill="#097c77"/>
+<text text-anchor="middle" transform="translate(9.55 22.4) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="white">TP1</text>
+</g>
+<g id="TP2"><title>TP2  GND_IN  </title>
+<rect x="5.875" y="21.849999999999998" width="2.15" height="1.1" rx=".22" fill="#097c77"/>
+<text text-anchor="middle" transform="translate(6.95 22.4) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="white">TP2</text>
+</g>
+<g id="TP3"><title>TP3  +12V_BUS  </title>
+<rect x="31.925" y="36.45" width="2.15" height="1.1" rx=".22" fill="#097c77"/>
+<text text-anchor="middle" transform="translate(33.0 37.0) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="white">TP3</text>
+</g>
+<g id="TP4"><title>TP4  GND  </title>
+<rect x="34.925" y="36.45" width="2.15" height="1.1" rx=".22" fill="#097c77"/>
+<text text-anchor="middle" transform="translate(36.0 37.0) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="white">TP4</text>
+</g>
+<g id="TP5"><title>TP5  +15V_PRE  </title>
+<rect x="49.724999999999994" y="32.45" width="2.15" height="1.1" rx=".22" fill="#097c77"/>
+<text text-anchor="middle" transform="translate(50.8 33.0) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="white">TP5</text>
+</g>
+<g id="TP6"><title>TP6  +15V_SW  </title>
+<rect x="62.925" y="23.150000000000002" width="2.15" height="1.1" rx=".22" fill="#097c77"/>
+<text text-anchor="middle" transform="translate(64.0 23.700000000000003) rotate(0)" y="0.26949999999999996" font-size="0.77" fill="white">TP6</text>
+</g>
+<g id="U1"><title>U1  TPS54302DDCR  C311983</title>
+<rect x="37.427499999999995" y="11.614999999999997" width="3.145000000000006" height="2.770000000000006" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(39.0 13.0) rotate(0)" y="0.26249999999999996" font-size="0.75" fill="white">U1</text>
+<circle cx="37.8625" cy="12.049999999999997" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="U10"><title>U10  ATL431AIDBZR  C134067</title>
+<rect x="9.1275" y="3.864999999999997" width="2.745" height="2.770000000000006" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(10.5 5.25) rotate(0)" y="0.26249999999999996" font-size="0.75" fill="white">U10</text>
+<circle cx="9.5625" cy="4.299999999999997" r="0.2" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="U11"><title>U11  TPS259470ARPWR  C3662799</title>
+<rect x="70.365" y="2.390000000000003" width="2.6699999999999973" height="2.62" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(71.69999999999999 3.700000000000003) rotate(0)" y="0.3122549019607838" font-size="0.8921568627450966" fill="white">U11</text>
+<circle cx="70.975" cy="2.825000000000003" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="U2"><title>U2  LDL1117S33R  C435835</title>
+<rect x="76.41499999999999" y="10.265000000000002" width="7.1700000000000115" height="5.469999999999994" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(80.0 13.0) rotate(0)" y="0.567" font-size="1.62" fill="white">U2</text>
+<circle cx="76.85" cy="10.700000000000003" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="U3"><title>U3  TPS55340RTER  C169167</title>
+<rect x="41.107499999999995" y="29.107499999999998" width="3.7850000000000064" height="3.7850000000000064" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(43.0 31.0) rotate(0)" y="0.567" font-size="1.62" fill="white">U3</text>
+<circle cx="41.5425" cy="30.25" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="U4"><title>U4  TPS54560DDAR  C31966</title>
+<rect x="33.589999999999996" y="46.66" width="5.820000000000003" height="4.680000000000002" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(36.5 49.0) rotate(0)" y="0.567" font-size="1.62" fill="white">U4</text>
+<circle cx="34.025" cy="47.095" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="U5"><title>U5  L78M12CDT-TR  C16424</title>
+<rect x="74.52499999999999" y="28.285" width="7.1700000000000115" height="5.430000000000002" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(78.11 31.0) rotate(0)" y="0.567" font-size="1.62" fill="white">U5</text>
+<circle cx="74.96" cy="28.72" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="U6"><title>U6  MC79M12CDTRKG  C67852</title>
+<rect x="74.52499999999999" y="46.285" width="7.1700000000000115" height="5.430000000000002" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(78.11 49.0) rotate(0)" y="0.567" font-size="1.62" fill="white">U6</text>
+<circle cx="74.96" cy="46.72" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="U7"><title>U7  TPS54560DDAR  C31966</title>
+<rect x="33.589999999999996" y="64.66" width="5.820000000000003" height="4.680000000000002" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(36.5 67.0) rotate(0)" y="0.567" font-size="1.62" fill="white">U7</text>
+<circle cx="34.025" cy="65.095" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="U8"><title>U8  TPS25921ADR  C189199</title>
+<rect x="59.09" y="28.66" width="5.819999999999996" height="4.680000000000002" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(62.0 31.0) rotate(0)" y="0.567" font-size="1.62" fill="white">U8</text>
+<circle cx="59.525" cy="29.095" r="0.275" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+<g id="U9"><title>U9  ATL431AIDBZR  C134067</title>
+<rect x="8.3775" y="10.614999999999997" width="2.745" height="2.770000000000006" rx=".22" fill="#153b5a"/>
+<text text-anchor="middle" transform="translate(9.75 12.0) rotate(0)" y="0.26249999999999996" font-size="0.75" fill="white">U9</text>
+<circle cx="8.8125" cy="11.049999999999997" r="0.2" fill="#ff9038" stroke="white" stroke-width=".06"/>
+</g>
+</svg>

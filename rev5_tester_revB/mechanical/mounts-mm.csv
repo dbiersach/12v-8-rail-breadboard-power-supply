@@ -1,0 +1,14 @@
+Mount,X from left,Y down from top,Purpose
+H1,5.0,5.0,foot
+H2,142.0,5.0,guard and foot
+H3,5.0,167.0,foot
+H4,142.0,167.0,guard and foot
+H5,36.0,7.0,mask
+H6,36.0,165.0,mask
+H7,28.0,7.0,mask key
+H8,65.0,5.0,guard
+H9,65.0,167.0,guard
+H10,80.0,5.0,support A
+H11,80.0,167.0,support A
+H12,115.0,5.0,support B
+H13,115.0,167.0,support B

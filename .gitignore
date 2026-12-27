@@ -1,0 +1,63 @@
+# Local workstations, editor state and scratch data
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.bak
+*.swp
+.env
+.env.*
+.vscode/
+.idea/
+.cache/
+__pycache__/
+*.pyc
+/tmp/
+/build/
+/tasks/
+/.audit/
+/.private/
+*.url
+/Codex Windows sandbox recovery.md
+/hammond-1591xxssbk-mechanical-guide.md
+
+# KiCad local state. Keep project libraries, symbols, STEP, Gerber and drill files.
+*.kicad_prl
+*.lck
+~*.kicad_*
+*-backups/
+.history/
+fp-info-cache
+_autosave-*
+
+# LTspice keeps .asc, .cir, .asy, .plt and authorized model dependencies.
+*.raw
+*.op.raw
+*.log
+*.fft
+*.out
+*.netlist
+*.asc.net
+
+# Supplier correspondence, alternate partial builds and internal planning
+/rev5_tester_revB/Y10 assembly reference/
+/rev5_tester_revB/optional-hand-fit/
+/rev5/rev5 selling price.md
+/rev5/rev5 codex design guides.md
+/rev5_tester_revB/Rev B notes for Claude.md
+/rev5_tester_revB/JLCPCB order.md
+
+# Original local reports and checklists can refer to private notes, unfinished
+# assembly variants or host-specific files. The shared guide covers both boards.
+/rev5/README.md
+/rev5/rev5 bench testing.md
+/rev5_tester_revB/README.md
+/rev5_tester_revB/Rev 5 test procedure with tester rev B.md
+/rev5_tester_revB/mechanical/Build.md
+/rev5_tester_revB/verification/Results.md
+**/verification/SHA256SUMS.txt
+/.archive/*/*kicad-netlist.net
+/.archive/*/*.md
+/.archive/local/
+

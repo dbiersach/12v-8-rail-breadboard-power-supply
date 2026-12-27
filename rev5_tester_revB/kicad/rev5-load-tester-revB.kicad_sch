@@ -1,0 +1,4743 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(generator_version "8.0")
+	(uuid "603adabe-9d4e-519e-972e-7a9eb6f6474e")
+	(paper "A4")
+	(title_block
+		(title "Rev5 switched load tester")
+		(date "2026-12-20")
+		(rev "B"))
+	(lib_symbols
+		(symbol "tester:R"
+			(pin_numbers
+				(hide yes))
+			(pin_names
+				(hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 0 3 0)
+				(effects
+					(font (size 1.27 1.27))))
+			(property "Value" "R"
+				(at 0 -3 0)
+				(effects
+					(font (size 1.27 1.27))))
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(symbol "R_0_1"
+				(rectangle
+					(start -2.54 1)
+					(end 2.54 -1)
+					(stroke (width 0.254) (type default))
+					(fill (type none))))
+			(symbol "R_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 1 1))))
+					(number "1" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2" (effects (font (size 1 1))))
+					(number "2" (effects (font (size 1 1)))))))
+		(symbol "tester:SW"
+			(pin_numbers
+				(hide yes))
+			(pin_names
+				(hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "S"
+				(at 0 3 0)
+				(effects
+					(font (size 1.27 1.27))))
+			(property "Value" "SW"
+				(at 0 -3 0)
+				(effects
+					(font (size 1.27 1.27))))
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(symbol "SW_0_1"
+				(circle
+					(center -2 0)
+					(radius 0.5)
+					(stroke (width 0.254) (type default))
+					(fill (type none)))
+				(circle
+					(center 2 0)
+					(radius 0.5)
+					(stroke (width 0.254) (type default))
+					(fill (type none)))
+				(circle
+					(center 2 -2.54)
+					(radius 0.5)
+					(stroke (width 0.254) (type default))
+					(fill (type none)))
+				(polyline
+					(pts (xy -1.5 0.2) (xy 1.6 1.4))
+					(stroke (width 0.254) (type default))
+					(fill (type none))))
+			(symbol "SW_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "COM" (effects (font (size 1 1))))
+					(number "2" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "ON" (effects (font (size 1 1))))
+					(number "3" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name "OFF" (effects (font (size 1 1))))
+					(number "1" (effects (font (size 1 1)))))))
+		(symbol "tester:TP"
+			(pin_numbers
+				(hide yes))
+			(pin_names
+				(hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "TP"
+				(at 0 3 0)
+				(effects
+					(font (size 1.27 1.27))))
+			(property "Value" "TP"
+				(at 0 -3 0)
+				(effects
+					(font (size 1.27 1.27))))
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(symbol "TP_0_1"
+				(circle
+					(center 0 0)
+					(radius 0.8)
+					(stroke (width 0.254) (type default))
+					(fill (type none))))
+			(symbol "TP_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 4.28)
+					(name "1" (effects (font (size 1 1))))
+					(number "1" (effects (font (size 1 1)))))))
+		(symbol "tester:H9"
+			(pin_names
+				(hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 3 0)
+				(effects
+					(font (size 1.27 1.27))))
+			(property "Value" "H9"
+				(at 0 -3 0)
+				(effects
+					(font (size 1.27 1.27))))
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(symbol "H9_0_1"
+				(rectangle
+					(start -2.54 12.7)
+					(end 2.54 -12.7)
+					(stroke (width 0.254) (type default))
+					(fill (type none))))
+			(symbol "H9_1_1"
+				(pin passive line
+					(at 5.08 10.16 180)
+					(length 2.54)
+					(name "1" (effects (font (size 1 1))))
+					(number "1" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 7.62 180)
+					(length 2.54)
+					(name "2" (effects (font (size 1 1))))
+					(number "2" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 5.08 180)
+					(length 2.54)
+					(name "3" (effects (font (size 1 1))))
+					(number "3" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 2.54)
+					(name "4" (effects (font (size 1 1))))
+					(number "4" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 0.0 180)
+					(length 2.54)
+					(name "5" (effects (font (size 1 1))))
+					(number "5" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name "6" (effects (font (size 1 1))))
+					(number "6" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 -5.08 180)
+					(length 2.54)
+					(name "7" (effects (font (size 1 1))))
+					(number "7" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 -7.62 180)
+					(length 2.54)
+					(name "8" (effects (font (size 1 1))))
+					(number "8" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 -10.16 180)
+					(length 2.54)
+					(name "9" (effects (font (size 1 1))))
+					(number "9" (effects (font (size 1 1)))))))
+		(symbol "tester:H4"
+			(pin_names
+				(hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 3 0)
+				(effects
+					(font (size 1.27 1.27))))
+			(property "Value" "H4"
+				(at 0 -3 0)
+				(effects
+					(font (size 1.27 1.27))))
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)))
+			(symbol "H4_0_1"
+				(rectangle
+					(start -2.54 5.08)
+					(end 2.54 -5.08)
+					(stroke (width 0.254) (type default))
+					(fill (type none))))
+			(symbol "H4_1_1"
+				(pin passive line
+					(at 5.08 3.81 180)
+					(length 2.54)
+					(name "1" (effects (font (size 1 1))))
+					(number "1" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 1.27 180)
+					(length 2.54)
+					(name "2" (effects (font (size 1 1))))
+					(number "2" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 -1.27 180)
+					(length 2.54)
+					(name "3" (effects (font (size 1 1))))
+					(number "3" (effects (font (size 1 1)))))
+				(pin passive line
+					(at 5.08 -3.81 180)
+					(length 2.54)
+					(name "4" (effects (font (size 1 1))))
+					(number "4" (effects (font (size 1 1))))))))
+	(text "PLUGS INTO REV 5 J2 AND J3"
+		(exclude_from_sim no)
+		(at 15.24 20.32 0)
+		(effects
+			(font
+				(size 2 2))
+			(justify left))
+		(uuid "a07bdb98-a644-53f9-ba1a-82badbb266d7"))
+	(symbol
+		(lib_id "tester:H9")
+		(at 35.56 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b37e6ed8-0cdc-53f4-b99c-bfd40a4e544b")
+		(property "Reference" "P2"
+			(at 35.56 25.14 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "1x9 male right-angle"
+			(at 35.56 56.14 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:PinHeader_1x09_P2.54mm_Horizontal_D110"
+			(at 35.56 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 35.56 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "XFCN PZ254R-11-09P"
+			(at 35.56 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C492417"
+			(at 35.56 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "0d69db52-4090-580e-a634-f3ce930081dd"))
+		(pin "2"
+			(uuid "e1b59ce3-e2d2-5101-8c93-dee2bc6f28aa"))
+		(pin "3"
+			(uuid "4eff8937-d697-5d79-80f2-71c2b1bd10c2"))
+		(pin "4"
+			(uuid "02670706-392f-5c81-9584-96b341a2b774"))
+		(pin "5"
+			(uuid "574499f8-993e-5af1-a494-9ad2372639ec"))
+		(pin "6"
+			(uuid "3297e7cf-3274-5b82-b1fa-00bcb84b5def"))
+		(pin "7"
+			(uuid "9bea5c30-61a9-5a5e-b4ca-9d9bcad4d8c6"))
+		(pin "8"
+			(uuid "93446494-38c3-58e9-aa0c-99cea3901ed0"))
+		(pin "9"
+			(uuid "68da1589-8dc3-5755-afc0-cb1dd1bd0ab9"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "P2")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 40.64 30.48)
+			(xy 45.72 30.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "b6d2f785-3b0d-509f-a502-6ff02ef4489c"))
+	(global_label "-15V"
+		(shape passive)
+		(at 45.72 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "8061e431-0362-5eac-b735-6045e2395742"))
+	(wire
+		(pts
+			(xy 40.64 33.02)
+			(xy 45.72 33.02))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "2d996298-083a-5861-82f3-a58cd6606b67"))
+	(global_label "-12V"
+		(shape passive)
+		(at 45.72 33.02 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "9275a775-6bb5-5c44-8da0-684e43ed2c98"))
+	(wire
+		(pts
+			(xy 40.64 35.56)
+			(xy 45.72 35.56))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "5708f633-750c-580d-97b6-118304e392c6"))
+	(global_label "-5V"
+		(shape passive)
+		(at 45.72 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "1bcdc1c9-4545-5890-89b0-d6fb2a2e10a4"))
+	(wire
+		(pts
+			(xy 40.64 38.10)
+			(xy 45.72 38.10))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "00dae472-38e6-5cbb-99ea-a0af72d4a129"))
+	(global_label "SENSE_A"
+		(shape passive)
+		(at 45.72 38.10 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "7adf28f6-f60c-5024-8bb0-146562a17c05"))
+	(wire
+		(pts
+			(xy 40.64 40.64)
+			(xy 45.72 40.64))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "ad0a7f6e-1832-55de-84be-a9b688ef939c"))
+	(global_label "+3V3"
+		(shape passive)
+		(at 45.72 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "b452822f-898c-56c1-937b-cd79e44e753d"))
+	(wire
+		(pts
+			(xy 40.64 43.18)
+			(xy 45.72 43.18))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "4945d425-a061-5990-94ab-eae2eefdc864"))
+	(global_label "+5V"
+		(shape passive)
+		(at 45.72 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "5b789434-ec6f-54d4-ab7c-d06327e5773b"))
+	(wire
+		(pts
+			(xy 40.64 45.72)
+			(xy 45.72 45.72))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "e0c4fd7e-ac55-5f39-b1d4-e1ff0f523e9b"))
+	(global_label "SENSE_B"
+		(shape passive)
+		(at 45.72 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "d40f92d2-c841-560f-b7c4-64df1c3f317c"))
+	(wire
+		(pts
+			(xy 40.64 48.26)
+			(xy 45.72 48.26))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "1b7a2e48-8acd-52ba-8ef6-52dcbafbb634"))
+	(global_label "+12V"
+		(shape passive)
+		(at 45.72 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "37e87698-b1f9-542f-bc27-e34cc91933bc"))
+	(wire
+		(pts
+			(xy 40.64 50.80)
+			(xy 45.72 50.80))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "3139dec8-f7eb-51ed-9096-64837f08ac61"))
+	(global_label "+15V"
+		(shape passive)
+		(at 45.72 50.80 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "5d682bcb-c6b5-54dc-bdb1-f02b7d1ab213"))
+	(symbol
+		(lib_id "tester:H4")
+		(at 35.56 71.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a9e739f6-45c3-565b-b754-f579b935c414")
+		(property "Reference" "P3"
+			(at 35.56 63.32 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "1x4 male right-angle"
+			(at 35.56 78.92 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:PinHeader_1x04_P2.54mm_Horizontal_D110"
+			(at 35.56 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 35.56 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "XFCN PZ254R-11-04P"
+			(at 35.56 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C492412"
+			(at 35.56 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "a82e3886-1869-56d5-9e81-39cce436efb4"))
+		(pin "2"
+			(uuid "c315befe-6a85-54d9-a0ab-40c8551ef472"))
+		(pin "3"
+			(uuid "343ac0f5-4a62-57e1-897c-9ac3e61fb2ef"))
+		(pin "4"
+			(uuid "912dfd9f-2737-5810-b970-7de3e83972f4"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "P3")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 40.64 67.31)
+			(xy 45.72 67.31))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "3418513d-423e-5bcf-b609-c243dde3abe7"))
+	(global_label "GND"
+		(shape passive)
+		(at 45.72 67.31 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "f1e6fabf-d6d2-5184-bf06-042ee7505cc1"))
+	(wire
+		(pts
+			(xy 40.64 69.85)
+			(xy 45.72 69.85))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "6a07aeee-8a9c-5ba0-96b7-a22235f48caf"))
+	(global_label "GND"
+		(shape passive)
+		(at 45.72 69.85 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "3def6352-76f6-5276-87df-b9ef4a6d6b7b"))
+	(wire
+		(pts
+			(xy 40.64 72.39)
+			(xy 45.72 72.39))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "04a2f4bc-a7b1-55d8-b87b-78d0ee355a39"))
+	(global_label "GND"
+		(shape passive)
+		(at 45.72 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "24df66fb-840c-5d6d-8784-684a4359e66a"))
+	(wire
+		(pts
+			(xy 40.64 74.93)
+			(xy 45.72 74.93))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "c7078d0a-cb22-57e1-a311-46c38bcb24db"))
+	(global_label "GND"
+		(shape passive)
+		(at 45.72 74.93 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "c31a1784-df0f-536d-8532-f280f37e3143"))
+	(text "RAIL AND GROUND POSTS"
+		(exclude_from_sim no)
+		(at 15.24 96.52 0)
+		(effects
+			(font
+				(size 2 2))
+			(justify left))
+		(uuid "a84410e4-0b73-534a-93b8-4cf9e434f2bf"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 50.80 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ff93ca3c-7a4f-5bfb-8d63-e16bf3fd4bfd")
+		(property "Reference" "TST1"
+			(at 50.8 103.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 50.8 109.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 50.8 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 50.8 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 50.8 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 50.8 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "15a41a0a-e827-558d-ba02-dac36ad79427"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST1")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 40.64 106.68)
+			(xy 45.72 106.68))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "e87cb2d3-1fdf-5ccc-8a6f-0dc75936e517"))
+	(global_label "+15V"
+		(shape passive)
+		(at 40.64 106.68 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "b407c97c-423d-5774-b40f-ea50a5a3b7b1"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 50.80 114.30 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ae974795-e001-5e37-b358-0b8afb9110bc")
+		(property "Reference" "TST2"
+			(at 50.8 111.5 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 50.8 117.1 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 50.8 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 50.8 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 50.8 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 50.8 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "9b48e273-417d-525c-afb8-ce2108624955"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST2")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 40.64 114.30)
+			(xy 45.72 114.30))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "b47ddbe2-2428-5174-bf47-0823faff2697"))
+	(global_label "+12V"
+		(shape passive)
+		(at 40.64 114.30 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "4e3bc5c3-3c92-55ce-a3d2-e90b360982e1"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 50.80 121.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "31f10d4a-eee7-5a3a-bf1a-ebb41e0ec03c")
+		(property "Reference" "TST3"
+			(at 50.8 119.12 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5011"
+			(at 50.8 124.72 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5011"
+			(at 50.8 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 50.8 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5011 multipurpose TH test point"
+			(at 50.8 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C238127"
+			(at 50.8 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "a9cc046a-2edd-5923-b943-d6d3b0c96ebe"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST3")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 40.64 121.92)
+			(xy 45.72 121.92))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "5d3e1371-8d01-57c2-a75b-4441bcf64538"))
+	(global_label "SENSE_B"
+		(shape passive)
+		(at 40.64 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "301a1777-de83-505e-b93d-79742c1a1b65"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 50.80 129.54 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ddad60ae-cba9-5414-9325-745f317e7f15")
+		(property "Reference" "TST4"
+			(at 50.8 126.74 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 50.8 132.34 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 50.8 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 50.8 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 50.8 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 50.8 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "ba147a24-d69e-5006-a760-d23c1d0cc07d"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST4")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 40.64 129.54)
+			(xy 45.72 129.54))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "51ef01a5-b20f-5e16-92a3-5bb2ed26abf4"))
+	(global_label "+5V"
+		(shape passive)
+		(at 40.64 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "9e24d18b-e311-5877-a16c-e6b562276459"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 50.80 137.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "62fd8921-60b0-546c-9ee3-8c0a6c2c01b3")
+		(property "Reference" "TST5"
+			(at 50.8 134.36 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 50.8 139.96 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 50.8 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 50.8 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 50.8 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 50.8 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "0287ccbc-eadf-52e8-a82f-adb0de685656"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST5")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 40.64 137.16)
+			(xy 45.72 137.16))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "ce92c697-bdf2-575c-b0bb-ef1c29641752"))
+	(global_label "+3V3"
+		(shape passive)
+		(at 40.64 137.16 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "0828a126-5d53-5a9f-9246-0018f634e7f9"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 50.80 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b43fd194-a3ef-502f-9fdf-839f55c81ac9")
+		(property "Reference" "TST6"
+			(at 50.8 141.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5011"
+			(at 50.8 147.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5011"
+			(at 50.8 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 50.8 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5011 multipurpose TH test point"
+			(at 50.8 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C238127"
+			(at 50.8 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "97fe489b-c5ef-57fa-b849-6d08cc27ccfc"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST6")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 40.64 144.78)
+			(xy 45.72 144.78))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "3c94a2bb-5150-5e3f-abca-d27c7df9c797"))
+	(global_label "SENSE_A"
+		(shape passive)
+		(at 40.64 144.78 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "6ab7e8d1-eefa-5edf-8b12-f3e07b1049a2"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 50.80 152.40 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c16529ef-52ea-52d5-91ea-64d0148a0fa9")
+		(property "Reference" "TST7"
+			(at 50.8 149.6 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 50.8 155.2 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 50.8 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 50.8 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 50.8 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 50.8 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "e8443359-d3b0-5fcc-a5ce-d7fe4e43ceaf"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST7")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 40.64 152.40)
+			(xy 45.72 152.40))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "c3bad69d-0f5a-5d51-b558-d91832cd9eac"))
+	(global_label "-5V"
+		(shape passive)
+		(at 40.64 152.40 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "716cede3-4d14-5d7f-8360-c5a8247339ce"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 50.80 160.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8d536d2b-833d-5303-8bb7-7b540cf240c9")
+		(property "Reference" "TST8"
+			(at 50.8 157.22 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 50.8 162.82 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 50.8 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 50.8 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 50.8 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 50.8 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "588a565a-6be2-5a2b-9063-4ad660828896"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST8")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 40.64 160.02)
+			(xy 45.72 160.02))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "a07860fd-bac0-5386-91f6-7d534907899b"))
+	(global_label "-12V"
+		(shape passive)
+		(at 40.64 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "24eb9b15-59af-5ba3-924f-ecb2a6cffd74"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 50.80 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "26dfc7d0-f482-5073-82d8-6cfe1a17595c")
+		(property "Reference" "TST9"
+			(at 50.8 164.84 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 50.8 170.44 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 50.8 167.64000000000001 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 50.8 167.64000000000001 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 50.8 167.64000000000001 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 50.8 167.64000000000001 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "d5cdc5e3-8060-5103-83e3-926121f6d64c"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST9")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 40.64 167.64)
+			(xy 45.72 167.64))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "3214f75c-96b2-5bc4-b1f2-7abcd60323ea"))
+	(global_label "-15V"
+		(shape passive)
+		(at 40.64 167.64 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "cf1bdd41-c6e7-5d01-9ffc-86a60b9a1285"))
+	(symbol
+		(lib_id "tester:SW")
+		(at 132.08 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "029bdfa8-e953-52d6-be89-9b244957e4c5")
+		(property "Reference" "S1"
+			(at 132.08 26.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "SS-12D10-G050"
+			(at 132.08 35.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:SW_Slide_SS-12D10_Slot125"
+			(at 132.08 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 132.08 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Slide switch SPDT 3 A 24 V DC"
+			(at 132.08 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2848933"
+			(at 132.08 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "2"
+			(uuid "41cbf75c-2864-5e08-a9ea-3e5088d44452"))
+		(pin "3"
+			(uuid "cb4a44ec-0b1b-51cc-a45f-b7b7421fd644"))
+		(pin "1"
+			(uuid "40174922-6018-57ff-97f9-77acde532cb9"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "S1")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 121.92 30.48)
+			(xy 127.00 30.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "9a709c29-93d0-5505-8b0d-09161a675531"))
+	(global_label "+15V"
+		(shape passive)
+		(at 121.92 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "9f0357b3-5cd2-51e5-a0ad-4b80b33b5598"))
+	(no_connect
+		(at 137.16 33.02)
+		(uuid "a59dae6e-9dd8-5f58-9351-e929450bb911"))
+	(symbol
+		(lib_id "tester:R")
+		(at 157.48 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "849ae61e-48f9-5e01-ad26-e670c0fddedb")
+		(property "Reference" "R1"
+			(at 157.48 27.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "100R 10W"
+			(at 157.48 33.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_10W_P60.96"
+			(at 157.48 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP10W-100R 5% cement"
+			(at 157.48 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5807962"
+			(at 157.48 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "57e974a3-f84b-5e5b-b3f9-bbf76a56006d"))
+		(pin "2"
+			(uuid "99925279-5c42-568e-9759-9da9d7b8cfe4"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R1")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 137.16 30.48)
+			(xy 152.40 30.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "a4eb0a89-37ea-58de-9e4b-d868b5eeb6e6"))
+	(wire
+		(pts
+			(xy 162.56 30.48)
+			(xy 167.64 30.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "2a06233b-2e9e-5267-9acb-23f73551b133"))
+	(global_label "GND"
+		(shape passive)
+		(at 167.64 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "6cadfb29-337b-5cee-a65d-c57dbf172b0a"))
+	(symbol
+		(lib_id "tester:R")
+		(at 203.20 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ceeaad61-aafd-5509-84da-6e3ab16b1dea")
+		(property "Reference" "R2"
+			(at 203.2 27.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "100R 10W"
+			(at 203.2 33.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_10W_P60.96"
+			(at 203.2 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 203.2 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP10W-100R 5% cement"
+			(at 203.2 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5807962"
+			(at 203.2 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "5ed2be44-00c7-52b5-a254-72940511cffa"))
+		(pin "2"
+			(uuid "66df3a07-aadd-5609-b9f4-d83e89f11097"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R2")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 190.50 30.48)
+			(xy 198.12 30.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "9d1ee115-fcc5-5033-8e34-a52f43c72656"))
+	(global_label "LOAD1"
+		(shape passive)
+		(at 190.50 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "899ff15c-f6a1-5b9f-8346-5e9803a228cf"))
+	(wire
+		(pts
+			(xy 208.28 30.48)
+			(xy 213.36 30.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "99eb8b5d-1d80-5157-b639-340959ec5be1"))
+	(global_label "GND"
+		(shape passive)
+		(at 213.36 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "23785847-e988-5486-a9af-647fa5104acf"))
+	(junction
+		(at 144.78 30.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "25c9d6fd-1dca-5b6d-aa81-76b9e4d941ef"))
+	(wire
+		(pts
+			(xy 144.78 30.48)
+			(xy 144.78 27.94))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "5be2967a-c527-5813-87ef-1f2badf32b5a"))
+	(global_label "LOAD1"
+		(shape passive)
+		(at 144.78 27.94 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "5326fdae-a09c-595a-8494-d2e4ca9b0aec"))
+	(symbol
+		(lib_id "tester:SW")
+		(at 132.08 43.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8c38aae9-56fe-5f96-9b68-9d87361a93a6")
+		(property "Reference" "S2"
+			(at 132.08 38.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "SS-12D10-G050"
+			(at 132.08 48.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:SW_Slide_SS-12D10_Slot125"
+			(at 132.08 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 132.08 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Slide switch SPDT 3 A 24 V DC"
+			(at 132.08 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2848933"
+			(at 132.08 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "2"
+			(uuid "270c17ef-7c11-5e9e-9a2d-fba4f5e87f2b"))
+		(pin "3"
+			(uuid "37b936cb-7423-5a3a-8918-7320f2bdc86e"))
+		(pin "1"
+			(uuid "1bea01d3-9190-5190-b3f6-710a4c96d144"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "S2")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 121.92 43.18)
+			(xy 127.00 43.18))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "bca453aa-1ee7-5a09-923b-59da2e431daa"))
+	(global_label "+15V"
+		(shape passive)
+		(at 121.92 43.18 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "cfcf8168-d032-5662-ad9c-de1c69ba8409"))
+	(no_connect
+		(at 137.16 45.72)
+		(uuid "f42159df-649d-5ed1-8818-4e3131a54c11"))
+	(symbol
+		(lib_id "tester:R")
+		(at 157.48 43.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "98a3c2c7-4ba2-5bce-95ea-42ea0c39f2a4")
+		(property "Reference" "R3"
+			(at 157.48 40.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "100R 10W"
+			(at 157.48 45.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_10W_P60.96"
+			(at 157.48 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP10W-100R 5% cement"
+			(at 157.48 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5807962"
+			(at 157.48 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "c083396d-b4b6-57f4-93b7-8b93a0bdf82f"))
+		(pin "2"
+			(uuid "fb5fc88a-b7fe-5825-a884-3458188ff6b0"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R3")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 137.16 43.18)
+			(xy 152.40 43.18))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "24178da9-894e-5916-bd88-b86ec95a065f"))
+	(wire
+		(pts
+			(xy 162.56 43.18)
+			(xy 167.64 43.18))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "b7bba50f-eba9-52d4-b5da-385e07d96805"))
+	(global_label "TRIM16"
+		(shape passive)
+		(at 167.64 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "0586a600-ec3f-5f7b-bac6-7fb499c8344f"))
+	(junction
+		(at 144.78 43.18)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4705a979-d138-537e-a914-cb4311db5c82"))
+	(wire
+		(pts
+			(xy 144.78 43.18)
+			(xy 144.78 40.64))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "755fb87e-e5be-5868-8ee9-4fc898704848"))
+	(global_label "LOAD2"
+		(shape passive)
+		(at 144.78 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "5cf57abb-71cb-55db-a3bd-11e847284ed5"))
+	(symbol
+		(lib_id "tester:SW")
+		(at 132.08 55.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2062bafc-f3ce-5d4d-be30-b19046174351")
+		(property "Reference" "S3"
+			(at 132.08 51.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "SS-12D10-G050"
+			(at 132.08 61.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:SW_Slide_SS-12D10_Slot125"
+			(at 132.08 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 132.08 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Slide switch SPDT 3 A 24 V DC"
+			(at 132.08 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2848933"
+			(at 132.08 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "2"
+			(uuid "2fca2454-30e1-5d39-ad72-6e6de18c4652"))
+		(pin "3"
+			(uuid "8d3b5f50-942b-5666-bb00-44227c2e32ae"))
+		(pin "1"
+			(uuid "112ecb58-bbfd-5f65-bcf0-fb5926ee08ba"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "S3")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 121.92 55.88)
+			(xy 127.00 55.88))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "71c78cc4-d63c-5b64-b197-a43755bbfc95"))
+	(global_label "+12V"
+		(shape passive)
+		(at 121.92 55.88 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "1a17d293-6add-54cc-bc82-9ca711ac821c"))
+	(no_connect
+		(at 137.16 58.42)
+		(uuid "7e00d56a-9373-5364-9013-39f06703c6a0"))
+	(symbol
+		(lib_id "tester:R")
+		(at 157.48 55.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "da0834f5-8b89-59f7-9e1f-51e866a364f2")
+		(property "Reference" "R4"
+			(at 157.48 53.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "150R 5W"
+			(at 157.48 58.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_Yageo_5W_P30.48"
+			(at 157.48 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "YAGEO SQP500JB-150R"
+			(at 157.48 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C1364746"
+			(at 157.48 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "ceddbe92-34b0-5e17-b779-1c9e70131259"))
+		(pin "2"
+			(uuid "e62dac4f-5cc4-5743-9863-e3299e138c2f"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R4")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 137.16 55.88)
+			(xy 152.40 55.88))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "c92d3b88-0a74-5872-9832-230f51ddcc40"))
+	(wire
+		(pts
+			(xy 162.56 55.88)
+			(xy 167.64 55.88))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "dcc71120-36b2-5df3-b1b5-5b1057928318"))
+	(global_label "GND"
+		(shape passive)
+		(at 167.64 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "f7e469dd-8b6a-56e9-9f28-5a975f18a148"))
+	(junction
+		(at 144.78 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0b70796f-2dbb-5b6f-a0d0-d167e96874be"))
+	(wire
+		(pts
+			(xy 144.78 55.88)
+			(xy 144.78 53.34))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "fdb048f2-f548-5fef-824b-e7ded12dfd06"))
+	(global_label "LOAD3"
+		(shape passive)
+		(at 144.78 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "8adf4081-97bd-5424-b8fa-0b3fc66a6bbe"))
+	(symbol
+		(lib_id "tester:SW")
+		(at 132.08 68.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "970c9945-36bb-5cd2-80c0-49acd36ffeda")
+		(property "Reference" "S4"
+			(at 132.08 64.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "SS-12D10-G050"
+			(at 132.08 73.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:SW_Slide_SS-12D10_Slot125"
+			(at 132.08 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 132.08 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Slide switch SPDT 3 A 24 V DC"
+			(at 132.08 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2848933"
+			(at 132.08 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "2"
+			(uuid "5906ce0c-c0eb-5147-87d0-8e402e02db61"))
+		(pin "3"
+			(uuid "6b3fe250-d456-5ccd-8082-61f76d5a288b"))
+		(pin "1"
+			(uuid "7a26ac45-d101-5e0d-8237-06418a051eac"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "S4")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 121.92 68.58)
+			(xy 127.00 68.58))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "cfac4b6c-f390-54c0-8f32-9ee931d71367"))
+	(global_label "+5V"
+		(shape passive)
+		(at 121.92 68.58 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "8e772136-a8fe-58fb-9841-1ad084d89576"))
+	(no_connect
+		(at 137.16 71.12)
+		(uuid "45bb2797-4dc0-5ed6-8187-2e5be34556a1"))
+	(symbol
+		(lib_id "tester:R")
+		(at 157.48 68.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "642e7754-d5d7-527d-b4ab-68f002bf6cea")
+		(property "Reference" "R5"
+			(at 157.48 65.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "22R 5W"
+			(at 157.48 71.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_5W_P30.48"
+			(at 157.48 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP5W-22R 5% cement"
+			(at 157.48 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5808007"
+			(at 157.48 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "b935167f-1500-5a40-ab2a-9ff5e0b329e1"))
+		(pin "2"
+			(uuid "fb3ca709-6e9c-5186-9d4f-02a1a7cd0a50"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R5")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 137.16 68.58)
+			(xy 152.40 68.58))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "7fd04e09-f664-558b-9491-79164e253fe1"))
+	(wire
+		(pts
+			(xy 162.56 68.58)
+			(xy 167.64 68.58))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "14289300-4f4c-5286-bbe2-04ac07ed9858"))
+	(global_label "GND"
+		(shape passive)
+		(at 167.64 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "6016a288-2d8b-5b42-b843-67098bb82d3e"))
+	(junction
+		(at 144.78 68.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b704ea6a-ddd6-5de9-92b6-378b64229405"))
+	(wire
+		(pts
+			(xy 144.78 68.58)
+			(xy 144.78 66.04))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "f8e04180-a5c3-55c3-ad2f-49454239ce3f"))
+	(global_label "LOAD4"
+		(shape passive)
+		(at 144.78 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "1981689e-48ba-52c0-905e-a932627d6e0d"))
+	(symbol
+		(lib_id "tester:SW")
+		(at 132.08 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "69ea2f31-7693-51e2-acb2-662a723e042a")
+		(property "Reference" "S5"
+			(at 132.08 77.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "SS-12D10-G050"
+			(at 132.08 86.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:SW_Slide_SS-12D10_Slot125"
+			(at 132.08 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 132.08 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Slide switch SPDT 3 A 24 V DC"
+			(at 132.08 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2848933"
+			(at 132.08 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "2"
+			(uuid "068ed691-360d-5033-84f8-749de26c6bb1"))
+		(pin "3"
+			(uuid "6ee2e580-6452-5465-8f6a-35051f54e3ea"))
+		(pin "1"
+			(uuid "76e2bfc5-eda3-5446-8112-6ef75c5365db"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "S5")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 121.92 81.28)
+			(xy 127.00 81.28))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "d806b19d-e2ef-53c2-9801-70d718b6bf35"))
+	(global_label "+5V"
+		(shape passive)
+		(at 121.92 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "0b0deefd-d622-5179-93d4-c79892397b83"))
+	(no_connect
+		(at 137.16 83.82)
+		(uuid "234c2613-37bb-539a-a2c9-4aebedd27b6f"))
+	(symbol
+		(lib_id "tester:R")
+		(at 157.48 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5c6cd0cb-118e-53ff-bef1-9dd122fcee16")
+		(property "Reference" "R6"
+			(at 157.48 78.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "47R 5W"
+			(at 157.48 84.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_5W_P30.48"
+			(at 157.48 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP5W-47R 5% cement"
+			(at 157.48 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5808006"
+			(at 157.48 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "ae9d4dc7-27a5-53cf-b5cf-745e061fd80c"))
+		(pin "2"
+			(uuid "fecd35e8-e241-592c-a395-e637b624646c"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R6")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 137.16 81.28)
+			(xy 152.40 81.28))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "63cf0569-b3a3-5b81-ab25-63e6a4ba4c3e"))
+	(wire
+		(pts
+			(xy 162.56 81.28)
+			(xy 167.64 81.28))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "f12d85b4-3ce2-59e9-bcf0-decb24f5a480"))
+	(global_label "GND"
+		(shape passive)
+		(at 167.64 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "c954fe36-c343-52e4-b813-ec6712287065"))
+	(symbol
+		(lib_id "tester:R")
+		(at 203.20 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1cc03fd9-4b99-5c0d-bf21-5c633735bdae")
+		(property "Reference" "R7"
+			(at 203.2 78.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "47R 5W"
+			(at 203.2 84.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_5W_P30.48"
+			(at 203.2 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 203.2 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP5W-47R 5% cement"
+			(at 203.2 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5808006"
+			(at 203.2 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "b891f564-a377-5e68-8607-7bb8da34e44d"))
+		(pin "2"
+			(uuid "74a2bf39-6eec-59e3-8dfb-06cc3f31f4bf"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R7")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 190.50 81.28)
+			(xy 198.12 81.28))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "913709b4-3ecf-580e-b6fa-a7a9667fcc34"))
+	(global_label "LOAD5"
+		(shape passive)
+		(at 190.50 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "9d0d09fc-f2bc-5cc1-a3b3-ddfe9e8db191"))
+	(wire
+		(pts
+			(xy 208.28 81.28)
+			(xy 213.36 81.28))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "56df1b3e-061e-524f-aaf5-c76b3a5039fd"))
+	(global_label "TRIM18"
+		(shape passive)
+		(at 213.36 81.28 90)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "2cee71d3-3081-5464-892c-df47d9f52bfe"))
+	(junction
+		(at 144.78 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "54826217-cc07-5863-a3e4-0975ee98b01a"))
+	(wire
+		(pts
+			(xy 144.78 81.28)
+			(xy 144.78 78.74))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "41dd506f-adaa-5bbd-8ce4-4a3d64e1eb7f"))
+	(global_label "LOAD5"
+		(shape passive)
+		(at 144.78 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "d9933def-7563-505d-baac-cd37585a830c"))
+	(symbol
+		(lib_id "tester:SW")
+		(at 132.08 93.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "866ad6cf-c567-51ad-a37d-f60e2e01ec4c")
+		(property "Reference" "S6"
+			(at 132.08 89.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "SS-12D10-G050"
+			(at 132.08 99.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:SW_Slide_SS-12D10_Slot125"
+			(at 132.08 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 132.08 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Slide switch SPDT 3 A 24 V DC"
+			(at 132.08 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2848933"
+			(at 132.08 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "2"
+			(uuid "cb5af180-5007-5e59-8e89-67c002156608"))
+		(pin "3"
+			(uuid "6b1f643e-50e0-5e0a-a1b5-8e61cea09779"))
+		(pin "1"
+			(uuid "39f70114-48ea-5858-a110-a488559b2e7e"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "S6")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 121.92 93.98)
+			(xy 127.00 93.98))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "9e64c75b-192f-592f-a9ce-889a86b3e2d1"))
+	(global_label "+3V3"
+		(shape passive)
+		(at 121.92 93.98 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "de870079-1286-5c8f-a00a-05d3939c7aec"))
+	(no_connect
+		(at 137.16 96.52)
+		(uuid "5653ddbf-471a-5004-8dac-3aa17c34ab85"))
+	(symbol
+		(lib_id "tester:R")
+		(at 157.48 93.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "88cda679-48c7-5cfd-a838-d5e28e2781f5")
+		(property "Reference" "R8"
+			(at 157.48 91.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "22R 5W"
+			(at 157.48 96.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_5W_P30.48"
+			(at 157.48 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP5W-22R 5% cement"
+			(at 157.48 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5808007"
+			(at 157.48 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "2736b1e5-2e6c-58b5-a528-4f1379f40a43"))
+		(pin "2"
+			(uuid "02ce1901-677b-5d86-b011-da486352d39e"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R8")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 137.16 93.98)
+			(xy 152.40 93.98))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "91f4d13d-06d5-57c0-9d8c-cc6d14a675c9"))
+	(wire
+		(pts
+			(xy 162.56 93.98)
+			(xy 167.64 93.98))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "efc2d32f-bd19-5756-b1a0-910e102d5d50"))
+	(global_label "GND"
+		(shape passive)
+		(at 167.64 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "bac2352e-26ec-578e-8aab-b89db11be54d"))
+	(junction
+		(at 144.78 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "faaed9b3-d179-5ce3-acf1-5039d391f614"))
+	(wire
+		(pts
+			(xy 144.78 93.98)
+			(xy 144.78 91.44))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "e314190d-6ebc-54dc-a6a5-8d6dc8a33582"))
+	(global_label "LOAD6"
+		(shape passive)
+		(at 144.78 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "41e63af3-dd1c-5fc5-98b4-2bfb8f5b588d"))
+	(symbol
+		(lib_id "tester:SW")
+		(at 132.08 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "932d725e-3ca8-5ef9-b8e6-789651d2b7fa")
+		(property "Reference" "S7"
+			(at 132.08 102.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "SS-12D10-G050"
+			(at 132.08 111.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:SW_Slide_SS-12D10_Slot125"
+			(at 132.08 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 132.08 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Slide switch SPDT 3 A 24 V DC"
+			(at 132.08 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2848933"
+			(at 132.08 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "2"
+			(uuid "a5600fe5-55df-5baf-afdb-584b48ec523a"))
+		(pin "3"
+			(uuid "22fd35d2-6e4c-50e0-9c1c-4f4c62aabb0d"))
+		(pin "1"
+			(uuid "705c1737-d89d-55ce-9cae-3537e75dc0d3"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "S7")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 121.92 106.68)
+			(xy 127.00 106.68))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "afe6d4d9-a468-52b8-aa53-d16b01cb380c"))
+	(global_label "-5V"
+		(shape passive)
+		(at 121.92 106.68 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "91864e35-618a-5d02-b01d-fd3c66b95bef"))
+	(no_connect
+		(at 137.16 109.22)
+		(uuid "ed13bc47-02d6-587a-aefd-53f630f05ced"))
+	(symbol
+		(lib_id "tester:R")
+		(at 157.48 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ce82e786-38e0-55c9-9a2e-19f57f1cbefc")
+		(property "Reference" "R9"
+			(at 157.48 103.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "22R 5W"
+			(at 157.48 109.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_5W_P30.48"
+			(at 157.48 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP5W-22R 5% cement"
+			(at 157.48 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5808007"
+			(at 157.48 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "6bd0bf45-dc30-5b51-aff0-dddf84a54577"))
+		(pin "2"
+			(uuid "09011394-27e1-510b-ac05-87b6fe3df2a3"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R9")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 137.16 106.68)
+			(xy 152.40 106.68))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "843a5a52-9458-5388-bab3-6b1e3021a14d"))
+	(wire
+		(pts
+			(xy 162.56 106.68)
+			(xy 167.64 106.68))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "45ce3997-2904-58fe-afad-912addfb0864"))
+	(global_label "GND"
+		(shape passive)
+		(at 167.64 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "e83dc699-bbe5-5245-bf0e-0c2bf5e9bcd7"))
+	(junction
+		(at 144.78 106.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1ea46486-f410-51cc-8fb2-deb1fa44d93e"))
+	(wire
+		(pts
+			(xy 144.78 106.68)
+			(xy 144.78 104.14))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "3ab0856c-27c9-5b12-968f-9cc8d320dcaa"))
+	(global_label "LOAD7"
+		(shape passive)
+		(at 144.78 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "a8a4e861-2570-5c45-a36e-74fc1ce33b60"))
+	(symbol
+		(lib_id "tester:SW")
+		(at 132.08 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4cec860a-87c2-567d-9570-54e17b6a8133")
+		(property "Reference" "S8"
+			(at 132.08 115.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "SS-12D10-G050"
+			(at 132.08 124.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:SW_Slide_SS-12D10_Slot125"
+			(at 132.08 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 132.08 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Slide switch SPDT 3 A 24 V DC"
+			(at 132.08 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2848933"
+			(at 132.08 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "2"
+			(uuid "b9b79727-17e3-505f-9e83-a74ed7636f0d"))
+		(pin "3"
+			(uuid "af61aab0-f96b-565b-8dca-8cf4a9e83e6a"))
+		(pin "1"
+			(uuid "2b45b6df-6593-5c50-9987-14c0cc5538db"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "S8")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 121.92 119.38)
+			(xy 127.00 119.38))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "68b0b86f-71c4-54ae-95c2-a5cdec25b4d0"))
+	(global_label "-5V"
+		(shape passive)
+		(at 121.92 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "6a8e66d4-ce35-5503-a90c-8eab0aa63568"))
+	(no_connect
+		(at 137.16 121.92)
+		(uuid "24cf8b70-af65-5e64-a920-7fd9c756113f"))
+	(symbol
+		(lib_id "tester:R")
+		(at 157.48 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e21c960e-d18e-58f9-8a92-01ca17be2c73")
+		(property "Reference" "R10"
+			(at 157.48 116.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "47R 5W"
+			(at 157.48 122.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_5W_P30.48"
+			(at 157.48 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP5W-47R 5% cement"
+			(at 157.48 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5808006"
+			(at 157.48 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "7338dd83-3c71-59a3-9777-dbefce6fdec3"))
+		(pin "2"
+			(uuid "fbca50a3-72f4-5de0-bbb1-6fc5b9b62e5c"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R10")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 137.16 119.38)
+			(xy 152.40 119.38))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "2ecc5e68-e61f-5bf8-a426-ebad4d18f7b1"))
+	(wire
+		(pts
+			(xy 162.56 119.38)
+			(xy 167.64 119.38))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "b72d6d32-e3ff-58dd-baa1-69c74e7408d9"))
+	(global_label "GND"
+		(shape passive)
+		(at 167.64 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "e575a875-ed2e-5f98-996e-803ffb52720c"))
+	(symbol
+		(lib_id "tester:R")
+		(at 203.20 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5b798b37-5721-5c92-8662-762ccd220a2e")
+		(property "Reference" "R11"
+			(at 203.2 116.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "47R 5W"
+			(at 203.2 122.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_5W_P30.48"
+			(at 203.2 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 203.2 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP5W-47R 5% cement"
+			(at 203.2 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5808006"
+			(at 203.2 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "2b7d9173-fe45-5a36-9a3f-565b0b44c0e0"))
+		(pin "2"
+			(uuid "04a1db68-0eb2-559e-a8cb-f290c0a5d404"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R11")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 190.50 119.38)
+			(xy 198.12 119.38))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "f9cf4544-c933-5f51-8db2-bd9318845ddf"))
+	(global_label "LOAD8"
+		(shape passive)
+		(at 190.50 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "5af79567-dad2-51ff-b33f-96e2591b6734"))
+	(wire
+		(pts
+			(xy 208.28 119.38)
+			(xy 213.36 119.38))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "f90f375f-8794-5983-a9e8-dfb4bcc11ef7"))
+	(global_label "TRIM19"
+		(shape passive)
+		(at 213.36 119.38 90)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "2c0d6da1-5dd8-5fa7-a3ef-7d2ad9a155dd"))
+	(junction
+		(at 144.78 119.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a45a7648-d9c1-55f0-8017-d4577107ca55"))
+	(wire
+		(pts
+			(xy 144.78 119.38)
+			(xy 144.78 116.84))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "bc1d2117-12bc-585e-8e35-6b28e0e3298e"))
+	(global_label "LOAD8"
+		(shape passive)
+		(at 144.78 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "d58261ca-6d2d-5496-a337-1321c87688b4"))
+	(symbol
+		(lib_id "tester:SW")
+		(at 132.08 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8fcfe066-3886-5155-8ee4-394607f54dee")
+		(property "Reference" "S9"
+			(at 132.08 127.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "SS-12D10-G050"
+			(at 132.08 137.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:SW_Slide_SS-12D10_Slot125"
+			(at 132.08 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 132.08 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Slide switch SPDT 3 A 24 V DC"
+			(at 132.08 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2848933"
+			(at 132.08 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "2"
+			(uuid "39415d9d-a775-57fb-9324-c2e7ceb657c1"))
+		(pin "3"
+			(uuid "fbb42606-d910-5487-8fcb-a972bef1ea5c"))
+		(pin "1"
+			(uuid "565f828f-5fc7-5c6f-a797-d4841a229e70"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "S9")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 121.92 132.08)
+			(xy 127.00 132.08))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "a1bd71c9-a46a-5ad3-91f1-22f505c61098"))
+	(global_label "-12V"
+		(shape passive)
+		(at 121.92 132.08 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "cba83a97-b130-50bb-a990-bf2b542c7fcd"))
+	(no_connect
+		(at 137.16 134.62)
+		(uuid "9f75f1da-c35e-5b90-8e17-43b9a970ae0d"))
+	(symbol
+		(lib_id "tester:R")
+		(at 157.48 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4ee95d6f-57d6-559e-8b8f-cb3ad5f56127")
+		(property "Reference" "R12"
+			(at 157.48 129.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "150R 5W"
+			(at 157.48 134.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_Yageo_5W_P30.48"
+			(at 157.48 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "YAGEO SQP500JB-150R"
+			(at 157.48 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C1364746"
+			(at 157.48 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "82cb4877-cbda-5566-bd89-b2dc0cc7fb86"))
+		(pin "2"
+			(uuid "b9a7b599-bcaf-5f1c-82aa-cccd9279bcc6"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R12")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 137.16 132.08)
+			(xy 152.40 132.08))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "941a2e62-424e-5d49-a4e0-82a68029ab61"))
+	(wire
+		(pts
+			(xy 162.56 132.08)
+			(xy 167.64 132.08))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "fcd64533-654c-5ccc-9a18-922a8cc0c1a2"))
+	(global_label "GND"
+		(shape passive)
+		(at 167.64 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "b454351e-5524-55f5-af0b-94cd398abd93"))
+	(junction
+		(at 144.78 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f855f3b1-79c7-5df5-9f73-63e470859f87"))
+	(wire
+		(pts
+			(xy 144.78 132.08)
+			(xy 144.78 129.54))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "1ec15ad2-6935-58ec-963d-7bb65e0b96b2"))
+	(global_label "LOAD9"
+		(shape passive)
+		(at 144.78 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "1b985941-7a97-508e-98cc-fe9419336f07"))
+	(symbol
+		(lib_id "tester:SW")
+		(at 132.08 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2e2f2919-01f0-5d85-8ff7-1f60a8e13473")
+		(property "Reference" "S10"
+			(at 132.08 140.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "SS-12D10-G050"
+			(at 132.08 149.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:SW_Slide_SS-12D10_Slot125"
+			(at 132.08 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 132.08 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Slide switch SPDT 3 A 24 V DC"
+			(at 132.08 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2848933"
+			(at 132.08 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "2"
+			(uuid "5143451c-9c04-5ff1-9c65-1e8bc2c05a17"))
+		(pin "3"
+			(uuid "b49b60bd-21ef-5160-a627-c1a9b860433c"))
+		(pin "1"
+			(uuid "25b7de58-afbf-545c-9a6b-9715bdd36cc4"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "S10")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 121.92 144.78)
+			(xy 127.00 144.78))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "4c71164e-c257-52e6-88a8-c697dd645dcb"))
+	(global_label "-15V"
+		(shape passive)
+		(at 121.92 144.78 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "d2c88f9c-93fd-5083-8591-2d9dacd650e1"))
+	(no_connect
+		(at 137.16 147.32)
+		(uuid "441cb960-69e0-5331-ba46-53cf1c9f33a5"))
+	(symbol
+		(lib_id "tester:R")
+		(at 157.48 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6918d7c3-8a06-5df9-8455-ad053818d76d")
+		(property "Reference" "R13"
+			(at 157.48 141.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "100R 10W"
+			(at 157.48 147.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_10W_P60.96"
+			(at 157.48 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP10W-100R 5% cement"
+			(at 157.48 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5807962"
+			(at 157.48 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "87712e86-4470-5046-9511-fffcac2b0ff2"))
+		(pin "2"
+			(uuid "91bf2aec-b548-5308-acdc-9e130610fa3f"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R13")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 137.16 144.78)
+			(xy 152.40 144.78))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "3fec4450-254b-5a67-8541-8f76a6442874"))
+	(wire
+		(pts
+			(xy 162.56 144.78)
+			(xy 167.64 144.78))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "9a232760-1e71-5c93-947c-c1e692d25d10"))
+	(global_label "GND"
+		(shape passive)
+		(at 167.64 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "4e29fbec-083d-553e-bd78-d92b7d1cf58c"))
+	(symbol
+		(lib_id "tester:R")
+		(at 203.20 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "aa92d937-c68d-5112-949f-92d19a6b0fce")
+		(property "Reference" "R14"
+			(at 203.2 141.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "100R 10W"
+			(at 203.2 147.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_10W_P60.96"
+			(at 203.2 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 203.2 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP10W-100R 5% cement"
+			(at 203.2 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5807962"
+			(at 203.2 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "7d1c8e74-702b-5d0d-9180-4ab925e5060f"))
+		(pin "2"
+			(uuid "ecc1d2e7-c711-5ac0-80e5-187e433e150d"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R14")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 190.50 144.78)
+			(xy 198.12 144.78))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "d91b5159-40d3-5a99-9e7a-38ce4c97b0a8"))
+	(global_label "LOAD10"
+		(shape passive)
+		(at 190.50 144.78 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "1061de9b-0666-5ee7-b6ab-9d13eba103ad"))
+	(wire
+		(pts
+			(xy 208.28 144.78)
+			(xy 213.36 144.78))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "02f3ea41-31df-5b21-bce2-842d1ba64c8e"))
+	(global_label "GND"
+		(shape passive)
+		(at 213.36 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "cd29c59b-cbe9-5917-b746-9f3ed0a934c3"))
+	(junction
+		(at 144.78 144.78)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "349e9009-d19d-5414-804b-ca0cd1b8dc70"))
+	(wire
+		(pts
+			(xy 144.78 144.78)
+			(xy 144.78 142.24))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "1d322099-8e16-5981-8dc5-99ddfb668ec6"))
+	(global_label "LOAD10"
+		(shape passive)
+		(at 144.78 142.24 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "1415cc58-efd6-5661-85e5-939061a691be"))
+	(symbol
+		(lib_id "tester:SW")
+		(at 132.08 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "99710e74-f717-57d9-a520-78c38e49561d")
+		(property "Reference" "S11"
+			(at 132.08 153.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "SS-12D10-G050"
+			(at 132.08 162.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:SW_Slide_SS-12D10_Slot125"
+			(at 132.08 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 132.08 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Slide switch SPDT 3 A 24 V DC"
+			(at 132.08 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2848933"
+			(at 132.08 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "2"
+			(uuid "9f255758-0cf1-5eda-beb9-b6d89b860a4b"))
+		(pin "3"
+			(uuid "3a94d1b7-2c1e-5387-b9f9-6f2730e88c69"))
+		(pin "1"
+			(uuid "0d7bf51f-a745-54d1-aa4a-e06d2f0e03c4"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "S11")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 121.92 157.48)
+			(xy 127.00 157.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "41e46b0d-2d47-5a85-ab9e-a93a091cb27e"))
+	(global_label "-15V"
+		(shape passive)
+		(at 121.92 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "5be123a0-1519-561a-aecf-557363b6db7a"))
+	(no_connect
+		(at 137.16 160.02)
+		(uuid "cd8f81a9-46b3-5ce1-a02a-9ce94b317862"))
+	(symbol
+		(lib_id "tester:R")
+		(at 157.48 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e5720bbb-6f93-5fb1-a4c4-495d9e008245")
+		(property "Reference" "R15"
+			(at 157.48 154.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "100R 10W"
+			(at 157.48 160.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "tester:SQP_VO_10W_P60.96"
+			(at 157.48 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 157.48 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "SQP10W-100R 5% cement"
+			(at 157.48 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C5807962"
+			(at 157.48 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "59ba288d-7a12-58b4-9a4b-bb2d7f240030"))
+		(pin "2"
+			(uuid "d90e2095-d212-5569-9364-59a312b946fe"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R15")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 137.16 157.48)
+			(xy 152.40 157.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "0f144f62-15f3-5bfc-b302-dd9fafe82a2e"))
+	(wire
+		(pts
+			(xy 162.56 157.48)
+			(xy 167.64 157.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "29d59059-253e-5b75-bcda-8a38bdf655c4"))
+	(global_label "TRIM17"
+		(shape passive)
+		(at 167.64 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "c891c7d3-430f-5644-90c9-fa4b36a6e5df"))
+	(junction
+		(at 144.78 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "09955c5e-b616-55f7-9a93-d82ff93b5711"))
+	(wire
+		(pts
+			(xy 144.78 157.48)
+			(xy 144.78 154.94))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "c49fe3c3-8da2-5111-869e-bd014f416624"))
+	(global_label "LOAD11"
+		(shape passive)
+		(at 144.78 154.94 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "5fc68d6b-2f1f-5e67-9972-45fdaedbaf8e"))
+	(sheet_instances
+		(path "/"
+			(page "1")))
+	(symbol
+		(lib_id "tester:TP")
+		(at 50.8 175.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dacec245-cfea-5925-8c9d-eee5f2d47017")
+		(property "Reference" "TST10"
+			(at 50.8 172.46 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5011"
+			(at 50.8 178.06 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5011"
+			(at 50.8 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 50.8 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5011 multipurpose TH test point"
+			(at 50.8 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C238127"
+			(at 50.8 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "591577f8-1438-5ca2-8ed3-e6806108cef0"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST10")
+					(unit 1)))))
+	(global_label "GND"
+		(shape passive)
+		(at 40.64 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "328fca01-a2fb-5891-b828-060723d4280a"))
+	(wire
+		(pts
+			(xy 40.64 175.26)
+			(xy 45.72 175.26))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "4d611745-d931-543d-8e4d-c270babcfd51"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 91.44 30.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "21e68aff-62d9-535d-ad1a-713d855739d7")
+		(property "Reference" "TST11"
+			(at 91.44 27.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 91.44 33.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 91.44 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 91.44 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 91.44 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 91.44 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "e92273d5-caed-597b-ae99-78fb33005adc"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST11")
+					(unit 1)))))
+	(global_label "LOAD1"
+		(shape passive)
+		(at 81.28 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "501e43e0-3fb7-5820-b036-0c6dd028c627"))
+	(wire
+		(pts
+			(xy 81.28 30.48)
+			(xy 86.36 30.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "6ad37cf2-7d48-524c-aa0c-3ae1c9a6cc83"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 91.44 43.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dd5abbb6-beff-5054-b514-147896afceac")
+		(property "Reference" "TST12"
+			(at 91.44 40.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 91.44 45.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 91.44 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 91.44 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 91.44 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 91.44 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "f4827962-81af-5f14-9113-26edfd989223"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST12")
+					(unit 1)))))
+	(global_label "LOAD2"
+		(shape passive)
+		(at 81.28 43.18 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "592ce6a2-fabc-598c-8f1d-28ee2cf8890a"))
+	(wire
+		(pts
+			(xy 81.28 43.18)
+			(xy 86.36 43.18))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "782dbf22-89f1-5e29-8893-6bdbae2cf73d"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 91.44 55.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "343179d7-d40a-5243-88b0-a08200b0c82b")
+		(property "Reference" "TST13"
+			(at 91.44 53.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 91.44 58.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 91.44 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 91.44 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 91.44 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 91.44 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "5996c833-6a8c-5490-b8fa-a56b2b248c3f"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST13")
+					(unit 1)))))
+	(global_label "LOAD3"
+		(shape passive)
+		(at 81.28 55.88 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "4fbc2456-844f-5ebf-b53f-bddd8f0d6490"))
+	(wire
+		(pts
+			(xy 81.28 55.88)
+			(xy 86.36 55.88))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "0a9ebab1-1952-5c58-9f0d-0a6ec19a6c43"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 91.44 68.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "93f9bd75-c987-5af2-8213-5e96676ffac4")
+		(property "Reference" "TST14"
+			(at 91.44 65.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 91.44 71.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 91.44 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 91.44 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 91.44 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 91.44 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "002fc37d-b33a-5885-9118-cd6d55f81cd8"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST14")
+					(unit 1)))))
+	(global_label "LOAD4"
+		(shape passive)
+		(at 81.28 68.58 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "356fb162-d497-58aa-8c02-3585a3af63b3"))
+	(wire
+		(pts
+			(xy 81.28 68.58)
+			(xy 86.36 68.58))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "38df7720-f65e-5585-b5d7-00c718fcb89f"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 91.44 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1ff9d657-5cc5-5ed2-a605-87422a45e0c2")
+		(property "Reference" "TST15"
+			(at 91.44 78.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 91.44 84.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 91.44 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 91.44 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 91.44 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 91.44 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "4b2953e5-d6a4-5b90-974d-855a78b9ff52"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST15")
+					(unit 1)))))
+	(global_label "LOAD5"
+		(shape passive)
+		(at 81.28 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "090bdee5-cf73-5d54-b07c-5ee31a0c33b7"))
+	(wire
+		(pts
+			(xy 81.28 81.28)
+			(xy 86.36 81.28))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "1cb074e2-510a-5dbd-92f4-88817ae6f76c"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 91.44 93.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "666e9048-d0b5-57cd-8066-d1b8daa15431")
+		(property "Reference" "TST16"
+			(at 91.44 91.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 91.44 96.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 91.44 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 91.44 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 91.44 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 91.44 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "cb5e02a3-0a11-58d3-863f-8212fc84927c"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST16")
+					(unit 1)))))
+	(global_label "LOAD6"
+		(shape passive)
+		(at 81.28 93.98 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "50b6e9ed-c1ec-555a-90d2-cda957bfea26"))
+	(wire
+		(pts
+			(xy 81.28 93.98)
+			(xy 86.36 93.98))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "6b1a4c30-7d7e-5ead-87a2-352b6cb78f32"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 91.44 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "00b8182e-c8a1-50cc-8ad2-1236c388ef29")
+		(property "Reference" "TST17"
+			(at 91.44 103.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 91.44 109.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 91.44 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 91.44 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 91.44 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 91.44 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "395f4f45-cb8b-5033-8450-fecc472b60f1"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST17")
+					(unit 1)))))
+	(global_label "LOAD7"
+		(shape passive)
+		(at 81.28 106.68 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "cf11be27-6c0c-55f8-aed2-dccf6c1f4dba"))
+	(wire
+		(pts
+			(xy 81.28 106.68)
+			(xy 86.36 106.68))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "0777cdc7-bb46-5f30-af0b-536376b5cd55"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 91.44 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "afad44ce-efe9-5244-bd43-622f4576a2d5")
+		(property "Reference" "TST18"
+			(at 91.44 116.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 91.44 122.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 91.44 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 91.44 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 91.44 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 91.44 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "64ae83de-5da0-566c-aeaa-53eca0044db5"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST18")
+					(unit 1)))))
+	(global_label "LOAD8"
+		(shape passive)
+		(at 81.28 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "3338c43a-3dbe-52a2-8058-414d7504dcf7"))
+	(wire
+		(pts
+			(xy 81.28 119.38)
+			(xy 86.36 119.38))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "49e0fb75-4cdf-5c1f-b138-cd15533e5ae3"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 91.44 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1181343d-42d1-59dc-9eaa-201a7d22f84f")
+		(property "Reference" "TST19"
+			(at 91.44 129.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 91.44 134.88 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 91.44 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 91.44 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 91.44 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 91.44 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "21900126-3475-569d-ab43-f279aa473a79"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST19")
+					(unit 1)))))
+	(global_label "LOAD9"
+		(shape passive)
+		(at 81.28 132.08 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "ff3e3719-bbbe-5919-a5bf-740867a023eb"))
+	(wire
+		(pts
+			(xy 81.28 132.08)
+			(xy 86.36 132.08))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "34a93a81-465f-598f-b1c5-9e151a2b4004"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 91.44 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "814b1227-1433-5274-ac2a-ae2e951592ec")
+		(property "Reference" "TST20"
+			(at 91.44 141.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 91.44 147.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 91.44 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 91.44 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 91.44 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 91.44 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "bce44d4e-72e4-55e2-971e-5dd706b3aa21"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST20")
+					(unit 1)))))
+	(global_label "LOAD10"
+		(shape passive)
+		(at 81.28 144.78 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "33eb5c3f-4e43-57d4-875c-7b70886111ac"))
+	(wire
+		(pts
+			(xy 81.28 144.78)
+			(xy 86.36 144.78))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "1d186516-6efb-5566-bffc-7aa89e1a5d0f"))
+	(symbol
+		(lib_id "tester:TP")
+		(at 91.44 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e60c7c5b-df6a-5804-b282-4d98eca07506")
+		(property "Reference" "TST21"
+			(at 91.44 154.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "Keystone 5012"
+			(at 91.44 160.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Footprint" "tester:Post_5012"
+			(at 91.44 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 91.44 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Keystone 5012 multipurpose TH test point"
+			(at 91.44 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C2906766"
+			(at 91.44 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "58daed72-90f0-5292-946f-b9d0eb81ee0d"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "TST21")
+					(unit 1)))))
+	(global_label "LOAD11"
+		(shape passive)
+		(at 81.28 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "271ccba7-f48f-5007-9da0-902af78b815d"))
+	(wire
+		(pts
+			(xy 81.28 157.48)
+			(xy 86.36 157.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "f5018611-c6f5-50a7-a9a0-78a2136acd0b"))
+	(global_label "TRIM16"
+		(shape passive)
+		(at 215.9 43.18 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "761015a4-5591-5bd1-801b-fa1fcf9187c2"))
+	(wire
+		(pts
+			(xy 215.9 43.18)
+			(xy 220.98 43.18))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "8e043b6c-eb1a-532e-8922-d69a082c1359"))
+	(global_label "GND"
+		(shape passive)
+		(at 236.22 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "6a8a5d11-4a17-51f4-8f28-082ddb0763fd"))
+	(wire
+		(pts
+			(xy 231.14 43.18)
+			(xy 236.22 43.18))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "0279858e-677e-5b63-8c7f-a353154ff7df"))
+	(symbol
+		(lib_id "tester:R")
+		(at 226.06 43.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c9c96e35-486d-5ab1-a65a-c6b638beb64f")
+		(property "Reference" "R16"
+			(at 226.06 40.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "10R 1W"
+			(at 226.06 45.98 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+			(at 226.06 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 226.06 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "UNI-ROYAL 25121WF100JT4E 1% 2512"
+			(at 226.06 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C47019"
+			(at 226.06 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "10f0ba25-e559-54a3-b5f3-88f52471f0a3"))
+		(pin "2"
+			(uuid "9bf98a47-1df0-5689-9f34-442968880ee8"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R16")
+					(unit 1)))))
+	(global_label "TRIM17"
+		(shape passive)
+		(at 215.9 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "622a888c-29c9-5ca9-88c0-f7e9603d3b30"))
+	(wire
+		(pts
+			(xy 215.9 157.48)
+			(xy 220.98 157.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "60c28868-c23c-523a-b886-89e960827e56"))
+	(global_label "GND"
+		(shape passive)
+		(at 236.22 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "248a99ee-9387-5384-9999-5d1fda2fe056"))
+	(wire
+		(pts
+			(xy 231.14 157.48)
+			(xy 236.22 157.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "33460c5e-6eba-50c2-b325-a4229d7956c9"))
+	(symbol
+		(lib_id "tester:R")
+		(at 226.06 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "860d77d7-0e44-5b70-bd2f-6b0eb5fa981a")
+		(property "Reference" "R17"
+			(at 226.06 154.68 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "10R 1W"
+			(at 226.06 160.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+			(at 226.06 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 226.06 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "UNI-ROYAL 25121WF100JT4E 1% 2512"
+			(at 226.06 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C47019"
+			(at 226.06 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "ca98033b-1acc-52fd-9193-6629bdeb84d9"))
+		(pin "2"
+			(uuid "06765ead-c7fc-5119-afa1-9a5ebf42ef56"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R17")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 213.36 81.28)
+			(xy 220.98 81.28))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "515fa693-1d94-5991-acdc-dfaf9cd8a982"))
+	(global_label "GND"
+		(shape passive)
+		(at 236.22 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "55bd715f-1633-5a06-ab2a-4d0f2079f766"))
+	(wire
+		(pts
+			(xy 231.14 81.28)
+			(xy 236.22 81.28))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "5b7c8d45-dc65-5ccf-95cf-a6cb7140cda6"))
+	(symbol
+		(lib_id "tester:R")
+		(at 226.06 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "36608ffc-2335-5fc6-9b49-3213f113e67a")
+		(property "Reference" "R18"
+			(at 226.06 78.48 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "10R 1W"
+			(at 226.06 84.08 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+			(at 226.06 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 226.06 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "UNI-ROYAL 25121WF100JT4E 1% 2512"
+			(at 226.06 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C47019"
+			(at 226.06 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "56681a19-1515-5905-ae0c-b670b75d49d7"))
+		(pin "2"
+			(uuid "7b6d309b-9869-5920-b724-e2f79c3d6667"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R18")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 213.36 119.38)
+			(xy 220.98 119.38))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "615a8a12-a382-5953-bd6b-018e0a9a8674"))
+	(global_label "GND"
+		(shape passive)
+		(at 236.22 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "b1391215-f084-57ab-9099-d3698da3a967"))
+	(wire
+		(pts
+			(xy 231.14 119.38)
+			(xy 236.22 119.38))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "8d530dcd-7060-5289-a0e6-1d006566f795"))
+	(symbol
+		(lib_id "tester:R")
+		(at 226.06 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0ea50084-f49c-5a01-9a61-87f48615e2d1")
+		(property "Reference" "R19"
+			(at 226.06 116.58 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "10R 1W"
+			(at 226.06 122.18 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+			(at 226.06 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 226.06 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "UNI-ROYAL 25121WF100JT4E 1% 2512"
+			(at 226.06 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C47019"
+			(at 226.06 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "a5fe2b64-3978-5d9d-a94c-ff96fdd6342a"))
+		(pin "2"
+			(uuid "70dc7872-8f6c-56db-9c39-67804e8f54ba"))
+		(instances
+			(project "rev5-load-tester-revB"
+				(path "/603adabe-9d4e-519e-972e-7a9eb6f6474e"
+					(reference "R19")
+					(unit 1)))))
+	(text "SWITCH NODES"
+		(exclude_from_sim no)
+		(at 68 20.32 0)
+		(effects
+			(font
+				(size 1.42 1.42))
+			(justify left))
+		(uuid "ed888166-2073-5f67-af99-bfd6f40490c1"))
+	(text "SWITCHED LOADS    /    2-3 CLOSED = ON"
+		(exclude_from_sim no)
+		(at 106.68 20.32 0)
+		(effects
+			(font
+				(size 1.42 1.42))
+			(justify left))
+		(uuid "6b4aad7c-7530-5a30-8609-b29a17217dc3"))
+	(text "AT RAIL LABEL"
+		(exclude_from_sim no)
+		(at 250 20.32 0)
+		(effects
+			(font
+				(size 1.42 1.42))
+			(justify left))
+		(uuid "2c22f6a7-a2a0-5b47-8c01-7b37917b1133"))
+	(text "+15V 300 mA"
+		(exclude_from_sim no)
+		(at 250 30.48 0)
+		(effects
+			(font
+				(size 1.3 1.3))
+			(justify left))
+		(uuid "3fc9c833-9394-560e-963f-717c0ab1d817"))
+	(text "+15V +136 mA"
+		(exclude_from_sim no)
+		(at 250 43.18 0)
+		(effects
+			(font
+				(size 1.3 1.3))
+			(justify left))
+		(uuid "dbcfba50-7f6c-533c-88b5-79e7ed52b256"))
+	(text "+12V 80 mA"
+		(exclude_from_sim no)
+		(at 250 55.88 0)
+		(effects
+			(font
+				(size 1.3 1.3))
+			(justify left))
+		(uuid "510b9bef-8be8-51e6-894d-6c97bf0ea8d5"))
+	(text "+5V 227 mA"
+		(exclude_from_sim no)
+		(at 250 68.58 0)
+		(effects
+			(font
+				(size 1.3 1.3))
+			(justify left))
+		(uuid "0acaa753-dece-5315-9a29-29100264bc18"))
+	(text "+5V +194 mA"
+		(exclude_from_sim no)
+		(at 250 81.28 0)
+		(effects
+			(font
+				(size 1.3 1.3))
+			(justify left))
+		(uuid "da2a04cf-8e1a-5936-978e-7e78cde4d001"))
+	(text "+3.3V 150 mA"
+		(exclude_from_sim no)
+		(at 250 93.98 0)
+		(effects
+			(font
+				(size 1.3 1.3))
+			(justify left))
+		(uuid "04dfb141-20ff-5c63-aa3d-633a1f0602e8"))
+	(text "-5V 227 mA"
+		(exclude_from_sim no)
+		(at 250 106.68 0)
+		(effects
+			(font
+				(size 1.3 1.3))
+			(justify left))
+		(uuid "70e36185-bbbd-5a85-9805-2470543ba655"))
+	(text "-5V +194 mA"
+		(exclude_from_sim no)
+		(at 250 119.38 0)
+		(effects
+			(font
+				(size 1.3 1.3))
+			(justify left))
+		(uuid "7730d784-0990-541f-80e6-221ee7c2502e"))
+	(text "-12V 80 mA"
+		(exclude_from_sim no)
+		(at 250 132.08 0)
+		(effects
+			(font
+				(size 1.3 1.3))
+			(justify left))
+		(uuid "c489851e-9713-55a1-b874-51c7e859a04f"))
+	(text "-15V 300 mA"
+		(exclude_from_sim no)
+		(at 250 144.78 0)
+		(effects
+			(font
+				(size 1.3 1.3))
+			(justify left))
+		(uuid "543da22e-b187-58cb-9f4b-48886fb7b79d"))
+	(text "-15V +136 mA"
+		(exclude_from_sim no)
+		(at 250 157.48 0)
+		(effects
+			(font
+				(size 1.3 1.3))
+			(justify left))
+		(uuid "af64f6c2-dd11-5aae-9710-dd54019270a6"))
+	(text "BASE    1  3  4  6  7  9  10      ANALOG    1  2  3  9  10  11      DIGITAL    BASE + 5  8"
+		(exclude_from_sim no)
+		(at 62 170 0)
+		(effects
+			(font
+				(size 1.36 1.36))
+			(justify left))
+		(uuid "950868c1-29d0-5f16-b074-118375dc8297"))
+	(text "Only these sets. Return all switches to OFF between sets. Measure ON direction first."
+		(exclude_from_sim no)
+		(at 62 175 0)
+		(effects
+			(font
+				(size 1.25 1.25))
+			(justify left))
+		(uuid "26846c47-8938-5249-a89c-f449c0a26d16"))
+	(text "Unpowered and mated, check TST10 (load GND) to Rev5 TP4. TST3 and TST6 are sense only."
+		(exclude_from_sim no)
+		(at 16 181 0)
+		(effects
+			(font
+				(size 1.25 1.25))
+			(justify left))
+		(uuid "3be71ba2-2d49-5f6d-ab29-dff56c942141"))
+	(text "R1-R15 clear board by 4-5 mm. Use guard. Stay below 20 W out and 30 W in."
+		(exclude_from_sim no)
+		(at 16 186 0)
+		(effects
+			(font
+				(size 1.25 1.25))
+			(justify left))
+		(uuid "3c77f708-7c9e-5c4a-ad18-943eddef6200")))

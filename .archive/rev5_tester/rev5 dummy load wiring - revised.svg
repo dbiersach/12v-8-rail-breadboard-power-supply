@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1025" font-family="Arial, sans-serif" role="img" aria-label="Revised Rev5 dummy load wiring">
+<rect width="1180" height="1025" fill="#fff"/>
+<text x="30" y="38" font-size="24" fill="#1a1a1a" font-weight="bold" text-anchor="start">Rev5 dummy load, revised wiring</text>
+<text x="30" y="62" font-size="15" fill="#555" font-weight="normal" text-anchor="start">Schematic, not to scale. Jack at left, pin 1 at the bottom. All switches start OFF.</text>
+<text x="40" y="100" font-size="15" fill="#1a1a1a" font-weight="bold" text-anchor="start">Rev5 sockets</text>
+<text x="255" y="100" font-size="15" fill="#1a1a1a" font-weight="bold" text-anchor="start">Test posts</text>
+<text x="470" y="100" font-size="15" fill="#1a1a1a" font-weight="bold" text-anchor="start">Switches</text>
+<text x="700" y="100" font-size="15" fill="#1a1a1a" font-weight="bold" text-anchor="start">Resistors</text>
+<text x="985" y="100" font-size="15" fill="#1a1a1a" font-weight="bold" text-anchor="start">Load ground bus</text>
+<rect x="40" y="118" width="120" height="86" rx="6" fill="#eef6f0" stroke="#1e7a3c" stroke-width="2"/>
+<text x="52" y="145" font-size="15" fill="#1e7a3c" font-weight="bold" text-anchor="start">J3.4  free</text>
+<text x="52" y="185" font-size="15" fill="#1e7a3c" font-weight="bold" text-anchor="start">J3.1–J3.3</text>
+<line x1="160" y1="180" x2="1040" y2="180" stroke="#1e7a3c" stroke-width="4"/>
+<circle cx="1040" cy="180" r="5" fill="#1e7a3c"/>
+<text x="185" y="171" font-size="14" fill="#1e7a3c" font-weight="normal" text-anchor="start">3-pin ground plug, three 22 AWG wires</text>
+<text x="185" y="141" font-size="14" fill="#1e7a3c" font-weight="normal" text-anchor="start">J3.4: meter black lead</text>
+<line x1="410" y1="240" x2="470" y2="240" stroke="#b3261e" stroke-width="2.5"/>
+<circle cx="470" cy="240" r="5" fill="#b3261e"/>
+<line x1="470" y1="240" x2="512" y2="222" stroke="#b3261e" stroke-width="3"/>
+<circle cx="520" cy="240" r="5" fill="#b3261e"/>
+<text x="495" y="219" font-size="14" fill="#1a1a1a" font-weight="bold" text-anchor="middle">S1</text>
+<line x1="520" y1="240" x2="660" y2="240" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="660" y="226" width="170" height="28" rx="4" fill="#f6f1e6" stroke="#6b5b3a" stroke-width="2"/>
+<text x="745" y="245" font-size="15" fill="#1a1a1a" font-weight="normal" text-anchor="middle">51 Ω 25 W</text>
+<line x1="830" y1="240" x2="1040" y2="240" stroke="#1e7a3c" stroke-width="2.5"/>
+<circle cx="1040" cy="240" r="5" fill="#1e7a3c"/>
+<line x1="410" y1="284" x2="470" y2="284" stroke="#b3261e" stroke-width="2.5"/>
+<circle cx="470" cy="284" r="5" fill="#b3261e"/>
+<line x1="470" y1="284" x2="512" y2="266" stroke="#b3261e" stroke-width="3"/>
+<circle cx="520" cy="284" r="5" fill="#b3261e"/>
+<text x="495" y="263" font-size="14" fill="#1a1a1a" font-weight="bold" text-anchor="middle">S2</text>
+<line x1="520" y1="284" x2="660" y2="284" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="660" y="270" width="170" height="28" rx="4" fill="#f6f1e6" stroke="#6b5b3a" stroke-width="2"/>
+<text x="745" y="289" font-size="15" fill="#1a1a1a" font-weight="normal" text-anchor="middle">100 Ω 10 W</text>
+<line x1="830" y1="284" x2="1040" y2="284" stroke="#1e7a3c" stroke-width="2.5"/>
+<circle cx="1040" cy="284" r="5" fill="#1e7a3c"/>
+<line x1="160" y1="240" x2="410" y2="240" stroke="#b3261e" stroke-width="2.5"/>
+<line x1="410" y1="240" x2="410" y2="284" stroke="#b3261e" stroke-width="2.5"/>
+<circle cx="410" cy="240" r="5" fill="#b3261e"/>
+<circle cx="290" cy="240" r="8" fill="#fff" stroke="#b3261e" stroke-width="3"/>
+<text x="305" y="228" font-size="14" fill="#b3261e" font-weight="bold" text-anchor="start">+15 V</text>
+<line x1="410" y1="344" x2="470" y2="344" stroke="#b3261e" stroke-width="2.5"/>
+<circle cx="470" cy="344" r="5" fill="#b3261e"/>
+<line x1="470" y1="344" x2="512" y2="326" stroke="#b3261e" stroke-width="3"/>
+<circle cx="520" cy="344" r="5" fill="#b3261e"/>
+<text x="495" y="323" font-size="14" fill="#1a1a1a" font-weight="bold" text-anchor="middle">S3</text>
+<line x1="520" y1="344" x2="660" y2="344" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="660" y="330" width="170" height="28" rx="4" fill="#f6f1e6" stroke="#6b5b3a" stroke-width="2"/>
+<text x="745" y="349" font-size="15" fill="#1a1a1a" font-weight="normal" text-anchor="middle">150 Ω 5 W</text>
+<line x1="830" y1="344" x2="1040" y2="344" stroke="#1e7a3c" stroke-width="2.5"/>
+<circle cx="1040" cy="344" r="5" fill="#1e7a3c"/>
+<line x1="160" y1="344" x2="410" y2="344" stroke="#b3261e" stroke-width="2.5"/>
+<circle cx="290" cy="344" r="8" fill="#fff" stroke="#b3261e" stroke-width="3"/>
+<text x="305" y="332" font-size="14" fill="#b3261e" font-weight="bold" text-anchor="start">+12 V</text>
+<line x1="160" y1="404" x2="290" y2="404" stroke="#1e7a3c" stroke-width="2.5"/>
+<text x="310" y="409" font-size="14" fill="#1e7a3c" font-weight="normal" text-anchor="start">Sense post only. Not joined to anything else.</text>
+<circle cx="290" cy="404" r="8" fill="#fff" stroke="#1e7a3c" stroke-width="3"/>
+<text x="290" y="392" font-size="14" fill="#1e7a3c" font-weight="bold" text-anchor="middle">GND-B</text>
+<line x1="410" y1="464" x2="470" y2="464" stroke="#b3261e" stroke-width="2.5"/>
+<circle cx="470" cy="464" r="5" fill="#b3261e"/>
+<line x1="470" y1="464" x2="512" y2="446" stroke="#b3261e" stroke-width="3"/>
+<circle cx="520" cy="464" r="5" fill="#b3261e"/>
+<text x="495" y="443" font-size="14" fill="#1a1a1a" font-weight="bold" text-anchor="middle">S4</text>
+<line x1="520" y1="464" x2="660" y2="464" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="660" y="450" width="170" height="28" rx="4" fill="#f6f1e6" stroke="#6b5b3a" stroke-width="2"/>
+<text x="745" y="469" font-size="15" fill="#1a1a1a" font-weight="normal" text-anchor="middle">18 Ω 10 W</text>
+<line x1="830" y1="464" x2="1040" y2="464" stroke="#1e7a3c" stroke-width="2.5"/>
+<circle cx="1040" cy="464" r="5" fill="#1e7a3c"/>
+<line x1="410" y1="508" x2="470" y2="508" stroke="#b3261e" stroke-width="2.5"/>
+<circle cx="470" cy="508" r="5" fill="#b3261e"/>
+<line x1="470" y1="508" x2="512" y2="490" stroke="#b3261e" stroke-width="3"/>
+<circle cx="520" cy="508" r="5" fill="#b3261e"/>
+<text x="495" y="487" font-size="14" fill="#1a1a1a" font-weight="bold" text-anchor="middle">S5</text>
+<line x1="520" y1="508" x2="660" y2="508" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="660" y="494" width="170" height="28" rx="4" fill="#f6f1e6" stroke="#6b5b3a" stroke-width="2"/>
+<text x="745" y="513" font-size="15" fill="#1a1a1a" font-weight="normal" text-anchor="middle">33 Ω 5 W</text>
+<line x1="830" y1="508" x2="1040" y2="508" stroke="#1e7a3c" stroke-width="2.5"/>
+<circle cx="1040" cy="508" r="5" fill="#1e7a3c"/>
+<line x1="160" y1="464" x2="410" y2="464" stroke="#b3261e" stroke-width="2.5"/>
+<line x1="410" y1="464" x2="410" y2="508" stroke="#b3261e" stroke-width="2.5"/>
+<circle cx="410" cy="464" r="5" fill="#b3261e"/>
+<circle cx="290" cy="464" r="8" fill="#fff" stroke="#b3261e" stroke-width="3"/>
+<text x="305" y="452" font-size="14" fill="#b3261e" font-weight="bold" text-anchor="start">+5 V</text>
+<line x1="410" y1="568" x2="470" y2="568" stroke="#b3261e" stroke-width="2.5"/>
+<circle cx="470" cy="568" r="5" fill="#b3261e"/>
+<line x1="470" y1="568" x2="512" y2="550" stroke="#b3261e" stroke-width="3"/>
+<circle cx="520" cy="568" r="5" fill="#b3261e"/>
+<text x="495" y="547" font-size="14" fill="#1a1a1a" font-weight="bold" text-anchor="middle">S6</text>
+<line x1="520" y1="568" x2="660" y2="568" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="660" y="554" width="170" height="28" rx="4" fill="#f6f1e6" stroke="#6b5b3a" stroke-width="2"/>
+<text x="745" y="573" font-size="15" fill="#1a1a1a" font-weight="normal" text-anchor="middle">18 Ω 10 W</text>
+<line x1="830" y1="568" x2="1040" y2="568" stroke="#1e7a3c" stroke-width="2.5"/>
+<circle cx="1040" cy="568" r="5" fill="#1e7a3c"/>
+<line x1="160" y1="568" x2="410" y2="568" stroke="#b3261e" stroke-width="2.5"/>
+<circle cx="290" cy="568" r="8" fill="#fff" stroke="#b3261e" stroke-width="3"/>
+<text x="305" y="556" font-size="14" fill="#b3261e" font-weight="bold" text-anchor="start">+3.3 V</text>
+<line x1="160" y1="628" x2="290" y2="628" stroke="#1e7a3c" stroke-width="2.5"/>
+<text x="310" y="633" font-size="14" fill="#1e7a3c" font-weight="normal" text-anchor="start">Sense post only. Not joined to anything else.</text>
+<circle cx="290" cy="628" r="8" fill="#fff" stroke="#1e7a3c" stroke-width="3"/>
+<text x="290" y="616" font-size="14" fill="#1e7a3c" font-weight="bold" text-anchor="middle">GND-A</text>
+<line x1="410" y1="688" x2="470" y2="688" stroke="#1f4fa3" stroke-width="2.5"/>
+<circle cx="470" cy="688" r="5" fill="#1f4fa3"/>
+<line x1="470" y1="688" x2="512" y2="670" stroke="#1f4fa3" stroke-width="3"/>
+<circle cx="520" cy="688" r="5" fill="#1f4fa3"/>
+<text x="495" y="667" font-size="14" fill="#1a1a1a" font-weight="bold" text-anchor="middle">S7</text>
+<line x1="520" y1="688" x2="660" y2="688" stroke="#1f4fa3" stroke-width="2.5"/>
+<rect x="660" y="674" width="170" height="28" rx="4" fill="#f6f1e6" stroke="#6b5b3a" stroke-width="2"/>
+<text x="745" y="693" font-size="15" fill="#1a1a1a" font-weight="normal" text-anchor="middle">18 Ω 10 W</text>
+<line x1="830" y1="688" x2="1040" y2="688" stroke="#1e7a3c" stroke-width="2.5"/>
+<circle cx="1040" cy="688" r="5" fill="#1e7a3c"/>
+<line x1="410" y1="732" x2="470" y2="732" stroke="#1f4fa3" stroke-width="2.5"/>
+<circle cx="470" cy="732" r="5" fill="#1f4fa3"/>
+<line x1="470" y1="732" x2="512" y2="714" stroke="#1f4fa3" stroke-width="3"/>
+<circle cx="520" cy="732" r="5" fill="#1f4fa3"/>
+<text x="495" y="711" font-size="14" fill="#1a1a1a" font-weight="bold" text-anchor="middle">S8</text>
+<line x1="520" y1="732" x2="660" y2="732" stroke="#1f4fa3" stroke-width="2.5"/>
+<rect x="660" y="718" width="170" height="28" rx="4" fill="#f6f1e6" stroke="#6b5b3a" stroke-width="2"/>
+<text x="745" y="737" font-size="15" fill="#1a1a1a" font-weight="normal" text-anchor="middle">33 Ω 5 W</text>
+<line x1="830" y1="732" x2="1040" y2="732" stroke="#1e7a3c" stroke-width="2.5"/>
+<circle cx="1040" cy="732" r="5" fill="#1e7a3c"/>
+<line x1="160" y1="688" x2="410" y2="688" stroke="#1f4fa3" stroke-width="2.5"/>
+<line x1="410" y1="688" x2="410" y2="732" stroke="#1f4fa3" stroke-width="2.5"/>
+<circle cx="410" cy="688" r="5" fill="#1f4fa3"/>
+<circle cx="290" cy="688" r="8" fill="#fff" stroke="#1f4fa3" stroke-width="3"/>
+<text x="305" y="676" font-size="14" fill="#1f4fa3" font-weight="bold" text-anchor="start">−5 V</text>
+<line x1="410" y1="792" x2="470" y2="792" stroke="#1f4fa3" stroke-width="2.5"/>
+<circle cx="470" cy="792" r="5" fill="#1f4fa3"/>
+<line x1="470" y1="792" x2="512" y2="774" stroke="#1f4fa3" stroke-width="3"/>
+<circle cx="520" cy="792" r="5" fill="#1f4fa3"/>
+<text x="495" y="771" font-size="14" fill="#1a1a1a" font-weight="bold" text-anchor="middle">S9</text>
+<line x1="520" y1="792" x2="660" y2="792" stroke="#1f4fa3" stroke-width="2.5"/>
+<rect x="660" y="778" width="170" height="28" rx="4" fill="#f6f1e6" stroke="#6b5b3a" stroke-width="2"/>
+<text x="745" y="797" font-size="15" fill="#1a1a1a" font-weight="normal" text-anchor="middle">150 Ω 5 W</text>
+<line x1="830" y1="792" x2="1040" y2="792" stroke="#1e7a3c" stroke-width="2.5"/>
+<circle cx="1040" cy="792" r="5" fill="#1e7a3c"/>
+<line x1="160" y1="792" x2="410" y2="792" stroke="#1f4fa3" stroke-width="2.5"/>
+<circle cx="290" cy="792" r="8" fill="#fff" stroke="#1f4fa3" stroke-width="3"/>
+<text x="305" y="780" font-size="14" fill="#1f4fa3" font-weight="bold" text-anchor="start">−12 V</text>
+<line x1="410" y1="852" x2="470" y2="852" stroke="#1f4fa3" stroke-width="2.5"/>
+<circle cx="470" cy="852" r="5" fill="#1f4fa3"/>
+<line x1="470" y1="852" x2="512" y2="834" stroke="#1f4fa3" stroke-width="3"/>
+<circle cx="520" cy="852" r="5" fill="#1f4fa3"/>
+<text x="495" y="831" font-size="14" fill="#1a1a1a" font-weight="bold" text-anchor="middle">S10</text>
+<line x1="520" y1="852" x2="660" y2="852" stroke="#1f4fa3" stroke-width="2.5"/>
+<rect x="660" y="838" width="170" height="28" rx="4" fill="#f6f1e6" stroke="#6b5b3a" stroke-width="2"/>
+<text x="745" y="857" font-size="15" fill="#1a1a1a" font-weight="normal" text-anchor="middle">51 Ω 25 W</text>
+<line x1="830" y1="852" x2="1040" y2="852" stroke="#1e7a3c" stroke-width="2.5"/>
+<circle cx="1040" cy="852" r="5" fill="#1e7a3c"/>
+<line x1="410" y1="896" x2="470" y2="896" stroke="#1f4fa3" stroke-width="2.5"/>
+<circle cx="470" cy="896" r="5" fill="#1f4fa3"/>
+<line x1="470" y1="896" x2="512" y2="878" stroke="#1f4fa3" stroke-width="3"/>
+<circle cx="520" cy="896" r="5" fill="#1f4fa3"/>
+<text x="495" y="875" font-size="14" fill="#1a1a1a" font-weight="bold" text-anchor="middle">S11</text>
+<line x1="520" y1="896" x2="660" y2="896" stroke="#1f4fa3" stroke-width="2.5"/>
+<rect x="660" y="882" width="170" height="28" rx="4" fill="#f6f1e6" stroke="#6b5b3a" stroke-width="2"/>
+<text x="745" y="901" font-size="15" fill="#1a1a1a" font-weight="normal" text-anchor="middle">100 Ω 10 W</text>
+<line x1="830" y1="896" x2="1040" y2="896" stroke="#1e7a3c" stroke-width="2.5"/>
+<circle cx="1040" cy="896" r="5" fill="#1e7a3c"/>
+<line x1="160" y1="852" x2="410" y2="852" stroke="#1f4fa3" stroke-width="2.5"/>
+<line x1="410" y1="852" x2="410" y2="896" stroke="#1f4fa3" stroke-width="2.5"/>
+<circle cx="410" cy="852" r="5" fill="#1f4fa3"/>
+<circle cx="290" cy="852" r="8" fill="#fff" stroke="#1f4fa3" stroke-width="3"/>
+<text x="305" y="840" font-size="14" fill="#1f4fa3" font-weight="bold" text-anchor="start">−15 V</text>
+<rect x="40" y="220" width="120" height="720" rx="6" fill="none" stroke="#333" stroke-width="2"/>
+<text x="52" y="245" font-size="15" fill="#b3261e" font-weight="bold" text-anchor="start">J2.9  +15 V</text>
+<text x="52" y="349" font-size="15" fill="#b3261e" font-weight="bold" text-anchor="start">J2.8  +12 V</text>
+<text x="52" y="409" font-size="15" fill="#1e7a3c" font-weight="bold" text-anchor="start">J2.7  GND</text>
+<text x="52" y="469" font-size="15" fill="#b3261e" font-weight="bold" text-anchor="start">J2.6  +5 V</text>
+<text x="52" y="573" font-size="15" fill="#b3261e" font-weight="bold" text-anchor="start">J2.5  +3.3 V</text>
+<text x="52" y="633" font-size="15" fill="#1e7a3c" font-weight="bold" text-anchor="start">J2.4  GND</text>
+<text x="52" y="693" font-size="15" fill="#1f4fa3" font-weight="bold" text-anchor="start">J2.3  −5 V</text>
+<text x="52" y="797" font-size="15" fill="#1f4fa3" font-weight="bold" text-anchor="start">J2.2  −12 V</text>
+<text x="52" y="857" font-size="15" fill="#1f4fa3" font-weight="bold" text-anchor="start">J2.1  −15 V</text>
+<line x1="1040" y1="180" x2="1040" y2="896" stroke="#1e7a3c" stroke-width="5"/>
+<text x="40" y="974" font-size="16" fill="#b3261e" font-weight="bold" text-anchor="start">9-pin plug goes into J2 first. The ground plug goes into J3 second, and never into J2.</text>
+<text x="40" y="1000" font-size="16" fill="#b3261e" font-weight="bold" text-anchor="start">Before closing any switch, check that every post matches its label. Never turn on all 11 switches.</text>
+</svg>

@@ -1,0 +1,17 @@
+Designator,Suggested value,Footprint,LCSC Part #,Mid X,Mid Y,Rotation
+C57,1nF 50V,C_0603_1608Metric,C1588,36.60mm,69.20mm,180
+C58,1nF 50V,C_0603_1608Metric,C1588,45.60mm,57.00mm,0
+C59,1nF 50V,C_0603_1608Metric,C1588,39.90mm,35.35mm,180
+C60,1nF 50V,C_0603_1608Metric,C1588,39.90mm,17.35mm,180
+R22,10R 0805,R_0805_2012Metric,C17415,39.90mm,69.20mm,180
+R23,10R 0805,R_0805_2012Metric,C17415,42.30mm,57.00mm,0
+R24,10R 0805,R_0805_2012Metric,C17415,43.20mm,35.35mm,180
+R25,10R 0805,R_0805_2012Metric,C17415,43.20mm,17.35mm,180
+SH1,Shield solder pad,TestPoint_Pad_2.5x2.5mm,,30.00mm,21.00mm,0
+SH2,Shield solder pad,TestPoint_Pad_2.5x2.5mm,,43.25mm,21.00mm,0
+SH3,Shield solder pad,TestPoint_Pad_2.5x2.5mm,,61.25mm,21.50mm,0
+SH4,Shield solder pad,TestPoint_Pad_2.5x2.5mm,,66.50mm,40.50mm,0
+SH5,Shield solder pad,TestPoint_Pad_2.5x2.5mm,,60.00mm,55.50mm,0
+SH6,Shield solder pad,TestPoint_Pad_2.5x2.5mm,,46.00mm,59.75mm,0
+SH7,Shield solder pad,TestPoint_Pad_2.5x2.5mm,,29.00mm,45.75mm,0
+SH8,Shield solder pad,TestPoint_Pad_2.5x2.5mm,,29.00mm,39.00mm,0

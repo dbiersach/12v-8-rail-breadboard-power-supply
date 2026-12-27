@@ -1,0 +1,104 @@
+(footprint "Post_5011"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Keystone THM Multipurpose Test Point 5010-5014, http://www.keyelco.com/product-pdf.cfm?p=1319")
+	(tags "Through Hole Mount Test Points")
+	(property "Reference" "REF**"
+		(at 0 -2.75 0)
+		(layer "F.SilkS")
+		(uuid "089461a5-96d7-5eb7-840d-88f6eb8e6a44")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15))))
+	(property "Value" "TestPoint_Keystone_5010-5014_Multipurpose"
+		(at 0 2.75 0)
+		(layer "F.Fab")
+		(uuid "91aaff97-9484-50a7-a99d-171ac7a48e26")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15))))
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "67e94e0d-1bf5-5a3e-9959-c64342d20ad5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15))))
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "065ce6aa-6ba9-5ec8-8a73-7434f5dab18d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15))))
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 1.75 0)
+		(stroke
+			(width 0.12)
+			(type solid))
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "c667e29a-e40f-5342-92eb-2fdbe9f2d0cf"))
+	(fp_circle
+		(center 0 0)
+		(end 2 0)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "2508769a-8c9b-5f3f-9e88-99f0198cd7a4"))
+	(fp_rect
+		(start -1.25 -0.4)
+		(end 1.25 0.4)
+		(stroke
+			(width 0.1)
+			(type default))
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ae3c925f-b36a-54f4-bbd5-add97d4066e4"))
+	(fp_circle
+		(center 0 0)
+		(end 1.6 0)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a1fb563d-021d-5a40-80d6-7252ee565a0d"))
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "bb486b0b-80fb-528c-a4d1-77a07b5aef7a")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09))))
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2.8 2.8)
+		(drill 1.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "70f70e29-a76a-5396-9ed3-0c7b3919f9b8"))
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/tester.pretty/Post_5011.wrl"
+		(offset
+			(xyz 0 0 0))
+		(scale
+			(xyz 1 1 1))
+		(rotate
+			(xyz 0 0 0))))

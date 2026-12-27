@@ -1,0 +1,38 @@
+PASS 163 unique fitted references in BOM, CPL and PCB
+PASS 58 distinct order codes and line quantities
+PASS all fitted PCB values, footprint names and LCSC fields match BOM
+PASS independent KiCad position export contains the same reference set
+PASS coordinates and angles per declared 6 origin and 10 rotation offsets. JLC library rotations require preview.
+PASS 428 numbered pin assignments match schematic netlist and PCB
+PASS 428 front copper X2 net assignments agree
+PASS J2 pin order and grounds
+PASS new networks, Q1 pin order and L5 intended winding connections
+PASS paste for all 159 SMT parts only, no paste on DNP, test, shield or through-hole locations
+PASS all 16 via-in-pad drills are 0.20 mm ViaDrill at expected coordinates, CAD filling and capping enabled
+PASS J1 three slots and corrected pin 3 center
+PASS four non-plated mounting holes
+PASS KiCad reports show clean ERC, DRC, routing and schematic parity
+PASS 13 ZIP members, CRC and byte equality against generated plots, drills and job file
+U11 71.700mm 73.300mm 0
+C64 5.150mm 49.700mm 180
+C65 33.950mm 33.100mm 90
+C66 33.950mm 15.100mm 90
+D14 15.800mm 54.150mm 0
+R45 76.500mm 38.300mm 90
+R46 78.550mm 19.450mm 0
+D1 20.500mm 49.150mm 0
+D2 12.350mm 48.500mm 270
+J1 10.800mm 36.175mm 0
+U3 43.000mm 46.000mm 270
+U4 36.500mm 28.000mm 0
+U7 36.500mm 10.000mm 0
+PASS job declares 4 layers and intended outer and inner copper
+PASS U11 5 to 6 is the only intended feed from the buck to J2.6, no PTC shunt. Divider, current limit, bypasses, ramp and input damping connected
+PASS RPW0010A land centers, dimensions and all multi-part pin nets match TI top view
+PASS U11 stencil contains 16 flashes including four split power apertures
+PASS 72 recorded startup and dip cases meet the model final-voltage check
+PASS 30 surge cases recorded
+PASS only three files in upload directory
+PASS 108 linear-ramp sensitivity cases recorded
+PASS J1 pin 3 offset is +3.50, -4.65 mm relative to pin 2
+PASS Rev5 and ENIG in job metadata

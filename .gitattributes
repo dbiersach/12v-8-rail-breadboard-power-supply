@@ -1,0 +1,9 @@
+# Retain exact release bytes on Windows, including fabrication files and plots.
+* -text
+*.md text eol=lf
+*.pdf binary
+*.png binary
+*.zip binary
+*.step -diff
+*.kicad_pcb linguist-language=KiCad-Layout
+*.kicad_sch linguist-language=KiCad-Schematic

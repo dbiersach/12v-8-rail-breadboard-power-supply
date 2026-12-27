@@ -1,0 +1,127 @@
+(footprint "SW_Slide_SS-12D10_Slot125"
+	(version 20240108)
+	(generator "script")
+	(layer "F.Cu")
+	(descr "SS-12D10, 4.7 mm pitch, 1.25 x 2.60 mm oval plated slots")
+	(attr through_hole)
+	(property "Reference" "REF**"
+		(at 0 -5 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15))))
+	(property "Value" "SS-12D10"
+		(at 0 5 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15))))
+	(fp_line
+		(start -6.35 -3.4)
+		(end 6.35 -3.4)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start 6.35 -3.4)
+		(end 6.35 3.4)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start 6.35 3.4)
+		(end -6.35 3.4)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start -6.35 3.4)
+		(end -6.35 -3.4)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab"))
+	(fp_line
+		(start -6.5 -3.55)
+		(end 6.5 -3.55)
+		(stroke
+			(width 0.15)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start 6.5 -3.55)
+		(end 6.5 3.55)
+		(stroke
+			(width 0.15)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start 6.5 3.55)
+		(end -6.5 3.55)
+		(stroke
+			(width 0.15)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start -6.5 3.55)
+		(end -6.5 -3.55)
+		(stroke
+			(width 0.15)
+			(type solid))
+		(layer "F.SilkS"))
+	(fp_line
+		(start -6.75 -3.8)
+		(end 6.75 -3.8)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(layer "F.CrtYd"))
+	(fp_line
+		(start 6.75 -3.8)
+		(end 6.75 3.8)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(layer "F.CrtYd"))
+	(fp_line
+		(start 6.75 3.8)
+		(end -6.75 3.8)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(layer "F.CrtYd"))
+	(fp_line
+		(start -6.75 3.8)
+		(end -6.75 -3.8)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(layer "F.CrtYd"))
+	(pad "1" thru_hole rect
+		(at -4.7 0)
+		(size 2.2 3.4)
+		(drill oval 1.25 2.6)
+		(layers "*.Cu" "*.Mask"))
+	(pad "2" thru_hole oval
+		(at 0 0)
+		(size 2.2 3.4)
+		(drill oval 1.25 2.6)
+		(layers "*.Cu" "*.Mask"))
+	(pad "3" thru_hole oval
+		(at 4.7 0)
+		(size 2.2 3.4)
+		(drill oval 1.25 2.6)
+		(layers "*.Cu" "*.Mask"))
+	(model "${KIPRJMOD}/tester.pretty/SS-12D10.wrl"
+		(offset
+			(xyz 0 0 0))
+		(scale
+			(xyz 1 1 1))
+		(rotate
+			(xyz 0 0 0))))

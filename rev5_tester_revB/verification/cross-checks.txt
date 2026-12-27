@@ -1,0 +1,28 @@
+PASS 53 fitted references, 13 NPTH supports excluded
+PASS 13 supply pins match with 31.485 mm constant Y offset
+PASS exact independently specified net sets, including sense isolation, black load post, 11 switched probes and four series links
+PASS BOM/CPL match, including independent midpoint and orientation rule: jlcpcb
+PASS BOM/CPL match, including independent midpoint and orientation rule: optional-hand-fit
+PASS all 11 ZIP members match fresh plots with and without zone check, ignoring timestamps
+PASS -NPTH 13 drill/slot coordinates and widths {(3.5, 3.5): 13}
+PASS -PTH 101 drill/slot coordinates and widths {(1.1, 1.1): 13, (1.6, 1.6): 21, (1.25, 2.6): 33, (1.2, 1.2): 30, (0.5, 0.5): 4}
+PASS only 8 paste flashes at R16-R19 pads
+PASS local footprints match placed pad geometry
+Nominal 560 allowed sets, over 20W 0
+[[0, 'Base', 13.6877, 150.0, 227.27, 227.27, 80.0, 80.0, 300.0, 300.0], [0, 'Analog', 15.0109, 0, 0, 0, 80.0, 80.0, 436.36, 436.36], [0, 'Digital', 15.6288, 150.0, 421.38, 421.38, 80.0, 80.0, 300.0, 300.0], [0, 'PROHIBITED', 19.7197, 150.0, 421.38, 421.38, 80.0, 80.0, 436.36, 436.36]]
+Cold 560 allowed sets, over 20W 37
+[[1, 'Base', 15.885, 165.79, 251.2, 251.2, 88.42, 88.42, 331.58, 331.58], [1, 'Analog', 17.4025, 0, 0, 0, 88.42, 88.42, 481.72, 481.72], [1, 'Digital', 18.1301, 165.79, 465.02, 465.02, 88.42, 88.42, 331.58, 331.58], [1, 'PROHIBITED', 22.8596, 165.79, 465.02, 465.02, 88.42, 88.42, 481.72, 481.72]]
+Sensitivity 560 allowed sets, over 20W 48
+[[2, 'Base', 16.2506, 169.61, 256.98, 256.98, 90.46, 90.46, 339.21, 339.21], [2, 'Analog', 17.803, 0, 0, 0, 90.46, 90.46, 492.81, 492.81], [2, 'Digital', 18.5474, 169.61, 475.72, 475.72, 90.46, 90.46, 339.21, 339.21], [2, 'PROHIBITED', 23.3858, 169.61, 475.72, 475.72, 90.46, 90.46, 492.81, 492.81]]
+individual [(50.0, 300.0), (110.0, 136.36), (150.0, 80.0), (22.0, 227.27), (25.76, 194.1), (22.0, 150.0), (22.0, 227.27), (25.76, 194.1), (150.0, 80.0), (50.0, 300.0), (110.0, 136.36)]
+PASS DXF hole centers, 6 masks and all nominal actuator positions, axial bodies above support bars
+PASS posts >=14 mm apart and >=7 mm from guard and plate footprints
+PASS project and KiCad 10 library 3D model paths
+PASS PNG signatures and decoding, PDF rendering
+original 36 36 changes []
+rev5-load-tester-revB.kicad_pcb bc2921f03cbf384e
+rev5-load-tester-revB.kicad_sch f217d1bd50895aad
+rev5-load-tester-revB-bom.csv cf03f348e3ffea16
+rev5-load-tester-revB-cpl.csv 922e27409100bec4
+rev5-load-tester-revB-gerbers.zip 6806ddee661d4b1f
+revB files 57
