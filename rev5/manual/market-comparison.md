@@ -6,7 +6,7 @@ The Shed Lab design provides the same seven voltages as Rev 5. It uses multiple 
 
 ## Criteria for comparing supplies
 
-I compared each unit with the [Rev 5 design](../output/pdf/Theory-of-Operation.md). To match it, an assembled product would need to run from one 12 V DC adapter and provide all seven voltages simultaneously, with a common return and sockets for jumper leads. I counted a selectable output once and considered each version of a product separately.
+I compared each unit with the [Rev 5 design](Theory-of-Operation.md). To match it, an assembled product would need to run from one 12 V DC adapter and provide all seven voltages simultaneously, with a common return and sockets for jumper leads. I counted a selectable output once and considered each version of a product separately.
 
 | Rev 5 feature | Design specification |
 |---|---|
@@ -63,6 +63,6 @@ For a circuit that needs +3.3 V, +5 V and one lightly loaded analog pair, the Wh
 
 The Rev 4 quote of $363 for five assembled boards came to $72.60 each. Rev 5 requires its own quote. The prototype price tells us little about retail demand. A useful question for potential buyers is how often their circuits need ±12 V and ±15 V together, or a separate −5 V output.
 
-The [initial test record](first-power-up.md) describes a 15.06 W load across all seven outputs. To compare supplies under that load, the supplier would need to report the voltage at each jumper end, ripple at 20 MHz bandwidth, startup and recovery traces, input power, enclosure temperature at equilibrium and reverse current on +5 V. Until those measurements exist, the individual test limits cannot support claims of continuous 20 W output, lower noise or better protection.
+The [initial test record](../verification/supplier-test-record.md) describes a 15.06 W load across all seven outputs. To compare supplies under that load, the supplier would need to report the voltage at each jumper end, ripple at 20 MHz bandwidth, startup and recovery traces, input power, enclosure temperature at equilibrium and reverse current on +5 V. Until those measurements exist, the individual test limits cannot support claims of continuous 20 W output, lower noise or better protection.
 
 I searched manufacturer catalogs, training systems, synthesizer supplies, GitHub, public hardware projects and indexed marketplace listings in English and Chinese. Some sites restricted access. The search cannot rule out custom designs or products that search engines missed.

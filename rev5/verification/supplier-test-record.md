@@ -2,13 +2,13 @@
 
 Board ID ______  Date ______  Operator ______  Ambient ______  Source and cable ______
 
-This record is for the supplier’s test engineer. Follow the [shutdown and stop conditions](../output/pdf/Theory-of-Operation.md#p45) throughout. Support the open board on insulating standoffs. Use an isolated DC supply with adjustable current limiting, dummy loads and a meter. Keep customer equipment, PCs and breadboards disconnected.
+This record is for the supplier’s test engineer. Follow the [shutdown and stop conditions](../manual/Theory-of-Operation.md#p45) throughout. Support the open board on insulating standoffs. Use an isolated DC supply with adjustable current limiting, dummy loads and a meter. Keep customer equipment, PCs and breadboards disconnected.
 
 SW1 leaves the input circuit and C64 live. Before handling the board or moving any fixed connection, disconnect all power and verify discharge. Never join the tabs of U5 and U6 or connect the exposed pads of the negative regulators together.
 
 ## Probe locations
 
-Orient the board as shown on the [assembly map](renders/assembly-top.svg) with J1 on the left. All six probe pads face up. The coordinates in millimeters start at the lower left of the outline. The x coordinate increases to the right and y increases upward. The reverse side carries the T1 and T2 labels.
+Orient the board as shown on the [assembly map](../renders/assembly-top.svg) with J1 on the left. All six probe pads face up. The coordinates in millimeters start at the lower left of the outline. The x coordinate increases to the right and y increases upward. The reverse side carries the T1 and T2 labels.
 
 | Pad | x, y | Function |
 |---|---|---|
@@ -42,9 +42,9 @@ Keep protective earth intact. Use rated differential probes for floating and swi
 | 9 | +15 V | | | | 0.50 A |
 
 - [ ] Increase one external load at a time from zero. R45 and R46 already draw current. Check that TP6 stays above +14.5 V and C38.2 stays below −14.5 V, even at the ripple peaks nearest zero. Check reverse stress on D4, switching spikes, alternating inductor peaks, lead losses and ground offsets. Measure ripple with short connections and 20 MHz bandwidth. Check transients separately at full bandwidth.
-- [ ] Include every external load in the sum of voltage magnitude times current magnitude. Keep that sum below 20 W and measured input below 30 W. Each shared pair (+5/+3.3, +15/+12 and −15/−12) must draw less than 1 A in total magnitude. With separate adjustable loads, 0.3 A on each ±15 V output, 0.1 A on each ±12 V output, 0.3 A on each ±5 V output and 0.2 A on +3.3 V give 15.06 W. The Rev B tester has its own [permitted profiles](../output/pdf/Theory-of-Operation.md#p51). For the instrumented +15 V capacitance test, start without extra capacitance, then test 47 µF and 100 µF in separate runs. Disconnect power and verify discharge before each change. Record current and temperature at U8 and U11.
+- [ ] Include every external load in the sum of voltage magnitude times current magnitude. Keep that sum below 20 W and measured input below 30 W. Each shared pair (+5/+3.3, +15/+12 and −15/−12) must draw less than 1 A in total magnitude. With separate adjustable loads, 0.3 A on each ±15 V output, 0.1 A on each ±12 V output, 0.3 A on each ±5 V output and 0.2 A on +3.3 V give 15.06 W. The Rev B tester has its own [permitted profiles](../manual/Theory-of-Operation.md#p51). For the instrumented +15 V capacitance test, start without extra capacitance, then test 47 µF and 100 µF in separate runs. Disconnect power and verify discharge before each change. Record current and temperature at U8 and U11.
 - [ ] Use a controlled 12 V fixture to interrupt power for 1, 3, 5, 10, 20 and 50 ms. Record the jack voltage, gate voltage relative to the source of Q1, TP3, TP5, TP6 and each J2 output. Check for recovery within 500 ms without cycling, overshoot beyond load limits or repeated restarts of U8 or U11. Also check slow application and removal of power within the rated range.
-- [ ] Monitor J1, D1, D4, D7, Q1, U1 through U8, U11, L1 through L6, PTCs, ferrites, C64 and the socket contacts. Follow the [thermal limits](../output/pdf/Theory-of-Operation.md#p56). Stop for uncontrolled heating, abnormal odor, oscillation, incorrect polarity or loss of regulation. Record temperatures for at least an hour and until they stabilize. Check junction temperature estimates before proposing a continuous rating. Repeat in the enclosure only after the board passes in open air.
+- [ ] Monitor J1, D1, D4, D7, Q1, U1 through U8, U11, L1 through L6, PTCs, ferrites, C64 and the socket contacts. Follow the [thermal limits](../manual/Theory-of-Operation.md#p56). Stop for uncontrolled heating, abnormal odor, oscillation, incorrect polarity or loss of regulation. Record temperatures for at least an hour and until they stabilize. Check junction temperature estimates before proposing a continuous rating. Repeat in the enclosure only after the board passes in open air.
 - [ ] On every assembly check polarity, idle current, switch operation, regulated voltages, reverse current and response to controlled loads. Reserve a separate sacrificial board for instrumented fault studies. Never connect a 19 V or 24 V adapter, bridge outputs or deliberately short them.
 
 Input current ______  Peak temperatures ______  Restart time ______  Disposition ______

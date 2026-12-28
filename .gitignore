@@ -50,12 +50,12 @@ _autosave-*
 /rev5_tester_revB/optional-hand-fit/
 /rev5/rev5 selling price.md
 /rev5/rev5 codex design guides.md
+/rev5/manual/private/
 /rev5_tester_revB/Rev B notes for Claude.md
 /rev5_tester_revB/JLCPCB order.md
 
 # Original local reports and checklists can refer to private notes, unfinished
 # assembly variants or host-specific files. The shared guide covers both boards.
-/rev5/README.md
 /rev5/rev5 bench testing.md
 /rev5_tester_revB/README.md
 /rev5_tester_revB/Rev 5 test procedure with tester rev B.md

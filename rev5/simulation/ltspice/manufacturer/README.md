@@ -1,6 +1,6 @@
 # Rev 5 with TI transient models and the Rev B tester
 
-[Appendix C of the theory guide](../../../../output/pdf/Theory-of-Operation.md#p65) compares two simulations of the same brief changes in load on [pages 65 to 70 of the PDF](../../../../output/pdf/Theory-of-Operation.pdf#page=65). Five Texas Instruments (TI) libraries model seven ICs, including all four switching converters. The other four ICs use the approximations from the [parent study](../README.md). These runs start with charged capacitors and use different timing from the 50 ms study that starts with a discharged board.
+[Appendix C of the theory guide](../../../manual/Theory-of-Operation.md#p65) compares two simulations of the same brief changes in load on [pages 65 to 70 of the PDF](../../../manual/Theory-of-Operation.pdf#page=65). Five Texas Instruments (TI) libraries model seven ICs, including all four switching converters. The other four ICs use the approximations from the [parent study](../README.md). These runs start with charged capacitors and use different timing from the 50 ms study that starts with a discharged board.
 
 ## Preparing the libraries and running LTspice
 
@@ -71,7 +71,7 @@ The simulated 12 V adapter charges a 680 µF capacitor through a 3 A limit and f
 
 The simulations use nominal values at 27 °C. Estimates include 5 pF at the enable pins, 100 pF in series with 2 Ω at each switching node and 30 mV of smoothing for the Schottky diodes.
 
-The paired runs start with charged capacitors, zero winding currents and estimates for the timing voltages at U8. The controller options are `STEADY_STATE=1`, `SS=1` and `FAST=1`. To reduce the influence of these approximate starting conditions, the comparison excludes the first 200 µs. Switch commands follow every 25 µs. The control voltage rises over 2 µs and the contact closes about 1.02 µs after its command. The [physical test procedure](../../../../output/pdf/Theory-of-Operation.md#p45) requires much longer waits.
+The paired runs start with charged capacitors, zero winding currents and estimates for the timing voltages at U8. The controller options are `STEADY_STATE=1`, `SS=1` and `FAST=1`. To reduce the influence of these approximate starting conditions, the comparison excludes the first 200 µs. Switch commands follow every 25 µs. The control voltage rises over 2 µs and the contact closes about 1.02 µs after its command. The [physical test procedure](../../../manual/Theory-of-Operation.md#p45) requires much longer waits.
 
 LTspice uses Gear integration with adaptive steps up to 25 ns, RELTOL 0.003, ABSTOL 1 nA, VNTOL 10 µV, TRTOL 7, GSHUNT 1 pS, CSHUNT 1 fF and no compression. [Fine Digital](fine-ti-digital.cir) halves the maximum step. LTspice warns about small internal diode emission coefficients and assumes 0 V for the unspecified value on the VSENSE meter in U8. Count tolerance warnings separately.
 

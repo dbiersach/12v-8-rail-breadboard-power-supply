@@ -2,7 +2,7 @@
 
 These LTspice circuit files model the Rev 5 supply and Rev B tester together. They use the board connections and fitted component values, with estimates for the internal behavior of the controllers. Both include files are local. You can run the circuits without custom symbols or encrypted libraries.
 
-[Appendix C of the theory guide](../../../output/pdf/Theory-of-Operation.md#p65) compares the simplified controllers with models from Texas Instruments (TI) using the same sequence of switch commands. The [TI study directory](manufacturer/) explains how to prepare the libraries, set the initial conditions and choose the interval for each measurement.
+[Appendix C of the theory guide](../../manual/Theory-of-Operation.md#p65) compares the simplified controllers with models from Texas Instruments (TI) using the same sequence of switch commands. The [TI study directory](manufacturer/) explains how to prepare the libraries, set the initial conditions and choose the interval for each measurement.
 
 ## Running a simulation
 
@@ -14,11 +14,11 @@ Open [base.cir](base.cir), [analog.cir](analog.cir) or [digital.cir](digital.cir
 | Analog | S3, S9, S1, S10, S2, S11 | 35 to 40 ms | 15.011 W |
 | Digital | S6, S4, S7, S3, S9, S1, S10, S5, S8 | 35 to 43 ms | 15.629 W |
 
-All switches start open. The simulation sends a new command every 1 ms to fit the sequence into 50 ms. Each control voltage rises linearly from 0 to 1 V in 2 µs. The switch closes about 1.02 µs after the command and stays closed. Unselected switches remain open. The [bench procedure](../../../output/pdf/Theory-of-Operation.md#p45) requires longer waits and separate precautions.
+All switches start open. The simulation sends a new command every 1 ms to fit the sequence into 50 ms. Each control voltage rises linearly from 0 to 1 V in 2 µs. The switch closes about 1.02 µs after the command and stays closed. Unselected switches remain open. The [bench procedure](../../manual/Theory-of-Operation.md#p45) requires longer waits and separate precautions.
 
 ## Predicted voltages under load
 
-In all three runs, the seven live posts stay within ±5% of nominal during loading from 34.5 to 49 ms and throughout the last millisecond. TST7 shows the largest deviation during loading, about 1.97%. LTspice relaxed its numerical tolerance 5,505 times in Base, 4,885 times in Analog and 5,419 times in Digital. The [illustrated study](../../../output/pdf/Theory-of-Operation.md#p30) explains why those warnings affect confidence in individual peaks more than in averages under load.
+In all three runs, the seven live posts stay within ±5% of nominal during loading from 34.5 to 49 ms and throughout the last millisecond. TST7 shows the largest deviation during loading, about 1.97%. LTspice relaxed its numerical tolerance 5,505 times in Base, 4,885 times in Analog and 5,419 times in Digital. The [illustrated study](../../manual/Theory-of-Operation.md#p30) explains why those warnings affect confidence in individual peaks more than in averages under load.
 
 ## Voltages and currents to plot
 

@@ -864,7 +864,7 @@ The Hammond 1591XXSSBK has a plastic lid and base. Heat can travel through the b
 
 #### A first estimate at 25 °C
 
-The [Rev 5 thermal calculation](../../output/pdf/Theory-of-Operation.md#p74) suggests average board rises near 6.5 °C/W in open air and 11 °C/W inside the closed case. A lid rise near 2.5 °C/W and an underside rise near 8 °C/W approximate that calculation. Applying those ratios to Rev 6 gives an initial estimate for the supplier’s instrumentation.
+The [Rev 5 thermal calculation](../../rev5/manual/Theory-of-Operation.md#p74) suggests average board rises near 6.5 °C/W in open air and 11 °C/W inside the closed case. A lid rise near 2.5 °C/W and an underside rise near 8 °C/W approximate that calculation. Applying those ratios to Rev 6 gives an initial estimate for the supplier’s instrumentation.
 
 | Estimate in still air | Base | Analog | Digital |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Rev 6 breadboard supply
 
-Rev 6 is an unbuilt prototype for engineering review. The board takes isolated, regulated 12 V DC at J1 and supplies seven voltages with a common return. U12 controls the rise of the main input, and C71 and C72 delay the two inverters. The mating interface matches the [Rev B load tester](../rev5_tester_revB/kicad/). Use the [Rev 6 theory guide](manual/Theory-of-Operation.md) or its [Rev 6 PDF](../output/pdf/Theory-of-Operation-Rev6.pdf).
+Rev 6 is an unbuilt prototype for engineering review. The board takes isolated, regulated 12 V DC at J1 and supplies seven voltages with a common return. U12 controls the rise of the main input, and C71 and C72 delay the two inverters. The mating interface matches the [Rev B load tester](../rev5_tester_revB/kicad/). Use the [Rev 6 theory guide](manual/Theory-of-Operation.md) or its [Rev 6 PDF](manual/Theory-of-Operation.pdf).
 
 **Hold for engineering review before ordering.** The files specify a populated board. They do not establish stock, assembly acceptance, fixture compatibility, safety, a continuous rating or a finished instrument. There is no supplier quote. The supplier or an integrator must deliver a complete assembled and tested unit with no customer fabrication, fitting, rework or testing.
 

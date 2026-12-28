@@ -129,7 +129,7 @@ Imagine a sound level meter with a microphone, an amplifier and a 3.3 V microcon
 
 The amplifier can use positive and negative supplies to reproduce both halves of the waveform. The circuit then has to shift the signal into the range the microcontroller can read. A 5 V display needs a supply of its own. Each line that distributes one of these voltages is a rail.
 
-![The 12 V adapter plugs into the left side of the Rev 5 board. The output sockets are on the right.](../../rev5/renders/rev5-3d-front-left.png)
+![The 12 V adapter plugs into the left side of the Rev 5 board. The output sockets are on the right.](../renders/rev5-3d-front-left.png)
 
 _The 12 V adapter plugs into the left side of the Rev 5 board. The output sockets are on the right._
 
@@ -593,7 +593,7 @@ D5, D6 and D8 connect their cathodes to ground and their anodes to −15V_PRE, �
 
 A printed circuit board (PCB) connects parts with copper tracks. Wider areas of copper carry current and spread heat. Plated holes called vias connect the layers. Even short tracks have resistance and inductance.
 
-![From top to bottom, the square 10 µH inductors L1 through L4 belong to the +5 V, +15 V, −15 V and −5 V converters respectively.](../../rev5/renders/board-top.png)
+![From top to bottom, the square 10 µH inductors L1 through L4 belong to the +5 V, +15 V, −15 V and −5 V converters respectively.](../renders/board-top.png)
 
 _From top to bottom, the square 10 µH inductors L1 through L4 belong to the +5 V, +15 V, −15 V and −5 V converters respectively._
 
@@ -969,7 +969,7 @@ Reducing the maximum step from 25 to 12.5 ns in Digital changed input power by l
 
 #### Repeating the LTspice comparison
 
-In [the simulation directory](../../rev5/simulation/ltspice), keep the include files beside base.cir, analog.cir and digital.cir. Run one file and plot V(tst9,tst3) with V(tst20,tst10) to see when S10 closes. The LTspice error log gives the averages. You can compare profiles.csv, rails.csv and events.csv with the waveform samples before the supplier checks the predictions on hardware. The [Digital load comparison](#p68) shows how the controller model affects the −5 V output.
+In [the simulation directory](../simulation/ltspice), keep the include files beside base.cir, analog.cir and digital.cir. Run one file and plot V(tst9,tst3) with V(tst20,tst10) to see when S10 closes. The LTspice error log gives the averages. You can compare profiles.csv, rails.csv and events.csv with the waveform samples before the supplier checks the predictions on hardware. The [Digital load comparison](#p68) shows how the controller model affects the −5 V output.
 
 <a id="p39"></a>
 
@@ -1580,11 +1580,11 @@ Appendix D contains the assembly drawing and both KiCad schematics at their orig
 
 #### Simulation files and load tables
 
-The plots on [page 27](#p27) and [page 28](#p28) use [digital.cir](../../rev5/simulation/ltspice/digital.cir) with supply.inc and tester.inc. The [switching samples](figures/ltspice-window.csv) cover 49.940 to 49.960 ms of digital.raw. Plot I(L1), V(p5) and V(tst4,tst3). Subtract 5.065 V and 5.028 V from the two voltages, respectively, to match the axes.
+The plots on [page 27](#p27) and [page 28](#p28) use [digital.cir](../simulation/ltspice/digital.cir) with supply.inc and tester.inc. The [switching samples](figures/ltspice-window.csv) cover 49.940 to 49.960 ms of digital.raw. Plot I(L1), V(p5) and V(tst4,tst3). Subtract 5.065 V and 5.028 V from the two voltages, respectively, to match the axes.
 
-For the return plot, use the tst10 column in [digital-staircase.csv](../../rev5/simulation/ltspice/digital-staircase.csv). Multiply volts by 1,000 for millivolts. TST3 stays at 0 V in the model. Each time marks the center of a 10 µs interval.
+For the return plot, use the tst10 column in [digital-staircase.csv](../simulation/ltspice/digital-staircase.csv). Multiply volts by 1,000 for millivolts. TST3 stays at 0 V in the model. Each time marks the center of a 10 µs interval.
 
-The [LTspice folder](../../rev5/simulation/ltspice) contains the models of both boards, results and waveforms. Its [manufacturer folder](../../rev5/simulation/ltspice/manufacturer) contains the comparison in Appendix C. The other Rev 5 studies and their CSV files are in rev5/simulation. For the tester, rev5_tester_revB/verification contains load-sets.csv and three tables covering all switch combinations. In each state number, bit zero represents S1 and bit ten represents S11. A bit set to one means the switch is closed.
+The [LTspice folder](../simulation/ltspice) contains the models of both boards, results and waveforms. Its [manufacturer folder](../simulation/ltspice/manufacturer) contains the comparison in Appendix C. The other Rev 5 studies and their CSV files are in rev5/simulation. For the tester, rev5_tester_revB/verification contains load-sets.csv and three tables covering all switch combinations. In each state number, bit zero represents S1 and bit ten represents S11. A bit set to one means the switch is closed.
 
 <a id="p62"></a>
 
@@ -1696,7 +1696,7 @@ The TPS54560 model connects its ground pin to simulator zero through 0.001 Ω. O
 
 For example, the bus at U4 is near +11 V while its return is near −15 V. The chip sees 26 V across its input. At 0.1 A the input power is 2.6 W whether you calculate it from the board voltages or from the voltage across the chip.
 
-> TI supplies these files for PSpice and has not independently validated the adaptations for LTspice. The [model directory](../../rev5/simulation/ltspice/manufacturer) explains how to download and verify the files, adapt them and check the pin connections.
+> TI supplies these files for PSpice and has not independently validated the adaptations for LTspice. The [model directory](../simulation/ltspice/manufacturer) explains how to download and verify the files, adapt them and check the pin connections.
 
 <a id="p66"></a>
 
@@ -1798,7 +1798,7 @@ From 1.000 to 1.200 ms, the highest and lowest values differ by 32.48 mV. The av
 
 Across all three profiles, the models agree on socket power to within 0.028 W using the unrounded [power data](#p67). At the jack, the TI models draw 0.54 to 0.65 W more. Some of the input power heats the parts and some changes the energy stored in the circuit. A longer run would help separate those effects.
 
-> Follow the instructions in the [model directory](../../rev5/simulation/ltspice/manufacturer) to prepare the TI libraries. Run ti-digital.cir and ref-digital.cir in LTspice and compare V(tst9,tst3) over the same interval. The three simplified linear regulators cannot predict how much ripple the actual devices reject on +3.3 V or ±12 V.
+> Follow the instructions in the [model directory](../simulation/ltspice/manufacturer) to prepare the TI libraries. Run ti-digital.cir and ref-digital.cir in LTspice and compare V(tst9,tst3) over the same interval. The three simplified linear regulators cannot predict how much ripple the actual devices reject on +3.3 V or ±12 V.
 
 ## Appendix D • Assembly and schematics
 
@@ -1806,13 +1806,13 @@ Across all three profiles, the models agree on socket power to within 0.028 W us
 
 ### Rev 5 assembly locator
 
-[Rev 5 assembly locator](../../rev5/renders/assembly-top.svg)
+[Rev 5 assembly locator](../renders/assembly-top.svg)
 
 <a id="p72"></a>
 
 ### Rev 5 supply schematic
 
-[Rev 5 supply schematic](../../rev5/12v-3a-to-8rail-rev5-schematic.pdf)
+[Rev 5 supply schematic](../12v-3a-to-8rail-rev5-schematic.pdf)
 
 <a id="p73"></a>
 
@@ -1858,7 +1858,7 @@ An extra watt of loss inside the closed case raises the estimated Digital hot sp
 
 #### Estimating how much heat the board releases
 
-The Rev 5 LTspice runs base.cir, analog.cir and digital.cir use a circuit temperature of 27 °C. The thermal calculation uses their [power averages](../../rev5/simulation/ltspice/profiles.csv) from 49 to 50 ms and assumes that the difference between input and output power persists as heat. For Digital, 18.432 W at J1 minus 15.619 W at J2 gives about 2.81 W. The tester releases its heat outside the case.
+The Rev 5 LTspice runs base.cir, analog.cir and digital.cir use a circuit temperature of 27 °C. The thermal calculation uses their [power averages](../simulation/ltspice/profiles.csv) from 49 to 50 ms and assumes that the difference between input and output power persists as heat. For Digital, 18.432 W at J1 minus 15.619 W at J2 gives about 2.81 W. The tester releases its heat outside the case.
 
 #### How the heat reaches the room
 
@@ -1888,7 +1888,7 @@ The 22.98 A peak on [page 32](#p32) calls for a check of the adapter and jack be
 
 #### Two events at different times
 
-In the Rev 5 [Base simulation](../../rev5/simulation/ltspice/base.cir), the adapter has a charged 680 µF reservoir behind a cable modeled as 0.10 Ω and 1.5 µH. The adapter limits the current that replenishes the reservoir. The capacitor can deliver much more through J1, F1 and D1 to C52 and C64, with current returning through GND_IN to the barrel sleeve.
+In the Rev 5 [Base simulation](../simulation/ltspice/base.cir), the adapter has a charged 680 µF reservoir behind a cable modeled as 0.10 Ω and 1.5 µH. The adapter limits the current that replenishes the reservoir. The capacitor can deliver much more through J1, F1 and D1 to C52 and C64, with current returning through GND_IN to the barrel sleeve.
 
 | Event | Peak and time from connection | What carries the current |
 | --- | --- | --- |
