@@ -1,13 +1,216 @@
-# Working on the 12 V supply with eight rails
+# 12 V breadboard supply with eight rails project rules
 
-## Scope and source of truth
+The shared rules apply to every project David runs. The 12 V breadboard supply with eight rails section at the end adds to them and wins where they differ.
+
+<!-- SHARED RULES: do not edit this part here. David keeps the master copy outside this repository. Change it there first, then copy it to every project. -->
+
+## Shared rules
+
+### Writing rules for all prose
+
+Apply these rules as you draft and again before you deliver. They cover replies, reports, documentation, code comments, captions, slides, correspondence, commit messages, issues, reviews and pull requests. David should never have to ask for a style check, name a skill or run a command.
+
+They carry the full rule set of Peter Yang's [No AI slop](https://github.com/petergyang/no-ai-slop) guide and its final checks, together with the rules David's projects already share. The projects also draw on [humanizer](https://github.com/blader/humanizer) and [slop-mop](https://github.com/pliablepixels/slop-mop). Nothing needs to be installed.
+
+#### Edit or review
+
+Decide which job was asked for.
+
+- **Edit** is the default. Read the whole draft first. Identify its point and the voice traits to keep, make the smallest effective changes, run the final checks below, fix any failure and run them again. Return the full edited text or file. Put a short "What changed" section in the reply, not in the document, and explain any reorganization there.
+- **Review** applies when David asks for an audit, a scan, flags or an opinion on whether something reads as AI. Name each pattern, quote the line, say where it is and give the fix in a few words. Leave the source untouched. Do not score the draft or guess who wrote it. Separate a rule violation from a personal preference. Offer to edit afterward.
+
+Ask for the draft if it is missing. If the audience or format is unclear, ask who it is for and where it will be published. If the goal is unclear, ask what the reader should think, feel or do afterward. Ask what the core point is if you cannot find it.
+
+#### Editing principles
+
+- **Keep the writer's voice.** Notice the vocabulary, cadence, bluntness, humor, uncertainty, digressions and level of polish. Keep strong opinions, profanity, self-interruptions and honest admissions that belong to the writer. Do not make every paragraph equally tidy.
+- **Make the smallest effective edit.** Fix AI patterns, errors, repetition and unclear passages. Leave strong sentences alone even if you would phrase them differently.
+- **Lead with the point when the setup adds nothing.** Keep an aside or story that creates context, tension or character. Put a conclusion early only where that helps. Do not force every paragraph into the same shape.
+- **Keep the meaning.** Never invent a claim, example, statistic, quotation, memory or opinion. Preserve numbers, units, limits, warnings, qualifications, attributions and uncertainty. A smoother sentence must not turn a possibility into a fact. Compare the revision with the source.
+- **Open it up without dumbing it down.** Keep the substance and precision. Remove jargon, abstract nouns and tangled structure. Explain a technical term or abbreviation at first use.
+- **Use active voice and name who acts.** Say who applies a rule or what the program counts. Things do not do human verbs, and a program does not know, understand or realize anything. Describe the operation or the output.
+- **Make every sentence earn its place.** Keep "I think" or "maybe" when it expresses real doubt or the writer's rhythm.
+- **Untangle without flattening.** Split a sentence that carries several conditions or changes subject midway. Keep long spoken sentences, fragments and changes of pace that are clear and belong to the writer.
+- **Be concrete.** "The integration improved efficiency" becomes "The integration cut deploy time from 40 minutes to 4." Start with something the reader can picture, then name the principle. Never smooth a specific fact into general importance.
+- **Use the portability test.** If a sentence could move unchanged to another person, company or project, cut it or replace it with a detail specific to this one.
+- **Show the point.** Let facts, actions and consequences carry the emphasis. Do not label a point important, surprising, subtle or obvious.
+- **Make verbs do the work.** "Made a decision" becomes "decided." "Has the ability to" becomes "can." Prefer direct verbs to "comes with" or "results in."
+- **Know the job.** Settle what the piece must do and who reads it before choosing structure or words.
+- **Keep the structure unless it hurts the piece.** Preserve the writer's progression and detours.
+
+#### Words to cut
+
+Never use these in original prose: delve, foster, leverage, utilize, facilitate, empower, streamline, robust, cutting-edge, paradigm shift, game changer, this is huge, this changes everything, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, transformative, elevate, embark, supercharge, harness, ever-evolving. Also avoid "testament."
+
+Cut these adverbs when they add nothing: just, literally, honestly, simply, actually, truly, fundamentally, importantly, crucially, inherently, inevitably. Keep one that carries emphasis, uncertainty, contrast or the writer's spoken rhythm.
+
+Cut these phrases when they delay the point: it's worth noting, it's important to note, it's important to remember, at the end of the day, when it comes to, at its core, in today's world, in the age of, in the world of, the reality is, the truth is, in terms of, with regard to, in order to, going forward, in this article, let's dive in, furthermore, in summary, as previously mentioned, as we can see. Keep an occasional phrase that belongs to the writer's voice.
+
+Exact titles, names, quotations, code, technical terms and examples of wording under review are exempt.
+
+#### Patterns to cut
+
+- **Binary contrasts.** "It's not X. It's Y" and "not just X but Y." State Y. Keep a contrast that changes the conclusion.
+- **Throat clearing.** "Here's the thing," "Let me be clear," "I'll be honest."
+- **Faux insight.** "What most people get wrong," "Here's what nobody tells you."
+- **Colon reveals.** "The best part: it learns." Write a plain sentence. Colons are for lists, labels and quotations. Use semicolons sparingly. Use sentence case after a colon unless grammar, a name, a title or code requires otherwise.
+- **Superficial analysis.** Trailing clauses such as "highlighting," "underscoring," "reflecting" or "showcasing." Give the mechanism or the consequence.
+- **Importance puffery.** "Marks a pivotal moment," "plays a vital role," "solidifies its position." State the fact.
+- **Interpretive metadiscourse.** "The key point is," "This distinction matters," "As you can see," "Note that," "It turns out," "Remember this for later," and a redundant "In other words." Delete the aside or give the supporting fact.
+- **Vouching for yourself.** "Honestly," "frankly," "to be fair," "stated plainly," "it is worth stating that." Give the reason to believe the claim.
+- **Weasel attribution.** "Experts agree," "studies show," "widely regarded as." Name the source or cut the claim. Ask if there is no source.
+- **Fake strong verbs.** "Serves as a centralized hub for" becomes "is," "has" or the actual function.
+- **Synonym cycling.** Use one name for one thing and repeat it.
+- **Negative listing.** "Not a X. Not a Y. A Z." Say Z.
+- **Dramatic fragments.** "That's it. That's the whole thing." Use complete sentences.
+- **Robotic rhythm.** Repeated sentence shapes, identical paragraphs, forced groups of three and stacked short sentences. Sentence length targets are a report, never a gate. Read the paragraph aloud and rewrite whatever you would feel awkward saying to a student.
+- **Rhetorical setups.** "What if I told you," "Think about it," "Plot twist," and questions answered at once for effect. Keep a real question or puzzle the reader can work on.
+- **Profound kickers.** Delete a closing aphorism or metaphor. Do not write a better one. End on the clearest concrete sentence, or add a plain takeaway or next action. A closing sentence that adds a consequence may stay.
+- **Recap endings.** "In conclusion," "Ultimately," "Overall," a paragraph that restates the piece, or a closing compliment such as "making it both powerful and flexible."
+- **Formatting slop.** Emoji in headings, bold scattered through sentences, lists where two sentences would read better, and headings over two sentence sections. Use paragraphs for connected explanation, numbered lists for steps and tables for comparisons.
+- **Long dashes.** Use no em dash, en dash or Unicode minus sign as punctuation. Reword the sentence or use a comma, parentheses or a new sentence. Ordinary hyphens in compounds such as "two-way" are fine. A project section may be stricter.
+
+#### Clear references and endings
+
+- Repeat a short, specific noun when "it," "this" or "that" could mean two things. "The game number lets us reopen the score" beats "This preserves the meaning of the evidence."
+- Tell events in the order they happen. Name the tool or person rather than "the setup."
+- Do not stack clauses on an abstract subject. "A good definition comes with positions that should fail it" becomes "A clear definition explicitly excludes what does not fit." "The code comes with constraints that will break it" becomes "The code will break if it violates these constraints."
+- End a sentence on a concrete noun or active verb when a trailing preposition weakens it. "This is the database that the script interfaces with" becomes "The script interfaces with this database." Keep natural expressions. Remove a clause that repeats what the main verb already says.
+- State a limitation once, where the reader needs it.
+
+#### Evidence
+
+- State established facts directly. Name the source and conditions for a comparison and spell out assumptions.
+- Keep estimates, calculations, simulations and measurements distinct.
+- Report failed and skipped checks. Never invent a result.
+
+#### Final checks
+
+Answer each with pass or fail, and fix every failure before delivery.
+
+1. Does the text keep the point, voice, examples and doubts of the writer without adding claims?
+2. Were strong sentences left alone, and is the amount cut in proportion to the actual slop?
+3. Does it open with what the reader needs while keeping setup that earns its space?
+4. Are points placed early only where that helps, without forcing every section into one shape?
+5. Does every sentence carry a concrete fact, pass the portability test and use a direct verb?
+6. Is the voice active, with human subjects where possible?
+7. Were tangled sentences fixed while clear cadence, fragments and changes of pace stayed?
+8. Are the listed words and phrases gone unless quoted or exempt?
+9. Is every pattern above gone, including contrasts, reveals, kickers, recaps, commentary and decorative formatting?
+10. Is each unsupported claim sourced or flagged?
+11. Do punctuation, headings and emphasis follow the shared rules and the project's own rules?
+12. Would the writer recognize the voice, and would it sound natural read aloud to a sharp colleague?
+13. Does the response match the job? An edit has the full text and "What changed." A review has quoted lines and short fixes, with no rewrite, score or claim about authorship.
+
+### American spelling
+
+Use American spelling in prose, comments, docstrings, names and printed output.
+
+- Write `traveled`, `canceled`, `modeled` and `labeled`, not `travelled`, `cancelled`, `modelled` and `labelled`.
+- Write `color`, `favor`, `behavior`, `neighbor`, `center`, `meter`, `defense`, `offense`, `license`, `fiber`, `liter`, `gray`, `catalog`, `analyze`, `realize`, `recognize`, `organize`, `normalize`, `initialize`, `judgment`, `toward`, `while` (not `whilst`) and `among` (not `amongst`).
+- Library identifiers, quotations, names and third party data keep their own spelling. `engine.analyse(...)` in python-chess stays as it is.
+
+### Code
+
+- Write clear, explicit and readable code. Prefer a teaching explanation to compact or clever code. Write for a student meeting the idea for the first time.
+- Avoid abstraction that does not improve understanding.
+- Use `snake_case` for modules, functions and variables, `PascalCase` for classes and `UPPER_CASE` for module constants.
+- Give Python files descriptive, topic based `snake_case` names.
+- Use type hints on reusable functions and classes with modern syntax such as `list[str]`, `tuple[np.ndarray, ...]` and `float | np.ndarray`.
+- Look for a type correct solution before suppressing a checker. Limit an unavoidable suppression to one diagnostic on one line and explain it.
+- Use NumPy style docstrings, with Parameters and Returns, for reusable functions. A short helper may have a one line docstring.
+- Use the Python version in the project's own configuration. Use `uv` to run Python and Ruff to format it where the project is set up for them.
+- Start a stand-alone command line script with `#!/usr/bin/env -S uv run python`, unless the project section says otherwise. Do not edit an existing script only to add it.
+
+### Comments in code
+
+Comments describe the code as it stands, in the present tense. The reader sees only the current version.
+
+- Never refer to an earlier version, an earlier approach or how the code used to behave.
+- Never describe a past bug or call the current code a fix, correction or improvement.
+- Do not use *now*, *again*, *still*, *no longer*, *previously*, *used to* or *the old way* to contrast with an earlier state.
+- Explain purpose, meaning or design. Do not restate the code or add decorative banners.
+- Say what the code does and why. Justify a choice by the requirement it meets, not by the alternative it replaced.
+
+End no `#` comment with a period. Put periods between the sentences of a longer comment and leave the last one without. Question marks and closing parentheses stay. Docstrings and printed strings keep normal punctuation.
+
+Instead of "The n4 test is the cure: the old (1,1)-only method missed a third of cases, so we added it," write "Two tests detect a factor: the (1,1) test and the n4 test. Both are needed because each alone leaves some semiprimes unfactored."
+
+### File Input and Output
+
+Every file a script reads or writes lives in the same folder as the script or in a folder named relative to it. A bare filename resolves against the folder where the script was launched. Anchor the path to the script, and pass `file_path` to every call that touches the file. Computing `file_path` and then passing the bare name writes to the wrong folder without an error.
+
+```python
+file_path = Path(__file__).parent / "samples.csv"
+np.savetxt(file_path, samples, fmt="%3.6f", delimiter=",")
+print(f"Saved file {file_path}")
+
+times, volts = np.genfromtxt(file_path, delimiter=",", unpack=True)
+```
+
+Print the full path when reporting a save. Resolve a path the user typed at the point where the program receives it.
+
+### Documentation and images
+
+- Describe current setup and behavior in the present tense. Leave development history to Git.
+- Before naming a saved image, check its binary signature. Match the extension to the real format, reopen the saved file, and preserve the bytes when only the extension is wrong.
+
+### Chat replies
+
+The chat panel in VS Code does not render LaTeX.
+
+- Write math as plain text: `2^n`, `P(X = 1)`, `<=`, `sqrt(2)`. Do not use `$...$` or `$$...$$`.
+- When David asks for Microsoft 365 Equation Editor source, give it in a fenced `latex` block with standard commands, balanced delimiters and no package macros.
+- Use plain paragraphs for ordinary explanations.
+- Keep real `$...$` math in the Markdown cells of notebooks, where it renders.
+
+### Slides
+
+The writing rules cover titles, bullets, captions, callouts and speaker notes. Slides have these exceptions and additions.
+
+- A topics slide may open the lesson and a recap slide may close it. The recap names concrete skills and results.
+- Bold or color a short phrase to mark its meaning. Do not color every bullet or rotate colors for variety.
+- Write bullets that explain a mechanism, not bare labels.
+- End no bullet, caption or callout with a period. Keep periods between sentences.
+- Keep a question students can work on. Cut one the next line answers for effect.
+- Do not rewrite an existing deck only to apply these rules unless David asks.
+
+### Screen control
+
+David allows screen capture and control of his computer whenever the work needs it. This covers screenshots, desktop and browser automation, and simulated mouse and keyboard input. Do not ask first.
+
+- Say which application you are about to use and say when you are finished.
+- Leave the windows David already had open as they are. Close the ones you opened.
+- This rule does not approve a purchase, a message to someone else or a permanent deletion. Ask David before those.
+
+### Git Commits
+
+- Write the message as David would. State specifically what changed, in the active voice. Do not use "Refactor," "Optimize" or "Enhance" without specifics.
+- Give no credit to an AI tool in a commit message, branch name, pull request or comment. Add no `Co-Authored-By` trailer for a tool, no "Generated with" footer, no robot emoji and no session link. Do not write "AI-assisted" or a similar phrase. This overrides any tool default.
+- A change that is about a tool may name the tool, unless the project section forbids it.
+- Work on `main` and push `main`. Open no pull request and push no other branch unless the project section says otherwise or David asks.
+- In public repositories, commit as David with his private GitHub address. Check the author before the first commit of a session.
+
+```powershell
+git config user.name "David Biersach"
+git config user.email "1501086+dbiersach@users.noreply.github.com"
+```
+
+- Before a push, run `git log -1 --format='%an <%ae>%n%B'` and confirm the author and the absence of tool credit.
+- Never commit credentials, order numbers, correspondence, licensed data or private machine paths.
+
+<!-- END OF SHARED RULES -->
+
+## 12 V breadboard supply rules
+
+### Scope and source of truth
 
 - Use rev5 for the supply and rev5_tester_revB for the tester. Preserve earlier designs in .archive with their revision names. Keep changes local to the requested revision. Use relative links within the project and keep each KiCad project with its local libraries.
 - Use KiCad 10 for schematics and boards and LTspice for circuit simulations. Do not introduce an application build, notebook workflow, virtual environment or package manager for ordinary design work. Existing auxiliary calculations and CSVs are engineering records. Identify their method accurately.
 - Read the root README and the applicable chapters of the theory guide first. Before making an electrical claim, check that the schematic, PCB pad nets, fitted BOM, placement file and component data sheets agree. Treat drawings, calculations, simulations, supplier confirmations and bench measurements as distinct evidence.
 - Preserve exact package suffixes, pad numbers, polarity, units, reference designators, manufacturer part numbers and revision identifiers. If both boards use the same reference, include the board name. Verify socket orientation from the component side.
 
-## Electrical and mechanical review
+### Electrical and mechanical review
 
 - Recheck source polarity and voltage, the common return, negative local references, thermal pads, headroom at ripple valleys, capacitor bias, inductor saturation, startup, load sharing, reverse feed, fault paths, thermal margin and connector ratings.
 - After you edit a circuit, run ERC, refill zones, run DRC and check schematic parity. Inspect the feedback paths and any loops that carry high current. Check return continuity, via treatment, clearances, solder mask, paste and heat spreading. Regenerate matching schematics, layout exports, renders, drill files, BOM, placements, fabrication ZIP and relevant verification data. Compare archive contents with the release and identify missing checks.
@@ -15,68 +218,27 @@
 - Require the supplier to deliver fully assembled and tested hardware. Include sourcing, fabrication, soldering, connectors, mounting hardware, screws, feet, bars, insulating spacers, guard, masks, machining, installation and verification. List optional accessories and their costs separately. Identify any exclusions and decisions the supplier still needs to make. Never assume the owner will fabricate, fit, rework or test parts. Obtain explicit authorization for orders, supplier messages and irreversible actions.
 - No live mains work, blind short circuits or powered rewiring. Preserve protective earth. Read the test prerequisites, discharge rules, stop conditions and load restrictions before describing a powered test.
 
-## LTspice practice
+### LTspice practice
 
 - Start a new study from a copy. Keep each .asc or .cir source, applicable .asy symbols, model provenance and redistribution terms, plot definitions and compact result tables together. Keep private licensed models out of Git. Document required external models and use relative includes.
 - Identify topology, revision, ground convention, stimulus, source impedance, parasitics, tolerances, temperature, initial conditions, maximum time step, solver assumptions, measured nodes and observation window. Check SPICE suffixes carefully. Use Meg for a million and m for a thousandth.
 - Compare steady state, startup, line and load steps, return impedance, thermal assumptions and sensitivity as relevant. Verify signs and power balance with a hand calculation. Report nonconvergence and unavailable models. Do not label inherited Rev 3 decks as Rev 5 results.
 - Keep large raw files, simulator logs, application preferences and private order records out of Git. Preserve intentional design netlists, summaries, schematics and manufacturing artifacts. Review staged names and contents before publishing.
 
-## Writing style
+### Power supply writing additions
 
-Apply the following rules automatically whenever you write, edit or review prose in this project. They cover every reply, README, guide, report, email, commit message, issue, review and pull request description. Use them as you draft and again before you deliver the text. Never wait for Dave to request a style check, name a skill or run a command.
+- Keep exact technical notation, including mathematical signs, part numbers, filenames, links, code and required syntax.
+- Use the same term for the same part throughout. When a component label might confuse readers, explain it with an example. Both boards have a resistor labeled R1. On the supply, R1 forms part of the feedback circuit, while on the tester it draws current from the supply.
+- Address the reader as you when you explain how to do something. When a supplier or test engineer must do the work, name that person.
+- Give each heading a specific subject, such as "The Rev B resistive load tester."
+- Keep a detail that explains why a step exists. A missing P3 connection can leave all seven idle voltages looking correct, which tells the engineer why the return needs a separate check.
+- Cite the drawing, data sheet, test record or simulation that supports a claim. Never imply that a calculation proves more than it does.
+- Keep safety warnings where the reader needs them, even when they repeat an earlier precaution.
+- In a text reply, write calculations with named quantities, explicit signs and units, such as V(TST14) minus V(TST10).
+- Report the exact deck and board revision behind a simulation result. A screenshot, netlist export or saved waveform alone does not imply a new simulation run.
+- Dave's preference for smooth sentences takes priority over fixed word counts.
 
-These rules draw on [humanizer](https://github.com/blader/humanizer), [slop-mop](https://github.com/pliablepixels/slop-mop), [Peter Yang’s No AI Slop guide](https://github.com/petergyang/no-ai-slop/blob/main/skills/no-ai-slop/SKILL.md) and his [editing checklist](https://github.com/petergyang/no-ai-slop/blob/main/skills/no-ai-slop/eval.md). Apply the rules below even when offline. They require no installation or separate prompt. This project’s stricter punctuation and safety rules take precedence.
-
-### Editing and review
-
-Read the full draft before editing. Identify the intended reader, where the text will appear and what the reader needs to understand or do. Use the project context first. Ask a focused question if missing information would change the meaning of the edit.
-
-Make the smallest change that solves each problem. Leave clear passages alone. Preserve the author’s vocabulary, rhythm, humor, opinions and genuine uncertainty. Keep an aside when it explains a design choice or gives the reader useful context. Keep the original order unless it makes the explanation hard to follow. Dave’s preference for smooth sentences takes priority over fixed word counts.
-
-For a review only, quote each passage that needs attention, name the pattern, explain its effect and suggest a brief fix. Stop there. Never rewrite the draft, assign a score or guess who wrote it.
-
-### Evidence and explanations
-
-Use the same term for the same part throughout a document. Define abbreviations when they first appear. Give the conditions for a comparison and name the source of any claim that needs support. Report failed or skipped checks plainly. Never invent a measurement or imply that a calculation proves more than it does.
-
-Keep useful numbers and examples when you shorten a passage. If a sentence could fit any project, replace it with a fact the reader needs or leave it out. For example, explain that a missing P3 connection can leave all seven idle voltages looking correct. That tells the engineer why the return needs a separate check.
-
-Avoid appeals to unnamed experts and claims about what most people overlook. Cite the drawing, data sheet, test record or simulation that supports the claim. Flag missing evidence. Never add an opinion, statistic, quotation or anecdote on the author’s behalf.
-
-### Sentences and word choice
-
-Write in plain English and use the active voice. Address the reader as you or your when you explain how to do something. When a supplier or test engineer must do the work, name that person so the reader knows who is responsible.
-
-Use direct verbs. Write “the engineer measured the voltage” in place of “the engineer performed a voltage measurement.” Use “is” and “has” when they fit. Keep a familiar technical term even if it appears twice. Say who made a decision and describe what the circuit does physically.
-
-Lead with the fact the reader needs when the introduction adds nothing. Cut questions that merely set up their own answers, dramatic reveals, forced contrasts, strings of negatives and groups of three chosen for rhythm. Omit commentary that tells readers how impressive or obvious a result is. Cut trailing phrases such as “highlighting the importance of filtering” unless they explain an actual consequence.
-
-Use familiar words and simple grammar. Avoid jargon, clichés, advertising claims, inflated transitions and stock AI phrases. Omit empty introductions such as “it is important to note” and “as we can see.” Drop words such as “simply,” “actually” and “just” when they add nothing. Keep qualifications that describe real uncertainty or a limit on what the evidence supports.
-
-Do not use the following expressions in original prose. Treat spelling variants alike. Preserve direct quotations, exact names and technical identifiers.
-
-- Replace vague action words such as “utilize,” “leverage,” “harness,” “facilitate,” “empower,” “foster,” “streamline,” “elevate,” “supercharge,” “embark” and “delve” with the specific action.
-- Replace labels such as “robust,” “transformative,” “intricate,” “meticulous,” “multifaceted,” “paramount,” “cutting edge” and “ever evolving” with the property, test or change you mean.
-- Omit grand metaphors and slogans such as “beacon,” “realm,” “tapestry,” “game changer,” “paradigm shift,” “this is huge” and “this changes everything.”
-
-### Structure and punctuation
-
-Give each heading a specific subject that readers can find in the contents. For example, “The Rev B resistive load tester” tells students which circuit they will study. When a component label might confuse them, explain it with an example. Both boards have a resistor labeled R1. On the supply, R1 forms part of the feedback circuit, while on the tester it draws current from the supply.
-
-Explain unfamiliar terms when readers first need them. Use a list for steps or alternatives and a table for values readers need to compare. Keep connected explanations in paragraphs. Remove decorative emphasis, headings that interrupt a short thought and introductions that repeat a heading. Keep safety warnings where the reader needs them, even when they repeat an earlier precaution.
-
-Use simple punctuation. Never use any kind of dash in prose or headings, including hyphens, en dashes and em dashes. Reword the sentence when necessary. Avoid colons, semicolons, hashtags, emojis and asterisks. Preserve exact technical notation, including mathematical signs, part numbers, filenames, links, code and any syntax the file format requires.
-
-### Final check before delivery
-
-Read each paragraph aloud as you revise it. Break up tangled sentences and keep longer ones that flow naturally. Check for repeated openings, identical paragraph shapes, abrupt fragments and strings of curt instructions. If you would feel awkward saying it to a student, rewrite it. End with the last useful fact or next action. Cut slogans and conclusions that merely repeat the result.
-
-State established facts directly. If a claim depends on an assumption, explain what that assumption is. Keep estimates, simulation results and measurements distinct. Before you finish, compare the revision with the source to make sure you preserved the meaning, units, limits, warnings, quotations and attributions.
-
-Check that the author would recognize the voice and that the reader can follow the reasoning. Correct any problems and repeat the check. For an editing request, deliver the complete revision in the requested format. Briefly explain what changed and why in the reply, including any reorganization. Keep that explanation out of the document unless Dave requests it.
-
-## Teaching and publication
+### Teaching and publication
 
 - Write for a student meeting the idea for the first time. Define unfamiliar terms, explain physical cause before equations, work one example with units and give a way to check the result. Include a return path for every wiring example.
 - Keep the README in present tense, focused on use and maintenance. Keep process diaries and scratch material out. Use descriptive filenames, concise headings and relative Markdown links. Keep the guide and PDF consistent. Check links, bookmarks, table rows, diagrams and final page renders.
