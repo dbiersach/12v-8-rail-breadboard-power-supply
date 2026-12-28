@@ -14,6 +14,7 @@ The Rev 5 supply turns one isolated, regulated 12 V DC input into seven fixed vo
 | Energy flow, feedback and protection | [Supply walkthrough](output/pdf/Theory-of-Operation.md#p9) |
 | Noise, thermal limits and simulation evidence | [Failure modes](output/pdf/Theory-of-Operation.md#p23) |
 | Rev 5 with the Rev B tester under Base, Analog and Digital loads | [LTspice waveforms and results](output/pdf/Theory-of-Operation.md#p30) |
+| TI transient models, pin mapping and limitations | [Manufacturer model comparison](output/pdf/TI-Model-Comparison.md) |
 | Tester wiring and resistor combinations | [Rev B tester](output/pdf/Theory-of-Operation.md#p40) |
 | Supplier and instructor verification | [Checks, stop conditions and recording sheets](output/pdf/Theory-of-Operation.md#p45) |
 | Using split and single supplies | [Three op-amp examples](output/pdf/Theory-of-Operation.md#p57) |
@@ -46,6 +47,14 @@ Open each project in KiCad 10 with the standard libraries and accompanying local
 The tester mates to an open, supported supply. Check P3 continuity before every run. Only subsets of one [permitted profile](output/pdf/Theory-of-Operation.md#p51) may be selected. Never close all eleven switches. The load bank gets hot.
 
 ## Simulation records
+
+### Manufacturer model comparison
+
+The [TI model study](rev5/simulation/ltspice/manufacturer/) uses five public transient libraries at U1, U3, U4, U7, U8, U9 and U10. The three linear regulators and U11 retain approximations. The [preparation script](rev5/simulation/ltspice/manufacturer/Prepare-TIModels.ps1) downloads libraries directly from TI and keeps them outside version control. The [illustrated supplement](output/pdf/TI-Model-Comparison.pdf) explains the adaptations and shows the waveform comparisons.
+
+The three 1.2 ms load tests use precharged capacitors, 25 µs between commands and the same Rev B branch combinations. A [separate startup case](rev5/simulation/ltspice/manufacturer/startup.cir) covers the first 5 ms with the board discharged and the tester open. The short tests leave efficiency under a sustained load and full startup timing unverified.
+
+### Behavioral baseline
 
 The [paired LTspice model](rev5/simulation/ltspice/) connects the Rev 5 switching stages and linear regulators to all eleven Rev B branches. Open a profile deck with its local include files, then run the transient analysis. The [waveform guide](output/pdf/Theory-of-Operation.md#p30) explains the setup, predictions and solver warnings.
 

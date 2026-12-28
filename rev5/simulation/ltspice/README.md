@@ -2,6 +2,8 @@
 
 These text decks simulate the active pair together. They use a switched behavioral model built from the board netlists, the fitted values and the project's control estimates. They require LTspice only. No third-party encrypted models, absolute library paths or custom symbols are required.
 
+For the [TI transient model comparison](manufacturer/), use the separate precharged decks, local model preparation instructions and time windows in that directory.
+
 ## Run a case
 
 Open [base.cir](base.cir), [analog.cir](analog.cir) or [digital.cir](digital.cir) in LTspice with both include files beside it. Run the transient analysis and open the SPICE error log for the .meas results. The command-line equivalent from this directory is `LTspice.exe -b base.cir` with the installed executable on the path. The project uses LTspice 26.2.1 for Windows. Allow several minutes per case and space for large uncompressed raw files. The scripts in the parent directory are separate studies.
