@@ -70,7 +70,7 @@ The [paired LTspice model](rev5/simulation/ltspice/) connects the switching conv
 
 The [modeled means](rev5/simulation/ltspice/profiles.csv) cover 49 to 50 ms with a nominal 12 V source at 27 °C. The model approximates the ICs and the resistance and inductance of the connections. These assumptions affect ripple, inrush and efficiency. Only measurements on the assembled boards can establish continuous ratings.
 
-The first comment in each of the [Rev 3 switching decks](.archive/rev3/simulation/) and [Rev 4 cutoff decks](.archive/rev4/simulation/) describes its assumptions. To compare return paths, plot V(o5,gm) and V(o33,gm) in cases 05 and 13 using the same scales. The guide includes a plot from the [Exported waveform samples](output/pdf/figures/ltspice-window.csv).
+The [ripple plot](output/pdf/Theory-of-Operation.md#p27) uses [samples from the Digital run](output/pdf/figures/ltspice-window.csv) between 49.940 and 49.960 ms. Compare I(L1), V(p5) and V(tst4,tst3) over the same interval. The [return voltage plot](output/pdf/Theory-of-Operation.md#p28) uses the tst10 column in [digital-staircase.csv](rev5/simulation/ltspice/digital-staircase.csv). TST3 stays at 0 V in the model.
 
 You can read the CSV files from the [Rev 5 numerical studies](rev5/simulation/) and [Rev B load calculations](rev5_tester_revB/verification/) directly. To repeat the optional calculations, use Python with NumPy and Numba for the switching study. KiCad and LTspice run independently of Python.
 

@@ -40,7 +40,7 @@ Both boards are prototypes. [Chapter 5](#p45) gives the test engineer the limits
 - [Feedback stability and ringing](#p24)
 - [Power losses and heat dissipation](#p25)
 - [Troubleshooting the supply](#p26)
-- [Rev 3 • the original LTspice trace](#p27)
+- [Ripple along the +5 V path](#p27)
 - [Shared return impedance](#p28)
 - [Rev 5 • three numerical studies](#p29)
 - [Rev 5 and Rev B together in LTspice](#p30)
@@ -664,9 +664,9 @@ A regulator can hold its output voltage while it overheats. To estimate the temp
 
 #### Heat flow through the board
 
-Heat travels from the silicon junction through the package, tabs, solder and copper to the air. A separate heat sink can improve heat transfer by increasing the surface area in contact with the air. The Rev 5 parts list includes no finned heat sinks, so much of the heat leaves through the board copper.
+On Rev 5, heat from U2 flows through its soldered tab into the +3.3 V copper on the board. The copper spreads the heat over a larger area. A finned heat sink inside the case would also warm the air inside. The heat must still escape through the enclosure or its openings.
 
-Suppose the path from the silicon in U2 to the air has a thermal resistance of 60 °C/W. Each watt would then raise the silicon temperature 60 °C above the surrounding air in steady operation. At the [calculated loss of 0.44 W](#p14), the rise would be about 26 °C. The 60 °C/W figure is an assumption. To estimate the junction temperature from a reading on top of the package, the engineer needs the power loss and the [thermal parameter for that measurement](#p64).
+[ST’s LDL1117 data sheet](https://www.st.com/resource/en/datasheet/ldl1117.pdf) lists 120 °C/W from junction to ambient in Table 3. At the [calculated loss of 0.44 W](#p14), that gives a rise of about 53 °C under ST’s conditions. The copper layout and airflow affect the result. The supplier must [test the finished enclosure](#p56) and use the [appropriate thermal parameter](#p64) to estimate junction temperature from a package reading.
 
 > A load profile specifies which tester switches close. Leaving the digital loads off in the Analog profile does not raise the current limits on the other outputs. Loading every output to its individual limit would exceed the power budget.
 
@@ -692,58 +692,57 @@ A larger capacitor can reduce a brief dip, but the supply has to charge it at st
 
 <a id="p27"></a>
 
-### Rev 3 • the original LTspice trace
+### Ripple along the +5 V path
 
-LTspice calculates voltages and currents over time from a description of the circuit. These Rev 3 traces follow the same switching pulses from the converter to the microcontroller.
+As U1 switches, the current through L1 rises and falls but keeps flowing toward the load. C7 and C8 charge when L1 supplies more current than the load draws and discharge when it supplies less.
 
-![The plots use samples from 4.180 to 4.200 ms of the Rev 3 file 01-steady.raw. The lower panels use different voltage scales to show small changes. Appendix A identifies the saved samples.](figures/trace.png)
+![The Rev 5 Digital simulation shows eight cycles in 20 µs. The middle plot uses millivolts and the bottom plot uses microvolts. One millivolt equals 1,000 microvolts.](figures/trace.png)
 
-_The plots use samples from 4.180 to 4.200 ms of the Rev 3 file 01-steady.raw. The lower panels use different voltage scales to show small changes. Appendix A identifies the saved samples._
+_The Rev 5 Digital simulation shows eight cycles in 20 µs. The middle plot uses millivolts and the bottom plot uses microvolts. One millivolt equals 1,000 microvolts._
 
-#### Circuit and simulation settings
+#### Following the ripple to the tester
 
-Each Rev 3 .cir file, or deck, describes a 12 V source, a 680 µF storage capacitor, a cable, the input filter and four switching controllers. Timers and controlled switches approximate the controllers. The buck converter model approximates the unpublished compensation circuit by matching its expected response. The model also estimates how well the original U2 rejects noise at different frequencies.
+The middle trace shows +5V_PRE just after L1. The lower trace shows V(TST4) minus V(TST3) on the Rev B tester, beyond FB1, U11 and the plug contact. The ferrite bead and capacitors filter the ripple. From 49.940 to 49.960 ms, the peak-to-peak swing falls from 4.72 mV to 53.4 µV.
 
-LTspice calculates 4.2 ms of operation in steps no longer than 25 ns. It starts from specified conditions and skips the usual calculation of the initial operating point. The traces therefore describe a circuit already running and cannot predict startup with discharged capacitors.
+#### Checking the time scale
 
-#### Voltage at the switch and at the load
+Divide 20 µs by eight cycles to get 2.5 µs per cycle. That agrees with the 400 kHz clock in the U1 model. The [Digital run](#p30) uses a maximum step of 25 ns. [Appendix A](#p61) identifies the samples.
 
-The switch voltage changes by nearly 12 V. After L1 and the output capacitors, the swing measures about 6.36 mV from peak to peak in the simulation. At the microcontroller, subtract the return voltage V(gm) from V(o5). The difference varies by only 0.093 mV even though the return itself sits 22.5 mV above board ground. A different interval can give a different ripple value.
-
-> Rev 5 uses a different U2 and replaces the earlier +5 V PTC with U11. The simulated ripple here applies only to Rev 3.
+> The same simulation gives 0.107 mV at TST4 over the [full last millisecond](#p37). A longer interval can include higher peaks and lower valleys. Neither value establishes the ripple on hardware.
 
 <a id="p28"></a>
 
 ### Shared return impedance
 
-In Rev 3 case 05, the other loads return directly to board ground. The +5 V reading stays within a millivolt of its average. In case 13, the loads share the microcontroller’s ground jumper. Both logic voltages then swing nearly 100 mV from their lowest to highest values.
+When the tester adds a load on −5 V, the voltage drop in the return can fall even as the supply delivers more power. Current from the negative branch flows through the return in the opposite direction.
 
-| Rev 3 case and stimulus | +5 V low / high | +3.3 V low / high |
+![In the Rev 5 Digital simulation, each label marks a switch command on the Rev B tester. Each point gives the average of V(TST10) minus V(TST3) over 10 µs. The switches stay closed.](figures/return-offset.png)
+
+_In the Rev 5 Digital simulation, each label marks a switch command on the Rev B tester. Each point gives the average of V(TST10) minus V(TST3) over 10 µs. The switches stay closed._
+
+#### Where the current flows
+
+TST3 senses supply ground through P2.7. The load current returns through the four contacts of P3 at TST10. The model assigns 20 mΩ to each contact. Four equal resistances in parallel give 5 mΩ.
+
+| Command and added load | Time after startup | Return voltage |
 | --- | --- | --- |
-| 05 • other loads, 1 kHz | −0.64 / +0.74 mV | ≈0 / +0.01 mV |
-| 09 • light logic load | −4.22 / +1.63 mV | −0.04 / +0.04 mV |
-| 12 • higher cable resistance and lower capacitance | −1.48 / +1.68 mV | −0.04 / +0.05 mV |
-| 13 • shared jumper | −39.97 / +58.03 mV | −40.00 / +58.00 mV |
-| 14 • load step on +5 V | −75.57 / +37.33 mV | −0.18 / +0.15 mV |
-| 15 • load step on +3.3 V | −39.88 / +41.06 mV | −31.48 / +29.08 mV |
+| S6 on +3.3 V | 35 ms | +0.746 mV |
+| S4 on +5 V | 36 ms | +1.891 mV |
+| S7 on −5 V | 37 ms | +0.767 mV |
 
-#### Why both logic voltages change together
+Each row gives the average from 0.80 to 1.00 ms after the command. With S6 alone, about 149 mA flows through P3. Multiplying 0.149 A by 0.005 Ω gives 0.000745 V, or +0.745 mV, close to the first reading.
 
-The model gives the shared jumper a resistance of 45 mΩ and an inductance of 0.1 µH. The steady logic currents of 0.3 A and 0.2 A together produce a drop of 22.5 mV. When the other loads change in 1 µs, the inductance adds another voltage. Both readings use this same return, so improving the +5 V regulator alone cannot correct the shift.
+#### Why the voltage falls at 37 ms
 
-In the 1 kHz cases, the current in the positive 15 V group rises from 0.05 to 0.75 A. The negative group reaches 0.70 A and the −5 V load reaches 0.50 A. The file results.csv stores comma separated values (CSV) for the lowest and highest deviations and the ripple before each step. These are simulation conditions. The prototype must stay within its test limits.
+S4 sends current from +5 V through tester resistor R5 to TST10. S7 draws current from TST10 through R9 toward −5 V. The two currents nearly cancel at P3, but both resistors keep heating.
 
-#### Rev 4 input protection simulations
-
-Rev 4 retains the 16 original cases. Cases 17 through 21 examine the cutoff circuit. With an incorrect adapter, the Rev 4 model predicted a 34 V peak across its switch. Rev 5 uses a 60 V Q1 and adds D14 and C64. The simplified Rev 4 transistor model cannot establish how those parts will perform.
-
-> Never reproduce case 16 on the tester. It simulates a fault at an internal connection and omits the heating of the socket PTC, so it cannot predict when F3 will interrupt a fault.
+> A small return voltage alone cannot prove that all four contacts conduct. The supplier checks [P3 continuity with power disconnected](#p46) before applying a load.
 
 <a id="p29"></a>
 
 ### Rev 5 • three numerical studies
 
-LTspice could not solve the full Rev 4 circuit during startup. That leaves open how the hardware would start. For Rev 5, three separate Python calculations examine the input surge, the charging current through the output switches and recovery after a supply dip.
+Three Python calculations examine how Rev 5 responds when power first arrives or briefly fails. Each calculation covers a different part of the circuit.
 
 #### Voltage surge at the input
 
@@ -763,7 +762,7 @@ The 108 cases in inrush.csv estimate charging current from the capacitance and t
 
 #### Recovery after a brief loss of input voltage
 
-The Rev 4 design guide reports that the Rev 3 model could fail to restart after a dip of 3 to 20 ms at 22 W. That simulated load exceeds the board’s 20 W test limit. The Rev 5 Python model uses a 3 A source with 680 µF and a 20 ns time step. For each of eight loads it tests three startup rates and six dip durations. In the 72 cases saved in startup-and-dips.csv, the four simulated voltages stayed within 5% of target for the final 5 ms. The largest calculated inductor current was 6.871 A.
+The Rev 5 Python model uses a 3 A source with 680 µF and a 20 ns time step. For each of eight loads it tests three startup rates and six dip durations. In the 72 cases saved in startup-and-dips.csv, the four simulated voltages stayed within 5% of target for the final 5 ms. The largest calculated inductor current was 6.871 A.
 
 > The model omits detailed protection behavior and individual linear regulators. It reports the negative voltages at internal connections. These results cannot establish the seven socket voltages, noise, thermal safety or recovery from every disturbance.
 
@@ -1567,9 +1566,9 @@ Appendix D contains the assembly drawing and both KiCad schematics at their orig
 
 #### Simulation files and load tables
 
-The .archive/rev3/simulation folder contains 16 LTspice cases and results.csv. The file figures/ltspice-window.csv beside this guide holds samples from the run of 01-steady.cir for the [Rev 3 plot](#p27). The full waveform file stays local.
+The plots on [page 27](#p27) and [page 28](#p28) use [digital.cir](../../rev5/simulation/ltspice/digital.cir) with supply.inc and tester.inc. The [switching samples](figures/ltspice-window.csv) cover 49.940 to 49.960 ms of digital.raw. Plot I(L1), V(p5) and V(tst4,tst3). Subtract 5.065 V and 5.028 V from the two voltages, respectively, to match the axes.
 
-The .archive/rev4/simulation folder contains the 16 Rev 3 cases and five tests of the Rev 4 cutoff circuit. To compare return paths, open copies of cases 05 and 13 from the same revision in LTspice (05-all-1khz.cir and 13-all-shared-ground.cir). Plot V(o5,gm) and V(o33,gm) for both cases over the same interval with the same scales. Never reproduce the simulated faults on the boards.
+For the return plot, use the tst10 column in [digital-staircase.csv](../../rev5/simulation/ltspice/digital-staircase.csv). Multiply volts by 1,000 for millivolts. TST3 stays at 0 V in the model. Each time marks the center of a 10 µs interval.
 
 The [LTspice folder](../../rev5/simulation/ltspice) contains the models of both boards, results and waveforms. Its [manufacturer folder](../../rev5/simulation/ltspice/manufacturer) contains the comparison in Appendix C. The other Rev 5 studies and their CSV files are in rev5/simulation. For the tester, rev5_tester_revB/verification contains load-sets.csv and three tables covering all switch combinations. In each state number, bit zero represents S1 and bit ten represents S11. A bit set to one means the switch is closed.
 
