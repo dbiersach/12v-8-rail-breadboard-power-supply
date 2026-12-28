@@ -1,10 +1,10 @@
-# The 8-Rail Breadboard Power Supply
+# Breadboard power supply with eight rails
 
 Theory of operation • Rev 5 supply and Rev B load tester
 
 **Dave Biersach**
 
-Engineering prototypes. Read the test boundaries before using the wiring examples.
+Both boards are prototypes. Chapter 5 explains the limits and precautions that apply to every circuit in this guide.
 
 ## Contents
 
@@ -64,7 +64,7 @@ Engineering prototypes. Read the test boundaries before using the wiring example
 
 **5   Systematic verification**
 
-- [The test plan and stop rules](#p45)
+- [Test sequence and stop conditions](#p45)
 - [1   Check the tester with power off](#p46)
 - [2   Locate the supply test points](#p47)
 - [3   Reverse current and initial startup](#p48)
@@ -77,19 +77,19 @@ Engineering prototypes. Read the test boundaries before using the wiring example
 - [10   Watch startup and load steps](#p55)
 - [11   Thermal tests and acceptance criteria](#p56)
 
-**6   Practical op-amp circuits**
+**6   Operational amplifier circuits**
 
-- [Choose rails for the signal](#p57)
-- [LM358P • buffer a sensor](#p58)
-- [TL072CP • amplify a bipolar signal](#p59)
-- [LM741 • invert a DC measurement](#p60)
+- [Choosing supply voltages for an amplifier](#p57)
+- [LM358P • sensor voltage buffer](#p58)
+- [TL072CP • amplifying a bipolar signal](#p59)
+- [LM741 • inverting a DC voltage](#p60)
 
 **Appendix A   Project references**
 
 - [Design files and simulations](#p61)
 - [Component index](#p62)
 
-**Appendix B   Public reading**
+**Appendix B   Data sheets and tutorials**
 
 - [Power conversion and protection](#p63)
 - [Measurement and further study](#p64)
@@ -150,7 +150,7 @@ If your circuit needs both ±12 V and ±15 V, check whether the supply provides 
 
 Most digital circuits need only a positive supply, so a lab that works mainly with microcontrollers may have little use for the three negative outputs. For someone building a modular synthesizer, the first question is often whether the supply can deliver enough current at ±12 V to run all the modules.
 
-Fixed outputs save time in a teaching lab where each class builds the same circuit. If you work on a variety of prototypes, you may prefer two adjustable outputs, each with its own meter and current limit. The examples in Appendix B illustrate these choices, but they tell us little about market demand or why manufacturers chose those designs.
+Fixed outputs save time in a teaching lab where each class builds the same circuit. If you work on a variety of prototypes, you may prefer two adjustable outputs, each with its own meter and current limit. Appendix B lists the specifications for each design so you can compare them with the needs of your circuit.
 
 > Seven outputs give you 21 possible pairs of voltages, even before you count ground. A misplaced jumper can put 15 V on a logic input. During startup, one rail can feed current into a chip before its own supply comes on.
 
@@ -158,110 +158,110 @@ Fixed outputs save time in a teaching lab where each class builds the same circu
 
 ### Pin limits and the power budget
 
-Read J2 from the bottom with the component side up, title upright and jack to the left. The table gives the project's initial open-air screening limits at the socket.
+With the components facing you and the jack on the left, pin 1 is at the bottom of J2. The limits below apply to initial tests with the board in open air.
 
-| J2 | Label | DC window (V) | Max test A | W at label | Ripple mVpp |
+| J2 pin | Output | DC range (V) | Test limit (A) | Nominal W | Ripple (mVpp) |
 | --- | --- | --- | --- | --- | --- |
 | 1 | −15 V | −15.75 to −14.25 | 0.50 | 7.50 | 100 |
 | 2 | −12 V | −12.60 to −11.40 | 0.10 | 1.20 | 50 |
 | 3 | −5 V | −5.25 to −4.75 | 0.50 | 2.50 | 50 |
-| 4 | GND | Reference | See below | — | — |
+| 4 | GND | Reference | See below | N/A | N/A |
 | 5 | +3.3 V | +3.135 to +3.465 | 0.25 | 0.825 | 33 |
 | 6 | +5 V | +4.75 to +5.25 | 0.50 | 2.50 | 50 |
-| 7 | GND | Reference | See below | — | — |
+| 7 | GND | Reference | See below | N/A | N/A |
 | 8 | +12 V | +11.40 to +12.60 | 0.10 | 1.20 | 50 |
 | 9 | +15 V | +14.25 to +15.75 | 0.50 | 7.50 | 100 |
 
-> Max test A is the initial external load ceiling for one output. No guaranteed maximum continuous current or separate connector-contact rating is established. An attached part may need tighter voltage or noise limits. The ripple figures are investigation thresholds at 20 MHz bandwidth.
+> The test limits apply to individual outputs. They do not establish continuous ratings for the supply or its contacts. The test engineer investigates ripple above the values shown using a bandwidth of 20 MHz. Your circuit may require tighter limits on voltage or noise.
 
-#### Four constraints apply at once
+#### Current and power limits for simultaneous loads
 
-**Per pin.** Stay within the individual ceilings above. J2.4, J2.7 and J3.1 through J3.4 are common ground. There is no documented independent amp allowance per ground pin. Parallel contacts can share unequally. The weakest wire, contact or breadboard strip may set a lower limit.
+Even if each load draws less than its limit, a wire, contact or breadboard strip may carry too much current. J2.4, J2.7 and J3.1 through J3.4 share ground, but the current can divide unevenly among them. The design gives no separate current rating for each ground contact.
 
-**Per family.** Add current magnitudes on +5 and +3.3, on +15 and +12, and on −15 and −12 separately. Keep each pair below 1 A. This extra constraint still applies if individual limits are ever reconsidered.
+Three pairs of outputs share circuitry. Add the current magnitudes for +5 V and +3.3 V, then repeat the calculation for +15 V and +12 V and for −15 V and −12 V. Each sum must stay below 1 A, even if the individual limits change.
 
-**Outputs.** Sum the actual voltage magnitude times the external current magnitude on each rail. Stay below 20 W, including measurement uncertainty. All seven listed ceilings together would be 23.225 W at nominal voltage.
+For each output, multiply the measured voltage magnitude by the load current magnitude. The total must stay below 20 W, including measurement uncertainty. At nominal voltage, all seven loads at their individual limits would draw 23.225 W.
 
-**Input.** Keep measured DC power at J1 below 30 W. At 12.00 V that means less than 2.50 A. The specified regulated, isolated 12 V, 3 A adapter has 36 W of nameplate capacity. That is a source rating, not permission to use 36 W here.
+Input power at J1 must stay below 30 W, which means less than 2.50 A at 12.00 V. This limit applies even though the isolated, regulated 12 V, 3 A adapter can supply 36 W.
 
 <a id="p6"></a>
 
 ### Current, power and energy
 
-Voltage tells us how much energy each unit of charge can transfer. Current tells us how much charge passes per second. Multiplying the two gives the energy transferred per second.
+When current flows through a resistor, the resistor converts electrical energy into heat. You can calculate how fast it releases that heat by multiplying the voltage across it by the current through it.
 
 #### Power dissipation in resistor R5
 
-Closing S4 on the tester places a 22 Ω resistor across +5 V and ground. A volt is a joule per coulomb. An ampere is a coulomb per second. A watt is a joule per second. The Ω symbol means ohms, the unit of resistance.
+Closing S4 connects R5 between +5 V and ground. Its resistance is 22 ohms (Ω). Each volt represents one joule per coulomb of charge, and each ampere represents one coulomb per second. Multiplying volts by amperes gives joules per second, or watts.
 
 | Question | Calculation | Meaning |
 | --- | --- | --- |
 | How much current? | I = V/R = 5/22 = 0.227 A | About 227 mA passes through R5. |
 | How much power? | P = VI = 5 × 0.227 ≈ 1.14 W | This becomes heat in the resistor. |
-| How much energy? | E = Pt ≈ 1.136 × 60 = 68.2 J | A minute deposits 68 joules. Some escapes while the resistor warms. |
-| What if voltage rises 5%? | P = V²/R = 5.25²/22 = 1.25 W | Heat rises by 10.25% at fixed resistance. |
+| How much energy? | E = Pt ≈ 1.136 × 60 = 68.2 J | R5 converts about 68 joules into heat in one minute. |
+| What if voltage rises 5%? | P = V²/R = 5.25²/22 = 1.25 W | At constant resistance, power rises by 10.25%. |
 
 #### Power dissipation on the negative rail
 
-With S7 alone the second 22 Ω resistor sits between ground and −5 V. Conventional current flows from the higher potential, 0 V, toward −5 V. Both the current direction and voltage sign reverse relative to S4. Their product stays positive. Together the resistors dissipate about 2.27 W even if their return currents cancel at P3.
+S7 connects another 22 Ω resistor between ground and −5 V. Conventional current flows from 0 V to −5 V, so both voltage and current reverse sign compared with the S4 branch. Multiplying two negative numbers still gives positive power. With both switches closed, the resistors dissipate about 2.27 W even if their return currents cancel at P3.
 
 #### Calculating efficiency
 
-Suppose a set delivers 15 W while the plug measures 12.0 V and 1.50 A. The board receives 18 W. Its efficiency is 15/18, or 83%. The difference, 3 W, heats the supply and its connections. In this example the tester still gives off another 15 W. A measurement at the wall would include the adapter's losses as well.
+Suppose the tester draws 15 W and the input meter reads 12.0 V at 1.50 A. The board takes in 18 W, so its efficiency is 15/18, or about 83%. The supply and its connections dissipate the remaining 3 W as heat. The tester itself converts the full 15 W into heat. A meter at the wall would also register losses in the adapter.
 
-> For metric prefixes, k means a thousand, m a thousandth, µ a millionth, n a billionth and p a trillionth. A 100 nF capacitor is 0.1 µF. A 10 kΩ resistor is 10,000 Ω.
+> The prefix k means a thousand. The smaller units use m for a thousandth, µ for a millionth, n for a billionth and p for a trillionth. For example, 100 nF equals 0.1 µF and 10 kΩ equals 10,000 Ω.
 
 <a id="p7"></a>
 
 ### The 12 V DC adapter
 
-The electrical boundary of this project is a barrel plug. The conversion from household mains to isolated low voltage belongs inside a separate, enclosed adapter.
+The enclosed adapter converts household AC to 12 V DC and isolates the bench circuit from the mains. The supply board receives that voltage through the barrel plug.
 
-#### Why a transformer needs changing current
+#### How a transformer transfers energy
 
-A changing current in a coil sets up a changing magnetic field. A nearby coil sharing that field develops a voltage. A transformer can therefore transfer energy without a metal connection between its two windings. In an ideal transformer the voltage ratio follows the turns ratio. Half as many turns gives half the voltage and, for equal power, twice the current.
+As current changes in the first winding of a transformer, the magnetic field changes with it and induces a voltage in the second winding. The windings can transfer energy without a direct electrical connection. In an ideal transformer, a secondary with half as many turns as the primary produces half the voltage and can deliver twice the current at the same power.
 
-Steady DC creates no continuing change in the field. A conventional line-frequency supply uses alternating mains directly in a transformer, a diode bridge to steer both half cycles into one polarity and a capacitor to fill the gaps. On 60 Hz mains the full-wave charging pulses arrive 120 times per second.
+Steady DC cannot maintain that changing field. A conventional supply uses the alternating current from the mains to drive the transformer. A bridge of diodes directs both halves of each cycle into a capacitor with the same polarity. At 60 Hz the capacitor receives 120 charging pulses per second and supplies the load between pulses.
 
-#### How a small adapter can do the same job
+#### Switching adapters
 
-A common switching adapter first rectifies the mains, then switches rapidly through a magnetic component. In one common arrangement, a flyback converter, energy builds in the magnetic field during one part of the cycle and reaches the isolated secondary during the other. A rectifier and capacitor supply DC. Feedback adjusts transferred energy as the load changes.
+A switching adapter first converts AC to DC, then switches the current through a winding at high frequency. In a flyback converter, for example, the magnetic field stores energy while the switch conducts and transfers it to the isolated secondary when the switch opens. A diode and capacitor provide DC to the load, and feedback adjusts how much energy each cycle transfers.
 
-This explains a possible adapter. The project specifies the output and isolation, without establishing the exact internal circuit of any particular adapter. Keep mains equipment closed. Use an appropriately certified, isolated, regulated 12 V DC source with a center-positive 5.5 × 2.1 mm plug rated for the required current.
+The internal circuit depends on the adapter. The supplier must provide a certified, isolated, regulated 12 V DC source rated for 3 A with a suitable 5.5 × 2.1 mm plug. The center contact must be positive. Keep the adapter closed.
 
-#### What is actually on Rev 5
+#### Isolation and filtering on the Rev 5 board
 
-L1 through L4 each store energy in a single winding. L6 filters the input. L5 has two coupled windings but a continuous wire path through each. It filters noise. The board offers no further galvanic isolation, the absence of a direct conductive path between circuits.
+On the board, L1 through L4 each store energy in one winding. L6 filters the input. Although L5 has two magnetically coupled windings, current can flow directly through each one. L5 filters noise without providing any further electrical isolation.
 
-> Never substitute a 12 V AC transformer, a laptop adapter or an unregulated source. A matching barrel plug establishes mechanical fit only. SW1 leaves the entrance circuit energized.
+> Never substitute a 12 V AC transformer, a laptop adapter or an unregulated source. Plugs of the same size can carry different voltages and polarities. The input circuit stays live when SW1 is off.
 
 <a id="p8"></a>
 
 ### Reading the drawings
 
-The large supply schematic uses named connections. Two wire ends carrying the same net name on that sheet are joined by copper, even when they appear in different boxes.
+Each electrical connection on a schematic has a name called a net name. When you see the same name on two wires in different parts of the supply schematic, the board connects those wires with copper.
 
-#### Find a component in three views
+#### Finding a component on the board
 
-Start with the schematic for electrical purpose. Use the bill of materials (BOM) for the value and exact orderable device. Then find its reference on the placement drawing or PCB layout. The last two pages reproduce the original sheets for zooming. Reference numbers start again on the tester.
+The schematic shows how a part connects to the rest of the circuit. Its label, such as R1, also identifies it in the bill of materials (BOM) and on the assembly drawing. The BOM gives the value and exact part number. The last two pages contain the full schematics. Each board has its own numbering system.
 
 | Mark | Meaning | What to look for |
 | --- | --- | --- |
 | R, C, L | Resistor, capacitor, inductor | A value and the two nets it joins |
 | D, LED, Q | Diode, light source, transistor | Direction, polarity and pin names |
-| F, FB | Fuse, ferrite bead | Series elements. An IC pin named FB instead means feedback. |
-| U, J, P | IC, jack or socket, mating plug | A dot in J2.6 means pin 6 of J2. |
-| SW, S, TP, TST | Switches and measurement points | TP4 is supply ground. TST4 is tester +5 V. |
+| F, FB | Fuse, ferrite bead | Both go in series with a circuit. On an IC pin, FB means feedback. |
+| U, J, P | IC, jack or socket, mating plug | J2.6 means pin 6 of connector J2. |
+| SW, S, TP, TST | Switches and measurement points | TP4 connects to supply ground, while TST4 connects to +5 V on the tester. |
 
-#### Storage and control
+#### Energy storage and feedback
 
-A capacitor stores energy in an electric field. A change in voltage needs charge to enter or leave. At roughly constant current, voltage change equals current × time / capacitance. A 0.1 A deficit lasting 10 µs discharges 10 µF by about 0.1 V.
+A capacitor stores energy in an electric field. When a load briefly draws more current than the supply provides, charge leaves the capacitor and its voltage falls. For constant current, the voltage change equals current × time / capacitance. A deficit of 0.1 A for 10 µs lowers the voltage on 10 µF by about 0.1 V.
 
-An inductor stores energy in a magnetic field. Voltage across its winding changes current. In an ideal 10 µH winding, 5 V applied for 1 µs changes current by 0.5 A. Opening its path abruptly can create a large voltage as it tries to keep current flowing.
+An inductor stores energy in a magnetic field. Applying 5 V across an ideal 10 µH winding for 1 µs changes its current by 0.5 A. Interrupting the current abruptly can produce a large voltage across the winding.
 
-A transistor lets a small signal control a larger current. Inside an integrated circuit (IC), many transistors form switches, detectors and amplifiers. A regulator compares a sample of its output to a stable reference and corrects the error. That is negative feedback.
+A transistor lets a small signal control a larger current. An integrated circuit (IC) combines transistors into switches, detectors and amplifiers. A regulator uses negative feedback when it compares a sample of its output with a stable reference and adjusts the output to reduce the difference.
 
-> Follow one net. At +5V_PRE the same copper links L1, C7, C8, R1, C6, C11, U2 input and FB1 input. A break at FB1 can leave U2 working even though +5 V is missing at the socket.
+> On the supply schematic, +5V_PRE connects L1, C7, C8, R1, C6, C11 and the inputs of U2 and FB1. If FB1 opens, U2 can still receive power even though the +5 V socket loses its supply.
 
 ## Chapter 2 • Inside the supply
 
@@ -269,238 +269,238 @@ A transistor lets a small signal control a larger current. Inside an integrated 
 
 ### Power supply block diagram
 
-Trace each horizontal path, then look for branches. In the drawing an arrow means power passes through a stage. Every external load also needs a path back.
+The arrows show how power reaches each output. You can follow a branch back to the converter that supplies it. Current from each external circuit also needs a return path.
 
-![PRE marks a raw output, FLT a filtered node and SW a switched feed. Three linear regulators branch off the four switching stages.](figures/tree.png)
+![Four switching converters supply the outputs, three of them through additional linear regulators. PRE identifies a raw output, FLT a filtered connection and SW a switched supply.](figures/tree.png)
 
-*PRE marks a raw output, FLT a filtered node and SW a switched feed. Three linear regulators branch off the four switching stages.*
+*Four switching converters supply the outputs, three of them through additional linear regulators. PRE identifies a raw output, FLT a filtered connection and SW a switched supply.*
 
-#### Why the 12 V outputs take a detour
+#### Why the ±12 V regulators need more than 12 V
 
-At 12 V in, even a good diode, cable and switch lose some voltage. A conventional linear regulator can only reduce voltage. The +12 V output therefore starts with a boost to roughly +15 V. U5 spends some of that extra voltage maintaining +12 V. U6 does the analogous job from a negative source.
+The cable, input diode and switch each drop some voltage, leaving less than 12 V on the board. Since a linear regulator can only reduce voltage, the boost converter first raises it to about +15 V. This gives U5 enough voltage to maintain +12 V. U6 uses the same principle to produce −12 V from the negative supply.
 
-#### Why a fault can affect two outputs
+#### Which outputs share protection
 
-U8 is upstream of both +15 and +12. U11 protects just the external +5 path. U2 has already taken its power upstream. U6 takes its feed before F3. These three branch positions explain why losing one rail sometimes leaves its neighbor alive.
+Opening U8 cuts power to both +15 V and +12 V. U11 protects the external +5 V output, but U2 draws power before U11 and can continue to supply +3.3 V. Likewise, U6 draws power before F3, so an open F3 can leave −12 V available.
 
-> In the drawing SW after a rail name means a switched supply. A pin called SW on a converter is a rapidly pulsing internal node. Never connect an experiment to the latter.
+> A rail name ending in SW identifies a switched supply. A converter pin labeled SW carries rapid voltage pulses. Never connect an experiment to that pin.
 
 <a id="p10"></a>
 
 ### J1 to TP1 • the unswitched input
 
-An adapter plug can arrive backwards, bounce as it enters, or carry a brief surge. These are different problems. The parts at the jack divide the work.
+The circuit between the jack and TP1 protects the board against reversed polarity and brief surges. A plug can also make and break contact several times as it slides into the jack.
 
-#### From the center pin to the first reservoir
+#### Input polarity and current protection
 
-**J1** is the DC-005-A200 jack. Its 2.0 mm pin accepts the specified plug. Pin 1 feeds F1. Both the sleeve terminal 2 and the jack's auxiliary contact 3 go to GND_IN. The auxiliary contact does no source selection here. TP2 is the input return.
+J1 is a DC-005-A200 jack with a 2.0 mm center pin. Pin 1 feeds F1, while the sleeve on pin 2 and the auxiliary contact on pin 3 both connect to GND_IN. The auxiliary contact does not select a power source. TP2 provides access to the input return.
 
-**F1** is a resettable positive-temperature-coefficient fuse (PTC). Its resistance increases as heating takes it through a transition. Its listed 3 A hold and 6 A trip values refer to stated test conditions. A current-limited 3 A adapter could sustain a damaging fault without tripping it. Recovery needs power removed and time to cool.
+F1 is a resettable fuse whose resistance rises sharply as it heats up. This behavior gives it the name positive temperature coefficient (PTC). The 3 A hold and 6 A trip values apply under specified test conditions. An adapter that limits current to 3 A can sustain a damaging fault without tripping F1. The fuse needs time to cool with power disconnected before it recovers.
 
-**D1** is a 40 V, 5 A SS54C Schottky diode. Forward current runs from the fused input to its striped cathode at +12V_D, measured at TP1. Reverse polarity blocks the normal path. Schottky construction helps reduce the forward loss. Even 0.4 V at 2 A would mean 0.8 W concentrated near the jack.
+D1 is an SS54C Schottky diode rated at 40 V and 5 A. Current flows from F1 to the striped end of D1, the cathode, at +12V_D. TP1 connects to this point. Reversing the input polarity blocks that path. A Schottky diode has a relatively low forward voltage, but even a 0.4 V drop at 2 A releases 0.8 W near the jack.
 
-#### What happens on a fast edge
+#### Protection against voltage surges
 
-**D2** spans TP1 to TP2. The SMBJ24A transient voltage suppressor (TVS) normally conducts very little. Above breakdown it diverts surge current. Its 24 V standoff describes the quiet region. Its specified clamp can be as high as 38.9 V at the specified pulse current. This part cannot hold a prolonged 19 V mistake down to 12 V.
+D2, an SMBJ24A transient voltage suppressor (TVS), connects across TP1 and TP2. It draws very little current at its 24 V standoff rating. Once the voltage reaches breakdown, D2 diverts surge current. At the specified pulse current the voltage can still reach 38.9 V. D2 cannot reduce a sustained 19 V input to 12 V.
 
-**C52** (10 µF, 50 V ceramic) accepts rapid changes in current. **C64** (100 µF, 35 V electrolytic) supplies bulk charge and its internal series resistance damps ringing with the cable inductance. Both span the same two nodes. A ceramic alone can exchange energy with the cable several times before losses stop the oscillation.
+Two capacitors also connect across TP1 and TP2. The ceramic C52 (10 µF, 50 V) responds to rapid changes in current. On its own it can exchange energy with the cable inductance and cause repeated voltage swings. The electrolytic C64 (100 µF, 35 V) stores additional charge, and its internal resistance helps damp those swings.
 
-> SW1 off still leaves D2, C52, C64 and the detector supply connected. Removing power means unplugging J1 and all other sources and verifying discharge.
+> Turning off SW1 leaves D2, C52, C64 and the detector supply connected. The test engineer must unplug J1, disconnect every other source and verify that the capacitors have discharged.
 
 <a id="p11"></a>
 
 ### Q1 and the voltage window
 
-SW1 carries a small control current. Q1 carries the load current. This arrangement lets two voltage detectors override the switch.
+SW1 controls the gate of Q1, which carries the load current. This lets either voltage detector turn the supply off even when you leave SW1 on.
 
-#### How a transistor opens the high side
+#### How Q1 switches the positive supply
 
-Q1 is an AO4421 P-channel MOSFET. Its insulated gate controls a conductive channel. Pins 1 to 3 are the source at +12V_D, 4 is the gate and 5 to 8 are drains at +12V_SW. Pulling the gate below the source makes it conduct. Bringing the two voltages together switches it off. The relevant quantity is gate voltage minus source voltage.
+Q1 is an AO4421 MOSFET with a P channel. The voltage between its insulated gate and its source controls how much current flows. Pins 1 to 3 connect the source to +12V_D, pin 4 connects to the gate and pins 5 to 8 connect the drain to +12V_SW. Lowering the gate voltage relative to the source turns Q1 on. Raising it back to the source voltage turns Q1 off.
 
-R20 (47 kΩ) returns the gate to the source for OFF. C61 (1 µF) slows the change, reducing an abrupt turn-on at the cost of time in a partly conducting, hotter state. D14, a 15 V Zener with cathode at the source, limits gate stress. Q1's ±20 V gate rating is a separate limit from its 60 V drain rating.
+R20 (47 kΩ) pulls the gate back to the source when the control circuit releases it. C61 (1 µF) slows the transition, so Q1 spends longer conducting partially and generates more heat during switching. D14, a 15 V Zener diode with its cathode at the source, limits the voltage across the gate insulation. The gate rating is ±20 V even though the drain rating is 60 V.
 
-#### Too little voltage
+#### Protection against low input voltage
 
-SW1 joins common pin 2 to pin 1 for ON. Pin 3 is unused. U9, an ATL431A controlled current sink, can then pull the gate down through R21 (10 kΩ). It conducts when REF rises to about 2.5 V above its anode at GND_IN. R34 (27 kΩ) samples TP1, R35 (10 kΩ) returns REF to TP2 and R36 (100 kΩ) feeds back the switched voltage.
+In the ON position SW1 connects pin 2 to pin 1, leaving pin 3 unused. U9, an ATL431A, can then pull the gate down through R21 (10 kΩ). U9 starts drawing current when its REF pin rises about 2.5 V above its anode at GND_IN. R34 (27 kΩ) connects REF to TP1, R35 (10 kΩ) connects it to TP2 and R36 (100 kΩ) feeds back the voltage at the drain of Q1.
 
-With Q1 off and its drain near zero the divider needs roughly 9.93 V at TP1. Once on, the drain also helps feed REF. The falling threshold becomes about 7.81 V. This separation, called hysteresis, helps a marginal source avoid rapid on-off chatter.
+With Q1 off and its drain near zero, TP1 must reach about 9.93 V to turn Q1 on. Once Q1 conducts, its drain helps keep REF high until TP1 falls to about 7.81 V. This difference between the two thresholds, called hysteresis, prevents small voltage fluctuations from repeatedly switching the supply on and off.
 
-#### Too much voltage
+#### Protection against high input voltage
 
-U10 is a second ATL431A. R37 (47 kΩ) and R38 (10 kΩ) set about 2.5 × (1 + 47/10) = 14.25 V at TP1. U10 then draws base current through R39 (10 kΩ). This turns on Q2, an MMBT3906 PNP transistor. Current from its emitter to collector pulls Q1's gate toward its source. R40 (10 kΩ) normally returns the base to the emitter.
+R37 (47 kΩ) and R38 (10 kΩ) set the threshold of U10, another ATL431A, at about 2.5 × (1 + 47/10) = 14.25 V at TP1. Below that threshold R40 (10 kΩ) holds the base of Q2 near its emitter. When U10 draws base current through R39 (10 kΩ), Q2, an MMBT3906 PNP transistor, conducts and pulls the gate of Q1 toward its source, turning Q1 off.
 
-> These are approximate detector thresholds after D1. Device tolerances, delay, source impedance and stored charge matter. The permitted source remains 12 V DC.
+> These estimates apply at TP1, after D1. Component tolerances, detector delay, source impedance and stored charge affect the actual switching voltages. Use only the specified 12 V DC source.
 
 <a id="p12"></a>
 
 ### Input noise and filtering
 
-A converter takes pulses of current. With no filter, the adapter cable can carry those pulses out of the board and disturb other equipment.
+Switching converters draw current in pulses. Without an input filter, those pulses can travel along the adapter cable and interfere with nearby equipment.
 
-![The upper and lower L5 paths share a magnetic core. TP2 and TP4 are connected through a winding. There is no external jumper.](figures/filter.png)
+![The two windings of L5 share a magnetic core. One winding connects TP2 to TP4 inside the filter.](figures/filter.png)
 
-*The upper and lower L5 paths share a magnetic core. TP2 and TP4 are connected through a winding. There is no external jumper.*
+*The two windings of L5 share a magnetic core. One winding connects TP2 to TP4 inside the filter.*
 
-#### Differential current
+#### Noise between the two conductors
 
-Ordinary load current goes out on one conductor and comes back on the other. A disturbance between those two conductors is differential noise. C53 (10 µF) shunts fast current at +12V_SW to GND_IN. L6 (2.2 µH) resists a fast current change. C54 (10 µF) gives it another local path at +12V_LC. The three elements make a capacitor-inductor-capacitor or pi filter.
+Load current travels out on one wire and back on the other. Noise between those wires is called differential noise. C53 (10 µF) directs rapid changes in current from +12V_SW to GND_IN, while L6 (2.2 µH) opposes rapid changes through the cable. C54 (10 µF) provides another short return path at +12V_LC. These three parts form a pi filter, named for its shape on the schematic.
 
-#### Common-mode current
+#### Noise traveling along both conductors
 
-High-frequency current can also travel the same way on both wires, returning by stray capacitance to nearby objects. In L5 the magnetic effects of ordinary send and return current largely cancel. For common-mode current they reinforce. The TDK ACM7060 choke presents high impedance to that noise. Its 700 Ω designation is a high-frequency figure, not the DC resistance in the adapter circuit.
+At high frequencies, current can travel in the same direction on both wires and return through stray capacitance to nearby objects. The magnetic fields from these currents reinforce each other in L5, while the fields from normal load current largely cancel. This makes the TDK ACM7060 choke particularly effective against this common mode noise. Its 700 Ω rating describes impedance at high frequency. Its DC resistance is much lower.
 
-L5 pins 1 to 4 feed +12V_BUS at TP3. Pins 2 to 3 link GND_IN and board GND at TP4. C1 (100 µF, 35 V) stores charge across this filtered bus. The converter input ceramics keep the fastest current loops local. C64 is on the other side of Q1 and cannot replace C1.
+One winding of L5 connects pins 1 and 4 to feed +12V_BUS at TP3. The other connects pins 2 and 3 between GND_IN and board ground at TP4. C1 (100 µF, 35 V) stores charge across the filtered bus. Ceramic capacitors at each converter keep the shortest pulses close to the chip. C64 cannot replace C1 because Q1 separates them.
 
-> Joining the jack sleeve directly to J3 gives noise a route around one winding. A grounded instrument or a computer cable can make that connection unintentionally.
+> If a grounded instrument or computer cable connects the jack sleeve directly to J3, noise can bypass one winding of L5.
 
 <a id="p13"></a>
 
 ### U1 • the +5 V buck converter
 
-A linear path from 12 V to 5 V at 0.5 A would throw away 3.5 W. U1, a TPS54302 synchronous buck converter, uses two internal switches to lower the voltage in small packets.
+A linear regulator dropping 12 V to 5 V at 0.5 A would dissipate 3.5 W. U1 reduces that loss by switching the input to an inductor. The TPS54302 uses two internal switches, an arrangement called a synchronous buck converter.
 
-![Idealized continuous conduction. At 400 kHz each cycle takes 2.5 µs. Switch voltage jumps while inductor current changes gradually.](figures/buck.png)
+![At 400 kHz each cycle takes 2.5 µs. In this ideal example, current through L1 changes gradually and never reaches zero, even as the switch voltage changes abruptly.](figures/buck.png)
 
-*Idealized continuous conduction. At 400 kHz each cycle takes 2.5 µs. Switch voltage jumps while inductor current changes gradually.*
+*At 400 kHz each cycle takes 2.5 µs. In this ideal example, current through L1 changes gradually and never reaches zero, even as the switch voltage changes abruptly.*
 
-#### Two intervals in one cycle
+#### Current through L1 during a switching cycle
 
-**High switch on.** VIN pin 3 drives SW pin 2 toward the bus. Current rises through L1 (10 µH) into +5V_PRE. The load takes part of it. Any surplus charges C7 and C8 (22 µF each). C2 and C3 (10 µF each) plus C5 (100 nF) feed the local pulse from VIN to GND pin 1.
+When the upper switch closes, VIN pin 3 pulls SW pin 2 toward the bus voltage. Current rises through L1 (10 µH) into +5V_PRE. Whatever the load does not use charges C7 and C8 (22 µF each). C2 and C3 (10 µF each) and C5 (100 nF) supply the pulse locally between VIN and GND pin 1.
 
-**Low switch on.** The upper device opens. The lower device connects SW close to ground. Current keeps going from ground through that switch and L1 to the load and back to ground. L1 now sees the opposite voltage. Its current falls. The output capacitors cover any deficit. A controlled lower transistor replaces a continuously conducting catch diode during this interval.
+When the upper switch opens, the lower switch brings SW close to ground. Current continues from ground through the lower switch and L1 to the load and back to ground. The voltage across L1 reverses, so its current falls and the output capacitors supply any shortfall. The lower transistor carries current that would otherwise flow through a diode.
 
-#### How long to stay on
+#### Duty cycle and gate drive
 
-For steady current from cycle to cycle the average voltage across L1 must be nearly zero. Ignoring losses, the on fraction or duty cycle is Vout/Vin. With an 11.6 V bus and 5.066 V target it is about 44%. At small loads U1 can skip pulses. The waveform above illustrates a heavier continuous load.
+In steady operation the current in L1 returns to the same value each cycle, so the average voltage across it is nearly zero. Ignoring losses, the fraction of each cycle the upper switch conducts is Vout/Vin. This duty cycle is about 44% for an 11.6 V bus and a 5.066 V target. At light loads U1 can skip pulses.
 
-C4 (100 nF) connects BOOT pin 6 to SW. It charges when SW is low and rides upward with SW to power the high-side gate driver. R41 (178 kΩ) and R42 (27 kΩ) divide the bus for EN pin 5, delaying operation until the bus has risen.
+C4 (100 nF) connects BOOT pin 6 to SW. It charges while SW is low. When SW rises, C4 lifts the supply for the upper gate driver with it. R41 (178 kΩ) and R42 (27 kΩ) divide the bus voltage at EN pin 5 so U1 waits for the bus to rise before switching.
 
 <a id="p14"></a>
 
 ### U1 feedback and the 3.3 V branch
 
-U1 cannot infer the output voltage just by counting pulses. It samples the voltage after L1 and adjusts what it delivers.
+If the load draws more current, the voltage after L1 starts to fall. U1 senses that change and increases the energy it delivers to the output.
 
-#### Why the target is 5.066 V
+#### Setting the output to 5.066 V
 
-At DC, R1 (75 kΩ) from +5V_PRE and R2 (10 kΩ) to ground pass about one eighth of the output to FB pin 4. When that sample reaches 0.596 V the full output is 0.596 × (1 + 75/10) = 5.066 V. A small fall in the sample calls for more energy. A rise calls for less.
+R1 (75 kΩ) connects +5V_PRE to FB pin 4, and R2 (10 kΩ) connects FB to ground. Together they divide the output voltage by 8.5. U1 adjusts its switching to keep FB near 0.596 V, which sets the output to 0.596 × (1 + 75/10) = 5.066 V.
 
-C6 (100 pF) parallels R1. It passes rapid changes to FB faster than the resistive divider alone. This feed-forward path shapes how quickly the loop responds. It does not set the DC ratio. U1 senses before FB1 and U11, so losses farther along the +5 V path remain visible at J2.
+C6 (100 pF) connects across R1 and passes rapid voltage changes to FB without changing the DC ratio. This helps determine how quickly U1 responds. Since U1 measures the voltage before FB1 and U11, it cannot correct for the voltage those parts drop on the way to J2.
 
-#### U2 trades efficiency for simplicity
+#### How U2 supplies +3.3 V
 
-U2 is an LDL1117S33R low-dropout linear regulator. It takes +5V_PRE directly at pin 3. Inside, a reference and amplifier adjust a transistor in series with the load. Increasing conduction restores a sagging output, within the available voltage and current. Pin 1 is GND. Pin 2 and the tab supply +3V3_OUT on J2.5.
+U2, an LDL1117S33R linear regulator, takes power from +5V_PRE at pin 3. An internal amplifier compares the output with a reference and controls a transistor in series with the load. If the voltage falls, the transistor conducts more until the output recovers or U2 reaches its limits. Pin 1 connects to ground. Pin 2 and the tab feed +3V3_OUT at J2.5.
 
 | Part | Value | Reason for its location |
 | --- | --- | --- |
-| C11 | 4.7 µF, 16 V | Input reservoir beside U2. Check that effective capacitance stays at least 1 µF under bias and temperature. |
-| C12 and C13 | 10 µF and 100 nF | Hold the regulator output steady and provide a short path for quick changes near U2. |
-| C63 | 22 µF | More charge near the socket. The tracks between two capacitors have inductance, so position matters. |
+| C11 | 4.7 µF, 16 V | C11 supplies current near the input. The engineer must verify at least 1 µF of effective capacitance at operating voltage and temperature. |
+| C12 and C13 | 10 µF and 100 nF | These capacitors stabilize the output and provide a short path for rapid changes in current. |
+| C63 | 22 µF | C63 supplies charge near the socket because the inductance of the tracks slows changes in current from U2. |
 
-> U2 taps off before U11. An external voltage on J2.5 can drive U2's output. There is no dedicated reverse-blocking switch here. At 250 mA, U2 alone loses roughly (5.066 − 3.3) × 0.25 = 0.44 W, plus its own operating power.
+> U2 draws power before U11. An external source at J2.5 can drive current into U2 because this branch has no switch to block it. At 250 mA the pass transistor dissipates about (5.066 − 3.3) × 0.25 = 0.44 W in addition to the power U2 needs to operate.
 
 <a id="p15"></a>
 
 ### U11 • protection for the +5 V output
 
-A USB cable can provide power even when a project appears to be off. In a simple buck circuit, current entering the output can travel backward through the inductor and a transistor's intrinsic diode into the rest of the supply.
+A USB cable can supply power to a circuit even when its own switch is off. In a simple buck converter, that current can flow back through the inductor and a diode inside the switching transistor to the rest of the supply.
 
-#### Follow the forward path
+#### Filtering and reverse current protection
 
-FB1 is a ferrite bead between +5V_PRE and +5V_FLT. Its magnetic material dissipates some high-frequency noise. C9 (22 µF) and C10 (100 nF) bypass the filtered node to ground. R51 (2.2 kΩ) bleeds charge away and gives small leakage currents a defined path. The filtered node feeds pin 5 of U11.
+FB1, a ferrite bead between +5V_PRE and +5V_FLT, absorbs some of the noise at high frequencies. C9 (22 µF) and C10 (100 nF) connect the filtered side to ground. R51 (2.2 kΩ) discharges the capacitors and provides a path for leakage current. The filtered voltage reaches U11 at pin 5.
 
-U11 is a TPS259470A electronic fuse or eFuse. Two series MOSFETs face opposite ways so their internal diodes cannot form a continuous backward path. The controller turns off reverse conduction. Pin 6 feeds J2.6. C62 (22 µF) and C68 (100 nF) supply brief local demand. Pin 8 is ground.
+U11 is a TPS259470A electronic fuse, or eFuse. Its two MOSFETs face opposite directions so their internal diodes cannot carry current all the way back to the input. The controller turns the switches off to block reverse current. Pin 6 supplies J2.6, where C62 (22 µF) and C68 (100 nF) supply brief current pulses. Pin 8 connects to ground.
 
 | Control | What it does |
 | --- | --- |
-| R47, R48, R49 | 33 kΩ, 5.1 kΩ and 10 kΩ form one ladder. Pin 1 sees the lower 15.1 kΩ and pin 2 sees 10 kΩ. At about 1.20 V per comparator, rising enable and overvoltage thresholds are about 3.82 and 5.77 V. |
-| R50 at pin 9 | 2.2 kΩ sets a typical active limit near 3334/2200 = 1.52 A. This is well above the 0.50 A external test ceiling. |
-| C67 at pin 7 | 4.7 nF controls the output slope. At about 0.426 V/ms the rise to 5.066 V takes about 11.9 ms. |
-| Pins 3, 4, 10 | AUXOFF and fault output are unused. ITIMER is open for the shortest response. The device can retry automatically. |
+| R47, R48, R49 | The 33 kΩ, 5.1 kΩ and 10 kΩ resistors form a divider. Pin 1 senses the voltage across 15.1 kΩ and pin 2 across 10 kΩ. With a reference near 1.20 V, U11 enables at about 3.82 V and detects overvoltage near 5.77 V as the input rises. |
+| R50 at pin 9 | With 2.2 kΩ the typical current limit is 3334/2200 = 1.52 A, well above the external test limit of 0.50 A. |
+| C67 at pin 7 | With 4.7 nF the output rises about 0.426 V/ms, taking roughly 11.9 ms to reach 5.066 V. |
+| Pins 3, 4, 10 | The board leaves AUXOFF and the fault output unused. Leaving ITIMER open gives the shortest response. U11 can restart automatically. |
 
-#### Why USB still stays disconnected
+#### Why USB power must stay disconnected
 
-Small reverse leakage and a brief transient can remain. Forward current can still flow from this board toward a lower-voltage USB supply. D13, an SMBJ5.0A suppressor across J2.6, absorbs short spikes within its rating. Neither component makes it safe to join two live supplies. Use one source, with USB VBUS physically isolated.
+U11 can still pass leakage current or a brief reverse pulse. Current can also flow forward into a USB supply at a lower voltage. D13, an SMBJ5.0A across J2.6 and ground, absorbs short spikes within its rating. Use only one power source and keep USB VBUS physically isolated.
 
 <a id="p16"></a>
 
 ### U3 • the +15 V boost converter
 
-The TPS55340 makes the input voltage and the inductor's voltage work together. The switch here connects a node to ground to store energy before delivering it to the output.
+U3, a TPS55340, raises the bus voltage by storing energy in L2 and releasing it through D3. During that release the voltage across L2 adds to the bus voltage.
 
-![The upper path charges L2. The lower path shows the same L2 delivering current through D3. The capacitor bank holds up the load between deliveries.](figures/boost.png)
+![Both drawings show the same inductor. While L2 stores energy, the capacitors supply the load. When D3 conducts, L2 helps recharge them.](figures/boost.png)
 
-*The upper path charges L2. The lower path shows the same L2 delivering current through D3. The capacitor bank holds up the load between deliveries.*
+*Both drawings show the same inductor. While L2 stores energy, the capacitors supply the load. When D3 conducts, L2 helps recharge them.*
 
-#### Charging and delivery
+#### Current through L2 and D3
 
-L2 (10 µH) starts at the bus. When U3's internal transistor pulls SW pins 1, 15 and 16 low, L2 current rises. D3, an SS34 Schottky diode, blocks the output capacitors from discharging through the switch. When the transistor opens, L2 drives SW above the output until D3 conducts into +15V_PRE at TP5. The bus and L2 both supply energy during this interval.
+L2 (10 µH) connects to the bus. When the transistor in U3 pulls SW pins 1, 15 and 16 low, current rises through L2. D3, an SS34 Schottky diode, prevents the output capacitors from discharging through the transistor. When the transistor opens, L2 raises SW above the output voltage until D3 conducts into +15V_PRE at TP5.
 
-The ideal continuous-duty estimate is 1 − Vin/Vout. At 11.6 V in and 15.117 V out it is about 23%. Raising voltage costs input current. Delivering 15 V at 0.4 A takes 6 W, or at least 0.52 A from 11.6 V even with perfect conversion.
+With continuous current through L2, the ideal duty cycle is 1 − Vin/Vout, or about 23% for 11.6 V in and 15.117 V out. The load draws 6 W at 15 V and 0.4 A. Even a perfect converter would need about 0.52 A from an 11.6 V bus to deliver that power.
 
-#### Around the IC
+#### Timing, startup and bypass capacitors
 
-C14 and C15 (10 µF each) supply pulse current near VIN pin 2. EN pin 3 follows the bus. R5 (75 kΩ) programs FREQ pin 9. SYNC pin 5 is grounded for internal timing. C18 (100 nF) on SS pin 4 slows the rise of the target. AGND 6, power grounds 11 to 13, exposed pad 17 and reserved pins 10 and 14 all connect to board ground.
+C14 and C15 (10 µF each) supply current pulses at VIN pin 2. EN pin 3 follows the bus, while R5 (75 kΩ) sets the frequency at FREQ pin 9. Grounding SYNC pin 5 selects internal timing. C18 (100 nF) at SS pin 4 slows the rise of the target voltage. AGND pin 6, power grounds 11 to 13, exposed pad 17 and reserved pins 10 and 14 all connect to board ground.
 
-C19 (220 µF polymer), C20 and C21 (22 µF each) and C56 (100 nF) span TP5 to ground. The large capacitor covers the interval with D3 off. The smaller parts reduce fast local excursions.
+C19 (220 µF polymer), C20 and C21 (22 µF each) and C56 (100 nF) connect between TP5 and ground. C19 supplies the load while D3 is off, and the smaller capacitors reduce rapid voltage changes.
 
-> With U3 idle, L2 and D3 can still pass current from the bus. A voltage at TP5 alone does not prove boost action. A reading close to the bus instead of about 15 V is a useful clue.
+> Even when U3 stops switching, current can flow from the bus through L2 and D3. If TP5 reads close to the bus voltage instead of about 15 V, that path may account for the reading.
 
 <a id="p17"></a>
 
 ### U8 • the +15 V output switch
 
-A boost converter has a natural path from input to output. U8 adds a controlled series switch so that the external load need not follow that path during startup.
+Since current can reach TP5 even when U3 is idle, U8 keeps the load disconnected until the voltage rises far enough to supply it.
 
-#### How U3 knows when to stop adding energy
+#### Feedback and compensation at U3
 
-R3 (113 kΩ) and R4 (10 kΩ) sample TP5 for U3 pin 8. The 1.229 V reference gives 1.229 × 12.3 = 15.117 V. Both resistors have 0.1% tolerance because this voltage must also leave room for the +12 V regulator.
+R3 (113 kΩ) and R4 (10 kΩ) divide the voltage at TP5 for pin 8 of U3. With a 1.229 V reference, the target is 1.229 × 12.3 = 15.117 V. Both resistors have a tolerance of 0.1% to keep that voltage precise enough for the +12 V regulator as well.
 
-R6 (5.1 kΩ) in series with C16 (100 nF) connects U3 COMP pin 7 to ground. C17 (100 pF) bypasses this series pair at high frequency. These parts shape the control amplifier's response so it can correct a slow error without chasing every edge.
+R6 (5.1 kΩ) and C16 (100 nF) connect in series from COMP pin 7 to ground. At high frequencies C17 (100 pF) bypasses the pair. Together they let the amplifier correct slower errors without reacting strongly to each switching pulse.
 
 #### The TPS25921A at TP5 and TP6
 
 | Connection | Operation |
 | --- | --- |
-| Pins 4, 5 and 1 | Input at TP5, output at TP6, return to GND. An internal pass transistor controls connection and current for both +15 and +12. |
-| R15 and R16 | 82 kΩ over 10 kΩ drives ENUV pin 3. At a typical 1.39 V rising trip the input must reach about 12.79 V. |
-| R17 and R18 | 113 kΩ over 10 kΩ drives OVP pin 8. The same typical rising threshold corresponds to about 17.10 V. This protects a broad window, much wider than ±5%. |
-| R19 and C55 | 113 kΩ at ILIM pin 7 targets about 1.19 A. A 4.7 nF capacitor at SS pin 2 programs roughly 14.85 ms of rise. Thermal shutdown can lead to a retry. |
-| R33 and LED8 | A 10 kΩ resistor from TP5 drives the red LED when active-low FLT pin 6 sinks current on a reported under-, overvoltage or thermal fault. Without TP5 power it can be dark even in failure. |
+| Pins 4, 5 and 1 | Pin 4 takes power from TP5, pin 5 supplies TP6 and pin 1 returns to GND. One internal transistor controls current to both +15 V and +12 V. |
+| R15 and R16 | The 82 kΩ and 10 kΩ divider brings ENUV pin 3 to its typical threshold of 1.39 V when the input rises to about 12.79 V. |
+| R17 and R18 | The 113 kΩ and 10 kΩ divider brings OVP pin 8 to the same threshold at about 17.10 V. This allows a much wider range than ±5%. |
+| R19 and C55 | The 113 kΩ resistor at ILIM pin 7 sets a limit near 1.19 A. The 4.7 nF capacitor at SS pin 2 sets a rise time near 14.85 ms. U8 can restart after thermal shutdown. |
+| R33 and LED8 | When U8 detects low voltage, high voltage or overheating, FLT pin 6 draws current from TP5 through 10 kΩ and the red LED. Without power at TP5 the LED can stay dark during a fault. |
 
-#### Where the current splits
+#### Connections at TP6
 
-At TP6, U5 takes its input before FB2. The bead leads to J2.9, with C22 (22 µF) and C23 (100 nF) to ground after the bead. A good TP5 with low TP6 directs attention to U8 or either load. A good TP6 with only J2.9 low points farther downstream.
+U5 draws power from TP6 before FB2. The bead feeds J2.9, where C22 (22 µF) and C23 (100 nF) connect to ground. If TP5 is normal but TP6 is low, the fault may lie in U8 or either load. If only J2.9 is low, the likely cause lies between TP6 and the socket.
 
 <a id="p18"></a>
 
 ### U4 and U7 • inverting converters
 
-A meter reports the red lead's potential minus the black lead's. Holding a node 15 V below the common return gives a reading of −15 V. The trick is to let the regulator use that lower node as its own zero.
+A voltmeter subtracts the voltage at its black lead from the voltage at its red lead. With the black lead at board ground and the red lead 15 V below it, the meter reads −15 V. U4 uses that lower voltage as its own ground.
 
-![U4 and U7 use this same circuit. The load connects between board GND and the negative output. The regulator's own GND is down at the raw negative output.](figures/invert.png)
+![U4 and U7 each supply a load between board ground and a negative output. Each regulator connects its GND pin to its own raw negative output.](figures/invert.png)
 
-*U4 and U7 use this same circuit. The load connects between board GND and the negative output. The regulator's own GND is down at the raw negative output.*
+*U4 and U7 each supply a load between board ground and a negative output. Each regulator connects its GND pin to its own raw negative output.*
 
-#### Turn a buck converter upside down electrically
+#### How a buck converter produces a negative voltage
 
-Both chips are TPS54560 step-down regulators used as inverting buck-boost stages. For U4, VIN sees about +11.6 V and the chip ground is −15 V. The chip therefore experiences 26.6 V. From its viewpoint the far end of L3, at board ground, is a positive 15 V output. The chip regulates that separation. The common end stays at zero, so the chip's own ground moves negative.
+Both inverters use a TPS54560. With VIN at +11.6 V and the ground pin of U4 at −15 V, the voltage across the chip is 26.6 V. At the far end of L3, board ground is 15 V above the ground pin. U4 regulates that difference. Since board ground stays at zero, the ground pin settles at −15 V.
 
-**Switch closed.** Current runs from the positive bus through the internal high switch, out of SW pin 8 and through L3 to board ground. The inductor gains energy. D4 is reverse biased. The charged output capacitors supply the external load.
+When the switch closes, current flows from the bus through the upper transistor and SW pin 8, then through L3 to board ground. L3 stores energy while D4 blocks current and the output capacitors supply the load.
 
-**Switch open.** L3 current keeps flowing toward board ground. Its left end drops below the raw negative rail. D4 conducts from that negative rail back to SW. Current flows around the loop through L3, ground and the load or capacitors, pulling charge from the negative node. U7 repeats the process with L4 and D7.
+When the switch opens, current through L3 continues toward board ground. The voltage at SW falls below the raw negative rail until D4 conducts from that rail to SW. Current returns through L3, board ground and the load or capacitors, removing charge from the negative rail. U7 works the same way with L4 and D7.
 
-#### How far below zero?
+#### Duty cycle and winding current
 
-In continuous conduction the ideal duty fraction is the output magnitude divided by the sum of bus voltage and output magnitude. At 11.6 V in, −15 V needs about 56%, and −5 V about 30%. Load current comes through the diode during only part of each cycle, so the winding may carry much more than the load.
+For continuous conduction, divide the output magnitude by the sum of the bus voltage and output magnitude. At 11.6 V the ideal duty cycles are about 56% for −15 V and 30% for −5 V. Since the diode delivers current only during part of the cycle, the winding can carry much more current than the load.
 
-> Pin 7 and exposed pad 9 of each IC are live negative nodes. Connecting either to an earth-referenced scope ground can short the rail.
+> Never connect the ground clip of an oscilloscope tied to earth to pin 7 or exposed pad 9 of either IC. Both connections carry the negative voltage and the clip can short the rail.
 
 <a id="p19"></a>
 
 ### Comparison of the two inverters
 
-The pin functions match. Voltage stress, feedback ratios and start conditions differ. Read each column as a separate circuit.
+U4 and U7 use the same pins for each function. Their different output voltages affect the stress on the parts, the choice of feedback resistors and the way each circuit starts.
 
 | Function | U4 supplies −15V_PRE | U7 supplies −5V_PRE |
 | --- | --- | --- |
@@ -512,21 +512,21 @@ The pin functions match. Voltage stress, feedback ratios and start conditions di
 | FB pin 5 | R8 178 kΩ from GND, R9 10 kΩ to −15V_PRE | R12 52.3 kΩ from GND, R13 10 kΩ to −5V_PRE |
 | COMP pin 6 | R10 33 kΩ in series with C31 22 nF, paralleled by C32 100 pF | R14 10 kΩ in series with C45 22 nF, paralleled by C46 100 pF |
 | Raw reservoirs | C33 220 µF polymer, C34 and C35 each 22 µF | C47 220 µF polymer, C48 and C49 each 22 µF |
-| Enable pin 3 | Intentionally open. Internal pull-up permits operation. | R43 178 kΩ from bus and R44 27 kΩ to the moving negative reference. |
+| Enable pin 3 | The internal bias enables U4 with pin 3 open. | R43 (178 kΩ) connects to the bus and R44 (27 kΩ) to the negative reference. |
 
-#### Read feedback from the chip's viewpoint
+#### Feedback relative to each negative output
 
-Both compare FB to 0.8 V above their own ground. The ratios give 0.8 × (1 + 178/10) = 15.040 V and 0.8 × (1 + 52.3/10) = 4.984 V. These are magnitudes. Both outputs read negative against TP4. The positive ends of C33 and C47 face board GND.
+Each regulator holds FB at 0.8 V above its own ground. The dividers set the magnitudes to 0.8 × (1 + 178/10) = 15.040 V and 0.8 × (1 + 52.3/10) = 4.984 V. Both outputs read negative relative to TP4, so the positive terminals of C33 and C47 connect to board ground.
 
-#### Details that matter on a real board
+#### Voltage ratings and startup
 
-Pin 2 and the local return span the sum of bus and output magnitudes. The 50 V input ceramics and higher reverse rating on D4 allow for that extra stress. The bootstrap capacitors power the moving gate drivers. The timing resistors set frequency. Both compensation networks use their own local negative returns. U7's enable senses a larger voltage once the negative rail builds up, so its restart can differ from U4's.
+Pin 2 sits above the local return by the sum of the bus and output magnitudes. This explains the 50 V input capacitors and the higher reverse rating of D4. The BOOT capacitors power the gate drivers, the timing resistors set the frequency and each compensation network returns to its own negative rail. As the output of U7 becomes more negative, its enable divider sees a larger voltage. U7 can therefore restart differently from U4.
 
 <a id="p20"></a>
 
 ### U5 and U6 • the ±12 V linear regulators
 
-Linear regulators act like continuously adjustable series elements. They avoid adding another switching clock, but their ability to reject disturbances falls as the voltage across them runs out.
+Each linear regulator varies the current through a transistor in series with its load. This avoids another switching clock, but as the input voltage approaches the output voltage, the regulator loses its ability to suppress disturbances.
 
 | Function | U5 • L78M12CDT | U6 • MC79M12CDTRKG |
 | --- | --- | --- |
@@ -537,33 +537,33 @@ Linear regulators act like continuously adjustable series elements. They avoid a
 | Output bypass | C25 10 µF and C26 100 nF | C39 10 µF and C40 100 nF |
 | Permanent load | R45 2.2 kΩ | R46 2.2 kΩ |
 
-#### Why draw current when the socket is empty?
+#### Minimum load at each output
 
-Each regulator has operating conditions under which its output accuracy is specified. R45 and R46 provide a predictable minimum load. At 12 V each takes 12/2200 = 5.45 mA, turning about 65 mW into heat. At 11.4 V with a 1% high resistor the load is still about 5.13 mA. These parts trade a little idle efficiency for predictable behavior.
+R45 and R46 draw current even with the sockets empty so each regulator has a predictable minimum load. At 12 V each resistor draws 12/2200 = 5.45 mA and dissipates about 65 mW. Even if the voltage falls to 11.4 V and the resistance runs 1% high, each still draws about 5.13 mA.
 
 #### Dropout and headroom
 
-Headroom is the input magnitude left over after providing the output. At 15 V in and 12 V out it is 3 V. Dropout occurs when the pass transistor can no longer adjust enough to hold the target. The necessary margin depends on load, temperature and device. The project uses 14.5 V input magnitude as a conservative regulation check for these 12 V stages.
+The difference between the input and output magnitudes is called headroom. With 15 V in and 12 V out, the regulator has 3 V of headroom. If it runs out of room to adjust the transistor, the output falls out of regulation. This is called dropout. The margin depends on the device, load and temperature. The project uses an input magnitude of 14.5 V for its initial check.
 
-A meter might average +14.65 V at TP6 while a 0.40 V peak-to-peak symmetrical ripple takes the minimum to +14.45 V. The board would miss that check. At C38 the dangerous excursion is toward zero, so look at the maximum signed value. A peak of −14.45 V is also too close to zero.
+Suppose TP6 averages +14.65 V and has 0.40 V of symmetrical ripple from peak to peak. The minimum reaches +14.45 V, below the limit. For the negative input at C38, the highest signed voltage comes closest to zero. A peak of −14.45 V also fails the check.
 
-> At 100 mA and 3 V of headroom each pass element dissipates about 0.30 W before preload and bias. A shared bare metal heat sink across these tabs would connect ground to the raw negative rail.
+> Each transistor dissipates about 0.30 W at 100 mA with 3 V of headroom, before accounting for the permanent load and operating current. A bare metal heat sink joining the tabs would short the raw negative rail to ground.
 
 <a id="p21"></a>
 
 ### Output filters, protection and indicators
 
-Small components at the edge of the drawing perform three distinct jobs. They filter current, respond to faults and show whether a rail has enough voltage to light an LED.
+Each green indicator draws current from the output it monitors. An LED can light even if the voltage falls outside the acceptable range, so the test engineer checks the voltage and ripple separately.
 
 #### The negative outputs
 
-FB3 feeds −15V_FLT with C36 (22 µF) and C37 (100 nF) to ground. F3 then feeds J2.1. FB4 feeds −5V_FLT with C50 (22 µF) and C51 (100 nF). F4 continues to J2.3. All four beads FB1 through FB4 are specified at 220 Ω at 100 MHz, 3 A. Their small DC resistance and changing impedance under load matter separately.
+FB3 feeds −15V_FLT, where C36 (22 µF) and C37 (100 nF) connect to ground. F3 carries the current to J2.1. On −5V_FLT, FB4 feeds C50 (22 µF) and C51 (100 nF), with F4 leading to J2.3. FB1 through FB4 each have a 3 A rating and an impedance of 220 Ω at 100 MHz. Their DC resistance is small, and their impedance changes with load.
 
-F3 and F4 are 1.5 A hold, 3 A trip PTCs. They add some drop and respond to sustained heating. They cannot enforce a 0.50 A operating limit. A fault inside the raw stage or on U6's branch need not pass through F3.
+F3 and F4 respond to sustained heating. Each PTC has a hold current of 1.5 A and a trip current of 3 A, so neither enforces the 0.50 A test limit. Both introduce some voltage drop. A fault in the raw converter or the U6 branch can bypass F3.
 
-#### Which direction can a protection diode conduct?
+#### Protection against reversed polarity
 
-D5, D6 and D8 have their cathodes at GND and their anodes at −15V_PRE, −12V_OUT and −5V_PRE respectively. They conduct if those nodes are forced positive enough. D9, D10, D11 and D12 instead have grounded anodes. Their cathodes are at +12, +15, +5 and +3.3 V outputs. They conduct if a positive output is driven below ground. All seven are SS34s. These paths limit wrong-sign excursions, subject to current and energy limits.
+D5, D6 and D8 connect their cathodes to ground and their anodes to −15V_PRE, −12V_OUT and −5V_PRE respectively. They conduct if those points rise far enough above ground. D9 through D12 have grounded anodes and cathodes at +12 V, +15 V, +5 V and +3.3 V respectively. They conduct if a positive output falls far enough below ground. All seven SS34 diodes can limit a reversal only within their current and energy ratings.
 
 | Green LED | Series resistor | Path of conventional current |
 | --- | --- | --- |
@@ -573,27 +573,27 @@ D5, D6 and D8 have their cathodes at GND and their anodes at −15V_PRE, −12V_
 | LED5 | R30 2 kΩ | +5 toward GND |
 | LED6, LED7 | R31, R32 each 10 kΩ | +12 and +15 respectively toward GND |
 
-> At +5 V a green LED dropping an illustrative 2 V leaves 3 V across R30, about 1.5 mA. A dim or bright LED is a clue. Only a measurement establishes polarity, accuracy and ripple. LED8 reports U8 alone.
+> If LED5 drops 2 V on the +5 V rail, the remaining 3 V across R30 produces about 1.5 mA. Brightness alone cannot establish polarity, accuracy or ripple. The red LED8 reports faults from U8 only.
 
 <a id="p22"></a>
 
 ### Printed circuit board layout
 
-A printed circuit board (PCB) replaces wires with patterned copper. Wide regions carry current and spread heat. Plated holes called vias join layers. Even a short trace has resistance and inductance.
+A printed circuit board (PCB) uses copper tracks to connect parts and wider areas to carry current and spread heat. Plated holes called vias connect the layers. Even short tracks have resistance and inductance.
 
-![Top view. Find the four square 10 µH inductors from top to bottom. L1, L2, L3 and L4 mark the +5, +15, −15 and −5 converters respectively.](../../rev5/renders/board-top.png)
+![From top to bottom, the square 10 µH inductors L1 through L4 belong to the +5 V, +15 V, −15 V and −5 V converters respectively.](../../rev5/renders/board-top.png)
 
-*Top view. Find the four square 10 µH inductors from top to bottom. L1, L2, L3 and L4 mark the +5, +15, −15 and −5 converters respectively.*
+*From top to bottom, the square 10 µH inductors L1 through L4 belong to the +5 V, +15 V, −15 V and −5 V converters respectively.*
 
-#### Look through the layers
+#### Copper layers and heat transfer
 
-The 105 × 77 mm board has four layers and four 8.5 mm corner notches. The top carries the 163 fitted parts and short power paths. The first inner layer contains GND and GND_IN regions. The second distributes +12V_BUS and has input-return copper. The bottom includes return areas, +3.3 V and negative copper that also removes heat.
+The board measures 105 × 77 mm and has four 8.5 mm corner notches. The top layer carries 163 parts and the short power connections. The first inner layer contains GND and GND_IN regions. The second carries +12V_BUS and the input return. The bottom layer carries return currents, +3.3 V and the negative supplies. Its copper also spreads heat.
 
-The supplier needs a flat solder surface over 16 thermal vias, four below U3 and six each below U4 and U7. Epoxy fill and copper caps help keep solder from draining away. Each via must join the right net. Only U3's pad is common ground.
+The supplier must fill 16 thermal vias with epoxy and cap them with copper to keep solder on the pads. U3 has four vias, while U4 and U7 each have six. Only the vias under U3 connect to board ground. Each inverter needs its own negative return.
 
-#### Holes and deliberately empty sites
+#### Mounting holes and unused pads
 
-H1 through H4 are 3.5 mm non-plated mounting holes for insulating supports. SH1 through SH8 are grounded shield lands. They carry no fitted shield. TP1 through TP6 are bare probe pads. The eight empty resistor and capacitor sites allow later damping experiments. No part is missing simply because those pads are bare.
+H1 through H4 are unplated 3.5 mm holes for insulating supports. SH1 through SH8 are grounded pads for an optional shield. TP1 through TP6 provide bare copper for probes. The design leaves eight resistor and capacitor positions empty for possible damping circuits.
 
 ## Chapter 3 • Failure modes and simulation
 
@@ -601,37 +601,37 @@ H1 through H4 are 3.5 mm non-plated mounting holes for insulating supports. SH1 
 
 ### Voltage ripple and transients
 
-A digital multimeter (DMM) can report a reassuring average while the rail repeatedly leaves the range a sensor can tolerate. The time scale tells us which part of the design to examine.
+A digital multimeter (DMM) averages the voltage over time. If a supply dips below the minimum voltage a sensor needs for only a few microseconds, the meter can still show a normal reading.
 
-![Illustrative waveforms with exaggerated vertical scales. Ripple repeats, a step produces a temporary error, and sustained ringing warrants investigation.](figures/noise.png)
+![The enlarged vertical scales show the difference between repeating ripple, a brief response to a change in load and oscillations that persist.](figures/noise.png)
 
-*Illustrative waveforms with exaggerated vertical scales. Ripple repeats, a step produces a temporary error, and sustained ringing warrants investigation.*
+*The enlarged vertical scales show the difference between repeating ripple, a brief response to a change in load and oscillations that persist.*
 
-#### Three ways a voltage can be wrong
+#### Ripple, spikes and changes in load
 
-**Ripple** is a repeating fluctuation around the DC level. A buck inductor delivers a changing current. Its output capacitors charge and discharge. Real capacitors have equivalent series resistance (ESR), so a change in current also makes an immediate voltage step. Low-ESR polymer parts such as C19, C33 and C47 help. In the cable circuit some ESR in C64 instead helps damp a resonance.
+Ripple is a regular fluctuation around the DC voltage. As the current through a buck inductor rises and falls, the output capacitors charge and discharge. Each capacitor also has some equivalent series resistance (ESR), so an abrupt change in current causes an immediate voltage change. A low ESR helps C19, C33 and C47 reduce ripple. At the input, some ESR in C64 helps damp oscillations in the cable.
 
-**Spikes** are narrow, fast disturbances. Stray inductance opposes sudden current changes, with voltage proportional to the rate of change. A 10 nH connection changing by 1 A in 10 ns can develop 1 V. Short current loops, local ceramics, return planes and beads help. A long scope ground wire can itself pick up a similar spike.
+A spike can come from the inductance of a connection. If the current through just 10 nH changes by 1 A in 10 ns, the connection develops 1 V. Short loops, nearby ceramic capacitors, ground planes and ferrite beads help reduce these spikes. A long ground lead on the oscilloscope probe can pick up a similar signal.
 
-**Load transients** start when a load changes faster than the control loop can follow. C62 and C63 help near the sockets. A local bypass capacitor beside the load still matters because a long jumper lies between the two. A sustained lower DC level suggests a different problem, such as contact drop or current limiting.
+A sudden increase in load can drain charge from C62 or C63 before the regulator responds. A long jumper slows the supply of current to the load, so the load also needs a bypass capacitor nearby. If the voltage stays low, the cause may be a poor contact or a current limit.
 
-#### Why the layout cannot solve everything
+#### How noise reaches a feedback circuit
 
-A switched node's electric field can couple into a nearby feedback track. A wide current loop can couple magnetic noise into another loop. Even two otherwise sound converters can produce a slow beat when their switching frequencies mix. Inspect the U1 switching path, inverter diode loops and U9 sense routing when correlating observed noise with this layout.
+The electric field around a switching connection can disturb a nearby feedback track. A wide loop of copper can also induce a voltage in a neighboring loop. If two converters switch at slightly different frequencies, their signals can combine to produce a slow beat. On Rev 5 the engineer can compare the noise timing with U1 and the inverter diode currents and check where the U9 sense track runs.
 
 <a id="p24"></a>
 
 ### Feedback stability and ringing
 
-Imagine turning a shower tap again before the warmer water has reached you. A regulator that corrects too strongly and too late can overshoot, reverse its correction and repeat the error.
+When a load suddenly draws more current, the regulator increases its output. If the correction comes too late or is too large, the voltage can overshoot the target. Repeated corrections can make the voltage oscillate.
 
-#### Two different sources of ringing
+#### Distinguishing resonance from feedback problems
 
-A coil and a capacitor can exchange stored energy after a sharp edge, often at very high frequency. A feedback loop can also alternate between overcorrection and undercorrection. A damped edge first suggests a local resonance. A repeating or growing envelope after a load step calls for a stability investigation. The appearance alone cannot identify the cause.
+An inductor and a capacitor can exchange energy after a sharp voltage change. This often produces rapid oscillations, or ringing, that fade away. If oscillations persist or grow after a change in load, the engineer also needs to check the feedback loop. Either mechanism can produce a similar waveform.
 
-R6 with C16 and C17, R10 with C31 and C32, and R14 with C45 and C46 shape the three external compensation networks. U1 has internal compensation plus C6. In a boost stage, longer switch-on initially delays diode delivery even though more energy will arrive later. That temporary move in the wrong direction restricts how aggressively the loop can react.
+Compensation sets how quickly a regulator corrects an error. The external networks use R6 with C16 and C17, R10 with C31 and C32, and R14 with C45 and C46. U1 uses internal compensation and C6. In a boost converter, holding the switch closed longer delays the next pulse through the diode. The output can briefly fall before the extra energy arrives, which limits how fast the loop can respond.
 
-#### Why these pads have no parts
+#### Optional damping circuits
 
 | Empty series pair | From | To |
 | --- | --- | --- |
@@ -640,81 +640,81 @@ R6 with C16 and C17, R10 with C31 and C32, and R14 with C45 and C46 shape the th
 | R24 and C59 | U4_SW | −15V_PRE |
 | R25 and C60 | U7_SW | −5V_PRE |
 
-A series resistor and capacitor across a switching path is an RC snubber. A fast edge passes current through the capacitor and the resistor dissipates some of the oscillation energy. An oversized snubber wastes power every cycle. These pairs remain unpopulated until actual ringing, pulse energy and temperature justify specific values.
+A resistor and capacitor in series across a switching path form an RC snubber. The capacitor passes a pulse of current through the resistor, which converts some of the oscillation energy into heat. Too much capacitance wastes power every cycle. The design leaves these pads empty until the engineer measures ringing, pulse energy and temperature to select suitable values.
 
-#### How an engineer would decide
+#### Measuring stability
 
-A step test screens for problems. A loop measurement goes further by injecting a small disturbance and measuring gain and delay versus frequency. Phase margin describes how far the loop is from reinforcing itself where its gain reaches one. Gain margin asks the corresponding question where delay becomes critical. Rev 5 proposes 45° and 10 dB respectively as design targets. Neither is established by a DC load test.
+A load step can reveal oscillation. To quantify stability, the engineer injects a small disturbance and measures gain and phase over frequency. At unity gain, the phase margin tells you how much more delay the loop can tolerate. At the critical phase, the gain margin tells you how much the gain can increase. Rev 5 targets 45° and 10 dB respectively. A DC load test cannot establish either margin.
 
 <a id="p25"></a>
 
 ### Power losses and heat dissipation
 
-A supply can make the right voltage while quietly overheating. Find the loss in watts first. Temperature also depends on the path that carries heat away.
+A regulator can hold its output voltage while it overheats. To estimate the temperature rise, you need both the power it dissipates and the resistance to heat flow between the chip and its surroundings.
 
-| Loss | Physical cause | Rev 5 response and remaining test |
+| Source of heat | Cause | Checks for the test engineer |
 | --- | --- | --- |
-| Linear regulation | The pass device carries current while losing voltage. | U2 starts near 5 V. U5 and U6 start near 15 V magnitude. Check tabs, headroom and local temperatures. |
-| Conduction | Resistors, copper and on-state transistors dissipate I²R. Diodes dissipate about Vf × I. | Q1 switches a heavy path. U1 uses synchronous rectification. Check hot D1, D3, D4, D7 and connectors. |
-| Switch transitions | For a short time a transistor carries current with substantial voltage across it. | Switchers save the large continuous linear loss. Check the remaining switching loss, loop area and ringing. |
-| Magnetics | Winding resistance and repeated changes of magnetic field heat the core and copper. | L1 through L4 have listed 8 A RMS and 10 A saturation figures. Verify peaks and heating at temperature. |
-| Idle power | LEDs, preloads and controllers draw energy without an external load. | R45 and R46 maintain loading. Record idle watts separately from loaded efficiency. |
+| Linear regulation | The pass transistor dissipates the voltage drop multiplied by the current. | U2 starts near 5 V and U5 and U6 near 15 V in magnitude. Check the tabs, headroom and local temperatures. |
+| Conduction | Copper, resistors and conducting transistors lose I²R. Diodes lose about Vf × I. | Q1 carries the input current and U1 uses synchronous rectification. Check D1, D3, D4, D7 and the connectors for heating. |
+| Switching | During each transition the transistor briefly carries current while the voltage across it is high. | Check switching losses, the area of each current loop and ringing. |
+| Inductors | Winding resistance heats the copper. Repeated changes in the magnetic field heat the core. | L1 through L4 list 8 A RMS and 10 A saturation current. Check the peaks and winding temperatures under load. |
+| Idle power | The indicators, permanent loads and controllers draw power even with the sockets empty. | Include R45 and R46 in the idle measurement. Record this power separately from efficiency under load. |
 
-#### Where the heat goes
+#### Heat flow through the board
 
-The silicon junction heats the package. Heat flows through tabs, solder and copper to the surrounding air. A heat sink is a larger conducting surface, often finned, that improves that path. Here the PCB copper does much of the work. There are no separate finned heat sinks in the fitted BOM.
+Heat travels from the silicon junction through the package, tabs, solder and copper to the air. A separate heat sink can improve heat transfer by increasing the surface area in contact with the air. The Rev 5 parts list includes no finned heat sinks, so much of the heat leaves through the board copper.
 
-Thermal resistance in °C/W relates a steady temperature rise to watts for a particular setup. At an illustrative 60 °C/W, 0.44 W means a 26 °C rise. This is not a measured U2 value. A package-top reading needs the correct junction-to-top characterization parameter and the device's own loss to estimate junction temperature.
+Thermal resistance tells you the steady temperature rise per watt for a particular arrangement. For example, at 60 °C/W a loss of 0.44 W raises the temperature about 26 °C. This example assumes a thermal resistance. To estimate the junction temperature of U2 from a reading on top of its package, the engineer needs the appropriate characterization parameter and the power U2 dissipates.
 
-> Loading every output to its individual ceiling would overuse the board. Conversely, the Analog profile leaves the digital branches idle. Unused capacity on one branch does not increase the permitted current in another.
+> The Analog profile leaves the digital loads off. That does not increase the allowable current on the other outputs. Loading every output to its individual limit would exceed the power budget.
 
 <a id="p26"></a>
 
 ### Troubleshooting the supply
 
-A good design anticipates ways it could fail. A useful test separates two explanations that produce the same symptom.
+If the +12 V output falls, the +15 V stage that feeds it may have lost voltage. Comparing the two readings helps the test engineer decide where to look next.
 
 | Symptom | How it can happen | What Rev 5 does and what to check |
 | --- | --- | --- |
-| All rails pulse together | Several converters try to recharge their capacitors. The source limits current and the bus collapses. | U9 adds hysteresis, U1 and U7 have enable dividers, and U8 and U11 ramp their loads. Compare TP1 with TP3 and watch input current. |
-| A logic board resets when another load starts | A shared return changes the logic ground potential. A long supply lead adds drop. | Six ground contacts allow separate returns. Compare the J2 voltage with the voltage directly across the IC supply pins. |
-| Only +12 or −12 sags | A dip in the parent voltage consumes the pass regulator's headroom. | Dedicated ±15 V stages and precision divider parts provide room. Check the least magnitude at TP6 and C38. |
-| Voltage stays low under load | A hot PTC, connector or bead develops voltage drop. A feedback loop senses upstream. | Measure both sides of the loss. Compare the tester's live and switched posts. Check P3 even if TST3 looks correct. |
-| LEDs glow with SW1 off | An external source can energize a socket or feed backward through another circuit. | U11 blocks the ordinary reverse +5 path. Disconnect USB and check the separate reverse-feed screen. +3.3 has no equivalent switch. |
-| Buzz, heat or current spikes | An inductor near saturation loses inductance. Current rises faster, increasing losses. | The large inductors allow peak margin on paper. Check hot current and waveform shape. A DC ammeter hides peaks. |
-| Wrong supply or bridged pins | Common plugs fit other voltages. Unkeyed sockets allow mistakes. | D1, D2, U10, Q1 and the rail clamps have limited jobs. Verify polarity and alignment before power. No intentional fault test with this tester. |
+| All outputs pulse together | The converters try to recharge their capacitors together. The source limits current and the bus voltage falls. | Compare TP1 and TP3 with input current. U9 provides hysteresis, U1 and U7 use enable dividers, and U8 and U11 limit the rate of rise. |
+| A logic board resets as another load starts | A shared return shifts the ground voltage. A long supply lead adds resistance. | The six ground contacts allow separate returns. Compare the voltage at J2 with the voltage across the supply pins of the IC. |
+| Only +12 V or −12 V falls | A dip in the supply feeding the regulator reduces its headroom. | Check how close TP6 and the input at C38 come to zero. The ±15 V stages use precision dividers to maintain headroom. |
+| Voltage stays low under load | A warm PTC, connector or bead drops voltage beyond the point where feedback senses it. | Compare voltages on both sides of the part and at the live and switched posts. Check P3 even if TST3 reads correctly. |
+| LEDs glow with SW1 off | Another source feeds a socket or supplies current through a connected circuit. | Disconnect USB and follow the reverse current checks. U11 blocks the usual reverse path on +5 V. The +3.3 V output lacks that switch. |
+| Buzzing, heat or current spikes | As an inductor approaches saturation its inductance falls. Current rises more rapidly and losses increase. | Check the current waveform at operating temperature. A DC ammeter can miss peaks even if the calculated margin looks adequate. |
+| Incorrect input or bridged pins | Other adapters fit the jack and the sockets allow misalignment. | Verify polarity and alignment before applying power. D1, D2, U10, Q1 and the clamps offer limited protection. Never create an intentional fault with the tester. |
 
-#### Why fitting a larger capacitor can backfire
+#### How extra capacitance affects startup
 
-Charging current is capacitance times the voltage rise per second. U8's nominal ramp is about 1.018 V/ms. Adding 470 µF calls for about 0.48 A extra during startup. The project's faster-ramp example with existing capacitors and a 0.6 A modeled load reaches 1.37 A, above U8's typical limit. More stored charge can improve a brief dip yet prevent startup.
+A larger capacitor can reduce a brief dip, but it also needs more current during startup. Multiply capacitance by the rate of voltage rise. At the nominal U8 rate of 1.018 V/ms, another 470 µF draws about 0.48 A extra. A separate calculation with a faster rise, the existing capacitors and a 0.6 A load gives 1.37 A. That exceeds the typical limit of U8 and could prevent startup.
 
 <a id="p27"></a>
 
 ### Rev 3 • the original LTspice trace
 
-The original question was whether the other outputs could disturb a microcontroller. A time-domain simulation lets us see the switching node and a remote load at exactly the same instant.
+To see how switching affects a microcontroller, you can compare the voltage at the switch with the voltage at the load at the same instant. These traces come from the Rev 3 simulation.
 
-![Archived Rev 3 LTspice data, 4.180 to 4.200 ms of 01-steady.raw. All three curves share time. The lower two have different, greatly magnified voltage scales.](figures/trace.png)
+![The traces cover 4.180 to 4.200 ms in the archived Rev 3 file 01-steady.raw. The lower panels magnify small changes using different voltage scales.](figures/trace.png)
 
-*Archived Rev 3 LTspice data, 4.180 to 4.200 ms of 01-steady.raw. All three curves share time. The lower two have different, greatly magnified voltage scales.*
+*The traces cover 4.180 to 4.200 ms in the archived Rev 3 file 01-steady.raw. The lower panels magnify small changes using different voltage scales.*
 
-#### What the model contains
+#### Circuit and simulation settings
 
-The Rev 3 .cir files are text circuits, called decks. They describe a 12 V source, a 680 µF reservoir, a cable, input filtering and four switching controllers. Timers and controlled switches approximate their behavior. The buck's unpublished compensation was fitted. The old U2 model approximates frequency-dependent rejection of input noise.
+Each Rev 3 .cir file, or deck, describes a 12 V source, a 680 µF storage capacitor, a cable, the input filter and four switching controllers. Timers and controlled switches approximate the controllers. The model uses a fitted response for the unpublished buck compensation and estimates how well the original U2 rejects noise at different frequencies.
 
-The transient command calculates 4.2 ms with a maximum step of 25 ns and specified starting conditions. It skips the ordinary initial operating-point solution. It answers a running-circuit question. It cannot establish cold startup.
+LTspice calculates 4.2 ms of operation in steps no longer than 25 ns. It starts from specified conditions and skips the usual calculation of the initial operating point. The traces therefore describe a circuit already running and cannot predict startup with discharged capacitors.
 
-#### Read the graph from top to bottom
+#### Voltage at the switch and at the load
 
-The switch moves by nearly 12 V. L1 and the output capacitors reduce the raw fluctuation to about 6.36 mV peak to peak in this window. At the modeled load, V(o5) minus V(gm) varies by about 0.093 mV. The reference matters. V(gm) itself sits 22.5 mV above board ground. A different time window gives a different peak-to-peak value.
+The switch voltage changes by nearly 12 V. After L1 and the output capacitors the voltage varies by about 6.36 mV from peak to peak. At the load, V(o5) minus V(gm) varies by only 0.093 mV in this interval. The return V(gm) itself sits 22.5 mV above board ground. A different time interval can give a different ripple value.
 
-> These are extracted simulated signals. Rev 5 has a different U2 and U11 replaces the earlier +5 V PTC path. The plot is evidence about the mechanism, not a Rev 5 ripple specification.
+> Rev 5 uses a different U2 and replaces the earlier +5 V PTC with U11. The simulated ripple here applies only to Rev 3.
 
 <a id="p28"></a>
 
 ### Shared return impedance
 
-Two LTspice cases ask nearly the same question. In case 05 the other loads return to board ground. In case 13 they return through the microcontroller's jumper. Compare the largest excursions from the average.
+In case 05 the other loads return directly to board ground. In case 13 they share the ground jumper with the microcontroller. You can see the effect of that change in the deviations from the average voltage on both logic supplies.
 
 | Rev 3 case and stimulus | +5 V low / high | +3.3 V low / high |
 | --- | --- | --- |
@@ -725,27 +725,27 @@ Two LTspice cases ask nearly the same question. In case 05 the other loads retur
 | 14 • +5 own load step | −75.57 / +37.33 mV | −0.18 / +0.15 mV |
 | 15 • +3.3 own load step | −39.88 / +41.06 mV | −31.48 / +29.08 mV |
 
-#### Why both logic rails jumped together
+#### Why both logic voltages change together
 
-The shared return model has 45 mΩ and 0.1 µH. Even steady logic current of 0.3 + 0.2 A explains the 22.5 mV drop. The other demands change in 1 µs. The inductive term now matters too. A change in the common reference appears in both readings. Improving just the +5 V regulator would leave this mechanism intact.
+The model gives the shared jumper a resistance of 45 mΩ and an inductance of 0.1 µH. The steady logic currents of 0.3 A and 0.2 A together produce a drop of 22.5 mV. When the other loads change in 1 µs, the inductance adds another voltage. Both readings use this same return, so improving the +5 V regulator alone cannot correct the shift.
 
-The 1 kHz decks pulse the equivalent positive 15 V group from 0.05 to 0.75 A, the negative group to 0.70 A and −5 V to 0.50 A. The CSV reports low and high deviations separately from pre-step ripple. These are simulation stimuli, outside any authority to load the prototype beyond its limits.
+The 1 kHz cases pulse the positive 15 V group from 0.05 to 0.75 A, the negative group to 0.70 A and −5 V to 0.50 A. The CSV separates the lowest and highest deviations from the ripple before each step. These values apply only to the simulation. The prototype must stay within its test limits.
 
-#### What later simulation exposed
+#### Rev 4 input protection simulations
 
-Rev 4 carries the original 16 cases forward. Decks 17 through 21 study the cut-off circuit separately. The Rev 4 account reports a modeled 34 V peak across its switch during a wrong-adapter scenario. That explains the concern about transient rating. Rev 5 uses a 60 V Q1 and adds D14 and C64. The older simplified transistor model cannot verify the new devices.
+Rev 4 retains the 16 original cases. Cases 17 through 21 examine the cutoff circuit. With an incorrect adapter, the Rev 4 model predicted a 34 V peak across its switch. Rev 5 uses a 60 V Q1 and adds D14 and C64. The simplified Rev 4 transistor model cannot establish how those parts will perform.
 
-> Case 16 applies a simulated fault to an internal node without a thermal model of the socket PTC. It says nothing reliable about when F3 will clear a real fault. Never reproduce it on the tester.
+> Never reproduce case 16 on the tester. It simulates a fault at an internal connection and omits the heating of the socket PTC, so it cannot predict when F3 will clear a fault.
 
 <a id="p29"></a>
 
 ### Rev 5 • three numerical studies
 
-The Rev 4 review reports that its full LTspice startup model did not converge. A solver that fails to find a solution gives no verdict on the circuit. The later work therefore separates three questions into numerical models.
+LTspice failed to find a solution for the full Rev 4 startup circuit. That failure left the actual startup behavior unknown. Three separate calculations examine the Rev 5 input surge, output charging current and recovery after a supply dip.
 
-#### 1   Can the cable launch an overvoltage?
+#### Voltage surge at the input
 
-The input-surge calculation starts with Q1 off. It uses a 1 µs source rise, 1.5 µH lead, 0.165 Ω total series resistance, a piecewise capacitance curve for C52 and simplified diodes. It advances in 1 ns steps for 500 µs.
+The calculation starts with Q1 off. It uses a source that rises in 1 µs, a 1.5 µH lead, 0.165 Ω of total series resistance, simplified diodes and a curve that approximates C52 in segments. It advances in 1 ns steps for 500 µs.
 
 | 12 V model case | Peak at TP1 | Peak line current |
 | --- | --- | --- |
@@ -753,91 +753,91 @@ The input-surge calculation starts with Q1 off. It uses a 1 µs source rise, 1.5
 | C64 at 100 µF and 0.60 Ω ESR | 11.62 V | 23.37 A |
 | Largest sampled values with C64 | 14.22 V | 36.46 A |
 
-The last two maxima come from different cases. C64 damps voltage overshoot while increasing some charging peaks. The source in this calculation has no current limit. Its peaks cannot predict a particular adapter or connector.
+The highest voltage and current in the last row occurred in different cases. C64 reduces the voltage overshoot but can increase the peak charging current. Since the model places no limit on source current, those peaks cannot predict what a specific adapter or connector will carry.
 
-#### 2   Can the output switches charge the loads?
+#### Charging current through the output switches
 
-The 108-case inrush calculation uses capacitor current and approximate slew rates. The U8 estimate counts 32.53 µF across C22 through C26 as a lumped load. It gives about 33 mA before extra capacitance or external current. U11 gives about 9.4 mA for C62 plus C68. U5's actual startup sequence can change the first estimate.
+The 108 cases estimate current from capacitance and rate of voltage rise. Treating C22 through C26 as a single 32.53 µF load gives about 33 mA at U8 before any external load or extra capacitance. The startup sequence of U5 can change that result. At U11 the estimate for C62 and C68 together is about 9.4 mA.
 
-#### 3   Can the converters recover together?
+#### Recovery after a brief loss of input voltage
 
-Earlier modeling exposed a possible stalled restart after a 3 to 20 ms dip with a 22 W stress load. The Rev 5 Python switching model uses a 3 A source with 680 µF, 20 ns time steps, eight load mixes, three start ramps and six dip durations. All 72 saved cases put the four modeled voltages within 5% of target for the final 5 ms of samples. The largest calculated inductor current was 6.871 A.
+An earlier simulation suggested that a dip of 3 to 20 ms could prevent restart under a 22 W stress load. The Rev 5 Python model uses a 3 A source with 680 µF and a 20 ns time step. It covers eight load combinations, three startup rates and six dip durations. In all 72 saved cases the four simulated voltages stayed within 5% of target for the final 5 ms. The largest calculated inductor current was 6.871 A.
 
-> That result supports the restart strategy within the model. It omits detailed protection behavior and the individual linear stages. The negative values are internal. It cannot establish seven socket voltages, thermal safety, noise, or recovery from every disturbance.
+> The model omits detailed protection behavior and individual linear regulators. Its negative voltages refer to internal connections. These results cannot establish the seven socket voltages, noise, thermal safety or recovery from every disturbance.
 
 <a id="p30"></a>
 
 ### Rev 5 and Rev B together in LTspice
 
-What happens to the other six outputs when one tester switch closes? To find out, let the supply and tester solve the same circuit at each instant. A fixed voltage source on every post would hide the very dips we want to see.
+When one tester switch closes, the extra current can affect other outputs through shared components. To show those changes, LTspice calculates the supply and the tester together. Assigning a fixed voltage to every post would hide them.
 
-#### What goes into the model
+#### How the model represents the two boards
 
-The two KiCad netlists define the connections. The input path feeds four switching stages, two electronic fuses and three linear regulators. The tester has all 13 plug contacts, 11 switches, 19 resistors and 21 posts. A switch adds its actual resistor combination. If the voltage sags, the resistor draws less current, just as it would on the bench.
+The connections come from both KiCad netlists. The supply includes four switching converters, two electronic fuses and three linear regulators. The tester includes all 13 contacts, 11 switches, 19 resistors and 21 posts. Each switch connects the same resistors as on the board, so the current falls if the voltage drops.
 
-The installed LTspice library lacked models for the fitted controllers. In the 50 ms runs, each controller uses a behavioral model that imitates its main functions. A clock starts a pulse, a current comparator ends it and the feedback network changes the next pulse. This keeps the inductors, capacitors and feedback paths active. It cannot reproduce every decision made inside a real IC. [Appendix C](#p65) compares these models with TI models at seven IC positions.
+The installed library lacked exact models for the fitted controllers. In this study a clock starts each pulse, a current comparator ends it and feedback adjusts the next pulse. This approximation lets the inductors, capacitors and feedback circuits interact without reproducing every internal function of the ICs. [Appendix C](#p65) compares these 50 ms runs with shorter simulations using TI models at seven positions.
 
-#### Three separate starts at 27 °C
+#### Starting each simulation at 27 °C
 
-Each 50 ms run starts with SW1 on, the supply discharged and the attached tester switches open. A 12 V adapter model feeds a cable with 0.10 Ω and 1.5 µH. The jack voltage can therefore fall below 12 V. Each plug contact adds 20 mΩ and a closed switch adds 30 mΩ. These are estimates.
+Each 50 ms run begins with SW1 on, the capacitors on the supply board discharged and all tester switches open. The 12 V adapter feeds a cable with an estimated 0.10 Ω and 1.5 µH, so the voltage at the jack can fall below 12 V. The model assumes 20 mΩ for each plug contact and 30 mΩ for each closed switch.
 
 | Profile | Close in this order | Commands | Ideal loads |
 | --- | --- | --- | --- |
-| Base | S6, S4, S7, S3, S9, S1, S10 | 35–41 ms | 13.69 W |
-| Analog | S3, S9, S1, S10, S2, S11 | 35–40 ms | 15.01 W |
-| Digital | Base, then S5 and S8 | 35–43 ms | 15.63 W |
+| Base | S6, S4, S7, S3, S9, S1, S10 | 35 to 41 ms | 13.69 W |
+| Analog | S3, S9, S1, S10, S2, S11 | 35 to 40 ms | 15.01 W |
+| Digital | Base, then S5 and S8 | 35 to 43 ms | 15.63 W |
 
-The last column is a wiring check. Separate LTspice runs with ideal rail voltages reproduce the sum of V²/R for the selected branches. The following pages use the complete paired circuit.
+To check the wiring, separate LTspice runs use ideal voltages. Their power totals agree with the sum of V²/R for the selected branches. The remaining plots use the model of both boards together.
 
-> One millisecond between commands keeps the simulation short. The physical procedure uses much longer waits and different source limits. The solver also relaxed its tolerances at some switching edges. Read the checks at the end of this study before interpreting small differences.
+> The simulation spaces commands 1 ms apart. The bench procedure requires longer waits and different source limits. LTspice also relaxed its numerical tolerances at some switching edges. Page 38 explains how this affects small differences.
 
 <a id="p31"></a>
 
 ### Startup timing for all seven outputs
 
-An op amp connected to ±15 V can see a negative supply long before it sees a positive one. Watch where each trace reaches its flat section.
+An operational amplifier connected to ±15 V can receive its negative supply almost 29 ms before the positive supply settles. The delay comes mainly from the way U8 brings up the positive output.
 
-![All three profiles share this unloaded interval. Curves show Rev B live posts relative to TST3, averaged in 20 µs slices. The upper and lower panels share time.](figures/start5.png)
+![All three runs start without a load. Both panels use the same time scale and show the voltage at each live post relative to TST3, averaged over 20 µs.](figures/start5.png)
 
-*All three profiles share this unloaded interval. Curves show Rev B live posts relative to TST3, averaged in 20 µs slices. The upper and lower panels share time.*
+*All three runs start without a load. Both panels use the same time scale and show the voltage at each live post relative to TST3, averaged over 20 µs.*
 
-The −15 V post enters its ±5% band and stays there from about 5.32 ms until loading. The +15 V post takes 34.05 ms. U3 must build its internal voltage, then U8 meters charge into the output. U5 takes its input from that rising voltage. It reaches the +12 V band at 33.21 ms. The +3.3 V rail can lead the external +5 V rail because U2 taps the buck before U11.
+The −15 V output enters its ±5% range at about 5.32 ms and stays there until loading begins. The +15 V output takes 34.05 ms because U3 must raise the internal voltage before U8 gradually charges the output. U5 draws from that rising voltage and reaches the +12 V range at 33.21 ms. U2 draws power before U11, so +3.3 V can appear before the external +5 V.
 
-#### Look closely at the first few milliseconds
+#### Brief polarity reversal during startup
 
-TST7 and TST9 briefly go positive, reaching +0.39 and +0.31 V. Capacitors between the rising bus and the negative rails can pull both upward before the inverters take over. The clamp diodes limit the excursion in this model. Check this interval when evaluating sensitive loads.
+TST7 and TST9 briefly reach +0.39 V and +0.31 V respectively. Capacitors between the rising bus and the negative outputs can pull both voltages above ground before the inverters start regulating. The clamp diodes limit this excursion in the model. The test engineer needs to check it before connecting sensitive loads.
 
-> The model starts unloaded. The separate bench test with Base already selected asks whether the board can start while supplying current. These curves cannot answer that question.
+> These runs start with all tester switches open. Starting with the Base load already connected requires a separate bench test because the board must supply current as the outputs rise.
 
 <a id="p32"></a>
 
 ### Inrush current at the input
 
-A charged capacitor can deliver current much faster than its charger. Look at the same cable twice, first in microseconds and then in milliseconds.
+The adapter model limits charging current to 3 A, yet the cable briefly carries nearly 23 A. The extra current comes from energy already stored in the adapter capacitor.
 
-![Base run. The top trace averages each 50 ns interval. The lower panel starts 2.5 ms later and averages 5 µs at a time. Its two winding currents circulate in different loops and do not add up to the cable current.](figures/inrush5.png)
+![In the Base run the upper trace averages 50 ns at a time. The lower panel starts 2.5 ms later and uses 5 µs averages. The winding currents flow in separate loops, so their sum differs from the cable current.](figures/inrush5.png)
 
-*Base run. The top trace averages each 50 ns interval. The lower panel starts 2.5 ms later and averages 5 µs at a time. Its two winding currents circulate in different loops and do not add up to the cable current.*
+*In the Base run the upper trace averages 50 ns at a time. The lower panel starts 2.5 ms later and uses 5 µs averages. The winding currents flow in separate loops, so their sum differs from the cable current.*
 
-#### At the plug
+#### The first few microseconds
 
-The adapter model has a 680 µF reservoir already charged to 12 V. The 3 A limit applies to its charging path. When the cable meets C52 and C64, the reservoir supplies a brief 22.98 A peak at 6.23 µs. The cable inductance slows the rise. Resistance in the cable and capacitors damps the pulse. TP1 peaks at 11.62 V over the unloaded start.
+The 680 µF capacitor in the adapter starts at 12 V. When the cable connects to C52 and C64, this capacitor supplies a peak of 22.98 A at 6.23 µs. Cable inductance slows the rise, while resistance in the cable and capacitors damps the pulse. During this unloaded start TP1 reaches 11.62 V.
 
-#### As the converters start
+#### Inductor current during startup
 
-After Q1 begins to conduct, L3 reaches 6.47 A and L4 reaches 7.43 A at their individual peaks. These are individual solver samples. A slower display smooths them out. The L4 peak approaches the controller model’s 7.5 A setting. Its timing and size depend strongly on the startup assumptions.
+After Q1 begins conducting, L3 and L4 reach separate peaks of 6.47 A and 7.43 A. These values come from individual simulation samples. Averaging the waveform hides the peaks. The L4 peak approaches the 7.5 A setting in the controller model, and its size and timing depend strongly on the initial conditions.
 
-> These peaks flag where the supplier should measure inrush and check switch, diode and magnetic stresses. Adapter capacitance, current limiting and cable construction can change them substantially. No continuous current rating follows from a brief pulse.
+> The supplier needs to measure inrush and check the stress on the switches, diodes and inductors. The adapter capacitance, current limit and cable construction all affect peak current. A brief pulse cannot establish a continuous rating.
 
 <a id="p33"></a>
 
 ### The power drawn by each profile
 
-Follow the vertical marks. S1 and S10 each add about 4.5 W because each connects two 100 Ω resistors in parallel across a 15 V magnitude.
+The largest increases in power occur when S1 and S10 close. Each switch connects two 100 Ω resistors in parallel across 15 V in magnitude, adding about 4.5 W.
 
-![The paired circuit, in 10 µs averages. At a step the capacitors briefly supply energy while the input catches up. Read efficiency on a level section, after the stored energy has stopped changing appreciably.](figures/power5.png)
+![The curves show averages over 10 µs. After each step, the capacitors briefly supply energy until input power rises. For an efficiency calculation, use a level section where the stored energy changes very little.](figures/power5.png)
 
-*The paired circuit, in 10 µs averages. At a step the capacitors briefly supply energy while the input catches up. Read efficiency on a level section, after the stored energy has stopped changing appreciably.*
+*The curves show averages over 10 µs. After each step, the capacitors briefly supply energy until input power rises. For an efficiency calculation, use a level section where the stored energy changes very little.*
 
 | Profile | J1 V | J1 A | J1 W | J2 W | Bank W | J2 / J1 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -845,15 +845,15 @@ Follow the vertical marks. S1 and S10 each add about 4.5 W because each connects
 | Analog | 11.800 | 1.480 | 17.47 | 15.03 | 15.01 | 86.0% |
 | Digital | 11.789 | 1.563 | 18.43 | 15.62 | 15.60 | 84.7% |
 
-The table averages instantaneous power from 49 to 50 ms. J1 is the input jack, J2 the supply socket and Bank the tester resistors alone. A negative rail has negative current under our sign convention, so its voltage times current adds positive watts.
+Each power value averages the instantaneous power from 49 to 50 ms. The J1 column gives input power at the jack, J2 gives output power at the socket and Bank counts only the resistors. On a negative rail both voltage and current have negative signs, so their product adds positive power to the total.
 
-Digital draws the most. Roughly 2.81 W stays on the supply side and 0.023 W heats fixture contacts and switches. These are modeled losses. Real switching and magnetic losses may make efficiency lower.
+The Digital load draws the most power. The model attributes about 2.81 W of loss to the supply and 0.023 W to the tester contacts and switches. Additional switching and magnetic losses in the hardware could reduce efficiency.
 
 <a id="p34"></a>
 
 ### All seven outputs under load
 
-Each entry gives the mean voltage at the live post relative to TST3, then the magnitude of the tester current in milliamps. A zero means the branch is open to the precision shown.
+Each entry pairs the mean voltage relative to TST3 with the magnitude of the current in milliamps. A zero in the current column indicates an open branch at the precision shown.
 
 | Rail and post | Base • V / mA | Analog • V / mA | Digital • V / mA |
 | --- | --- | --- | --- |
@@ -865,25 +865,25 @@ Each entry gives the mean voltage at the live post relative to TST3, then the ma
 | −12 • TST8 | −11.990 / 80 | −11.990 / 80 | −11.990 / 80 |
 | −15 • TST9 | −14.997 / 300 | −14.978 / 436 | −14.997 / 300 |
 
-All 21 means from 49 to 50 ms fall inside the provisional DC windows. The largest relative error is Digital at TST7. The missing 0.074 V is about 1.49% of 5 V. Part of the drop occurs outside the board. Its 0.415 A through a 0.020 Ω pin accounts for 8.3 mV between J2 and TST7.
+All 21 averages from 49 to 50 ms lie within the provisional voltage limits. The largest relative error occurs at TST7 under the Digital load, where the magnitude falls short by 0.074 V, about 1.49% of 5 V. The contact alone accounts for 0.415 A × 0.020 Ω = 8.3 mV between J2 and TST7.
 
-#### Why the winding carries more than the load
+#### Inductor current and load current
 
-![Analog run, 20 ns averages. L2 and L3 rise and fall at different rates. A winding carries pulsed energy for its own 15 V load and the associated 12 V regulator.](figures/current5.png)
+![In the Analog run, L2 and L3 carry pulses for their respective 15 V loads and 12 V regulators. The traces use 20 ns averages.](figures/current5.png)
 
-*Analog run, 20 ns averages. L2 and L3 rise and fall at different rates. A winding carries pulsed energy for its own 15 V load and the associated 12 V regulator.*
+*In the Analog run, L2 and L3 carry pulses for their respective 15 V loads and 12 V regulators. The traces use 20 ns averages.*
 
-L3 peaks near 1.94 A in this final millisecond while TST9 supplies about 436 mA. Current builds during one part of each cycle, then feeds the output during another. The capacitors keep supplying the load between pulses.
+In the last millisecond L3 reaches about 1.94 A even though TST9 supplies about 436 mA. The winding stores energy during part of each cycle and releases it during another. The capacitors supply the load between pulses.
 
 <a id="p35"></a>
 
 ### Response to a sudden change in load
 
-A sudden demand takes charge from a capacitor before the controller can respond. The immediate jump includes resistance. The curved part shows the regulator catching up.
+When a switch closes, a capacitor supplies current before the regulator can respond. Resistance contributes to the abrupt voltage change. As the regulator increases its output, the trace curves back toward its starting level.
 
-![Each trace subtracts that post’s average over the preceding 200 µs. Zero time is the command. Contacts close about 1 µs later. The plots use 10 µs averages and different vertical scales.](figures/step5.png)
+![Each trace shows the change from the average over the preceding 200 µs. The command occurs at zero and the contacts close about 1 µs later. The plots use 10 µs averages and different vertical scales.](figures/step5.png)
 
-*Each trace subtracts that post’s average over the preceding 200 µs. Zero time is the command. Contacts close about 1 µs later. The plots use 10 µs averages and different vertical scales.*
+*Each trace shows the change from the average over the preceding 200 µs. The command occurs at zero and the contacts close about 1 µs later. The plots use 10 µs averages and different vertical scales.*
 
 | Example | Before | Extreme | Change |
 | --- | --- | --- | --- |
@@ -891,21 +891,21 @@ A sudden demand takes charge from a capacitor before the controller can respond.
 | Analog • S2 at 39 ms | +15.062 V | +15.026 V | −36 mV |
 | Digital • S8 at 43 ms | −4.952 V | −4.903 V | +49 mV |
 
-A move toward zero is a sag on either polarity. The largest change among all 22 closures was about +135 mV on −15 V, roughly 0.90% of its label. In Base it peaked 218 µs after S10 closed. The table uses the original solver samples for the first 0.99 ms, so the graph may look smoother.
+A voltage sags when it moves toward zero, regardless of polarity. The largest change in 22 closures was +135 mV on −15 V, about 0.90% of nominal. It occurred 218 µs after S10 closed in the Base run. The table uses individual samples from the first 0.99 ms, so it captures peaks that averaging can smooth out in the plot.
 
 <a id="p36"></a>
 
 ### Interaction between supply rails
 
-Closing S9 puts 150 Ω across −12 V. U6 must get that extra 80 mA from somewhere. Watch the live post of its parent supply even though S10 and S11 are still open.
+Closing S9 connects 150 Ω across −12 V. U6 supplies the extra 80 mA from the raw −15 V rail, so the voltage at TST9 changes even though S10 and S11 remain open.
 
-![Base at 39 ms. Both curves show the change from their own preceding 200 µs average. A positive change on a negative output means it moves toward ground. Samples average 10 µs.](figures/cross5.png)
+![In the Base run at 39 ms, each curve shows the change from its own average over the previous 200 µs. Each point averages 10 µs. A positive change brings a negative voltage closer to ground.](figures/cross5.png)
 
-*Base at 39 ms. Both curves show the change from their own preceding 200 µs average. A positive change on a negative output means it moves toward ground. Samples average 10 µs.*
+*In the Base run at 39 ms, each curve shows the change from its own average over the previous 200 µs. Each point averages 10 µs. A positive change brings a negative voltage closer to ground.*
 
-#### Which output moved more?
+#### Comparing the two negative outputs
 
-TST8 shifts by +9.6 mV while TST9 moves as much as +55.8 mV. U6 adjusts its pass transistor and keeps most of the disturbance off −12 V. Even so, a circuit using −15 V directly sees that larger excursion.
+The −12 V output at TST8 changes by +9.6 mV, while TST9 moves by as much as +55.8 mV. U6 adjusts its transistor to keep most of the disturbance off the −12 V output. A circuit connected directly to −15 V experiences the larger change.
 
 | Profile and switch | Loaded post | Other post | Other shift |
 | --- | --- | --- | --- |
@@ -914,19 +914,19 @@ TST8 shifts by +9.6 mV while TST9 moves as much as +55.8 mV. U6 adjusts its pass
 | Analog • S9 | −12 V | −15 V | +56.1 mV |
 | Digital • S4 | +5 V | −5 V | −1.1 mV |
 
-Each row selects the largest excursion by magnitude on the named neighbor during the next 0.99 ms. The sequence matters. A rail may still be recovering from an earlier step. The table shows what happened together, without attributing every change to the last switch.
+Each row shows the signed change that took the neighboring output farthest from its starting voltage in the next 0.99 ms. An earlier load change may still affect the reading, so the most recent switch need not account for the entire change.
 
-> Across 34.5–49 ms all seven posts stayed within ±5% in all three runs. The smallest input magnitudes for U5 and U6 were 14.71 V at TP6 and 14.94 V at the raw negative rail. Both exceed the project’s 14.5 V headroom check. TP6 was still rising at the start of this window.
+> From 34.5 to 49 ms, all seven posts stayed within ±5% in all three runs. The smallest input magnitudes were 14.71 V at TP6 for U5 and 14.94 V on the raw negative rail for U6. Both exceeded 14.5 V. TP6 was still rising at the start of this interval.
 
 <a id="p37"></a>
 
 ### Ripple under the three loads
 
-Zoom in until a complete switching cycle fits between two nearby peaks. Subtract the average so that a fraction of a millivolt becomes visible on a 15 V supply.
+To see a fraction of a millivolt of ripple on a 15 V output, subtract the average voltage and expand the time scale until you can distinguish successive switching cycles.
 
-![TST9 relative to TST3 from 49.940 to 49.980 ms, centered separately for each run. The 20 ns averages reveal about 19 cycles in 40 µs, consistent with U4’s modeled 484 kHz clock.](figures/ripple5.png)
+![The plot shows TST9 relative to TST3 from 49.940 to 49.980 ms after subtracting each run’s mean. The 20 ns averages show about 19 cycles in 40 µs, consistent with the 484 kHz clock in the U4 model.](figures/ripple5.png)
 
-*TST9 relative to TST3 from 49.940 to 49.980 ms, centered separately for each run. The 20 ns averages reveal about 19 cycles in 40 µs, consistent with U4’s modeled 484 kHz clock.*
+*The plot shows TST9 relative to TST3 from 49.940 to 49.980 ms after subtracting each run’s mean. The 20 ns averages show about 19 cycles in 40 µs, consistent with the 484 kHz clock in the U4 model.*
 
 | Peak to peak | +15 V | +5 V | −5 V | −15 V |
 | --- | --- | --- | --- | --- |
@@ -934,57 +934,57 @@ Zoom in until a complete switching cycle fits between two nearby peaks. Subtract
 | Analog • mV | 0.072 | 0.372 | 0.282 | 0.196 |
 | Digital • mV | 0.062 | 0.107 | 0.145 | 0.177 |
 
-The table uses maximum minus minimum across the full final millisecond at the live posts. Extra digits help compare runs. The plot shows only a short excerpt. Analog leaves both 5 V loads open, yet both traces have ripple.
+The plot covers only part of the last millisecond. The table gives the difference between the highest and lowest voltage at each live post over the entire millisecond. Both 5 V outputs show ripple even though the Analog profile leaves their loads disconnected.
 
-> The linear models show essentially zero ripple at +3.3 V and ±12 V because they omit real frequency response and internal noise. The other four estimates also omit PCB coupling and probe pickup. Actual acceptance uses the specified pads, ground spring and 20 MHz instrument setting.
+> The linear regulator models omit internal noise and the actual response to frequency, so they predict almost no ripple on +3.3 V and ±12 V. The other models omit coupling through the board and noise picked up by a probe. The test engineer uses the specified pads, a ground spring and a 20 MHz bandwidth for acceptance measurements.
 
 <a id="p38"></a>
 
 ### Limitations of the LTspice model
 
-A useful test is to change one assumption and see which answers move. In Digital, cut the larger ceramic capacitors to half their marked values to explore possible loss of capacitance under DC voltage.
+Ceramic capacitors can lose capacitance under DC voltage. To see how much this affects the predictions, a second Digital run uses half the marked capacitance for the larger ceramics.
 
-![TST4 in Digital, with each 40 µs mean removed. The two traces share a scale. Larger ceramics and C11 change together. The orange curve is a sensitivity experiment, not a measured bias curve.](figures/bias5.png)
+![The two TST4 traces share a scale after subtracting each mean over 40 µs. The orange trace shows the effect of changing C11 and the larger ceramics together. It assumes the loss of capacitance.](figures/bias5.png)
 
-*TST4 in Digital, with each 40 µs mean removed. The two traces share a scale. Larger ceramics and C11 change together. The orange curve is a sensitivity experiment, not a measured bias curve.*
+*The two TST4 traces share a scale after subtracting each mean over 40 µs. The orange trace shows the effect of changing C11 and the larger ceramics together. It assumes the loss of capacitance.*
 
-The +5 V mean changes by only 0.033 mV, yet its full-window ripple rises from 0.107 to 3.14 mV. Capacitors and inductors filter each pulse together. Changing capacitance shifts the frequencies they suppress. A meter can miss the difference.
+The mean on +5 V changes by only 0.033 mV, while ripple over the full interval rises from 0.107 to 3.14 mV. Capacitance changes the frequencies that the inductor and capacitor filter most effectively. A meter showing only the mean would miss the increase.
 
-#### Check the solver as well as the parts
+#### Numerical accuracy and switching peaks
 
-LTspice 26.2.1 used Gear integration, which advances the circuit in small time steps. It relaxed tolerance 5,505 times in Base, 4,885 in Analog and 5,419 in Digital. All runs reached 50 ms. Relaxation means the solver accepted a looser numerical test. Treat sharp peaks with particular caution.
+LTspice 26.2.1 used Gear integration to calculate the circuit in small time steps. At some switching edges the solver accepted a less stringent numerical test. It did so 5,505 times in Base, 4,885 in Analog and 5,419 in Digital. All runs reached 50 ms, but the sharpest peaks remain uncertain.
 
-Halving the Digital step ceiling from 25 to 12.5 ns moved input power by less than 0.001 W. A second check started with charged capacitors, softened the switching edges and used trapezoidal integration. The three warm runs had 29, 23 and 26 relaxations. Each reproduced its J2 power within 0.01 W, while J1 power rose by 0.09–0.12 W. This checks loaded behavior only.
+Reducing the maximum step from 25 to 12.5 ns in Digital changed input power by less than 0.001 W. Three more runs began with charged capacitors, used gentler switching edges and applied trapezoidal integration. The solver relaxed its tolerances 29, 23 and 26 times respectively. J2 power agreed within 0.01 W, while J1 power rose by 0.09 to 0.12 W. These runs check operation under load only.
 
-#### Repeat the experiment
+#### Repeating the LTspice comparison
 
-Open [the simulation directory](https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/tree/main/rev5/simulation/ltspice) and keep the include files beside base.cir, analog.cir and digital.cir. Run a deck and plot V(tst9,tst3) alongside V(tst20,tst10) to see S10 connect. Read the SPICE error log for averages. Compare profiles.csv, rails.csv and events.csv with the waveform samples. The decks and tables give predictions for supplier verification. See [the Digital load comparison](#p68) for the effect of the controller model on the −5 V rail.
+In [the simulation directory](https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/tree/main/rev5/simulation/ltspice), keep the include files beside base.cir, analog.cir and digital.cir. Run one file and plot V(tst9,tst3) with V(tst20,tst10) to see when S10 closes. The SPICE error log gives the averages. You can compare profiles.csv, rails.csv and events.csv with the waveform samples before the supplier checks the predictions on hardware. The [Digital load comparison](#p68) shows how the controller model affects the −5 V output.
 
 <a id="p39"></a>
 
 ### Options for improving the design
 
-The best upgrade depends on the measurement that fails. Each proposal below needs a new design review and tests.
+A change that reduces ripple may also increase heat. The measurements that fall outside the limits should guide the choice of changes. Each proposal requires a design review and further testing.
 
 #### Connector design and fault protection
 
-A keyed connector with a dedicated return beside each power contact, plus a clearly labeled breadboard breakout, would make a one-position shift less likely. A per-rail current limiter, reverse blocking and a coordinated shutdown circuit could prevent an unpowered IC from being driven through its signal pins. Negative rails need circuitry appropriate to their polarity. Each additional series element loses some voltage.
+A keyed connector would help prevent a plug from slipping one position out of alignment. A separate return beside each power contact and a labeled breadboard adapter would simplify wiring. Individual current limits, reverse current protection and coordinated shutdown could keep a powered circuit from driving an unpowered chip through its signal pins. Each added series device drops some voltage and must suit the polarity of its rail.
 
-#### For sensitive analog work
+#### Reducing noise in analog circuits
 
-A higher intermediate voltage followed by dedicated low-noise post-regulators could reduce ripple on ±15 V. The LT3045 and LT3094 illustrate complementary positive and negative approaches. Each is a 500 mA class part. Neither is a drop-in upgrade for the present raw voltages or for the combined parent loads.
+One option is to increase the intermediate voltages and add linear regulators to filter the ±15 V outputs. The LT3045 and LT3094 illustrate this approach for positive and negative supplies. Both belong to the 500 mA class. Using them here would require different input voltages and a review of the combined loads on each converter.
 
-An extra 2 V drop at 0.4 A costs 0.8 W per rail. Two rails add 1.6 W in a small enclosure. Output voltages available from four designs measures noise at the amplifier input and the hottest junction at the same output power. A synchronized switching design, closer return planes and smaller switching loops may solve the observed problem with less heat.
+Dropping an extra 2 V at 0.4 A adds 0.8 W per rail, or 1.6 W inside the enclosure. To compare designs fairly, the engineer measures noise at the amplifier input and the temperature of the hottest junction at the same output power. Synchronizing the converters, moving the return planes closer or shrinking the switching loops might reduce noise with less heat.
 
-#### For efficiency and long runs
+#### Reducing losses at the input
 
-An ideal-diode controller with a suitable MOSFET could reduce D1's loss. At 2 A an illustrative 25 mΩ path loses 0.10 W versus 0.80 W for a 0.4 V diode. The replacement still has to survive cable surges, reversed plugs and startup. Larger copper areas, an engineered insulated thermal path and a ventilated enclosure could improve heat transfer.
+A controller and MOSFET acting as an ideal diode could reduce the loss in D1. At 2 A a 25 mΩ path dissipates 0.10 W, compared with 0.80 W for a diode dropping 0.4 V. The replacement must tolerate cable surges, reversed polarity and startup. More copper, an insulated path for heat and a ventilated enclosure could also improve cooling.
 
 #### Test equipment and calibration
 
-A programmable multichannel load with isolated control, calibrated current shunts, remote voltage sensing and a timed source can repeat load steps and interruptions. A thermal chamber and conducted-emissions measurements reveal problems a room-temperature resistor bank cannot. Calibration, wiring and test time add cost along with the hardware.
+A programmable load with several channels, isolated control, calibrated current shunts and remote voltage sensing lets the engineer repeat load changes. A timed source can interrupt power at known intervals. Tests in a thermal chamber and measurements of conducted emissions can reveal problems that a resistor bank at room temperature misses. The cost includes calibration, wiring and test time.
 
-> For a teaching bench, start with connector protection and reproducible measurement. Spend on ultra-low-noise parts when measurements show that the supply, rather than the wiring or sensor, limits the experiment.
+> For a teaching lab, the first priorities are safe connections and repeatable measurements. Before choosing more expensive regulators, the engineer needs to establish how much of the noise comes from the supply, the wiring and the sensor.
 
 ## Chapter 4 • The passive tester
 
@@ -1010,27 +1010,27 @@ Each of the eleven switches connects a resistor or a group of resistors to one o
 
 The tester has three black posts because it uses separate connections for voltage measurements and load current. The posts must be isolated from one another until the tester plugs into the supply.
 
-![Example with S4 on. Load current passes through P3. A voltmeter connected between TST4 and TST3 draws only a tiny sensing current.](figures/returns.png)
+![With S4 closed, load current returns through P3. The voltmeter between TST4 and TST3 draws very little current, so it introduces little voltage drop in the sense lead.](figures/returns.png)
 
-*Example with S4 on. Load current passes through P3. A voltmeter connected between TST4 and TST3 draws only a tiny sensing current.*
+*With S4 closed, load current returns through P3. The voltmeter between TST4 and TST3 draws very little current, so it introduces little voltage drop in the sense lead.*
 
 #### Ground connections on P2 and P3
 
-**P2.7 to TST3** is sense B. **P2.4 to TST6** is sense A. These are independent paths to the two supply ground contacts in J2. A handheld meter normally uses TST3 for its black COM lead. These wires sense voltage. They do not control the supply's feedback.
+The black COM lead of a handheld meter normally connects to TST3. That post connects to P2.7 through sense B, while TST6 connects to P2.4 through sense A. The two paths let the meter sample the two ground contacts on J2 independently. Neither path controls regulator feedback.
 
-**P3.1 through P3.4 and TST10** join the resistor return bus. This carries the load current through J3. A measurement from TST10 to TST3 reveals return-path drop. The sign can reverse when the negative rails carry more current. Cancellation can hide a weak connection.
+The resistors share a return at TST10 that connects to J3 through P3.1 to P3.4. The difference between TST10 and TST3 shows the voltage drop along that return. The reading can reverse sign if the negative loads draw more current. If the currents nearly cancel, a weak connection can go unnoticed.
 
-#### What if P3 misses the socket?
+#### Consequences of a disconnected P3
 
-Suppose S1 and S6 are closed but the load bus floats. There is still a path from +15 V through 50 Ω, then 22 Ω, into +3.3 V. With ideal stiff rails that is (15 − 3.3)/72 ≈ 0.163 A flowing into a rail intended to supply current. A regulator unable to absorb it could let that rail rise. This is a paper example only.
+Consider what would happen if S1 and S6 closed with the return disconnected. Current could flow from +15 V through 50 Ω and then 22 Ω into +3.3 V. Assuming fixed voltages, the current would be (15 − 3.3)/72 ≈ 0.163 A. If the regulator cannot absorb that current, the +3.3 V rail could rise. Never try this on the hardware.
 
-> All seven live posts could look correct at idle with P3 completely absent. Verify the return unpowered before every run. A continuity beep through one contact cannot prove that the other three are seated.
+> All seven voltages can look correct at idle even with P3 unplugged. Before each run the engineer must verify the return with power disconnected. Continuity through one contact tells you nothing about the other three.
 
 <a id="p42"></a>
 
 ### Switches, test points and loads
 
-Each SS-12D10-G050 switch has its rail at pin 2. ON connects 2 to 3. Pin 3 joins the white switched post and resistor network. The unused throw at pin 1 leaves the rail disconnected from the load.
+Pin 2 of each SS-12D10-G050 switch connects to its supply rail. In the ON position, pin 2 connects to pin 3, which feeds the white test post and the resistors. In the OFF position, pin 2 connects to the unused pin 1 and the load draws no current.
 
 | Switch | Rail V | Live TST | Out TST | Tester resistors | Ω | mA |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1046,102 +1046,102 @@ Each SS-12D10-G050 switch has its rail at pin 2. ON connects 2 to 3. Pin 3 joins
 | S10 | −15 | 9 | 20 | R13 // R14 | 50 | 300.0 |
 | S11 | −15 | 9 | 21 | R15 + R17 | 110 | 136.4 |
 
-#### Read one row all the way through
+#### Current through S5
 
-S5 takes +5 V from P2.6 at TST4. Closing it drives TST15. Current splits between R6 and the path through R7 then R18. Both end at TST10 and return through P3. Opening S5 leaves TST4 live. The resistors pull TST15 close to zero if the return is sound. A switched point shows contact state, not the current itself.
+S5 receives +5 V from P2.6 at TST4. Closing S5 connects TST15 to that voltage. Current divides between R6 and the series combination of R7 and R18. Both paths meet at TST10 and return through P3. When S5 opens, TST4 stays live while the resistors pull TST15 near zero if the return is intact. The switched voltage indicates the contact position. To calculate current, you also need the resistance.
 
-All live and switched posts are white Keystone 5012 loops. The three returns are black 5011 loops. Numbering on the live side follows the physical socket top to bottom. S1 through S11 run top to bottom, with each switched post numbered ten higher than its switch.
+White Keystone 5012 loops identify the live and switched posts. Black 5011 loops identify the three returns. The live posts follow the socket from top to bottom, and the switches run from S1 at the top to S11 at the bottom. Add ten to the switch number to find its switched post.
 
-> In the table, + between resistors means series and // means parallel. Currents are magnitudes at label voltage and nominal resistance. Tester R1 and supply R1 are different parts. Supply TP4 is ground while tester TST4 is +5 V.
+> In the resistor column, + means series and // means parallel. The currents use nominal voltages and resistances and show magnitudes only. R1 refers to the tester here. On the supply TP4 is ground, whereas TST4 on the tester carries +5 V.
 
 <a id="p43"></a>
 
 ### Series and parallel load resistors
 
-The goal is a useful set of currents using available values while sharing the heat. A resistor's watt marking describes what it can dissipate under specified conditions. The circuit determines what it actually dissipates.
+A resistor marked 10 W can dissipate that power under specified conditions. How much heat it actually produces depends on the voltage across it and the current through it. The tester combines standard resistor values to set the current and distribute the heat.
 
-#### Parallel branches share voltage
+#### Parallel resistors on the 15 V outputs
 
-R1 and R2 are 100 Ω, 10 W parts across the same 15 V when S1 closes. Each draws 150 mA and dissipates 2.25 W. Together they behave as 50 Ω at 4.50 W. R13 and R14 do the same for S10 on −15 V. An open resistor halves current without changing the voltage across the surviving resistor.
+When S1 closes, R1 and R2 each have 15 V across them. Each 100 Ω, 10 W resistor draws 150 mA and dissipates 2.25 W. Together they act like 50 Ω and dissipate 4.50 W. S10 connects R13 and R14 the same way on −15 V. If one resistor opens, the other still has the full voltage across it, but the total current falls by half.
 
-#### Series parts share current
+#### Series resistors on the 15 V outputs
 
-S2 sends about 136 mA through R3 (100 Ω, 10 W) and R16 (10 Ω, 1 W). Their drops add to 15 V. The 100 Ω body releases about 1.86 W and the small chip about 0.186 W. R15 and R17 do the same for S11. The 10 Ω parts reduce the second step so both 15 V branches together draw about 436 mA per polarity.
+S2 connects R3 (100 Ω, 10 W) in series with R16 (10 Ω, 1 W). The same 136 mA flows through both, and their voltage drops add to 15 V. R3 dissipates about 1.86 W and R16 about 0.186 W. S11 uses R15 and R17 on the negative side. Adding 10 Ω in each branch brings the total for both loads on each 15 V output to about 436 mA.
 
-#### One parallel pair with unequal arms
+#### Unequal branches on the 5 V outputs
 
-S5 puts R6 (47 Ω) in parallel with R7 (47 Ω) plus R18 (10 Ω). The equivalent resistance is 47 × 57/(47 + 57) ≈ 25.76 Ω. At 5 V the currents are 106.4 and 87.7 mA. R6 dissipates 0.532 W, R7 about 0.362 W and R18 about 0.077 W. S8 mirrors them with R10, R11 and R19. The 47 Ω bodies are 5 W each. Both 10 Ω chips are 1 W.
+S5 connects R6 (47 Ω) in parallel with the series pair R7 (47 Ω) and R18 (10 Ω). The resistance is 47 × 57/(47 + 57) ≈ 25.76 Ω. At 5 V, R6 draws 106.4 mA and the pair draws 87.7 mA. The losses are 0.532 W in R6, 0.362 W in R7 and 0.077 W in R18. S8 uses R10, R11 and R19 in the same arrangement. The 47 Ω resistors carry a 5 W rating and the 10 Ω chips a 1 W rating.
 
-#### Single branches
+#### Loads with one resistor
 
-R4 and R12 (150 Ω, 5 W) take 80 mA apiece on ±12 V, or 0.96 W each. R5 and R9 (22 Ω, 5 W) take 227 mA each on ±5 V, or 1.14 W each. R8 uses the same 22 Ω body at 3.3 V, giving 150 mA and 0.495 W.
+R4 and R12 (150 Ω, 5 W) each draw 80 mA and dissipate 0.96 W on the ±12 V outputs. At ±5 V, R5 and R9 (22 Ω, 5 W) each draw 227 mA and dissipate 1.14 W. R8 has the same resistance, but at 3.3 V it draws 150 mA and dissipates 0.495 W.
 
-> Adding Base by hand gives 2 × 4.50 + 2 × 0.96 + 2 × 25/22 + 0.495 = 13.69 W. All of that heat appears on a board smaller than a sheet of paper.
+> You can check the Base load by adding the power in each branch. The resistors release 2 × 4.50 + 2 × 0.96 + 2 × 25/22 + 0.495 = 13.69 W as heat on the tester.
 
 <a id="p44"></a>
 
 ### Tester supports, guard and switch masks
 
-The ceramic blocks can be hot enough to burn. Their height, the supports underneath and the air above them are part of the tester's operation.
+The power resistors can get hot enough to burn skin. The supports leave room for air to circulate under them, and a perforated guard reduces the chance of accidental contact.
 
-#### What the assembly supplier must provide
+#### Parts the supplier must source and install
 
 | Location | Purpose and completion requirements |
 | --- | --- |
-| P2 and P3 | Right-angle male 2.54 mm headers project left. P3 above P2. The supply's female sockets open right. Top sides face up and pin 1 is at the bottom of each row. |
-| H1 through H4 | Four insulating feet support the tester independently at the supply's mating height. H2 and H4 share stacked guard hardware. The connectors must not support the assembly. |
-| H10 through H13 | Two temperature-rated insulating bars, 7 × 170 × 4.5 mm, support the resistor bodies. Keep 4 to 5 mm under both ends of R1 through R15. The four 2512 chips sit flat. |
-| H8, H2, H9, H4 | An 85 × 170 × 2 mm perforated insulating guard on four 25 mm standoffs reduces contact risk. Side openings still admit fingers and leads. |
-| H5, H6, H7 | Three 7.5 mm supports locate one transparent switch mask at a time. H7 keys the orientation. Supply Base, Analog and Digital plates for the electrically confirmed ON direction. |
-| All fittings | Include compatible M3 fasteners, insulating washers, locking nuts, spacers, feet and shims as required. Verify clearances, temperature ratings, airflow and access with actual clips. |
+| P2 and P3 | With both boards facing up, the male 2.54 mm headers point left at a right angle, with P3 above P2. The sockets on the supply open to the right. Pin 1 sits at the bottom of each row. |
+| H1 through H4 | Four insulating feet hold the tester level with the supply so the connectors carry no weight. H2 and H4 also support the guard. |
+| H10 through H13 | Two insulating bars rated for the operating temperature measure 7 × 170 × 4.5 mm. They support both ends of R1 through R15 at 4 to 5 mm above the board. The four 2512 chips sit flat. |
+| H8, H2, H9, H4 | Four 25 mm standoffs hold the 85 × 170 × 2 mm perforated insulating guard. Fingers and leads can still reach the resistors through the sides. |
+| H5, H6, H7 | Three 7.5 mm supports hold one transparent mask at a time. H7 sets its orientation. The supplier provides Base, Analog and Digital masks that match the verified ON direction. |
+| All fittings | The supplier provides compatible M3 fasteners, insulating washers, locking nuts, spacers, feet and any shims. The supplier also checks clearances, temperature ratings, airflow and access with the actual clips. |
 
-#### Why the plates matter
+#### How the mask limits switch travel
 
-Eleven switches have 2,048 possible patterns. A mask restricts travel on the switches a particular test must leave open. There are left-ON and right-ON drawing variants. The supplier must verify every contact electrically and confirm that blocked switches cannot close. The plate provides no electronic protection.
+Eleven switches allow 2,048 combinations. A mask prevents the operator from closing switches outside the chosen profile. The drawings cover both possible ON directions. The supplier must verify every contact electrically and confirm that the mask blocks each prohibited switch. It provides no electronic protection.
 
-> The PCB order files alone exclude these separate mechanical items. A ready-to-use build requires supplier sourcing, installation and verification of both assemblies, their supports and protective hardware. Enclosure fit, cutouts, adapter, cables and any closed-case qualification are separate requirements. No customer fabrication is assumed.
+> PCB orders exclude the separate mechanical parts. The supplier must source, assemble and verify both boards and install the supports and protective hardware. The quote must also cover the adapter and cables. An enclosure requires separate machining, fitting and testing with the case closed.
 
 ## Chapter 5 • Systematic verification
 
 <a id="p45"></a>
 
-### The test plan and stop rules
+### Test sequence and stop conditions
 
-The test sequence is for a qualified supplier or instructor supervising an equipped low-voltage bench. It is also a reading exercise. Predict each result before looking at the next measurement.
+These procedures are for a qualified supplier or instructor at an equipped bench. If you are studying the circuit, you can use the tables to predict the readings before comparing them with the test engineer’s results.
 
-#### Equipment and boundaries
+#### Equipment for the test engineer
 
-Use an isolated 12 V bench source capable of 3 A with adjustable current limiting and voltage and current monitoring. For the reverse test use a second isolated source with a verified 10 mA limit. Provide insulated supports, the guarded tester with verified masks, a handheld DMM, secure insulated probes, a scope with a 20 MHz limit and short ground springs, and insulated temperature sensors. Floating measurements require appropriately rated differential equipment.
+The engineer needs an isolated 12 V bench supply capable of 3 A with adjustable current limiting and monitors for voltage and current. The reverse test requires a second isolated source with a verified 10 mA limit. The setup also requires insulating supports, the guarded tester with verified masks, a handheld DMM, secure insulated probes, insulated temperature sensors and an oscilloscope with a 20 MHz limit and short ground springs. Floating measurements require suitably rated differential equipment.
 
 | Stage | Main question | Reason for the order |
 | --- | --- | --- |
-| Cold checks | Is every branch and contact correct? | Avoid energizing a wiring fault. |
-| Supply alone | Does protection work at low energy? Do all outputs start? | A missing tester return cannot confuse this check. |
-| Mated idle | Are polarity and references correct? | Use this baseline for every later comparison. |
-| One load, then sets | Which branch causes change? | Separate contact drop and shared regulation from total overload. |
-| Scope and heat | What does a DC meter miss? | Find short events and slow drift before connecting valuable circuits. |
+| Power disconnected | Check each branch and contact. | A wiring error could damage a board as soon as power reaches it. |
+| Supply alone | Check protection at low energy and verify startup. | This isolates faults on the supply from problems with the tester return. |
+| Tester connected | Check polarity and references at idle. | These readings give a baseline for each load test. |
+| Individual and combined loads | Identify which load changes a voltage. | The engineer can distinguish contact losses and shared regulation from an overload. |
+| Waveforms and heat | Check for brief disturbances and slow drift. | A DC meter alone can miss both. |
 
-#### Power off always means disconnected and discharged
+#### Shutdown and discharge before any change in wiring
 
-All tester switches OFF, SW1 off, J1 unplugged and all other sources removed, including USB. With the meter in DC volts, verify TP1 to TP2, TP3 to TP4 and every rail to output ground are below 0.5 V in magnitude. Wait for discharge. Never short a capacitor. Before moving clips, masks, wires or plugs repeat this sequence. Let the load bank cool.
+Before moving any clip, mask, wire or plug, turn off every tester switch and SW1. Unplug J1 and remove all other sources, including USB. With the meter on DC volts, check TP1 against TP2, TP3 against TP4 and every rail against output ground. Wait until every magnitude falls below 0.5 V and the load bank cools. Never short a capacitor to discharge it.
 
-> Stop on reversed polarity, a missing return, unexpected current limiting, rapid heating, smoke, odor, sustained oscillation or a failed limit. Remove power safely and investigate before continuing. Do not bridge rails or apply an intentional short. Record unperformed checks as NOT RUN.
+> Stop for reversed polarity, a missing return, unexpected current limiting, rapid heating, smoke, odor, sustained oscillation or any failed limit. Disconnect power safely and investigate before continuing. Never bridge outputs or deliberately short them. Mark any test you omit as NOT RUN.
 
 <a id="p46"></a>
 
 ### 1   Check the tester with power off
 
-Leave the tester entirely disconnected. The resistance checks here can reveal a missing load that a powered voltage test would miss.
+Keep the tester completely disconnected. A branch with a missing resistor can show the expected voltage when powered, but its resistance will reveal the fault.
 
-#### Confirm the meter and the switch directions
+#### Meter resistance and switch orientation
 
-In resistance mode touch the leads together and record their resistance. Subtract it from low readings. Measure each live post to its matching switched post. ON gives nearly zero ohms and OFF reads open. Record the actual direction for every switch. Stop for any disagreement or a plate that lets a prohibited contact close.
+With the meter in resistance mode, touch the leads together and record their resistance so you can subtract it from low readings. Measure between each live post and its switched post. ON should read nearly zero ohms and OFF should read open. Record the direction for every switch. Stop if any switch disagrees or a mask allows a prohibited contact to close.
 
-With all switches off, TST10 to each of the four P3 pins should be close to lead resistance and under 1 Ω after correction. Any pair among TST3, TST6 and TST10 must be open. Each live rail to TST10 should also be open. Confirm P2 against the pin table, especially the two isolated sense contacts.
+With all switches off, measure from TST10 to each P3 pin. Expect nearly the lead resistance and less than 1 Ω after correction. TST3, TST6 and TST10 must each read open to the other two. Every live output must read open to TST10. Check P2 against the pin table, including both isolated sense contacts.
 
-#### One resistance at a time
+#### Resistance of each branch
 
-Keep black on TST10. Close just the listed switch, measure at the live post and open it again. The windows below follow the project procedure. Record actual ohms at room temperature. Allow for instrument uncertainty near either edge.
+Keep the black lead at TST10 and close only the switch in the row you are checking. Measure resistance at the live post, record the value at room temperature and reopen the switch. Allow for meter uncertainty near either limit.
 
 | ON | Live / out TST | Nominal Ω | Window Ω | Actual Ω |
 | --- | --- | --- | --- | --- |
@@ -1157,17 +1157,17 @@ Keep black on TST10. Close just the listed switch, measure at the live post and 
 | S10 | 9 / 20 | 50 | 47.5 to 52.5 |  |
 | S11 | 9 / 21 | 110 | 104.9 to 115.1 |  |
 
-> About 100 Ω on S1 or S10 suggests a lost parallel arm. About 47 or 57 Ω on S5 or S8 suggests which arm remains. For later current estimates, measuring switched post to TST10 directly excludes switch resistance. Return the meter to DC volts.
+> About 100 Ω on S1 or S10 suggests one parallel branch has opened. On S5 or S8, 47 or 57 Ω identifies the remaining branch. For later current estimates, measure from the switched post to TST10 to exclude the switch resistance. Return the meter to DC volts.
 
 <a id="p47"></a>
 
 ### 2   Locate the supply test points
 
-With the tester absent, establish ground paths and inspect the assembly before any powered checks. Match the actual board orientation to the map.
+Leave the tester disconnected and check that the supply faces the same way as the drawing. Verify the ground connections before applying power.
 
-![Rev 5 meter map. The two small gold pads below the switch are TP2 on the left and TP1 on the right. Use the indicated pad, not an adjacent lead or metal tab.](../../rev5_tester_revB/renders/rev5-meter-points.png)
+![Below the switch, TP2 is the small gold pad on the left and TP1 is on the right. Keep the probe on the marked pad and clear of nearby leads and tabs.](../../rev5_tester_revB/renders/rev5-meter-points.png)
 
-*Rev 5 meter map. The two small gold pads below the switch are TP2 on the left and TP1 on the right. Use the indicated pad, not an adjacent lead or metal tab.*
+*Below the switch, TP2 is the small gold pad on the left and TP1 is on the right. Keep the probe on the marked pad and clear of nearby leads and tabs.*
 
 | Red / black | What it measures | Interpretation |
 | --- | --- | --- |
@@ -1177,50 +1177,50 @@ With the tester absent, establish ground paths and inspect the assembly before a
 | TP6 / TP4 | +15V_SW | After U8, feeding U5 and FB2 |
 | C38.2 / TP4 | −15V_PRE | U6 input at the upper pad of C38 |
 
-#### Cold checks
+#### Resistance checks before startup
 
-After confirming discharge, inspect polarity, solder joints and clearances. In ohms, TP4 to all four J3 positions, J2.4, J2.7 and TP2 should be near lead resistance, under 1 Ω. TP2 connects via L5. Check for sustained shorts across J1, TP1 to TP2, TP3 to TP4 and each output to GND. Use red on positive outputs and black on negative outputs to avoid forward-biasing clamps. Capacitors can make the reading drift. Investigate persistent low resistance before applying power.
+After verifying discharge, inspect polarity, solder joints and clearances. Measure from TP4 to each J3 contact, J2.4, J2.7 and TP2. Expect readings near the lead resistance and below 1 Ω. TP2 connects through L5. Check for shorts across J1, TP1 to TP2, TP3 to TP4 and each output to GND. For positive outputs place the red lead on the output. For negative outputs use the black lead there. This keeps the clamps from conducting. Capacitors can make readings drift. Investigate any persistent low resistance before applying power.
 
 <a id="p48"></a>
 
 ### 3   Reverse current and initial startup
 
-Two deliberately separate tests answer different questions. First, can voltage on an unpowered +5 V socket reach the bus? Then, can the supply start normally without external loads?
+The first test checks whether an external voltage at J2.6 can power the board through U11. The second checks normal startup from J1 with no external loads.
 
-#### Reverse isolation screen
+#### Reverse current through the +5 V socket
 
-Leave J1 and the tester disconnected. SW1 starts off. The only source in this special test is an isolated bench channel set to zero volts and limited to 10 mA. Connect its return to J3 and positive to J2.6. Never use a PC. The test technician should secure access to the small pads while disconnected.
+Keep J1 and the tester disconnected and start with SW1 off. Use only an isolated bench channel set to zero volts with a verified 10 mA limit. Never use a PC. With power removed, secure the probes on the small pads. Connect the source return to J3 and its positive lead to J2.6.
 
-Raise the source slowly to 5.00 V. After five seconds check R51 pad 1, C11 pad 1, TP3 and TP5 against TP4. Target below 0.10 V steady at each. If stable repeat at 5.25 V and repeat both levels with SW1 on. Record peaks separately. LED5 can glow and C62 and C68 can charge. Source current alone is not leakage through U11.
+Raise the voltage slowly to 5.00 V. After five seconds, check R51 pad 1, C11 pad 1, TP3 and TP5 against TP4. Each steady reading should stay below 0.10 V. If stable, repeat at 5.25 V, then repeat both levels with SW1 on. Record peaks separately. LED5 can light and C62 and C68 can charge, so the source current includes more than U11 leakage.
 
-Stop for persistent limiting, another rail rising or converter activity. Return the source to zero, disconnect and verify discharge. If the isolated low-current source is unavailable this test remains unverified.
+Stop if limiting persists, another rail rises or a converter starts. Return the source to zero, disconnect it and verify discharge. If the isolated source with the required limit is unavailable, mark the test NOT RUN.
 
-#### Initial power without the tester
+#### First startup without the tester
 
 | Action | Expected observation |
 | --- | --- |
-| Check the loose plug | Red on center, black on sleeve gives +12.00 V. Disable the source for connection. Set the initial limit to 0.30 A. |
-| J1 powered, SW1 off | TP1 to TP2 should approach input less D1 drop, roughly 11.6 to 12 V. TP3 to TP4 stays low. Below 1 V is an estimate. |
-| SW1 on | TP3 typically near 11.5 to 12 V. TP5 about +14.8 to +15.5 V. TP6 close to TP5 at idle. Seven green LEDs expected and red off after settling. |
-| Inspect every output | Black at J3. Record every J2 position against the pin table. Watch current and temperatures for five minutes. Capture the first 500 ms if equipped. |
+| Check the loose plug | With red on the center and black on the sleeve, verify +12.00 V. Disable the source before connecting it and set the initial limit to 0.30 A. |
+| J1 powered, SW1 off | TP1 relative to TP2 should read roughly 11.6 to 12 V after the drop across D1. Expect TP3 relative to TP4 to stay low, probably below 1 V. |
+| SW1 on | Expect about 11.5 to 12 V at TP3, +14.8 to +15.5 V at TP5 and nearly the same voltage at TP6 as at TP5. After settling, all seven green LEDs should light and the red LED should stay dark. |
+| Inspect every output | With black at J3, record every J2 voltage and compare it with the pin table. Monitor current and temperatures for five minutes. Capture the first 500 ms if the equipment allows. |
 
-> Do not turn up the limit to cure a stalled start. First rule out shorts, wrong orientation and an unstable source. Current limiting itself can cause retries. A technician should establish the cause before advancing.
+> Do not raise the current limit to force a stalled supply to start. Limiting can cause repeated restarts. The technician must check for shorts, reversed parts and an unstable source and identify the cause before continuing.
 
 <a id="p49"></a>
 
 ### 4   Connections and checks without a load
 
-The most important connection cannot be verified from the seven voltage readings. Start with the meter in ohms only after disconnecting power and confirming discharge.
+Even if all seven voltages look correct, P3 may have missed J3. Disconnect power and verify discharge before using the meter in resistance mode.
 
-#### Mate all thirteen contacts
+#### Checking all thirteen contacts
 
-With both component sides up and all loads off, support both boards level. P3 enters J3 above P2 entering J2. Check pin 1 at the bottom of both rows. Inspect every pin from the side. A shifted, tilted or partly seated pair is a stop condition.
+With both boards level, components facing up and all loads off, insert P3 into J3 above P2 and J2 as the two rows engage. Pin 1 belongs at the bottom of each row. Inspect every pin from the side. Stop if the boards tilt, the rows shift or any pin fails to seat fully.
 
-Measure TST10 to supply TP4, TST10 to TST3 and TST10 to TST6. All three must stay near corrected lead resistance, below 1 Ω and steady with a gentle unpowered seating check. The 1 Ω screen detects gross faults. Even much lower resistance matters under load. Repeat before every powered run.
+Before every powered run, measure from TST10 to TP4, TST3 and TST6. Each reading must be near zero after lead correction, below 1 Ω and steady during a gentle seating check with power disconnected. This test detects gross faults. Even a much smaller resistance can cause a significant voltage drop under load.
 
-#### Take the baseline
+#### Recording the idle voltages
 
-Return the leads to COM and V, select DC volts, and secure black at TST3. Power at 12.00 V with the 0.30 A initial limit. A handheld insulated red probe can touch one accessible loop at a time. Move fixed clips only after shutdown. TST11 through TST21 should all read near zero. Record the live posts below.
+Return the leads to COM and V, select DC volts and secure black at TST3. Apply 12.00 V with the initial 0.30 A limit. Use an insulated handheld red probe on one accessible loop at a time. Shut down before moving fixed clips. TST11 through TST21 should read near zero. Record the live voltages below.
 
 | TST | J2 | V label | Acceptable V | Alone J2 | Mated V |
 | --- | --- | --- | --- | --- | --- |
@@ -1232,21 +1232,21 @@ Return the leads to COM and V, select DC volts, and secure black at TST3. Power 
 | 8 | 2 | −12 | −12.60 to −11.40 |  |  |
 | 9 | 1 | −15 | −15.75 to −14.25 |  |  |
 
-#### Before drawing power
+#### Comparing the readings
 
-Compare the two columns. A discrepancy present only after mating points toward alignment, unwanted loading or a sense contact. Check TST6 relative to TST3. A negative rail should display a minus sign. Keep the black lead on the same reference throughout signed measurements.
+A difference that appears only with the tester connected suggests misalignment, an unexpected load or a poor sense contact. Check TST6 against TST3. Keep black at TST3 throughout the signed readings so negative outputs display a minus sign.
 
-> Never put a meter in current mode across an output. It creates a low-resistance path. The resistor bank supplies known loads so that the meter can stay in voltage mode.
+> Never connect a meter in current mode across an output. It provides a path with very little resistance. The resistor bank lets you determine current from a voltage reading while the meter stays in voltage mode.
 
 <a id="p50"></a>
 
 ### 5   One switch at a time
 
-After a clean idle check the procedure allows a 1.0 A source limit for single branches. Use the appropriate verified mask, changing it only while disconnected. No other switch may be on.
+Once the idle checks pass, the engineer can set the source limit to 1.0 A for individual loads. Disconnect power and verify discharge before fitting or changing the verified mask. Only one switch may close at a time.
 
-#### For each row
+#### Measuring the change from idle
 
-Close the switch and wait 30 seconds while monitoring input current. With COM at TST3 read the switched post, the live rail and the neighbor. Check signed bands and compare the live rail with its own idle value. Open the switch and confirm the switched post returns near zero. Record the actual voltages.
+Close the listed switch and monitor input current for 30 seconds. With COM at TST3, record the switched post, the live output and the neighboring output. Check the signed limits and compare the live reading with its idle value. Reopen the switch and verify that the switched post returns near zero.
 
 | ON | Out / live TST | Neighbor TST | Max shift | Out V | Live V | Other V |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1262,17 +1262,17 @@ Close the switch and wait 30 seconds while monitoring input current. With COM at
 | S10 | 20 / 9 | 8 | 0.30 V |  |  |  |
 | S11 | 21 / 9 | 8 | 0.30 V |  |  |  |
 
-#### Interpret the differences
+#### Voltage drop across a switch
 
-The shift screen is 2% of label voltage. Check the ±5% absolute window independently, including the neighbor. A live-to-switched difference above about 50 mV is a reason to inspect the contact. That figure is an estimate. For S7 a reading near −5 V on TST17 is correct.
+The maximum shift from idle is 2% of nominal voltage. Both the loaded output and its neighbor must also stay within their own ±5% ranges. A difference above about 50 mV between live and switched posts warrants a contact check. This threshold is an estimate. For S7, expect a reading near −5 V at TST17.
 
-**Worked S4 example.** Suppose TST4 is +5.01 V, TST14 is +4.99 V and TST10 is +0.01 V, all against TST3. R5 sees 4.98 V. At 22.0 Ω this gives 226 mA and 1.13 W. The switch lost 20 mV. Its approximate contact resistance is 0.020/0.226 ≈ 0.088 Ω. These numbers illustrate the calculation only.
+For example, with S4 closed, suppose TST4 reads +5.01 V, TST14 reads +4.99 V and TST10 reads +0.01 V relative to TST3. The voltage across R5 is 4.99 − 0.01 = 4.98 V. At 22.0 Ω that gives 226 mA and 1.13 W. The switch drops 20 mV, so its estimated contact resistance is 0.020/0.226 ≈ 0.088 Ω.
 
 <a id="p51"></a>
 
 ### 6   Permitted load combinations
 
-Only subsets of a single listed set are permitted. Begin with all switches off. Fit that set's verified plate while disconnected. Return all switches to OFF between sets.
+Use only switches from one profile at a time. Start with every switch off and fit the verified mask with power disconnected and the board discharged. Turn every switch off between profiles.
 
 | Profile | Add switches in order | Label W | Cold W | Drift W |
 | --- | --- | --- | --- | --- |
@@ -1280,25 +1280,25 @@ Only subsets of a single listed set are permitted. Begin with all switches off. 
 | Analog | 3, 9, 1, 10, 2, 11 | 15.01 | 17.40 | 17.80 |
 | Digital | 6, 4, 7, 3, 9, 1, 10, 5, 8 | 15.63 | 18.13 | 18.55 |
 
-#### How these values were obtained
+#### Calculating the load power
 
-The nominal calculation sums V²/R over closed branches. The cold screen increases voltage magnitudes by 5% and decreases the ceramic resistor values by 5% and chip values by 1%. The drift screen further multiplies resistance by 0.9775 to explore sensitivity. Actual hot values can differ. The project compares series-parallel arithmetic with a network solution at all 2,048 states for each assumption.
+For nominal power, add V²/R for each closed branch. The cold calculation raises voltage magnitudes by 5% and reduces ceramic resistor values by 5% and chip values by 1%. The drift calculation then multiplies each resistance by 0.9775. Actual hot resistances can differ. For each assumption the project compares the series and parallel calculations with a network solution for all 2,048 combinations.
 
-All eleven ON would look marginally acceptable at 19.72 W nominal but could reach 22.86 W in the cold calculation. **Never select all eleven.** The three masks together allow 560 distinct subsets including the empty set. The analysis assumes ideal contacts and a good return.
+Never close all eleven switches. The nominal total of 19.72 W rises to 22.86 W in the cold calculation. The three masks allow 560 distinct combinations including all switches off. These calculations assume ideal contacts and an intact return.
 
-#### Run each set
+#### Applying a load profile
 
-At 12.00 V the procedure specifies a 2.50 A source limit for combined testing. That setting equals the 30 W boundary. Keep actual measured input strictly below it and allow for meter error. Add one branch at a time. Each current increase must settle without limiting. Wait five minutes at the completed set. Record all rails, including unloaded ones, and TST10 against TST3. Investigate a return magnitude above about 20 mV.
+Set the source to 12.00 V with a 2.50 A limit. That setting corresponds to 30 W, so keep measured input strictly below 30 W with room for meter error. Add one load at a time and wait for current to settle without limiting. After five minutes at the full profile, record every output, including unused ones, and TST10 relative to TST3. Investigate any return voltage above about 20 mV in magnitude.
 
-Measure each branch drop from its switched post to TST10, or subtract the two signed readings taken against TST3 under steady conditions. Divide by the actual branch resistance to estimate current. Sum currents on each rail. Multiply by the corresponding rail magnitude and sum to check output watts. Use independent hot-current measurements near limits.
+Measure from each switched post to TST10, or subtract the two signed voltages relative to TST3 once stable. Divide by the actual resistance to estimate branch current. Add currents on each output and multiply the current magnitude by the voltage magnitude. Sum those powers and check the total. Near a limit, verify currents independently while the resistors are hot.
 
-> Monitor input and output together. A resistive load draws less current if voltage collapses. A low wattage cannot excuse a failed rail. Restore all switches to OFF and check recovery before shutdown.
+> Monitor input and output together. A resistor draws less current when voltage falls, so low power can accompany a failed output. Turn every switch off and check recovery before shutdown.
 
 <a id="p52"></a>
 
 ### 7   Record regulation and efficiency
 
-Use a fresh record for each board and source. Log uncertainty when a value approaches a limit. The three right columns cover a Base load with only the bench input changed.
+Use a separate sheet for each board and source. Note the uncertainty of any reading close to a limit. Record Base at 12.00 V in its own column and use the last two columns for Base at the other input voltages.
 
 Board __________   Source and cable ____________________   Date __________
 
@@ -1321,41 +1321,41 @@ Ambient ______ °C   Operator ____________________   DMM ____________________
 
 #### Line regulation
 
-With Base selected by the approved ramp, compare 11.64, 12.00 and 12.36 V measured at the plug. Stay within that range for this controlled check. At 12.36 V the 30 W boundary is only 2.427 A. Reduce the limit as needed to keep margin. Recheck every output, then restore 12.00 V. Investigate a rail span exceeding about 1% of its nominal magnitude. All readings must remain in their signed windows.
+Apply Base in the approved order. Compare the outputs at 11.64, 12.00 and 12.36 V measured at the plug. Stay within this range. At 12.36 V the 30 W limit corresponds to about 2.427 A, so lower the current limit to leave a margin. Check every output and restore 12.00 V. Investigate any span above about 1% of nominal voltage. Every reading must stay within its signed range.
 
-#### Separate the three questions
+#### Comparing voltage and power readings
 
-**DC error** compares a rail to its label. **Load regulation** compares loaded with idle at the same input. **Line regulation** compares two inputs with the same loads. To express any difference as a percentage here, divide its magnitude by the nominal rail magnitude and multiply by 100.
+DC error compares the reading with nominal voltage. Load regulation compares loaded and idle readings at the same input. Line regulation compares readings at different inputs with the same load. For each percentage, divide the absolute difference by the nominal voltage magnitude and multiply by 100.
 
-**Efficiency** is 100 × total external output watts / J1 watts. Use simultaneous readings or a demonstrably steady load. A value above 100% flags a measurement, sign, timing or bookkeeping error. Include lead losses consistently by naming the measurement boundary.
+Efficiency equals 100 × external output power / J1 input power. Measure both at the same time or verify that the load is steady. Record where you measured so you account for lead losses consistently. A result above 100% indicates an error in readings, signs, timing or arithmetic.
 
 <a id="p53"></a>
 
 ### 8   Oscilloscope connections
 
-An oscilloscope plots voltage vertically against time horizontally. A bench scope's ground clips are normally joined to one another and to protective earth. A clip can complete a short circuit. Have the technician map all earth paths before connecting any instrument.
+An oscilloscope plots voltage against time. On most bench instruments the ground clips connect to one another and to protective earth. A misplaced clip can short a rail, so the technician must identify every path to earth before connecting equipment.
 
-![Top side with the sockets at right. The red marks show tips, black marks show local output ground. Confirm pad identity against the PCB before connection.](../../rev5_tester_revB/renders/rev5-scope-points.png)
+![The sockets face right in this top view. Red marks indicate probe tips and black marks indicate local output ground. Verify each pad against the board layout before connecting a probe.](../../rev5_tester_revB/renders/rev5-scope-points.png)
 
-*Top side with the sockets at right. The red marks show tips, black marks show local output ground. Confirm pad identity against the PCB before connection.*
+*The sockets face right in this top view. Red marks indicate probe tips and black marks indicate local output ground. Verify each pad against the board layout before connecting a probe.*
 
-#### Ground stays at output ground
+#### Ground clips and differential probes
 
-Use an isolated source with no unintended earth bonds. Connect conventional scope returns only to verified output GND. Never clip to TP2, a negative output, SW, U6's tab or the U4 and U7 exposed pads. A negative voltage goes on the tip. Keep protective earth intact. Use a suitably rated differential probe if both points move or the grounding arrangement is uncertain.
+Keep protective earth intact. Use an isolated source with no unintended earth connections. Attach ordinary ground clips only to verified output GND. Never attach them to TP2, a negative output, SW, the tab of U6 or the exposed pads of U4 or U7. Put the probe tip on the negative voltage. If both points move or grounding is uncertain, use a differential probe with suitable ratings.
 
-> Secure probes with power removed. A probe holder and a short spring keep the loop small. If the marked points cannot be reached without bridging pads, the supplier must provide safe test access. Do not improvise a live attachment.
+> Secure the probes with power removed. A holder and short ground spring keep the loop small. If a probe could bridge pads, the supplier must provide safe access before testing. Never attach it with the board live.
 
 <a id="p54"></a>
 
 ### 9   Measure ripple and headroom
 
-First confirm DC level and sign. Then use AC coupling to magnify the small variation riding on the DC level. This view hides the DC level itself.
+Verify the DC voltage and its sign before selecting AC coupling. AC coupling hides the steady voltage so you can enlarge the small fluctuations around it.
 
-#### Make the observation repeatable
+#### Oscilloscope settings for ripple
 
-Use matching 10× probe and scope settings, 1 MΩ input, 20 MHz bandwidth limit, no averaging, about 10 mV/div and 2 µs/div at 100 MS/s or faster. Never terminate a powered rail directly into 50 Ω. With tip and spring on the same GND pad establish a noise floor below about 6 mV peak to peak. Improve a noisy setup before judging the board.
+Match the probe and scope settings at 10×. Use a 1 MΩ input, 20 MHz bandwidth, no averaging, about 10 mV/div and 2 µs/div at 100 MS/s or faster. Never connect a powered rail directly to a 50 Ω input. With the tip and spring on the same GND pad, check that noise stays below about 6 mV peak to peak. Correct excess noise before assessing the supply.
 
-Use the shortest local ground shown. Record the larger peak-to-peak result from the fast view and a 1 ms/div peak-detect view. Repeat idle and with each verified set, observing the shutdown and mask rules. Check full-bandwidth spikes separately. Do not subtract peak-to-peak noise readings from each other.
+Use the nearest indicated ground. Compare the fast trace with a 1 ms/div trace using peak detection and record the larger value. Repeat at idle and under each verified profile, following the shutdown and mask rules. Check spikes separately at full bandwidth. Never subtract one peak to peak noise reading from another.
 
 | Rail | Tip | Spring | mVpp | Idle | Base | Analog | Digital |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1367,31 +1367,31 @@ Use the shortest local ground shown. Record the larger peak-to-peak result from 
 | −12 | C39.2 | C39.1 | 50 |  |  |  |  |
 | −15 | F3.2 | C63.2 | 100 |  |  |  |  |
 
-#### Look for dropout with DC coupling restored
+#### Checking for dropout with DC coupling
 
-At 20 MHz bandwidth, start near 2 V/div with suitable offset and check for clipping. Measure the minimum at TP6 and maximum at C38.2 against output ground for each set, especially Analog. Require TP6 above +14.5 V and C38.2 more negative than −14.5 V throughout the steady run. Record the closest approach to zero.
+Restore DC coupling and keep the 20 MHz limit. Start near 2 V/div and adjust the offset to avoid clipping. For each profile, especially Analog, record the minimum at TP6 and maximum at C38.2 relative to output ground. Throughout steady operation TP6 must stay above +14.5 V and C38.2 must stay more negative than −14.5 V.
 
 TP6 minimum V   Base ______   Analog ______   Digital ______
 
 C38 maximum V   Base ______   Analog ______   Digital ______
 
-> A quiet output at idle cannot demonstrate headroom under load. Correlate any failure with U5 or U6 output at the same instant. The sign of the C38 measurement is essential.
+> At C38 the least negative value comes closest to dropout. If either input fails its limit under load, compare it with the corresponding U5 or U6 output at that instant. Idle readings alone cannot establish this margin.
 
 <a id="p55"></a>
 
 ### 10   Watch startup and load steps
 
-A meter may miss the first 50 milliseconds. A single-shot scope capture records whether a rail starts once, overshoots or repeatedly tries to recover.
+A meter may miss a brief overshoot or several attempts to start during the first 50 ms. A single oscilloscope capture can show both the initial rise and what happens after it.
 
-#### Startup
+#### Capturing each output during startup
 
-Secure CH1 at TP3 and CH2 at the chosen live post, both referenced to verified output ground. Use DC coupling, 5 V/div and 100 ms/div. Trigger on TP3 rising through 5 V with about one fifth of the screen before the trigger. Check all seven rails one at a time. Start unloaded, then repeat under the approved Base load with the monitored combined-load setting.
+With power disconnected and the board discharged, secure CH1 at TP3 and CH2 at the selected live post. Reference both to verified output ground. Use DC coupling, 5 V/div and 100 ms/div. Trigger as TP3 rises through 5 V and retain about a fifth of the screen before the trigger. Check each of the seven outputs separately, first unloaded and then with Base selected at the monitored limit for combined loads.
 
-Capture five one-second SW1 off-on restarts with Base selected for each rail. This controlled switch test involves no wiring changes. Verify each rail enters its signed window within 500 ms and stays there. Watch for at least two more seconds. Investigate overshoot past the outer limit, repeated retries or a reset. Check the input current limit if the loaded start fails.
+For each output with Base selected, turn SW1 off for one second and back on five times without changing the wiring. Each voltage must enter its signed range within 500 ms and stay there. Observe it for at least two more seconds. Investigate any overshoot beyond the outer limit, repeated starts or resets. If startup fails under load, check for input current limiting.
 
-#### Switch a known branch
+#### Capturing a change in load
 
-Use CH1 at the live post, AC coupled at about 100 mV/div. CH2 monitors the switched post, DC coupled at about 5 V/div or 2 V/div for S6. Trigger at half the signed output on CH2, rising for positive and falling for negative. Start at 1 ms/div. Reverse slope for release. Check a DC-coupled capture as well to see the true final level.
+Connect CH1 to the live post with AC coupling at about 100 mV/div. Use DC coupling on CH2 at the switched post with about 5 V/div, or 2 V/div for S6. Start at 1 ms/div. Trigger CH2 at half the signed voltage on a rising edge for positive outputs and a falling edge for negative outputs. Reverse the slope for release. Repeat with DC coupling on CH1 to check the final level.
 
 | Already on | Toggle | CH1 / CH2 TST | Peak under | Settling ms |
 | --- | --- | --- | --- | --- |
@@ -1403,17 +1403,17 @@ Use CH1 at the live post, AC coupled at about 100 mV/div. CH2 monitors the switc
 | S1 | S2 | 1 / 12 | 750 mV |  |
 | S10 | S11 | 9 / 21 | 750 mV |  |
 
-Aim for less than 5% excursion and return within 2% of the new steady level in 5 ms without sustained ringing. Start each row from all OFF with its own permitted subset. Contact bounce can produce multiple edges. This screens response but cannot generate a calibrated current step.
+Begin each row with all switches off and select only the permitted subset. The target is less than 5% excursion and a return within 2% of the new level in 5 ms without sustained ringing. Contact bounce can produce several edges, so the switch provides only an approximate current step.
 
 <a id="p56"></a>
 
 ### 11   Thermal tests and acceptance criteria
 
-Only after the controlled bench tests pass should the supplier repeat idle and load checks using the intended isolated, regulated 12 V, 3 A adapter. Verify polarity, ground continuity and the ability to monitor DC input power first.
+Once the bench tests pass, the supplier repeats idle and load checks with the intended isolated, regulated 12 V, 3 A adapter. First verify polarity, ground continuity and the means of monitoring DC input power.
 
-#### An attended run for each set
+#### Temperature records for each supervised run
 
-Start cool in still air and record room temperature. Keep tester heat from blowing onto the supply. Record all rail voltages and currents along with the temperatures below. Check the jack, contacts, Q1, rectifiers, inductors, PTCs, capacitors, beads, ICs, support bars, switches and guard. Use insulated sensors. Repeat ripple while warm.
+Begin with cool boards in still air. Record ambient temperature and keep heat from the tester away from the supply. Log every output voltage and current. With insulated sensors, check the jack, contacts, Q1, rectifiers, inductors, PTCs, capacitors, beads, ICs, support bars, switches and guard. Repeat the ripple measurements while warm.
 
 Set __________   Adapter and cable ____________________   Board __________
 
@@ -1429,112 +1429,112 @@ Set __________   Adapter and cable ____________________   Board __________
 | +10 |  |  |  |  |  |  |  |  |
 | +20 |  |  |  |  |  |  |  |  |
 
-Run for at least an hour and until the hottest rise above ambient changes by less than 1 °C over 15 minutes. Continue logging as necessary. Cool between sets. Stop at 80 °C on any supply component, 50 °C at any connector or accessible enclosure surface, a lower applicable limit, or accelerating heating. Apply the resistor, adapter and guard limits separately. These are stop triggers, not proof of safe touch or junction temperatures.
+Monitor for at least an hour and until the hottest rise above ambient changes by less than 1 °C in 15 minutes. Continue recording as needed and let the boards cool between profiles. Stop at 80 °C on any supply component, 50 °C on any connector or accessible enclosure surface, any lower applicable limit or accelerating heating. Apply separate limits for resistors, adapter and guard. These thresholds cannot establish safe touch or junction temperatures.
 
-#### What a pass means
+#### Recording the outcome
 
-Record PASS only for the tests completed within limits. Use HOLD for uncertainty, omitted tests or unresolved anomalies. A failed screen warrants shutdown and investigation. Record the revision, environment, source, load, instruments and findings.
+Record the revision, environment, source, load, instruments and findings. Mark only completed tests within limits as PASS. Use HOLD for uncertainty, missing checks or unresolved problems. Shut down and investigate any failed check.
 
-The tester reaches about 436 mA on either 15 V output, 421 mA on either 5 V output, 80 mA on either 12 V output and 150 mA at 3.3 V at nominal values. It cannot certify full current, a closed case, timed power dips, emissions or fault survival.
+At nominal values the tester draws up to about 436 mA on each 15 V output, 421 mA on each 5 V output, 80 mA on each 12 V output and 150 mA at 3.3 V. It cannot certify full current, operation in a closed case, timed supply interruptions, emissions or survival under fault conditions.
 
 Disposition __________   Tests outstanding ________________________________
 
-## Chapter 6 • Practical op-amp circuits
+## Chapter 6 • Operational amplifier circuits
 
 <a id="p57"></a>
 
-### Choose rails for the signal
+### Choosing supply voltages for an amplifier
 
-An operational amplifier uses power from its supply pins to change its output. The + and − signs at its two signal inputs describe which way those inputs steer the output. They are different from the power pins.
+The + and − signs beside the signal inputs of an operational amplifier tell you which way the output moves when an input rises. Separate power pins supply the energy that drives the load.
 
-#### One rule with conditions
+#### When the input voltages are nearly equal
 
-An op amp amplifies the difference between its inputs enormously. Returning some output to the inverting input makes the amplifier oppose error. In stable negative feedback, with input voltages inside the permitted common-mode range and enough output swing available, the two input voltages are nearly equal. Almost no current enters either input. Those approximations explain all three circuits that follow.
+An operational amplifier, often called an op amp, has a very large gain. A tiny difference between its inputs can produce a large change at the output. Feeding part of the output back to the inverting input reduces that difference. With stable feedback, both inputs draw very little current and their voltages are nearly equal as long as the amplifier stays within its operating range.
 
-If a calculation demands −2 V from an amplifier powered by 0 and +5 V, the output hits its lower limit and the approximation fails. Even a valid output may be several volts away from a supply rail on an older device. Check both input range and output swing for the actual load.
+Check the range of voltages both inputs can accept, called the common mode range, and how far the output can swing with the intended load. An amplifier running from 0 V and +5 V cannot produce −2 V. Its output stops at the lower limit and the inputs may no longer match. Some older amplifiers need several volts of clearance from a supply rail.
 
-#### Physical wiring for all three examples
+#### Preparing the three classroom circuits
 
-Use one example at a time on a verified supply with the tester removed. These are separate classroom circuits, not parts included with either board. A lab supplier provides the specified DIP-8 IC, suitable solderless breadboard, insulated male jumper leads, 1% quarter-watt resistors, bypass capacitors and the indicated signal source or control. The instructor verifies the assembly before power.
+The lab supplier provides each example separately from the two boards. Each needs the specified DIP-8 IC, a solderless breadboard, insulated male jumpers, 1% resistors rated for 0.25 W, bypass capacitors and the indicated source or control. The instructor checks one circuit at a time on a verified supply with the tester removed. All wiring changes require the shutdown procedure on page 45.
 
-Place the package across the breadboard center gap. Viewed from above with the notch up, count 1 to 4 down the left, then 5 to 8 up the right. Confirm the exact package data sheet. Check for split strips with power removed. Label the reference strip 0 V. For a split supply the negative strip is another powered conductor. Provide three distinct strips.
+The IC straddles the center gap. Viewed from above with the notch up, pins 1 to 4 run down the left and 5 to 8 run up the right. The instructor verifies the package drawing and checks for breaks in the breadboard strips with power disconnected. A split supply needs three separate strips for positive voltage, 0 V and negative voltage.
 
-Run short power and return wires together. Use 100 nF, 50 V ceramic bypasses at the IC pins as specified on each page. Confirm actual signed voltages at the chip before applying a signal. The diagrams show signal connections. Power pins and unused channels are specified in the tables.
+The supplier routes short power and return wires together and places 100 nF, 50 V ceramic capacitors at the IC pins shown in each table. The diagrams show the signal paths. Before applying a signal, the instructor checks voltage and polarity at the power pins and verifies the connections to any unused amplifier.
 
-> Never feed a negative signal into an ordinary 3.3 V microcontroller input. Even a +5 V output can exceed its rating. Use a verified scaling, bias and protection circuit before any digital connection. Keep USB VBUS isolated.
+> Never apply a negative signal to an ordinary 3.3 V microcontroller input. Even +5 V can exceed its rating. The circuit needs verified scaling, bias and protection before any digital connection. Keep USB VBUS isolated.
 
 <a id="p58"></a>
 
-### LM358P • buffer a sensor
+### LM358P • sensor voltage buffer
 
-A 10 kΩ potentiometer represents a position sensor. Its voltage can change when a load draws current. A voltage follower supplies that current while disturbing the sensor very little.
+A load connected directly to a position sensor can change the voltage you want to measure. In this example a 10 kΩ potentiometer represents the sensor. A voltage follower supplies the load current while drawing very little from the sensor.
 
-![A unity-gain follower. The line returning from pin 1 to pin 2 is a direct connection. The potentiometer wiper drives pin 3.](figures/buffer.png)
+![The wiper drives pin 3. Connecting output pin 1 directly to pin 2 makes the output follow the input with a gain of one.](figures/buffer.png)
 
-*A unity-gain follower. The line returning from pin 1 to pin 2 is a direct connection. The potentiometer wiper drives pin 3.*
+*The wiper drives pin 3. Connecting output pin 1 directly to pin 2 makes the output follow the input with a gain of one.*
 
-| Connection | LM358P dual, 8-pin DIP |
+| Connection | LM358P dual amplifier in a DIP-8 package |
 | --- | --- |
-| Power | J2.6 (+5 V) to pin 8. J2.7 to the 0 V strip and pin 4. Fit 100 nF from 8 to 4. |
-| Sensor supply | J2.5 (+3.3 V) to the upper end of a 10 kΩ linear pot. Lower end to 0 V. Wiper to pin 3. Use the lower part of its travel, about 0.5 to 2.0 V. |
-| Feedback and load | Pin 1 to pin 2. A 10 kΩ resistor from pin 1 to 0 V models the receiving circuit. Read output at pin 1 relative to 0 V. |
-| Second amplifier | Pin 5 to the same wiper. Pin 7 directly to pin 6. Leave pin 7 otherwise unloaded. |
+| Power | J2.6 supplies +5 V to pin 8. J2.7 connects to the 0 V strip and pin 4. A 100 nF capacitor connects pins 8 and 4. |
+| Sensor supply | The 10 kΩ linear potentiometer connects between J2.5 (+3.3 V) and 0 V. Its wiper feeds pin 3. Keep the wiper voltage between about 0.5 and 2.0 V. |
+| Feedback and load | Pin 1 connects to pin 2 and drives a 10 kΩ load to 0 V. The meter reads pin 1 relative to 0 V. |
+| Second amplifier | Pin 5 shares the wiper connection. Pin 7 connects directly to pin 6 and drives no other load. |
 
-#### What should the meter say?
+#### Voltage with and without the buffer
 
-At halfway, the pot is two 5 kΩ resistors. The unloaded wiper sits near 1.65 V. Connecting the load directly across the lower half would turn that half into 5 kΩ in parallel with 10 kΩ, about 3.33 kΩ. The wiper would fall to roughly 3.3 × 3.33/8.33 = 1.32 V.
+At the midpoint, the potentiometer acts like two 5 kΩ resistors. With no load, the wiper sits near 1.65 V. A 10 kΩ load directly across the lower half would reduce that resistance to about 3.33 kΩ. The wiper voltage would fall to about 3.3 × 3.33/8.33 = 1.32 V.
 
-With the follower, pin 3 takes little current. Pin 1 should instead be close to the wiper's 1.65 V and supply about 0.165 mA to the 10 kΩ load. The +5 V rail furnishes that energy. The sensor mainly supplies information.
+With the buffer in place, pin 3 draws so little current that the wiper stays close to 1.65 V. Pin 1 follows that voltage and supplies about 0.165 mA to the 10 kΩ load, drawing its power from the +5 V supply.
 
-> LM358 input and output operation near the positive rail is limited. The restricted wiper range leaves margin. A small offset is normal. A large error suggests the wrong pin, broken feedback, missing ground or clipping.
+> The LM358 has limited input and output range near the positive supply. Keeping the wiper in the specified range leaves some margin. A small offset is normal. For a large error, the instructor checks pin numbers, feedback, ground continuity and clipping.
 
 <a id="p59"></a>
 
-### TL072CP • amplify a bipolar signal
+### TL072CP • amplifying a bipolar signal
 
-A small alternating signal centered on zero should be able to go negative without hitting the floor of a single supply. Give a TL072CP both +12 V and −12 V and use its first amplifier at a gain of three.
+An alternating signal centered on zero needs room to swing in both directions. With ±12 V supplies, the first amplifier in the TL072CP can reproduce both halves of the waveform at three times the input amplitude.
 
-![Pin 2 receives one third of the output. Feedback makes that sample follow pin 3.](figures/noninv.png)
+![The divider returns one third of the output to pin 2. Feedback adjusts the output until this voltage nearly equals the voltage at pin 3.](figures/noninv.png)
 
-*Pin 2 receives one third of the output. Feedback makes that sample follow pin 3.*
+*The divider returns one third of the output to pin 2. Feedback adjusts the output until this voltage nearly equals the voltage at pin 3.*
 
-| Connection | TL072CP dual, 8-pin DIP |
+| Connection | TL072CP dual amplifier in a DIP-8 package |
 | --- | --- |
-| Power | J2.8 to pin 8 (+12 V). J2.2 to pin 4 (−12 V). J3 to a separate 0 V strip. Bypass pin 8 and pin 4 each to that strip with its own 100 nF ceramic. |
-| Signal | Use a verified ground-compatible, low-impedance sine source at 1 kHz, 1.00 V peak to peak, zero offset. Signal to pin 3, return to 0 V. Add 100 kΩ from pin 3 to 0 V to define its level with the source absent. |
-| Feedback | 20 kΩ from output pin 1 to pin 2. 10 kΩ from pin 2 to 0 V. Observe pin 1 with a high-impedance scope input. |
-| Second amplifier | Pin 5 to 0 V. Pin 7 to pin 6. No other load on pin 7. |
+| Power | J2.8 supplies +12 V to pin 8 and J2.2 supplies −12 V to pin 4. J3 connects to a separate 0 V strip. Each supply pin has its own 100 nF ceramic capacitor to that strip. |
+| Signal | A sine source with low impedance and verified compatible grounding feeds pin 3 at 1 kHz, 1.00 V peak to peak and zero offset. Its return connects to 0 V. A 100 kΩ resistor to 0 V holds pin 3 at a defined voltage when the source is absent. |
+| Feedback | A 20 kΩ resistor connects output pin 1 to pin 2. A 10 kΩ resistor connects pin 2 to 0 V. The scope reads pin 1 relative to 0 V using a high input impedance. |
+| Second amplifier | Pin 5 connects to 0 V. Pin 7 connects to pin 6 and drives no other load. |
 
-#### Predict the waveform
+#### Expected gain and waveform
 
-Pin 2 sees 10/(20 + 10) of the output. The gain is 1 + 20/10 = 3. At a +0.50 V input peak expect about +1.50 V. On the other half cycle expect −1.50 V. The output is about 3 V peak to peak, in phase. Confirm the actual input at pin 3. Some generators display the amplitude expected into a 50 Ω termination.
+The divider feeds 10/(20 + 10) of the output to pin 2, so the gain is 1 + 20/10 = 3. Input peaks of +0.50 V and −0.50 V should produce +1.50 V and −1.50 V. The output spans about 3 V peak to peak and stays in phase. The instructor checks the actual amplitude at pin 3 because some generators display the voltage they would deliver into 50 Ω.
 
-If the lower half flattens, check pin 4 against the reference strip. Accidentally wiring it to 0 V removes the negative supply. A ground clip on pin 4 would be a potentially destructive mistake. All conventional instrument returns belong at the verified 0 V point.
+A flat lower half of the waveform can mean that pin 4 connects to 0 V instead of −12 V. Never attach a ground clip to pin 4. The instructor checks pin 4 relative to the verified 0 V strip, where all conventional instrument returns belong.
 
 <a id="p60"></a>
 
-### LM741 • invert a DC measurement
+### LM741 • inverting a DC voltage
 
-A positive control voltage can command a negative output. This example uses a single LM741 in an 8-pin DIP. Its power and output pins differ from the dual amplifiers.
+The LM741 produces a negative output from a positive input in this circuit. Its package contains one amplifier, so the supply and output pin numbers differ from those of the two dual amplifiers.
 
-![Inverting connection. The summing junction at pin 2 is held near zero by feedback. No conductor joins it directly to the ground strip.](figures/invamp.png)
+![Feedback holds pin 2 near zero. Although its voltage nearly matches ground, there is no wire between pin 2 and the ground strip.](figures/invamp.png)
 
-*Inverting connection. The summing junction at pin 2 is held near zero by feedback. No conductor joins it directly to the ground strip.*
+*Feedback holds pin 2 near zero. Although its voltage nearly matches ground, there is no wire between pin 2 and the ground strip.*
 
-| Connection | LM741, 8-pin DIP |
+| Connection | LM741 in a DIP-8 package |
 | --- | --- |
-| Power | J2.9 to pin 7 (+15 V). J2.1 to pin 4 (−15 V). J3 to 0 V. Use one 100 nF ceramic from each supply pin to 0 V. |
-| Input | Connect a 10 kΩ linear pot between J2.5 (+3.3 V) and 0 V. Wiper through 10 kΩ to pin 2. Connect pin 3 to 0 V. |
-| Feedback and meter | 20 kΩ from output pin 6 to pin 2. COM stays on the 0 V strip. Measure the loaded wiper and pin 6 in DC volts. |
-| Unused pins | Leave offset trim pins 1 and 5 and no-connect pin 8 open. Do not copy the dual-amplifier supply wiring. |
+| Power | J2.9 supplies +15 V to pin 7 and J2.1 supplies −15 V to pin 4. J3 connects to 0 V. Each supply pin has a 100 nF ceramic capacitor to 0 V. |
+| Input | A 10 kΩ linear potentiometer connects between J2.5 (+3.3 V) and 0 V. The wiper feeds pin 2 through 10 kΩ. Pin 3 connects to 0 V. |
+| Feedback and meter | A 20 kΩ resistor connects output pin 6 to pin 2. The meter reads the loaded wiper and pin 6 in DC volts with COM at 0 V. |
+| Unused pins | Offset adjustment pins 1 and 5 and unused pin 8 remain open. The power connections differ from those of the dual amplifiers. |
 
 #### Why the sign reverses
 
-With the connected wiper measured at +1.00 V, about 1 V/10 kΩ = 100 µA flows toward pin 2. Very little enters the op amp. Almost all must leave through the 20 kΩ feedback resistor. That needs a 2 V drop from the near-zero junction toward pin 6. The output is therefore about −2.00 V. At a measured +2.00 V input it should be about −4.00 V.
+If the connected wiper reads +1.00 V, about 1 V/10 kΩ = 100 µA flows toward pin 2. Since the amplifier takes very little of that current, almost all of it flows through the 20 kΩ feedback resistor. The resulting 2 V drop puts pin 6 about 2 V below pin 2, or −2.00 V. If the wiper reads +2.00 V, expect about −4.00 V.
 
-The 10 kΩ input resistor loads the potentiometer. Use the actual wiper reading in Vout ≈ −2 × Vin. In contrast, a direct connection between pin 2 and ground would prevent the feedback network from establishing the intended gain.
+The 10 kΩ input resistor draws current from the potentiometer, so use the measured wiper voltage in Vout ≈ −2 × Vin. A direct wire from pin 2 to ground would divert the current that makes the feedback circuit work.
 
-> A check for understanding. With +3.3 V directly at the input resistor, predict −6.6 V. The ±15 V pair gives plenty of room. An amplifier on ±5 V could never reach that requested output irrespective of resistor precision.
+> At +3.3 V across the input resistor, the calculation gives −6.6 V. The ±15 V supply allows that swing. With ±5 V supplies the amplifier would reach its limit before the output could fall to −6.6 V.
 
 ## Appendix A • Project references
 
@@ -1546,7 +1546,7 @@ You can trace the +5 V output from U1 to socket J2 on the schematic. To check ho
 
 #### Board drawings and assembly files
 
-The last three pages of the PDF contain the assembly drawing and both KiCad schematics at their original sizes. The Markdown edition links to the same drawings. All paths in the table start at the root of the project.
+Appendix D contains the assembly drawing and both KiCad schematics at their original sizes. The Markdown edition links to the same drawings. All paths in the table start at the root of the project.
 
 | Location | Use |
 | --- | --- |
@@ -1557,17 +1557,17 @@ The last three pages of the PDF contain the assembly drawing and both KiCad sche
 
 #### Simulation files and load tables
 
-**.archive/rev3/simulation** contains 16 LTspice cases and a summary in results.csv. The plot on page 27 uses samples from 01-steady.cir. You can find those samples in figures/ltspice-window.csv. The original project keeps the full waveform file locally. Cases 05-all-1khz.cir and 13-all-shared-ground.cir illustrate how the return path affects both logic supplies.
+The .archive/rev3/simulation folder contains 16 LTspice cases and results.csv. The plot on page 27 uses samples from the run of 01-steady.cir. You can find them in figures/ltspice-window.csv. The full waveform file stays local. Compare 05-all-1khz.cir with 13-all-shared-ground.cir to see how the return path affects both logic supplies.
 
-**.archive/rev4/simulation** includes the 16 Rev 3 cases and five simulations of the Rev 4 cutoff circuit. To compare the return paths, open copies of cases 05 and 13 in LTspice and plot V(o5,gm) and V(o33,gm) over the same interval with the same axis scales. Never reproduce the simulated faults on the boards.
+The .archive/rev4/simulation folder includes the 16 Rev 3 cases and five simulations of the Rev 4 cutoff circuit. Open copies of cases 05 and 13 in LTspice and plot V(o5,gm) and V(o33,gm) over the same interval using the same scales. Never reproduce the simulated faults on the boards.
 
-**rev5/simulation/ltspice** holds the paired Rev 5 and Rev B decks, measurements and waveform samples. **rev5/simulation** contains the input-surge, inrush and startup-and-dips models and their CSV outputs. **rev5_tester_revB/verification** contains load-sets.csv and the three full state tables. In a switch-state integer, bit zero represents S1 and bit ten represents S11. A set bit closes the corresponding switch.
+The paired models, calculated values and waveforms are in rev5/simulation/ltspice. The other Rev 5 studies and their CSV files are in rev5/simulation. For the tester, rev5_tester_revB/verification contains load-sets.csv and three tables covering all switch combinations. In each state number, bit zero represents S1 and bit ten represents S11. A bit set to one means the switch is closed.
 
 <a id="p62"></a>
 
 ### Component index
 
-Both boards have a resistor labeled R1. On the supply, R1 is part of the feedback circuit, while on the tester it serves as a load.
+Both boards have a resistor labeled R1. On the supply it sets the feedback ratio with R2, while on the tester it draws current from the +15 V output.
 
 | Rev 5 circuit | References |
 | --- | --- |
@@ -1581,7 +1581,7 @@ Both boards have a resistor labeled R1. On the supply, R1 is part of the feedbac
 | −15 and −12 | U4, L3, D4, FB3, F3, U6, R7 through R10, R46, C27 through C40, C65 |
 | −5 | U7, L4, D7, FB4, F4, R11 through R14, R43, R44, C41 through C51, C66 |
 | Clamps and indicators | D5, D6, D8 through D12, LED1 through LED8, R26 through R33 |
-| Interfaces and bare sites | J2, J3 and H1 through H4. The design leaves SH1 through SH8, R22 through R25 and C57 through C60 empty. |
+| Interfaces and bare sites | J2, J3 and H1 through H4. The design leaves the pads for SH1 through SH8, R22 through R25 and C57 through C60 empty. |
 
 #### Rev B tester
 
@@ -1591,59 +1591,59 @@ Both boards have a resistor labeled R1. On the supply, R1 is part of the feedbac
 | Loads | S1 through S11 connect to TST11 through TST21. R1 through R15 sit above the board, while R16 through R19 mount directly on its surface. |
 | Support system | The feet use H1 to H4, the mask uses H5 to H7 and the guard uses H2, H4, H8 and H9. H10 to H13 hold the resistor supports. |
 
-## Appendix B • Public reading
+## Appendix B • Data sheets and tutorials
 
 <a id="p63"></a>
 
 ### Power conversion and protection
 
-Open a title for the manufacturer's document. Start with the typical application picture and pin table. Then compare the conditions on a limit with those in this circuit. An absolute maximum is a damage boundary, never a recommended operating point.
+Each title links to the manufacturer’s document. To check a part, find its application diagram and pin table, then compare the stated test conditions with the circuit here. An absolute maximum marks the limit beyond which damage may occur. Use the recommended operating conditions for design.
 
-#### Tutorials
+#### Converter design
 
-[TI • Buck power-stage calculations](https://www.ti.com/lit/an/slva477c/slva477c.pdf) and [boost power-stage calculations](https://www.ti.com/lit/an/slva372d/slva372d.pdf) derive the duty ratios and peak-current checks behind L1 and L2.
+[TI • Buck converter calculations](https://www.ti.com/lit/an/slva477c/slva477c.pdf) and [boost converter calculations](https://www.ti.com/lit/an/slva372d/slva372d.pdf) show how to calculate duty cycle and peak current for L1 and L2.
 
-[TI • Create an Inverting Power Supply From a Step-Down Regulator](https://www.ti.com/lit/an/slva317b/slva317b.pdf) shows the ground shift, duty cycle and voltage stresses used in U4 and U7.
+[TI • Create an Inverting Power Supply From a Step-Down Regulator](https://www.ti.com/lit/an/slva317b/slva317b.pdf) explains why the ground pins of U4 and U7 operate below board ground and how that affects duty cycle and voltage stress.
 
-[Analog Devices • AN88](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf) explains why a cable and ceramic input capacitor can produce a destructive surge and why damping helps.
+[Analog Devices • AN88](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf) explains how a cable and a ceramic input capacitor can produce a damaging surge and how to damp it.
 
-#### Parts by schematic location
+#### Component data sheets
 
-[Alpha & Omega • AO4421](https://www.aosmd.com/sites/default/files/res/datasheets/AO4421.pdf) gives Q1's source, drain, gate ratings and pulse limits. [TI • ATL431](https://www.ti.com/lit/ds/symlink/atl431.pdf) explains REF, anode and cathode behavior in U9 and U10.
+[Alpha & Omega • AO4421](https://www.aosmd.com/sites/default/files/res/datasheets/AO4421.pdf) lists the voltage and pulse limits for Q1. [TI • ATL431](https://www.ti.com/lit/ds/symlink/atl431.pdf) describes how the REF, anode and cathode connections control U9 and U10.
 
-[TI • TPS54302](https://www.ti.com/lit/ds/symlink/tps54302.pdf) covers U1's 400 kHz operation, light-load mode and feedback reference. [TI • TPS55340](https://www.ti.com/lit/ds/symlink/tps55340.pdf) describes U3's external diode, timing, compensation and soft start.
+[TI • TPS54302](https://www.ti.com/lit/ds/symlink/tps54302.pdf) covers the 400 kHz clock in U1, its response to light loads and its feedback reference. [TI • TPS55340](https://www.ti.com/lit/ds/symlink/tps55340.pdf) explains the diode, timing, compensation and startup circuit for U3.
 
-[TI • TPS54560](https://www.ti.com/lit/ds/symlink/tps54560.pdf) provides the U4 and U7 pin functions, internal enable bias and 0.8 V reference. Read its examples together with the inverting application note above.
+[TI • TPS54560](https://www.ti.com/lit/ds/symlink/tps54560.pdf) lists the pins, internal enable bias and 0.8 V reference for U4 and U7. The inverting application note above explains how the connections differ in this supply.
 
-[TI • TPS25921A](https://www.ti.com/lit/gpn/TPS25921A) gives U8's ENUV and OVP thresholds, fault reporting and rise-time equations. [TI • TPS25947 family](https://www.ti.com/lit/ds/symlink/tps25947.pdf) covers U11's reverse blocking, current limit and timer options. Look up the 470A variant and RPW package.
+[TI • TPS25921A](https://www.ti.com/lit/gpn/TPS25921A) describes the ENUV and OVP thresholds, fault reporting and rise time for U8. For reverse current protection, current limiting and timing in U11, see the 470A variant in the RPW package in [TI • TPS25947 family](https://www.ti.com/lit/ds/symlink/tps25947.pdf).
 
-[ST • LDL1117](https://www.st.com/resource/en/datasheet/ldl1117.pdf), [ST • L78M](https://www.st.com/resource/en/datasheet/l78m.pdf) and [onsemi • MC79M00](https://www.onsemi.com/pdf/datasheet/mc79m00-d.pdf) give the linear regulator pinouts, required bypassing and test conditions. Compare the tabs before considering any thermal attachment.
+[ST • LDL1117](https://www.st.com/resource/en/datasheet/ldl1117.pdf), [ST • L78M](https://www.st.com/resource/en/datasheet/l78m.pdf) and [onsemi • MC79M00](https://www.onsemi.com/pdf/datasheet/mc79m00-d.pdf) specify the pin connections, bypass capacitors and test conditions for the linear regulators. Check the electrical connection of each tab before choosing a heat sink.
 
 <a id="p64"></a>
 
 ### Measurement and further study
 
-#### Learn to measure
+#### Measuring voltage and temperature
 
-[Fluke • DC voltage with a digital multimeter](https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-measure-dc-voltage-with-a-digital-multimeter) explains the COM and V inputs. [Tektronix • Floating measurements and operator protection](https://www.tek.com/en/documents/technical-brief/floating-oscilloscope-measurements-and-operator-protection) explains why a scope changes the circuit when its ground is connected.
+[Fluke • DC voltage with a digital multimeter](https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-measure-dc-voltage-with-a-digital-multimeter) describes the COM and V inputs. [Tektronix • Floating measurements and operator protection](https://www.tek.com/en/documents/technical-brief/floating-oscilloscope-measurements-and-operator-protection) explains how a probe ground can introduce a new current path.
 
-[Analog Devices • UG-439, page 4](https://www.analog.com/media/en/technical-documentation/user-guides/ug-439.pdf#page=4) illustrates short probe connections. [MT-031](https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf) covers grounding and [MT-101](https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf) explains decoupling.
+[Analog Devices • UG-439, page 4](https://www.analog.com/media/en/technical-documentation/user-guides/ug-439.pdf#page=4) shows how to keep the probe connection short. For grounding and decoupling, see [MT-031](https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf) and [MT-101](https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf) respectively.
 
-[TI • Semiconductor and IC Package Thermal Metrics](https://www.ti.com/lit/an/spra953d/spra953d.pdf) explains why a board-dependent thermal resistance and a junction-to-top characterization parameter serve different purposes.
+[TI • Semiconductor and IC Package Thermal Metrics](https://www.ti.com/lit/an/spra953d/spra953d.pdf) explains which thermal parameter to use when estimating junction temperature from a reading on top of the package.
 
-#### Practice and simulate
+#### Amplifier design and simulation
 
-[TI • Handbook of Operational Amplifier Applications](https://www.ti.com/lit/an/sboa092b/sboa092b.pdf) develops feedback and gain. Compare the package drawings and operating ranges for [LM358](https://www.ti.com/lit/ds/symlink/lm358.pdf), [TL072](https://www.ti.com/lit/ds/symlink/tl072.pdf) and [LM741](https://www.ti.com/lit/ds/symlink/lm741.pdf) before studying the worked examples.
+[TI • Handbook of Operational Amplifier Applications](https://www.ti.com/lit/an/sboa092b/sboa092b.pdf) explains how feedback sets gain. The data sheets for [LM358](https://www.ti.com/lit/ds/symlink/lm358.pdf), [TL072](https://www.ti.com/lit/ds/symlink/tl072.pdf) and [LM741](https://www.ti.com/lit/ds/symlink/lm741.pdf) give the package drawings and operating ranges for the three examples.
 
-[Analog Devices • LTspice](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html) provides simulator software and tutorials. Try plotting a difference voltage before trusting a rail measured against an ideal zero.
+[Analog Devices • LTspice](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html) includes software and tutorials. In the return experiment, compare the voltage across the load with the voltage relative to simulator ground.
 
-#### Compare alternatives
+#### Other power supplies and regulators
 
-[Sunhayato • SRX-42PS](https://shop.sunhayato.co.jp/products/srx-42ps) lists a switch choice in the output specification. [Digilent • Analog Discovery Studio](https://files.digilent.com/datasheets/Analog-Discovery-Studio-Datasheet.pdf#page=2) distinguishes fixed from programmable supplies. [Analog Devices • MAXREFDES1316](https://www.analog.com/media/en/reference-design-documentation/reference-designs/maxrefdes1316.pdf) shows a different breadboard design with USB input.
+[Sunhayato • SRX-42PS](https://shop.sunhayato.co.jp/products/srx-42ps) specifies which outputs the switch selects. [Digilent • Analog Discovery Studio](https://files.digilent.com/datasheets/Analog-Discovery-Studio-Datasheet.pdf#page=2) distinguishes the fixed supplies from the programmable ones. [Analog Devices • MAXREFDES1316](https://www.analog.com/media/en/reference-design-documentation/reference-designs/maxrefdes1316.pdf) describes a breadboard supply that draws power from USB.
 
-[Analog Devices • LT3045](https://www.analog.com/en/products/lt3045.html) and [LT3094](https://www.analog.com/en/products/lt3094.html) show the noise, dropout, capacitor and thermal considerations for a complementary pair of low-noise post-regulators.
+[Analog Devices • LT3045](https://www.analog.com/en/products/lt3045.html) and [LT3094](https://www.analog.com/en/products/lt3094.html) give the noise, dropout, capacitance and cooling requirements for a pair of linear regulators that could filter the positive and negative outputs.
 
-> For a final check, trace S3 backward from R4 through P2.8, J2.8, U5 and U8 to U3. Then trace S9 through U6 to U4. Which branch goes through an electronic fuse? Only the positive one. Neither load depends on the external ±15 V socket contacts.
+> Trace the +12 V load from R4 through S3, P2.8, J2.8, U5 and U8 to U3. The −12 V path through S9 leads through U6 to U4. Only the positive branch passes through an electronic fuse. Both branches draw power before the external ±15 V socket contacts.
 
 ## Appendix C • TI model comparison
 
@@ -1651,11 +1651,11 @@ Open a title for the manufacturer's document. Start with the typical application
 
 ### Manufacturer models and their limits
 
-[Chapter 3](#p30) uses simplified controllers to follow the supply for 50 ms. Here we use models from Texas Instruments (TI) to ask a narrower question. How much does each voltage change as the tester switches on its loads?
+[Chapter 3](#p30) follows the supply for 50 ms with simplified controllers. To see how the choice of controller affects the voltage after a load change, we repeat the same sequence with Texas Instruments (TI) models at seven positions and with the simplified controllers.
 
-#### What changed in the simulation
+#### Which components use TI models
 
-A transient model describes how a circuit responds over time. This comparison uses the same Rev 5 connections and all 19 Rev B resistors. All 74 IC pin connections in the schematic agree with the PCB, including the exposed pads. The tester has no ICs. TI supplies five readable PSpice models covering seven positions, including every switching converter.
+A transient model describes how a circuit responds over time. Five TI libraries cover the seven positions below, including all four switching converters. The schematic and board layout agree on all 74 IC pin connections, including the exposed pads. The Rev B tester has no ICs. Both simulations use all 19 tester resistors.
 
 | Position | Part family | Model used |
 | --- | --- | --- |
@@ -1664,46 +1664,46 @@ A transient model describes how a circuit responds over time. This comparison us
 | U4, U7 | TPS54560 | [SLVMCU1](https://www.ti.com/lit/zip/SLVMCU1) • two copies with local references |
 | U8 | TPS25921A | [SLVMAE6](https://www.ti.com/lit/zip/SLVMAE6) • eFuse, timing and current limit |
 | U9, U10 | ATL431A | [SLVMBJ2](https://www.ti.com/lit/zip/SLVMBJ2) • two precision shunt references |
-| U11 | TPS259470A | The [TI family model](https://www.ti.com/lit/zip/SLVMDJ6) is encrypted for Cadence PSpice. The earlier approximation remains. |
-| U2, U5, U6 | LDL1117, L78M12, MC79M12 | No suitable public transient libraries located at ST or onsemi. The three linear stages keep the earlier estimates. |
+| U11 | TPS259470A | TI encrypts the [TI family model](https://www.ti.com/lit/zip/SLVMDJ6) for Cadence PSpice, so this study keeps the original approximation. |
+| U2, U5, U6 | LDL1117, L78M12, MC79M12 | The study retains the original linear regulator models because the search at ST and onsemi found no suitable public transient libraries. |
 
-#### Why a direct connection can give a false answer
+#### Ground connections for the inverters
 
-The TPS54560 model ties its ground to the simulator’s zero through 0.001 Ω. That would nearly short a negative rail. The interface instead presents each pin voltage relative to that chip’s return. It measures the current into the model and draws exactly that current between the corresponding board pin and the local return.
+The TPS54560 model connects its ground to simulator zero through 0.001 Ω. Connecting it directly to a negative rail would nearly short that rail. An interface measures each pin voltage relative to the local return and draws the current the model requests between that board pin and the same return.
 
-For example, U4 sees a bus near +11 V and a return near −15 V. The difference is 26 V. At an instant when its input draws 0.1 A, the modeled port transfers 2.6 W in either coordinate system.
+For example, the bus at U4 is near +11 V while its return is near −15 V. The chip sees 26 V across its input. At 0.1 A the input power is 2.6 W whether you calculate it from the board voltages or from the voltage across the chip.
 
-> TI writes these files for PSpice. The [model directory](https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/tree/main/rev5/simulation/ltspice/manufacturer) gives the adaptations, original file checks, pin connections and a repeatable download procedure. The adaptations have no independent validation from TI.
+> TI supplies these files for PSpice and has not independently validated the adaptations for LTspice. The [model directory](https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/tree/main/rev5/simulation/ltspice/manufacturer) explains how to download and verify the files, adapt them and check the pin connections.
 
 <a id="p66"></a>
 
 ### Startup of the board and the U8 eFuse
 
-One experiment follows the board from a discharged state. A second gives U8 a known input so that its timing can be understood on its own.
+The first simulation starts with the board discharged. To isolate the delay that U8 introduces, the second simulation drives U8 from a source with a known voltage rise.
 
-![The time scales differ. The upper panel shows the supply with the tester attached and all switches open in 5 µs averages. The lower panel uses a separate eFuse circuit with 25 µs averages.](figures/ti-start.png)
+![The upper panel shows the board with all tester switches open, using 5 µs averages. The lower panel shows U8 alone on a different time scale, using 25 µs averages.](figures/ti-start.png)
 
-*The time scales differ. The upper panel shows the supply with the tester attached and all switches open in 5 µs averages. The lower panel uses a separate eFuse circuit with 25 µs averages.*
+*The upper panel shows the board with all tester switches open, using 5 µs averages. The lower panel shows U8 alone on a different time scale, using 25 µs averages.*
 
-#### Why the negative output moves first
+#### Startup with all loads disconnected
 
-At 5 ms the bus has reached 10.4 V and TST9 is at −6.91 V. The +15 V post is still at zero. U8 needs a higher input before it opens the path. Earlier solver attempts stopped near 3.43 ms and 4.04 ms. The adapted model reached the 5 ms endpoint. This short check cannot predict the rest of the startup.
+At 5 ms the bus reaches 10.4 V and TST9 reads −6.91 V. The +15 V output remains at zero because U8 needs a higher input before it conducts. Earlier attempts stopped near 3.43 ms and 4.04 ms. The adapted model reached 5 ms, which still leaves the rest of startup unresolved.
 
-#### How slowly does U8 pass the rising voltage?
+#### Rise time through U8 at TP6
 
-In the lower experiment TP5 rises to 15.117 V in 1 ms. U8 drives 39 Ω and 22 µF with the actual divider, current setting and C55. Its timing pin charges before the output rises. TP6 passes 10% of the input’s final value at 5.03 ms and 90% at 16.99 ms. That roughly 12 ms interval describes the middle 80% of the rise.
+In the separate timing test TP5 rises to 15.117 V in 1 ms. U8 drives 39 Ω and 22 µF with the board values for the divider, current setting and C55. After the timing capacitor begins charging, TP6 reaches 10% of the final input voltage at 5.03 ms and 90% at 16.99 ms. U8 takes about 12 ms to complete this middle 80% of the rise.
 
-> The 39 Ω load belongs only to this timing check. The three profile runs use the complete Rev B tester. They start with stored charge and cannot determine when the real board will be ready.
+> Only the timing test uses 39 Ω. The three load profiles use the complete Rev B tester and start with charged capacitors, so they cannot establish startup time on the assembled board.
 
 <a id="p67"></a>
 
 ### Power at the input, socket and load bank
 
-For each profile we run the same experiment twice, once with the simplified models and once with the TI models. Both runs start with charged capacitors. Switch commands start at 0.200 ms and follow every 25 µs. Each load can arrive before the supply settles.
+Each profile runs twice with the same switch timing, once with the simplified models and once with the TI models. Both runs start with charged capacitors. The first command comes at 0.200 ms and the rest follow at 25 µs intervals, so the supply can still be responding to one load when the next arrives.
 
-![The curves show the TI runs in 1 µs averages. The output capacitors supply current while the jack power catches up. The table compares the simplified models (Ref) with TI from 1.000 to 1.200 ms. Bank power goes to the tester resistors.](figures/ti-watts.png)
+![The TI curves use 1 µs averages. The output capacitors supply current before power at the jack rises. The table compares the simplified models (Ref) and TI models from 1.000 to 1.200 ms. Bank power covers the resistors alone.](figures/ti-watts.png)
 
-*The curves show the TI runs in 1 µs averages. The output capacitors supply current while the jack power catches up. The table compares the simplified models (Ref) with TI from 1.000 to 1.200 ms. Bank power goes to the tester resistors.*
+*The TI curves use 1 µs averages. The output capacitors supply current before power at the jack rises. The table compares the simplified models (Ref) and TI models from 1.000 to 1.200 ms. Bank power covers the resistors alone.*
 
 | Profile | TI J1 (V) | TI J1 (A) | Ref J1 (W) | TI J1 (W) | Ref J2 (W) | TI J2 (W) | TI bank (W) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1711,33 +1711,33 @@ For each profile we run the same experiment twice, once with the simplified mode
 | Analog | 11.783 | 1.611 | 18.44 | 18.99 | 14.94 | 14.91 | 14.89 |
 | Digital | 11.770 | 1.706 | 19.43 | 20.08 | 15.56 | 15.55 | 15.53 |
 
-In Analog, the two 15 V outputs carry the largest loads. At J2 the models differ by about 0.03 W. In the TI run the plug contacts and switches absorb about 15 mW, calculated before rounding. The rest reaches the resistors.
+The Analog profile puts the largest loads on the two 15 V outputs. The models differ by about 0.03 W at J2. Before rounding, the TI results show about 15 mW of loss in the plug contacts and switches. The rest reaches the resistors.
 
-> In Analog the mean input power fell 73 mW between the two halves of the final window. Changes in stored energy affect the power ratio, so it cannot establish steady efficiency. The 50 ms runs in [Chapter 3](#p30) use different timing.
+> In Analog, average input power fell 73 mW between the two halves of the final interval. The capacitors and inductors were still exchanging energy, so the power ratio cannot establish efficiency in steady operation. The 50 ms runs in [Chapter 3](#p30) use different timing.
 
 <a id="p68"></a>
 
 ### The −5 V dip under the Digital load
 
-Both Digital runs use the same switch commands. S5 gets its command at 0.375 ms and S8 at 0.400 ms. Each closes about 1 µs later. S5 loads +5 V and S8 loads −5 V while both rails are still responding to earlier switches.
+Both Digital runs send a command to S5 at 0.375 ms and to S8 at 0.400 ms. Each switch closes about 1 µs later. S5 adds a load to +5 V and S8 adds one to −5 V while both outputs are still responding to earlier switches.
 
-![Rev B live posts relative to TST3 in 1 µs averages. Both panels show volts. Read the bottom scale carefully. Closer to the top means less negative.](figures/ti-step.png)
+![The voltages at the live posts use TST3 as the reference. Each point averages 1 µs. An upward movement in the lower panel means the negative voltage is approaching zero.](figures/ti-step.png)
 
-*Rev B live posts relative to TST3 in 1 µs averages. Both panels show volts. Read the bottom scale carefully. Closer to the top means less negative.*
+*The voltages at the live posts use TST3 as the reference. Each point averages 1 µs. An upward movement in the lower panel means the negative voltage is approaching zero.*
 
-#### Follow the −5 V rail
+#### Margin at the negative output
 
-The TI model predicts a peak of −4.819 V near 0.509 ms. Under the same timing, the earlier model reaches −4.868 V near 0.471 ms. The two extremes differ by about 50 mV. The peak is 0.181 V closer to zero than the nominal −5 V. How much room does that leave before the provisional limit of −4.75 V? Subtract 0.181 V from 0.250 V to get 0.069 V, or 69 mV.
+The TI model reaches −4.819 V near 0.509 ms, while the earlier model reaches −4.868 V near 0.471 ms. The difference is about 50 mV. In the TI run the voltage moves 0.181 V toward zero out of an allowed 0.250 V, leaving 0.069 V, or 69 mV, before it reaches the provisional limit of −4.75 V.
 
-Halving the maximum time step from 25 to 12.5 ns reproduces the TI peak within 0.4 mV. This makes the transient worth checking on the board. It says little about component tolerances or the effect of a warm fuse.
+Reducing the maximum time step from 25 to 12.5 ns changes the TI peak by less than 0.4 mV. The supplier still needs to check the dip on hardware because this comparison leaves component tolerances and fuse temperature unchanged.
 
-> The 25 µs spacing deliberately overlaps responses. The 2% shift criterion applies separately once the voltage settles. A supplier should record the level before the step, the peak and the settled value independently.
+> With only 25 µs between commands, responses overlap. The 2% shift criterion applies once the voltage settles. The supplier should record the voltage before the change, the peak and the settled value separately.
 
 <a id="p69"></a>
 
 ### Rail voltages and inductor currents
 
-The table gives mean voltages at the live posts, using TST3 as zero, from 1.000 to 1.200 ms. Read the three columns across a row to see what changed when a different set of loads drew current.
+Each entry gives the average voltage at a live post relative to TST3 from 1.000 to 1.200 ms. You can compare the three loads across each row.
 
 | Live post | Base (V) | Analog (V) | Digital (V) |
 | --- | --- | --- | --- |
@@ -1749,33 +1749,33 @@ The table gives mean voltages at the live posts, using TST3 as zero, from 1.000 
 | TST8  •  −12 V | −11.990 | −11.990 | −11.990 |
 | TST9  •  −15 V | −14.884 | −14.870 | −14.883 |
 
-![Analog, 20 ns averages. The two models drive the same 10 µH inductors. L2 supplies the boost stage. L3 supplies the −15 V inverter. Their instantaneous currents can exceed the external load currents.](figures/ti-coils.png)
+![In the Analog run, both models use the same 10 µH inductors. L2 supplies the boost converter and L3 supplies the −15 V inverter. Each point averages 20 ns of winding current.](figures/ti-coils.png)
 
-*Analog, 20 ns averages. The two models drive the same 10 µH inductors. L2 supplies the boost stage. L3 supplies the −15 V inverter. Their instantaneous currents can exceed the external load currents.*
+*In the Analog run, both models use the same 10 µH inductors. L2 supplies the boost converter and L3 supplies the −15 V inverter. Each point averages 20 ns of winding current.*
 
-In the three TI runs, all seven live posts stay inside the provisional ±5% windows throughout loading. In Analog, L3 reaches 2.11 A even though the −15 V tester branch draws about 0.43 A. The inverter also supplies U6 and delivers energy only during part of each cycle.
+All seven posts stay within the provisional ±5% limits during loading in the TI simulations. In Analog, L3 reaches 2.11 A while the −15 V load draws about 0.43 A. The inverter also supplies U6 and delivers energy to both loads during only part of each cycle.
 
-> LTspice relaxed its numerical tolerance once in Analog. Base and Digital finished without a relaxation. All three logs warn about very steep diode curves. Use the traces to choose measurements, and keep the bench limits provisional.
+> LTspice relaxed its numerical tolerance once in Analog and never in Base or Digital. All three logs warn about steep diode curves. The supplier needs to verify the predicted peaks on hardware before drawing conclusions about the limits.
 
 <a id="p70"></a>
 
 ### How to distinguish drift from ripple
 
-If a voltage changes slowly while the converter switches, a meter can hide both effects. Try separating them by looking at the same signal on two time scales.
+A slow change in the average voltage can look like extra ripple when you measure the difference between the highest and lowest points. Two views of TST9 show how much of the change comes from each effect.
 
-![TST9 in Digital relative to TST3. The top panel averages 1 µs per point. The lower panel expands the final 40 µs using 20 ns averages. Both subtract the same reference of −14.90 V.](figures/ti-drift.png)
+![Both panels show the Digital voltage at TST9 relative to TST3 after subtracting −14.90 V. The top panel averages 1 µs per point. The lower panel expands the last 40 µs using 20 ns averages.](figures/ti-drift.png)
 
-*TST9 in Digital relative to TST3. The top panel averages 1 µs per point. The lower panel expands the final 40 µs using 20 ns averages. Both subtract the same reference of −14.90 V.*
+*Both panels show the Digital voltage at TST9 relative to TST3 after subtracting −14.90 V. The top panel averages 1 µs per point. The lower panel expands the last 40 µs using 20 ns averages.*
 
-#### What a peak to peak reading includes
+#### Voltage drift in the last 200 µs
 
-Between 1.000 and 1.200 ms, the most positive and most negative readings differ by 32.48 mV. The mean of the second 100 µs is already 16.41 mV more negative than the mean of the first 100 µs. Much of that range therefore comes from the rail returning toward its target. Calling all 32.48 mV switching ripple would overstate the ripple.
+From 1.000 to 1.200 ms, the highest and lowest values differ by 32.48 mV. The average for the second 100 µs is 16.41 mV more negative than for the first 100 µs. The voltage is still returning toward its target, so attributing the full 32.48 mV to switching would overstate the ripple.
 
 #### Why the input power differs
 
-Compare the runs in the [power table](#p67). Before rounding, the two models agree on socket power to within 0.028 W for all three profiles. Yet the TI models draw an extra 0.54 to 0.65 W at the jack. Both internal losses and changes in stored energy affect the input reading as the circuits settle. A longer observation would help separate those effects.
+Before rounding, the [power table](#p67) shows agreement within 0.028 W at the socket across all three profiles. The TI models draw an extra 0.54 to 0.65 W at the jack. During settling, both internal losses and changes in stored energy affect the input reading. A longer run would help distinguish them.
 
-> To repeat the comparison, use the [model directory](https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/tree/main/rev5/simulation/ltspice/manufacturer) to prepare the TI libraries. Run ti-digital.cir and ref-digital.cir in LTspice and plot V(tst9,tst3). Compare the same interval on both traces. The three simplified linear regulators cannot predict real ripple rejection on +3.3 V or ±12 V.
+> Follow the instructions in the [model directory](https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/tree/main/rev5/simulation/ltspice/manufacturer) to prepare the TI libraries. Run ti-digital.cir and ref-digital.cir in LTspice and compare V(tst9,tst3) over the same interval. The three simplified linear regulators cannot predict how much ripple the actual devices reject on +3.3 V or ±12 V.
 
 ## Appendix D • Assembly and schematics
 
