@@ -38,6 +38,12 @@ J3 provides four more ground contacts. During testing, the engineer must keep me
 
 SW1 leaves the input circuit live. Before changing connections, the engineer must disconnect J1 and all other sources, including USB VBUS, and verify discharge as described in the [Rev 5](rev5/manual/Theory-of-Operation.md#p45) or [Rev 6](rev6/manual/Theory-of-Operation.md#p45) test procedure.
 
+## Rev 5 board temperatures under the Digital load
+
+![Rev 5 board temperatures in open air and inside the closed Hammond 1591XXSSBK case. Circles mark the area near input diode D1. Both maps use the same temperature scale.](rev5/manual/figures/thermal-digital.png)
+
+In a 25 °C room with still air, the [Rev 5 thermal model](rev5/manual/Theory-of-Operation.md#p74) puts the hottest part of the board near D1. Under a steady Digital load, that area reaches an estimated 62 °C in open air and 76 °C in the closed case. The maps show calculated board temperatures. The silicon inside D1 can run hotter.
+
 ## Board files
 
 | Board | Design | Hardware references |
