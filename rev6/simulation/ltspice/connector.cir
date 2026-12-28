@@ -1,0 +1,27 @@
+* Rev 6 upstream connector pulse only, SW1 open, no downstream load
+.param vs=12 vline=12
+.step param cable_l list 0.5u 1.5u 3u
+.step param cable_r list 50m 100m 200m
+.step param capfactor list 0.5 1
+Vreturn gin 0 0
+Vadapter src gin PWL(0 {vs} 54m {vs} 54.1m {vline} 55m {vline} 55.1m {vs})
+Bsource src reservoir I=limit(V(src,reservoir)/.035,0,3)
+Csource reservoir gin 680u Rser=40m IC={vs}
+Lcable reservoir jack {cable_l} Rser={cable_r}
+RF1 jack fused 25m
+C61 fused gin {1u*capfactor} Rser=8m
+R56 fused damp 1.5
+C70 damp gin {10u*capfactor} Rser=5m
+D2 fused tvmid TV13
+D2b gin tvmid TV13
+.model TV13 D(Ron=.11 Roff=100Meg Vfwd=.6 Vrev=14.6)
+.options method=gear plotwinsize=0 threads=2
+.temp 27
+.tran 0 250u 0 2n uic
+.save I(Lcable) V(fused) I(D2) I(R56) V(damp)
+.meas tran Iplug MAX I(Lcable)
+.meas tran Vtop MAX V(fused)
+.meas tran IRpeak MAX abs(I(R56))
+.meas tran Itvs MAX abs(I(D2))
+.meas tran Eres INTEG (I(R56)*I(R56)*1.5)
+.end

@@ -114,6 +114,11 @@ Both boards are prototypes. [Chapter 5](#p45) gives the test engineer the limits
 - [Board and enclosure temperatures](#p74)
 - [The effect of an extra watt of heat](#p75)
 
+### Appendix F   Input protection
+
+- [How much risk does inrush pose?](#p76)
+- [Reducing D1 heat and controlling startup](#p77)
+
 ## Chapter 1 • Why seven voltages?
 
 <a id="p3"></a>
@@ -833,7 +838,7 @@ The adapter’s 680 µF capacitor starts at 12 V. As it charges C52 and C64 thro
 
 After Q1 begins conducting, L3 and L4 reach separate peaks of 6.47 A and 7.43 A. These values come from individual simulation samples. Averaging the waveform hides the peaks. The L4 peak approaches the 7.5 A setting in the controller model, and its size and timing depend strongly on the initial conditions.
 
-> The supplier needs to measure inrush and check the stress on the switches, diodes and inductors. The adapter capacitance, current limit and cable construction all affect peak current. A brief pulse cannot establish a continuous rating.
+> Keep SW1 off and the adapter deenergized when connecting J1. C52 and C64 charge even with SW1 off. See [the two startup events](#p76) for the supplier’s checks and the [Rev 6 design choices](#p77) for ways to reduce stress.
 
 <a id="p33"></a>
 
@@ -984,7 +989,7 @@ Dropping an extra 2 V at 0.4 A adds 0.8 W per rail, or 1.6 W inside the enclosur
 
 #### Cooling the Rev 5 supply
 
-A controller and MOSFET acting as an ideal diode could reduce the loss in D1. At 2 A a 25 mΩ path dissipates 0.10 W, compared with 0.80 W for a diode dropping 0.4 V. The replacement must tolerate cable surges, reversed polarity and startup. The [temperature maps](#p74) place the hottest board area near D1, so the designer should evaluate this change first.
+A controller and MOSFET acting as an ideal diode could reduce the loss in D1. At 2 A a 25 mΩ path dissipates 0.10 W, compared with 0.80 W for a diode dropping 0.4 V. The replacement must tolerate cable surges, reversed polarity and startup. The [temperature maps](#p74) place the hottest board area near D1, so [Rev 6 addresses the input loss first](#p77).
 
 For a vented prototype, the enclosure supplier should machine inlet vents low on the case and outlet vents near the lid. The vents must prevent fingers and loose wires from reaching live parts. The supplier should compare both designs under Base, Analog and Digital loads with the same feet and orientation.
 
@@ -1872,3 +1877,57 @@ The calculation uses [Hammond’s drawing](https://www.hammfg.com/files/parts/pd
 The calculation assigns 0.70 W to the switching ICs and 0.30 W to the inductors to explore the effect of losses the electrical model may miss. The actual error could be smaller or larger. With the Analog load, the calculated hot spot shifts from D1 toward U4.
 
 > During the [thermal test](#p56), the supplier must stop if heating accelerates, a supply component reaches 80 °C or a connector or accessible surface reaches 50 °C. Any lower limit takes precedence. Review the [cooling options](#p39) before repeating a failed test.
+
+## Appendix F • Input protection
+
+<a id="p76"></a>
+
+### How much risk does inrush pose?
+
+The 22.98 A peak on [page 32](#p32) calls for a check of the adapter and jack before repeated use. It does not predict a 23 A operating load or establish that D1 will fail. The duration and path of the pulse matter as much as its height.
+
+#### Two events at different times
+
+In the Rev 5 [Base simulation](../../rev5/simulation/ltspice/base.cir), the adapter has a charged 680 µF reservoir behind a cable modeled as 0.10 Ω and 1.5 µH. The adapter limits the current that replenishes the reservoir. The capacitor can deliver much more through J1, F1 and D1 to C52 and C64, with current returning through GND_IN to the barrel sleeve.
+
+| Event | Peak and time from connection | What carries the current |
+| --- | --- | --- |
+| Input capacitors charge | 22.98 A at 6.23 µs | J1, F1 and D1, even with Q1 off |
+| Converters start | 7.50 A at 3.49 ms | Cable and input path with Q1 conducting |
+| Inverters build voltage | 6.47 A at 5.14 ms and 7.43 A at 5.59 ms | L3 and L4 in separate switching loops |
+
+During the first event the simulated cable current exceeds 20 A for about 5.7 µs, 10 A for 32 µs and 3 A for 121 µs. These intervals overlap. Contact bounce could repeat the pulse. A different adapter or lead could change all three durations.
+
+#### What the ratings cover
+
+The [SS54C](https://www.mdddiodes.com/product/schottky-diode-smc-do-214ab-series-ss54c/) has a 175 A nonrepetitive surge rating for an 8.3 ms half sine. That test gives some reassurance for a single cold start. It gives no life estimate for repeated insertions. The [jack drawing](https://atta.szlcsc.com/upload/public/pdf/source/20200812/C720557_2286DFCD6C75B71AF905731F627ABF3A.pdf) gives a 3 A rating. A mechanical cycle count alone cannot establish the contact life under this pulse.
+
+F1 heats too slowly to stop the first pulse. D2 limits voltage, and Q1 controls the downstream bus. Removing C64 would give up damping of [cable ringing](#p29). A [cable and ceramic capacitor](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf) can produce a voltage spike even from a regulated source.
+
+> Follow the [shutdown and discharge rules](#p45). Connect the unpowered adapter first. The supplier should record cable current, TP1 relative to TP2 and TP3 relative to TP4 during controlled startup, then examine contact heating, voltage overshoot and any retries. Never use live plug insertion as the test switch.
+
+<a id="p77"></a>
+
+### Reducing D1 heat and controlling startup
+
+D1 carries every milliampere the supply draws. At 2 A, a forward drop of 0.40 V costs 0.80 W. That heat concentrates at one end of the board. Reducing the voltage drop also gives the converters more input voltage.
+
+#### Options for the input path
+
+A Schottky diode with a lower forward drop could reduce dissipation without a controller. Compare the drop at operating current and temperature, reverse leakage, surge rating and pad dimensions. More copper around both pads helps spread heat. Neither change controls the charging current.
+
+An ideal diode controller and a MOSFET could reduce the example loss to 0.10 W with a 25 mΩ path. Reverse blocking alone leaves startup current to the cable and capacitors. A resistor left in series would add heat continuously. A thermistor that remains warm can offer little protection on a quick restart.
+
+#### The Rev 6 circuit
+
+Rev 6 uses a [TPS259470ARPWR electronic fuse](https://www.ti.com/lit/ds/symlink/tps25947.pdf) at U12. It combines reverse blocking with a controlled output rise and a current limit. With the model’s 28.3 mΩ, 2 A produces about 0.11 W of conduction loss. The estimate excludes control current, startup loss and the increase in resistance as the part heats.
+
+SW1 controls U12 through a divider. C52 and C64 sit on the switched side. Charging those two capacitors alone through 12 V in 10 ms would average 110 µF × 12 V / 10 ms = 132 mA. U12 also supplies the input filter and the converters. The actual demand changes as each regulator starts.
+
+The Rev 6 input retains a small bypass capacitor and a separate damping branch ahead of U12. They draw a shorter pulse directly from the source. The [Rev 6 manual](../../rev6/manual/Theory-of-Operation.md) compares that pulse with the later startup current and explains the delays on U4 and U7.
+
+#### What to check before choosing a heat sink
+
+The supplier should compare open and closed cases under all three loads, measure U12 and both inverters, and inspect the underside of the Hammond case. If the temperatures approach the [stop conditions](#p56), evaluate guarded low and high vents and repeat the measurements before adding fins. A heat sink needs electrical isolation wherever its mounting surface can carry a rail voltage.
+
+> Keep the assembled Rev 5 circuit intact. Never bridge D1. A supplier must build and test the separate Rev 6 design before anyone relies on its protection or assigns a continuous rating.

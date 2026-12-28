@@ -1,0 +1,20 @@
+PASS 159 fitted references agree in the board, BOM, KiCad placements and CPL
+PASS 57 distinct sourcing codes
+PASS All values, LCSC fields, footprint names and quantities match
+PASS Top placements with six center shifts and ten rotation offsets
+PASS Paste for 155 SMT parts only
+PASS 419 numbered pin assignments agree in the schematic, PCB and front copper
+PASS U12 feeds the switched capacitors and filter without a parallel DC path
+PASS Enable networks and exposed pad references
+PASS Jack, switch, eFuses, input network, thirteen mating contacts and six test pads
+PASS U11 RPW0010A land centers and dimensions
+PASS U11 stencil and split power apertures
+PASS U12 RPW0010A land centers and dimensions
+PASS U12 stencil and split power apertures
+PASS 16 thermal via centers, 0.20 mm drill and cap settings
+PASS Three J1 plated slots
+PASS Four nonplated mounting holes
+PASS Rev 6 four layer stack, thickness and ENIG
+PASS 13 ZIP members match the plots, drill files and job file byte for byte
+PASS Three files in the upload folder
+PASS Saved ERC, DRC, connectivity and schematic parity reports
