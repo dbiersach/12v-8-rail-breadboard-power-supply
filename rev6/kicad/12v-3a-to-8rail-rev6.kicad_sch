@@ -19936,7 +19936,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "1.5R 1%"
+		(property "Value" "1.5R 5%"
 			(at 144.78 53.03 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -19949,21 +19949,21 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/Resource%20Library/Datasheet/PYU-SR_20105_ROHS_L.pdf"
 			(at 144.78 49.53 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Description" "Input damping resistor"
+		(property "Description" "YAGEO SR1206JR-7T1R5L 750 mW anti-surge damping resistor"
 			(at 144.78 49.53 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C4343824"
+		(property "LCSC" "C7084861"
 			(at 144.78 49.53 0)
 			(effects
 				(font (size 1.1 1.1))

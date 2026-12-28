@@ -40,3 +40,34 @@ Loads close 1 ms apart starting at 45 ms and the runs stop at 60 ms except where
 The [summary](profiles.csv) uses trapezoidal time averages from the sample immediately before the final millisecond to the last sample. J2 power sums each output voltage times its signed current through the 20 mΩ contact. Resistor power sums the square of each switched voltage relative to TST10 divided by the corresponding equivalent resistance. For example, 17.733 W into J1 minus 15.619 W out at J2 gives about 2.11 W for Digital. The [rail records](rails.csv) include the last millisecond and extrema during loading. For the [startup table](startup.csv), the first 0.5 ms defines the connection pulse. The inductor start criterion is 0.1 A. Time near the U12 limit counts samples within 1 mA of the limit before the first load. U12 energy covers the whole interval before that load.
 
 The startup and step files select the first actual sample at or after each display time. Time in the first column is the display grid in ms. Peaks and averages use the full raw data. Plot decimation can hide a peak. The six full runs reach their specified end times and the connector deck completes all 18 steps. No board measurements are included.
+
+## R56 pulse rating
+
+The Rev 6 BOM specifies [Yageo SR1206JR-7T1R5L](https://jlcpcb.com/partdetail/C7084861), a 1.5 Ω ±5% anti-surge resistor. JLCPCB listed 5,111 pieces of C7084861 on December 28, 2026. The supplier must confirm stock and extended-part charges when quoting assembly. The SR1206 body measures 3.10 × 1.60 mm nominally. Its two terminals fit the existing nonpolar 1206 lands. R56 connects +12V_FUSED to DAMP. C70 returns DAMP to GND_IN. Opening SW1 leaves this branch connected to J1.
+
+LTspice models R56 as a resistance. The six full runs, the three precharged TI runs and the 18 connector cases use 1.5 Ω. The model has no resistance drift, damage threshold, package inductance or thermal feedback. The 750 mW continuous rating does not set a limit on instantaneous pulse power.
+
+Run `LTspice.exe -b r56-pulse.cir` here. The [pulse deck](r56-pulse.cir) uses the open-switch connector circuit, Gear integration at 27 °C and a maximum 2 ns step over 250 µs. Node gin connects to node 0 through a 0 V sensing source. C61 and C70 start discharged with 8 and 5 mΩ series resistance respectively. Only the adapter reservoir starts charged. The voltage and capacitance ranges explore sensitivity. They do not specify an approved adapter or guarantee the effective capacitance under DC bias.
+
+| Variable | Values |
+| --- | --- |
+| Adapter and initial reservoir voltage | 11.4, 12, 12.6 V |
+| R56 | 1.425, 1.500, 1.575 Ω |
+| C61 and C70, varied independently | 0.5, 1, 1.2 times 1 µF and 10 µF respectively |
+| Cable inductance | 0.5, 1.5, 3 µH |
+| Cable resistance | 50, 100, 200 mΩ |
+
+For each cable pair, `ncase` counts 81 combinations with C70 changing fastest, followed by C61, R56 and voltage. The [729 results](r56-pulse.csv) follow the LTspice step order. Plot `V(fused,damp)*I(R56)` for instantaneous power. Integrate over the entire run for energy. The [power traces](r56-power.csv) use linear interpolation at 50 ns intervals for display only.
+
+| Case | R56 | Cable | Peak power | Energy | Equivalent width |
+| --- | --- | --- | --- | --- | --- |
+| 63 | 1.425 Ω | 0.5 µH | 150.75 W | 0.929 mJ | 6.16 µs |
+| 243 | 1.575 Ω | 3 µH | 92.96 W | 0.961 mJ | 10.34 µs |
+
+![R56 dissipates more energy in the wider pulse despite its lower peak](../../manual/figures/r56-power.png)
+
+Both cases use 12.6 V, 50 mΩ, C61 at 1.2 µF and C70 at 12 µF. In case 63, (10.2854 A)² × 1.425 Ω gives 150.75 W. Dividing the integrated energy by this peak gives the duration of a rectangular pulse with equal energy and peak power. That duration differs from the time for the current to decay. [Vishay technical note 28810, page 2](https://www.vishay.com/docs/28810/pulseloadhandling.pdf#page=2) illustrates the approximation.
+
+Use the [Yageo SR data sheet, figure 7-4](https://yageogroup.com/content/Resource%20Library/Datasheet/PYU-SR_20105_ROHS_L.pdf#page=8) for repetitive pulses on a 1206 with J tolerance. Equivalent widths range from 3.01 to 12.74 µs. Reading the curve at 20 µs gives about 330 W, more than twice the highest simulated peak. This comparison uses a longer pulse than any equivalent rectangle. It estimates margin for selecting a part. Yageo does not specify a lifetime for this exact ringing waveform.
+
+The supplier must confirm the actual pulse shape, contact bounce, resistance drift, board temperature and average power including ripple. For example, ten independent 0.961 mJ pulses per second would average 9.61 mW before other losses. This arithmetic example sets no permitted repetition rate. Keep the adapter deenergized while connecting J1. The model reaches 18.69 A through the cable and 15.98 V at TP1 relative to TP2 in separate cases. J1, D2 and U12 need independent qualification.

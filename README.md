@@ -4,8 +4,8 @@ The Rev 5 and Rev 6 boards each convert one isolated, regulated 12 V DC input in
 
 | Supply | Theory of operation | Design status |
 |---|---|---|
-| Rev 5 | [Markdown](output/pdf/Theory-of-Operation.md) · [PDF](output/pdf/Theory-of-Operation.pdf) | See the [inrush assessment](output/pdf/Theory-of-Operation.md#p76) and [D1 cooling options](output/pdf/Theory-of-Operation.md#p77). |
-| Rev 6 | [Markdown](rev6/manual/Theory-of-Operation.md) · [PDF](rev6/manual/Theory-of-Operation.pdf) | [Unbuilt prototype](rev6/README.md) with an input eFuse and delayed inverter startup. Supplier review and qualification remain open. |
+| Rev 5 | [Markdown](output/pdf/Theory-of-Operation.md) · [Rev 5 PDF](output/pdf/Theory-of-Operation-Rev5.pdf) | See the [inrush assessment](output/pdf/Theory-of-Operation.md#p76) and [D1 cooling options](output/pdf/Theory-of-Operation.md#p77). |
+| Rev 6 | [Markdown](rev6/manual/Theory-of-Operation.md) · [Rev 6 PDF](output/pdf/Theory-of-Operation-Rev6.pdf) | [Unbuilt prototype](rev6/README.md) with an input eFuse and delayed inverter startup. Supplier review and qualification remain open. |
 
 ![Rev 5 power supply, component side](rev5/renders/board-top.png)
 
@@ -58,7 +58,7 @@ The tester and supply need independent supports with the supply outside its case
 
 ### Rev 6 input and load studies
 
-The [Rev 6 decks and data](rev6/simulation/ltspice/) cover the three profiles, delayed turn-on, a line disturbance, timing variation and a cable sweep. The [TI comparison](rev6/simulation/ltspice/manufacturer/) starts with charged rails. Read the [model limits](rev6/manual/Theory-of-Operation.md#p37) before interpreting the input and output power difference as heat.
+The [Rev 6 decks and data](rev6/simulation/ltspice/) cover the three profiles, delayed turn-on, a line disturbance, timing variation and a [729-case R56 pulse study](rev6/simulation/ltspice/README.md#r56-pulse-rating). The [TI comparison](rev6/simulation/ltspice/manufacturer/) starts with charged rails. Read the [model limits](rev6/manual/Theory-of-Operation.md#p37) before interpreting the input and output power difference as heat.
 
 ### Rev 5 manufacturer model comparison
 

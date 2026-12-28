@@ -286,7 +286,7 @@ TP1 connects to +12V_FUSED between F1 and U12. TP2 connects to GND_IN. The 3 A h
 | --- | --- |
 | D2, SMBJ13CA | A bidirectional transient voltage suppressor (TVS) across TP1 and TP2 absorbs short spikes. Its 13 V standoff rating leaves little margin for an incorrect adapter. |
 | C61, 1 µF | A short path to GND_IN at U12 pin 5 supplies high frequency current. |
-| R56 and C70 | A 1.5 Ω resistor in series with 10 µF damps cable ringing. Once the capacitor charges, the resistor draws almost no DC current. |
+| R56 and C70 | A 1.5 Ω ±5% surge resistor in series with 10 µF damps cable ringing. Once the capacitor charges, the resistor draws almost no DC current. |
 | SW1 | Pins 1 and 2 connect the input to R52 in the ON position. Pin 3 has no external connection. R53 and R54 pull the enable input down when SW1 opens. |
 
 #### Why the jack can see more than 3 A
@@ -651,28 +651,30 @@ Moving C52 and C64 downstream reduces the charge taken directly from the cable. 
 
 ### Cable inductance and the damping resistor
 
-Cable inductance stores energy as current rises. When current falls, that energy can raise the input voltage above the source voltage. The [Analog Devices application note](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf) shows why low resistance ceramic capacitors can make the ringing worse.
+When J1 connects, the cable stores energy in its magnetic field. As current falls, the cable can drive TP1 above the adapter voltage. R56 dissipates energy as C70 charges, even with SW1 open. [Analog Devices](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf) explains why ceramic input capacitors can worsen ringing.
 
-#### Eighteen runs with SW1 open
+The [12 V sweep](../simulation/ltspice/connector.cir) covers 0.5 to 3 µH, 50 to 200 mΩ and half to full capacitance. Each of the [18 runs](../simulation/ltspice/connector.csv) lasts 250 µs with a 2 ns maximum step.
 
-The [connector deck](../simulation/ltspice/connector.cir) varies inductance from 0.5 to 3 µH, resistance from 50 to 200 mΩ and both input capacitors from half to full nominal capacitance. The reservoir starts at 12 V. The model samples 250 µs with a maximum step of 2 ns.
-
-| Quantity across all cases | Lowest | Highest |
+| Quantity with SW1 open | Lowest | Highest |
 | --- | --- | --- |
 | Cable current peak | 6.52 A | 16.53 A |
 | TP1 peak relative to TP2 | 12.51 V | 15.42 V |
 | Peak current through R56 | 5.75 A | 9.51 A |
 | Energy in R56 | 0.32 mJ | 0.73 mJ |
 
-These extremes need not occur together. In the nominal open switch case the [results](../simulation/ltspice/connector.csv) give 10.54 A at J1 and 0.695 mJ in R56. A hand check gives 0.5 × 10 µF × (12 V)² = 0.72 mJ for charging C70 from an ideal step through one resistor.
+At nominal values, LTspice gives 10.54 A at J1 and 0.695 mJ in R56. For comparison, an ideal 12 V step through one resistor dissipates 0.5 × 10 µF × (12 V)² = 0.72 mJ.
 
-#### Two separate component checks
+#### Pulse rating of the Yageo SR1206JR-7T1R5L
 
-At 9.51 A the instantaneous power in R56 is about 136 W. The [500 mW catalog rating](https://jlcpcb.com/partdetail/KAMAYA-RLC32K1R50FTP/C4343824) covers sustained dissipation. The supplier must compare the actual pulse width, energy and repetition rate with a manufacturer pulse rating.
+[JLCPCB C7084861](https://jlcpcb.com/partdetail/C7084861) is a 1.5 Ω ±5% surge resistor. Its 750 mW rating applies to continuous power. The [729 cases](../simulation/ltspice/r56-pulse.csv) vary voltage, cable, R56 and both capacitors independently.
 
-The [SMBJ13CA](https://jlcpcb.com/partdetail/YenjiElec-SMBJ13CA/C132568) has a specified clamp of 21.5 V at 28 A for a different pulse shape. The model uses a simplified breakdown curve. Board and cable inductance can raise the voltage seen at U12.
+![At 12.6 V and 50 mΩ, peak power occurs at 0.5 µH and 1.425 Ω. Energy peaks at 3 µH and 1.575 Ω.](figures/r56-power.png)
 
-> Require a pulse rating for R56 and evidence of adequate margin at D2, J1 and U12 before release. If the resistor lacks that rating, specify a pulse rated replacement and repeat the checks.
+_At 12.6 V and 50 mΩ, peak power occurs at 0.5 µH and 1.425 Ω. Energy peaks at 3 µH and 1.575 Ω._
+
+Dividing 0.9288 mJ by 150.75 W gives a 6.16 µs rectangle with the same peak and energy. All [equivalent widths](../simulation/ltspice/README.md) fall below 20 µs. [Yageo figure 7-4](https://yageogroup.com/content/Resource%20Library/Datasheet/PYU-SR_20105_ROHS_L.pdf#page=8) shows roughly 330 W at 20 µs for the 1206 J curve.
+
+> The supplier must verify temperature, repetition and contact bounce. The wider sweep reaches 18.69 A at J1 and 15.98 V at TP1 in separate cases. The [SMBJ13CA](https://jlcpcb.com/partdetail/YenjiElec-SMBJ13CA/C132568) clamp rating of 21.5 V at 28 A uses a different waveform. Check D2, J1 and U12 separately before release.
 
 <a id="p27"></a>
 

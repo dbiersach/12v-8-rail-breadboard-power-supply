@@ -15,7 +15,9 @@ L6 qout lc 2.2u Rser=10m
 * U12 TPS259470ARPWR behavioral ramp. SW1 closed unless swdelay exceeds run.
 * The divider and pin current are ideal. A bench test must check fault recovery.
 C61 fused gin {1u*capfactor} Rser=8m
-R56 fused damp 1.5
+* R56 YAGEO SR1206JR-7T1R5L, 1206, 5% tolerance. Resistance only
+.param r56ohm=1.5
+R56 fused damp {r56ohm}
 C70 damp gin {10u*capfactor} Rser=5m
 D2 fused tvmid TV13
 D2b gin tvmid TV13

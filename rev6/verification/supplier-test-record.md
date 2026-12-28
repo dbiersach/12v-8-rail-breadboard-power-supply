@@ -14,7 +14,8 @@ Use the [assembly requirements](../README.md) and [bench procedure](../manual/Th
 
 | Inspection | Result and evidence |
 | --- | --- |
-| R56 pulse rating and energy margin, J1 contact limits, D2 and U12 transient limits | |
+| R56 SR1206JR-7T1R5L, [pulse curve](../simulation/ltspice/README.md#r56-pulse-rating), energy, bounce, repetition and temperature margin | |
+| J1 contact limits, D2 clamp and U12 transient limits | |
 | Fitted part numbers, any approved substitutions and assembly preview rotations | |
 | Stack, filled and capped thermal vias, plated slots, open mounting holes and bare board test | |
 | Solder inspection, X-ray of hidden joints, no paste on unpopulated sites | |

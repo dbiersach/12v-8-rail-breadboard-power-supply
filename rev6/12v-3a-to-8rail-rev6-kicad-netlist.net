@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "kicad/12v-3a-to-8rail-rev6.kicad_sch")
-		(date "2026-12-28T15:20:37")
+		(date "2026-12-28T16:22:22")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -8176,19 +8176,19 @@
 		)
 		(comp
 			(ref "R56")
-			(value "1.5R 1%")
+			(value "1.5R 5%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Input damping resistor")
+			(datasheet "https://yageogroup.com/content/Resource%20Library/Datasheet/PYU-SR_20105_ROHS_L.pdf")
+			(description "YAGEO SR1206JR-7T1R5L 750 mW anti-surge damping resistor")
 			(fields
 				(field
-					(name "LCSC") "C4343824")
+					(name "LCSC") "C7084861")
 				(field
 					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://yageogroup.com/content/Resource%20Library/Datasheet/PYU-SR_20105_ROHS_L.pdf")
 				(field
-					(name "Description") "Input damping resistor")
+					(name "Description") "YAGEO SR1206JR-7T1R5L 750 mW anti-surge damping resistor")
 			)
 			(libsource
 				(lib "rail8")
@@ -8197,7 +8197,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C4343824")
+				(value "C7084861")
 			)
 			(property
 				(name "Sheetname")

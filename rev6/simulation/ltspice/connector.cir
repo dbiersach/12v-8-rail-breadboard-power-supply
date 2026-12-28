@@ -10,7 +10,9 @@ Csource reservoir gin 680u Rser=40m IC={vs}
 Lcable reservoir jack {cable_l} Rser={cable_r}
 RF1 jack fused 25m
 C61 fused gin {1u*capfactor} Rser=8m
-R56 fused damp 1.5
+* R56 YAGEO SR1206JR-7T1R5L, 1206, 5% tolerance. Resistance only
+.param r56ohm=1.5
+R56 fused damp {r56ohm}
 C70 damp gin {10u*capfactor} Rser=5m
 D2 fused tvmid TV13
 D2b gin tvmid TV13
@@ -23,5 +25,5 @@ D2b gin tvmid TV13
 .meas tran Vtop MAX V(fused)
 .meas tran IRpeak MAX abs(I(R56))
 .meas tran Itvs MAX abs(I(D2))
-.meas tran Eres INTEG (I(R56)*I(R56)*1.5)
+.meas tran Eres INTEG (V(fused,damp)*I(R56))
 .end

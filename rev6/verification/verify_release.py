@@ -78,6 +78,13 @@ def verify_parts(footprints: dict[str, str]) -> None:
                     or field(fp, "footprint").split(":")[-1] != row["Footprint"]):
                 raise ValueError(f"BOM mismatch for {ref}")
     print("PASS All values, LCSC fields, footprint names and quantities match")
+    damping = next(row for row in bom if row["Designator"] == "R56")
+    check(damping["Manufacturer Part"] == "SR1206JR-7T1R5L"
+          and damping["LCSC Part #"] == "C7084861"
+          and damping["Comment"] == "1.5R 5%"
+          and damping["Footprint"] == "R_1206_3216Metric"
+          and raw["R56"]["Val"] == damping["Comment"],
+          "R56 is the YAGEO 1.5 ohm 5% surge resistor on 1206 lands")
     shifts = {"J1": (-3, -2.325), "J2": (0, 10.16), "J3": (0, 3.81),
               "SW1": (0, -2), "U5": (-1.35, 0), "U6": (-1.35, 0)}
     angles = {"J2": -90, "J3": -90, "U3": -90}
