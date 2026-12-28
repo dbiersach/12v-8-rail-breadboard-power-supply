@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "kicad/12v-3a-to-8rail-rev6.kicad_sch")
-		(date "2026-12-28T16:22:22")
+		(date "2026-12-28T16:38:00")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -4973,64 +4973,6 @@
 						)
 						(pin
 							(num "9")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "J3")
-			(value "1x4 female right-angle")
-			(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Horizontal")
-			(description "Extra ground socket")
-			(fields
-				(field
-					(name "LCSC") "C22373928")
-				(field
-					(name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Horizontal")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Extra ground socket")
-			)
-			(libsource
-				(lib "rail8")
-				(part "Socket_1x4")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C22373928")
-			)
-			(property
-				(name "Sheetname")
-				(value "12v-3a-to-8rail-rev6")
-			)
-			(property
-				(name "Sheetfile")
-				(value "12v-3a-to-8rail-rev6.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "873c7072-d2e4-5d8b-af91-de0bcf13bbba")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
 						)
 					)
 				)
@@ -10260,47 +10202,6 @@
 		)
 		(libpart
 			(lib "rail8")
-			(part "Socket_1x4")
-			(fields
-				(field
-					(name "Reference") "J")
-				(field
-					(name "Value") "Socket_1x4")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "3")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "4")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "rail8")
 			(part "Socket_1x9")
 			(fields
 				(field
@@ -12278,30 +12179,6 @@
 				(ref "J2")
 				(pin "7")
 				(pinfunction "7_7")
-				(pintype "passive")
-			)
-			(node
-				(ref "J3")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J3")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J3")
-				(pin "3")
-				(pinfunction "3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "J3")
-				(pin "4")
-				(pinfunction "4_4")
 				(pintype "passive")
 			)
 			(node

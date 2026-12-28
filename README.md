@@ -1,6 +1,6 @@
 # 12 V breadboard power supply with eight rails
 
-The Rev 5 and Rev 6 boards each convert one isolated, regulated 12 V DC input into seven fixed voltages. All seven share a common ground, which counts as the eighth rail. The Rev B tester plugs into the output sockets so the test engineer can check the supply under eleven different resistor loads before connecting an experiment.
+The Rev 5 and Rev 6 boards each convert one isolated, regulated 12 V DC input into seven fixed voltages. All seven share a common ground, which counts as the eighth rail. The Rev B tester plugs directly into Rev 5. Rev 6 uses a [reusable test cable](rev6/README.md#rev-b-test-cable). Never plug the tester directly into Rev 6 because the load resistors would have no ground return.
 
 | Supply | Theory of operation | Design status |
 |---|---|---|
@@ -34,7 +34,7 @@ With the components facing you and J1 on the left, pin 1 is at the bottom of J2.
 | Output V | −15 | −12 | −5 | GND | +3.3 | +5 | GND | +12 | +15 |
 | Individual test limit (A) | 0.50 | 0.10 | 0.50 | N/A | 0.25 | 0.50 | N/A | 0.10 | 0.50 |
 
-J3 provides four more ground contacts. During testing, the engineer must keep measured output below 20 W and DC input below 30 W. The individual limits add up to more power than the board allows. The sum of the current magnitudes must also stay below 1 A for each pair of outputs that shares a converter (+5 V and +3.3 V, +15 V and +12 V, −15 V and −12 V).
+Both boards provide ground at J2.4 and J2.7. Only Rev 5 has four more ground contacts at J3. During testing, the engineer must keep measured output below 20 W and DC input below 30 W. The individual limits add up to more power than the board allows. The sum of the current magnitudes must also stay below 1 A for each pair of outputs that shares a converter (+5 V and +3.3 V, +15 V and +12 V, −15 V and −12 V).
 
 SW1 leaves the input circuit live. Before changing connections, the engineer must disconnect J1 and all other sources, including USB VBUS, and verify discharge as described in the [Rev 5](rev5/manual/Theory-of-Operation.md#p45) or [Rev 6](rev6/manual/Theory-of-Operation.md#p45) test procedure.
 
@@ -58,7 +58,7 @@ The [assembly drawing](rev5_tester_revB/Rev%20B%20assembly%20drawing.pdf) specif
 
 ![Rev B switched loads and measurement posts](rev5_tester_revB/renders/tester-B-probe-points.png)
 
-The tester and supply need independent supports with the supply outside its case. Before each run the engineer checks continuity through P3 with power disconnected. Every selected switch must belong to one [permitted profile](rev5/manual/Theory-of-Operation.md#p51). Never close all eleven switches. The resistors can get hot enough to burn skin.
+The tester and supply need independent supports with the supply outside its case. With power disconnected, the engineer checks the P3 return to J3 on Rev 5 or through the cable to J2.4 on Rev 6 before each run. Every selected switch must belong to one [permitted profile](rev5/manual/Theory-of-Operation.md#p51). Never close all eleven switches. The resistors can get hot enough to burn skin.
 
 ## Simulation records
 

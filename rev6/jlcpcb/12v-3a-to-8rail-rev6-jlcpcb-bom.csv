@@ -21,7 +21,6 @@ SMBJ5.0A,D13,D_SMB,C113974,1,SMBJ5.0A,5V connector transient suppressor
 220R@100MHz 3A,"FB1,FB2,FB3,FB4",L_0805_2012Metric,C56066,4,UPZ2012U221-3R0TF,Ferrite bead
 DC-005-A200 2.0mm pin,J1,DC-005-A200,C720557,1,DC-005-A200,"Barrel jack, mates with 5.5x2.1mm plug, 30V 3A"
 1x9 female right-angle,J2,PinSocket_1x09_P2.54mm_Horizontal,C22438150,1,HX PM2.54-1x9P WC-Y,Output socket for male jumper wires
-1x4 female right-angle,J3,PinSocket_1x04_P2.54mm_Horizontal,C22373928,1,HC-PM254-8.5H-1x4PW,Extra ground socket
 10uH 10A,"L1,L2,L3,L4",L_Sunlord_MWSA1005S,C17700185,4,MWSA1005S-100MT,"Power inductor, 8A rms 10A sat"
 700R 4A common-mode,L5,L_CommonModeChoke_TDK_ACM7060,C78246,1,ACM7060-701-2PL-TL01,Input common-mode choke
 2.2uH 9.5A,L6,L_Sunlord_MWSA0603S,C408445,1,MWSA0603S-2R2MT,Input filter inductor

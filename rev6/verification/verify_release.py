@@ -62,11 +62,11 @@ def verify_parts(footprints: dict[str, str]) -> None:
     fitted = {ref for ref, fp in footprints.items()
               if not {"dnp", "board_only"}.intersection(field(fp, "attr").split())}
     references = [ref for row in bom for ref in row["Designator"].split(",")]
-    check(len(fitted) == len(references) == len(placement) == 159
+    check(len(fitted) == len(references) == len(placement) == 158
           and set(references) == fitted == set(raw) == set(cpl),
-          "159 fitted references agree in the board, BOM, KiCad placements and CPL")
-    check(len(bom) == len({row["LCSC Part #"] for row in bom}) == 57,
-          "57 distinct sourcing codes")
+          "158 fitted references agree in the board, BOM, KiCad placements and CPL")
+    check(len(bom) == len({row["LCSC Part #"] for row in bom}) == 56,
+          "56 distinct sourcing codes")
     for row in bom:
         refs = row["Designator"].split(",")
         if int(row["Quantity"]) != len(refs) or not row["Manufacturer Part"]:
@@ -85,9 +85,9 @@ def verify_parts(footprints: dict[str, str]) -> None:
           and damping["Footprint"] == "R_1206_3216Metric"
           and raw["R56"]["Val"] == damping["Comment"],
           "R56 is the YAGEO 1.5 ohm 5% surge resistor on 1206 lands")
-    shifts = {"J1": (-3, -2.325), "J2": (0, 10.16), "J3": (0, 3.81),
+    shifts = {"J1": (-3, -2.325), "J2": (0, 10.16),
               "SW1": (0, -2), "U5": (-1.35, 0), "U6": (-1.35, 0)}
-    angles = {"J2": -90, "J3": -90, "U3": -90}
+    angles = {"J2": -90, "U3": -90}
     angles.update({f"LED{i}": 180 for i in range(1, 8)})
     for ref, item in cpl.items():
         x, y, *angle = numbers(footprints[ref], "at")
@@ -101,9 +101,9 @@ def verify_parts(footprints: dict[str, str]) -> None:
                 or item["Layer"] != "Top" or (float(source["Rot"]) - rotation) % 360
                 or (float(item["Rotation"]) - rotation - angles.get(ref, 0)) % 360):
             raise ValueError(f"Placement mismatch for {ref}")
-    print("PASS Top placements with six center shifts and ten rotation offsets")
+    print(f"PASS Top placements with {len(shifts)} center shifts and {len(angles)} rotation offsets")
     paste = set(re.findall(r"%TO.C,(.*?)\*%", read("gerbers/*F_Paste*")))
-    check(paste == fitted - {"J1", "J2", "J3", "SW1"}, "Paste for 155 SMT parts only")
+    check(paste == fitted - {"J1", "J2", "SW1"}, "Paste for 155 SMT parts only")
 
 
 def verify_nets(footprints: dict[str, str]) -> None:
@@ -134,12 +134,11 @@ def verify_nets(footprints: dict[str, str]) -> None:
             if terminal in gerber and gerber[terminal] != net:
                 raise ValueError(f"Conflicting X2 attributes at {terminal}")
             gerber[terminal] = net
-    check(len(nets) == 419 and gerber == nets == pads,
-          "419 numbered pin assignments agree in the schematic, PCB and front copper")
+    check(len(nets) == 415 and gerber == nets == pads,
+          "415 numbered pin assignments agree in the schematic, PCB and front copper")
     expected = {
         "J1": "+12V_IN GND_IN GND_IN",
         "J2": "-15V_OUT -12V_OUT -5V_OUT GND +3V3_OUT +5V_OUT GND +12V_OUT +15V_OUT",
-        "J3": "GND GND GND GND",
         "SW1": "+12V_FUSED DIVTOP NC",
         "F1": "+12V_IN +12V_FUSED",
         "U12": "U12_UV U12_OV NC NC +12V_FUSED +12V_SW U12_SLEW GND_IN U12_ILM NC",
@@ -164,7 +163,7 @@ def verify_nets(footprints: dict[str, str]) -> None:
     check(nets["U4", "3"] == "U4_EN" and nets["U7", "3"] == "U7_EN"
           and nets["U4", "9"] == "-15V_PRE" and nets["U7", "9"] == "-5V_PRE"
           and nets["U3", "17"] == "GND", "Enable networks and exposed pad references")
-    print("PASS Jack, switch, eFuses, input network, thirteen mating contacts and six test pads")
+    print("PASS Jack, switch, eFuses, input network, nine J2 contacts and six test pads")
 
 
 def verify_efuse(ref: str, fp: str) -> None:
@@ -224,6 +223,7 @@ def verify_fabrication(board: str) -> None:
 if __name__ == "__main__":
     board = read("kicad/*pcb")
     footprints = {field(fp, 'property "Reference"'): fp for fp in blocks(board, "footprint", 1)}
+    check("J3" not in footprints, "J2 is the only output socket")
     verify_parts(footprints)
     verify_nets(footprints)
     for ref in ("U11", "U12"):

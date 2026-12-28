@@ -104,15 +104,15 @@ Imagine a sound level meter with a microphone, an amplifier and a 3.3 V microcon
 
 The amplifier can use positive and negative supplies to reproduce both halves of the waveform. The circuit then has to shift the signal into the range the microcontroller can read. A 5 V display needs a supply of its own. Each line that distributes one of these voltages is a rail.
 
-![The 12 V adapter plugs into the left side of the Rev 6 board. The output sockets are on the right.](../renders/rev6-3d-front-left.png)
+![The 12 V adapter plugs into the left side of the Rev 6 board. The output socket is on the right.](../renders/rev6-3d-front-left.png)
 
-_The 12 V adapter plugs into the left side of the Rev 6 board. The output sockets are on the right._
+_The 12 V adapter plugs into the left side of the Rev 6 board. The output socket is on the right._
 
 #### Seven output voltages and a common ground
 
 The Rev 6 design takes direct current (DC) from one isolated 12 V adapter and supplies seven fixed voltages. The eighth rail is their common ground, the 0 V reference. One board can power an amplifier at ±15 V, a filter at ±12 V and a microcontroller at +3.3 V as long as the loads stay within the [limits on page 5](#p5).
 
-Before connecting the experiment, the test engineer can plug the Rev B tester into the same sockets. Its switches let the engineer change the load on one output and watch what happens to the others.
+The test engineer connects the Rev B tester to J2 with a [test cable](#p41). Never plug the tester directly into Rev 6. Its load resistors would have no ground return.
 
 > Both boards are prototypes. The design files specify the parts and connections. Calculations and simulations help the engineer plan the tests. Only measurements on the assembled boards can establish continuous current ratings.
 
@@ -161,7 +161,7 @@ With the components facing you and the jack on the left, pin 1 is at the bottom 
 
 #### Current and power limits for simultaneous loads
 
-A wire, contact or breadboard strip can carry too much current even when each output stays within its limit. The return current can divide unevenly among the six ground contacts at J2.4, J2.7 and J3.1 through J3.4. The design gives no separate current rating for each ground contact.
+Use J2.4 and J2.7 for ground. A wire or breadboard strip must carry the current that returns through it. The two connections can share current unevenly. The supplier must verify the contacts and leads under load before assigning a continuous rating.
 
 Three pairs of outputs share circuitry. Add the current magnitudes within each pair (+5 V and +3.3 V, +15 V and +12 V, −15 V and −12 V). Each sum must stay below 1 A, even if the individual limits change.
 
@@ -340,7 +340,7 @@ At high frequencies, current can travel in the same direction on both wires and 
 
 One winding of L5 connects pins 1 and 4 to feed +12V_BUS at TP3. The other connects pins 2 and 3 between GND_IN and board ground at TP4. C1 (100 µF, 35 V) stores charge across the filtered bus. Ceramic capacitors at each converter keep the shortest pulses close to the chip. C64 cannot replace C1 because L6 and L5 separate them.
 
-> If a grounded instrument or computer cable connects the jack sleeve directly to J3, noise can bypass one winding of L5.
+> If a grounded instrument or computer cable connects the jack sleeve directly to J2 ground, noise can bypass one winding of L5.
 
 <a id="p13"></a>
 
@@ -528,7 +528,7 @@ Each linear regulator varies the current through a transistor in series with its
 
 #### Minimum load at each output
 
-R45 and R46 draw current even with the sockets empty so each regulator has a predictable minimum load. At 12 V each resistor draws 12/2200 = 5.45 mA and dissipates about 65 mW. Even if the voltage falls to 11.4 V and the resistance runs 1% high, each still draws about 5.13 mA.
+R45 and R46 draw current even with J2 empty so each regulator has a predictable minimum load. At 12 V each resistor draws 12/2200 = 5.45 mA and dissipates about 65 mW. Even if the voltage falls to 11.4 V and the resistance runs 1% high, each still draws about 5.13 mA.
 
 #### Dropout and headroom
 
@@ -578,7 +578,7 @@ _Front copper viewed from the component side. The four holes clear the case post
 
 The four copper layers spread heat through the 1.6 mm board. Sixteen small plated holes under U3, U4 and U7 conduct heat away from their exposed pads. They require filling and copper caps to retain solder. U4 and U7 carry negative voltages on those pads.
 
-L5 joins the input and output returns. A wire directly from the sleeve to J3 would bypass the return winding. Keep test fixtures and mounting hardware clear of the copper and keep the mounting holes unplated.
+L5 joins the input and output returns. A wire directly from the sleeve to J2 ground would bypass the return winding. Keep test fixtures and mounting hardware clear of the copper and keep the mounting holes unplated.
 
 > The [layer plots](../renders/copper-layers.pdf) show F.Cu, In1.Cu, In2.Cu and B.Cu in that order, viewed from above. Use the separate mirrored rear view for inspection from underneath.
 
@@ -610,7 +610,7 @@ The bias current can vary considerably. The [timing study](#p28) includes the da
 
 ### What LTspice models
 
-The [three profile decks](../simulation/ltspice/README.md) connect Rev 6 to the Rev B tester. All switches on the tester start open. The adapter model starts with a charged capacitor and the board starts discharged. Each LTspice run uses the actual polarity of the negative rails.
+The [three profile decks](../simulation/ltspice/README.md) connect Rev 6 to the Rev B tester through the [test cable](#p41). All switches on the tester start open. The adapter model starts with a charged capacitor and the board starts discharged. Each LTspice run uses the actual polarity of the negative rails.
 
 | Element | Assumption for the nominal runs |
 | --- | --- |
@@ -618,7 +618,7 @@ The [three profile decks](../simulation/ltspice/README.md) connect Rev 6 to the 
 | Cable and fuse | 1.5 µH and 100 mΩ in series, then 25 mΩ for F1. The model omits contact bounce. |
 | Input | U12 uses a voltage ceiling, a current limit and a 28.3 mΩ conducting path. The simplified limit below 1.9 V is 0.65 A. |
 | Ground | Node 0 is output ground. The negative adapter lead is gin, connected to node 0 through the L5 return winding. |
-| Tester | Each contact adds 20 mΩ and each closed switch adds 30 mΩ. The four P3 contacts share return current. |
+| Tester | Each contact adds 20 mΩ, each cable lead 10 mΩ and each closed switch 30 mΩ. Each live path totals 50 mΩ. The return through J2.4 totals 35 mΩ. |
 | Solver | LTspice 26.2.1, Gear integration, 27 °C, 25 ns maximum step, no waveform compression. Initial capacitor conditions replace the DC operating point. |
 
 #### Reading a trace
@@ -732,19 +732,19 @@ The tester connects resistors one at a time. Its positive loads return current t
 
 S4 connects 22 Ω to +5 V. S5 adds 47 Ω in parallel with 57 Ω, or about 25.76 Ω. Ignoring contacts, these two branches draw 5 V / 22 Ω + 5 V / 25.76 Ω ≈ 0.421 A. S7 and S8 use the same resistances on −5 V. With a positive meter lead on TST18 and the negative lead on TST10, the reading is negative.
 
-At 3.3 V, S6 adds about 150 mA flowing toward TST10. Four equal 20 mΩ contacts in parallel give 5 mΩ. A 150 mA net return would raise TST10 by 0.75 mV. The Digital run gives about 0.80 mV relative to TST3. The Analog run gives only 0.009 mV because the positive and negative branches nearly balance.
+S6 adds about 150 mA at 3.3 V. The J2.4 contact adds 20 mΩ, the lead adds 10 mΩ and four equal P3 contacts in parallel add 5 mΩ. At 150 mA, the drop is 0.150 A × 0.035 Ω = 5.25 mV. TST10 averages +5.51 mV relative to TST3 under Digital and +0.066 mV under Analog, where opposite currents nearly cancel.
 
 #### What the model leaves out
 
-Each simulated switch closes once. Mechanical bounce, clip resistance, a failed contact or a missing P3 connection would change the response. A low voltage between TST10 and TST3 cannot prove continuity when almost no net current flows.
+During the Digital steps, the return drop reaches 15.83 mV before opposite loads balance. The order matters. Extra lead resistance or a poor contact can increase the drop. A low voltage between TST10 and TST3 cannot prove continuity when almost no net current flows.
 
-> These millisecond intervals describe the simulation. The supplier follows the [physical load procedure](#p51), checks all thirteen contacts with power removed and fits just one verified mask at a time.
+> These intervals apply to the simulation. The supplier checks all nine J2 positions and all thirteen tester contacts with power disconnected, then follows the [load procedure](#p51) with one verified mask at a time.
 
 <a id="p30"></a>
 
 ### Power delivered to the tester
 
-The simulated Digital load draws 17.73 W at J1 and receives 15.62 W at the socket. The remaining 2.11 W includes the losses modeled on the supply. The tester and adapter release their own heat outside the enclosure.
+The simulated Digital load draws 17.71 W at J1 and receives 15.60 W at the socket. The remaining 2.11 W includes the losses modeled on the supply. The tester and adapter release their own heat outside the enclosure.
 
 ![The last millisecond of base.cir, analog.cir and digital.cir. Each bar ends at the modeled jack power. Independent rounding can shift a total by 0.01 W.](figures/power-balance.png)
 
@@ -752,15 +752,15 @@ _The last millisecond of base.cir, analog.cir and digital.cir. Each bar ends at 
 
 | Last millisecond | Base | Analog | Digital |
 | --- | --- | --- | --- |
-| J1 voltage | 11.821 V | 11.808 V | 11.797 V |
-| Cable current | 1.323 A | 1.423 A | 1.503 A |
-| Resistor power | 13.70 W | 15.01 W | 15.60 W |
+| J1 voltage | 11.822 V | 11.808 V | 11.797 V |
+| Cable current | 1.322 A | 1.422 A | 1.501 A |
+| Resistor power | 13.68 W | 14.99 W | 15.56 W |
 | J2 power / J1 power | 87.7% | 89.4% | 88.1% |
-| U12 conduction | 50 mW | 57 mW | 64 mW |
+| U12 conduction | 49 mW | 57 mW | 64 mW |
 
 #### Checking the arithmetic
 
-For Digital, 11.797 V × 1.503 A gives about 17.73 W. The [profile table](../simulation/ltspice/profiles.csv) integrates the product of instantaneous voltage and current. Each socket contribution uses the voltage at J2 times the current leaving that pin. On a negative output, both signs reverse.
+For Digital, 11.797 V × 1.501 A gives about 17.71 W. The [profile table](../simulation/ltspice/profiles.csv) integrates the product of instantaneous voltage and current. Each socket contribution uses the voltage at J2 times the current leaving that pin. On a negative output, both signs reverse.
 
 > The eFuse estimates omit control current. The converter models also simplify switching loss. [The TI comparison](#p37) gives a larger difference between input and output power.
 
@@ -772,19 +772,19 @@ These averages use TST3 as the reference. Each value covers 59 to 60 ms. A readi
 
 | Post | Nominal | Base | Analog | Digital |
 | --- | --- | --- | --- | --- |
-| TST1 | +15 V | +15.063 V | +15.043 V | +15.063 V |
-| TST2 | +12 V | +11.990 V | +11.990 V | +11.990 V |
-| TST4 | +5 V | +5.045 V | +5.066 V | +5.028 V |
-| TST5 | +3.3 V | +3.289 V | +3.300 V | +3.289 V |
-| TST7 | −5 V | −4.952 V | −4.984 V | −4.926 V |
-| TST8 | −12 V | −11.990 V | −11.990 V | −11.990 V |
-| TST9 | −15 V | −14.997 V | −14.978 V | −14.997 V |
+| TST1 | +15 V | +15.054 V | +15.030 V | +15.054 V |
+| TST2 | +12 V | +11.987 V | +11.987 V | +11.987 V |
+| TST4 | +5 V | +5.038 V | +5.066 V | +5.016 V |
+| TST5 | +3.3 V | +3.285 V | +3.300 V | +3.285 V |
+| TST7 | −5 V | −4.946 V | −4.984 V | −4.913 V |
+| TST8 | −12 V | −11.987 V | −11.987 V | −11.987 V |
+| TST9 | −15 V | −14.988 V | −14.965 V | −14.988 V |
 
 #### Which point does the regulator hold constant?
 
-U1 regulates +5V_PRE. The current in FB1, U11 and the contact to TST4 causes a voltage drop beyond its feedback point. With the Analog mask, the main +5 V branches are off. With Digital, both draw current. The voltage at TST4 falls about 38 mV between those cases.
+U1 regulates +5V_PRE. The current in FB1, U11 and the cable to TST4 causes a voltage drop beyond its feedback point. With the Analog mask, the main +5 V branches are off. With Digital, both draw current. The voltage at TST4 falls about 38 mV between those cases.
 
-U7 regulates its raw −5 V output relative to board ground. The ferrite bead, resettable fuse and contact move the loaded reading toward zero. A change from −4.984 V to −4.926 V reduces the magnitude by about 58 mV.
+U7 regulates its raw −5 V output relative to board ground. The ferrite bead, resettable fuse and cable move the loaded reading toward zero. A change from −4.984 V to −4.913 V reduces the magnitude by about 71 mV.
 
 #### Headroom under load
 
@@ -804,9 +804,9 @@ _Rev 6 digital.cir. S4 closes at 46 ms and S7 at 47 ms. The added +5 V and −5 
 
 #### Read the signs first
 
-Across the switch sequence the minimum at TST4 is about +5.007 V. TST7 comes closest to zero at −4.902 V. The greatest positive excursion of a negative supply can deprive an amplifier of voltage headroom.
+Across the switch sequence the minimum at TST4 is about +4.995 V. TST7 comes closest to zero at −4.891 V. The greatest positive excursion of a negative supply can deprive an amplifier of voltage headroom.
 
-The short TI run gives a different answer at TST7. Its closest approach to zero is about −4.820 V. The initial conditions and time between switch closures differ. [Page 38](#p38) shows the faster sequence.
+The short TI run gives a different answer at TST7. Its closest approach to zero is about −4.808 V. The initial conditions and time between switch closures differ. [Page 38](#p38) shows the faster sequence.
 
 > A scope capture needs both the preexisting DC level and the size of the excursion. Follow the [load step procedure](#p55) to distinguish a brief dip from an excessive steady drop.
 
@@ -845,10 +845,10 @@ TI specifies 28.2 mΩ typical at 12 V, 3 A and a junction temperature of 25 °C.
 | Model comparison | Base | Analog | Digital |
 | --- | --- | --- | --- |
 | Rev 5 board loss | 2.53 W | 2.44 W | 2.81 W |
-| Rev 6 board loss | 1.93 W | 1.78 W | 2.11 W |
+| Rev 6 board loss | 1.92 W | 1.78 W | 2.11 W |
 | Reduction from unrounded values | 0.61 W | 0.66 W | 0.70 W |
 
-The [Rev 5 runs](../../rev5/simulation/ltspice/profiles.csv) average 49 to 50 ms. The [Rev 6 runs](../simulation/ltspice/profiles.csv) average 59 to 60 ms. Each comparison uses the same load profile. The full input circuit changes, so the difference includes changes in the converter currents and fuse losses.
+The [Rev 5 runs](../../rev5/simulation/ltspice/profiles.csv) average 49 to 50 ms. The [Rev 6 runs](../simulation/ltspice/profiles.csv) average 59 to 60 ms. Both use the same switch settings. The input circuit and test connections differ. The loss comparison includes changes in converter current and fuse heating.
 
 #### Where to look for heat
 
@@ -868,17 +868,17 @@ The [Rev 5 thermal calculation](../../rev5/manual/Theory-of-Operation.md#p74) su
 
 | Estimate in still air | Base | Analog | Digital |
 | --- | --- | --- | --- |
-| Assumed loss | 1.93 W | 1.78 W | 2.11 W |
+| Assumed loss | 1.92 W | 1.78 W | 2.11 W |
 | Open board average | 38 °C | 37 °C | 39 °C |
 | Enclosed board average | 46 °C | 45 °C | 48 °C |
 | Lid exterior | 30 °C | 29 °C | 30 °C |
 | Warm part of underside | 40 °C | 39 °C | 42 °C |
 
-For Digital, 25 °C + 11 °C/W × 2.113 W ≈ 48 °C. This scaling assumes the same mounting, air gaps and external airflow. The loss distribution changes when D1 disappears. Estimating peak board or junction temperature needs a new spatial calculation or measurements.
+For Digital, 25 °C + 11 °C/W × 2.112 W ≈ 48 °C. This scaling assumes the same mounting, air gaps and external airflow. The loss distribution changes when D1 disappears. Estimating peak board or junction temperature needs a new spatial calculation or measurements.
 
 #### Sensitivity to missing loss
 
-One extra watt raises the Digital estimate to 59 °C for the enclosed board average and about 50 °C underneath. If the 3.61 W difference in the short TI run persisted as heat, the underside estimate would reach 54 °C. The [TI study](#p37) explains why this is a sensitivity check.
+One extra watt raises the Digital estimate to 59 °C for the enclosed board average and about 50 °C underneath. If the 3.62 W difference in the short TI run persisted as heat, the underside estimate would reach 54 °C. The [TI study](#p37) explains why this is a sensitivity check.
 
 > Require [open and closed tests](#p56). Stop for accelerating heat, 80 °C at a supply component or 50 °C at a connector or accessible surface. Apply any lower limits first.
 
@@ -886,13 +886,13 @@ One extra watt raises the Digital estimate to 59 °C for the enclosed board aver
 
 ### Cooling and enclosure decisions
 
-The enclosure supplier needs the assembled board, the selected plugs and the mating tester dimensions. The [Hammond drawing](https://www.hammfg.com/files/parts/pdf/1591XXSSBK.pdf) defines the unmodified case. Component models in the [STEP assembly](../12v-3a-to-8rail-rev6-board.step) illustrate placement. Some use generic bodies.
+The enclosure supplier needs the assembled board, the selected plugs and the test cable dimensions. The [Hammond drawing](https://www.hammfg.com/files/parts/pdf/1591XXSSBK.pdf) defines the unmodified case. Component models in the [STEP assembly](../12v-3a-to-8rail-rev6-board.step) illustrate placement. Some use generic bodies.
 
 #### Check the fit before machining
 
-The supplier must verify post height, the four mounting holes, underside clearance, lid clearance and the fit of the assembled connectors. Include access to J1 and the full SW1 stroke, room for J2 and J3 to mate completely and strain relief for the external cable. Test the actual plug depth and contact engagement. The right angle sockets need support when the tester is attached.
+The supplier must check the four mounting holes, underside and lid clearances, J1 plug depth, the full SW1 stroke and cable strain relief. Leave enough room at J2 for a nine position plug to seat fully.
 
-A panel opening can prevent a plug from seating even if the pins appear aligned. A short contact on the P3 return can leave the seven idle voltages looking correct. Verify all thirteen connections with power removed. The case cannot substitute for the tester supports or guard.
+The supplier supports the tester separately and connects it through the [test cable](#p41). A broken return can leave the idle voltages looking correct. The engineer checks every contact with power disconnected before testing under load.
 
 #### When to add ventilation
 
@@ -910,15 +910,15 @@ The [manufacturer study](../simulation/ltspice/manufacturer/README.md) uses TI t
 
 #### Why the runs begin with charged capacitors
 
-A first attempt with the ramp model failed to converge near the beginning of the transient. For the load study the input switch stays on and the main rails begin near their operating voltages. These conditions let the comparison focus on controller response. The simulation covers 1.2 ms, with load steps 25 µs apart starting at 200 µs.
+A first attempt with the ramp model failed to converge near the beginning of the transient. For the load study the input switch stays on and the main rails begin near their operating voltages. LTspice relaxed its numerical tolerance once each in Base and Analog. The Analog warning fell inside the averaging window. The simulation covers 1.2 ms, with load steps 25 µs apart starting at 200 µs.
 
 | Averages from 1.0 to 1.2 ms | Base | Analog | Digital |
 | --- | --- | --- | --- |
 | Power at J1 | 17.04 W | 18.12 W | 19.17 W |
-| Delivered at J2 | 13.65 W | 14.92 W | 15.56 W |
-| Difference | 3.40 W | 3.20 W | 3.61 W |
-| Lowest TP6 | +15.057 V | +15.042 V | +15.056 V |
-| Least negative U6 input | −14.907 V | −14.913 V | −14.908 V |
+| Delivered at J2 | 13.64 W | 14.91 W | 15.54 W |
+| Difference | 3.40 W | 3.22 W | 3.62 W |
+| Lowest TP6 | +15.057 V | +15.042 V | +15.055 V |
+| Least negative U6 input | −14.908 V | −14.913 V | −14.907 V |
 
 #### Stored energy can change the answer
 
@@ -938,7 +938,7 @@ _Rev 6 ti-digital.cir with precharged rails. The live voltages use TST3 as their
 
 #### Inspect the interval before taking an average
 
-TST7 rises as far as −4.820 V during the steps. Between 1.0 and 1.2 ms it averages −4.918 V. TST4 averages +5.056 V. The long run gives −4.926 V and +5.028 V. Both final pairs lie inside the provisional DC bands, but they differ in their transient response.
+TST7 rises as far as −4.808 V during the steps. Between 1.0 and 1.2 ms it averages −4.907 V. TST4 averages +5.043 V. The long run gives −4.913 V and +5.016 V. Both final pairs lie inside the provisional DC bands, but they differ in their transient response.
 
 The [TI rail records](../simulation/ltspice/manufacturer/rails.csv) give the span of the last 200 µs. For TST9 the span is about 32 mV. It includes drift and switching ripple. The very small spans in the simple controller model cannot establish a noise floor.
 
@@ -957,7 +957,7 @@ SW1 can disable the converters while leaving the jack and protection parts energ
 | U4 starts late or the bus falls | Record U4 pin 3 relative to −15V_PRE. Check C72, L3 current and the bus minimum before adding a load. |
 | +15 V and +12 V missing | Compare TP5 with TP6 and check the U8 fault indicator. A dark LED cannot exclude an upstream fault. |
 | +3.3 V present without +5 V | Check FB1, U11 and the +5 V load. U2 draws current upstream of U11. |
-| Correct idle readings, poor regulation | Verify P3, TST10, socket contacts, switch resistance and the selected mask. |
+| Correct idle readings, poor regulation | Verify J2.4, P3, TST10, socket contacts, switch resistance and the selected mask. |
 
 #### Faults the input circuit cannot isolate
 
@@ -975,9 +975,9 @@ The input design also leaves the connectors unkeyed. The supplier must check ali
 
 A loose connector can pass a voltage check. The meter draws so little current that even a poor contact may drop very little voltage. Switching in a resistor draws enough current to make that drop easier to measure.
 
-![The two plugs on the left connect the tester to the supply. The white blocks on the right are power resistors. This view leaves out the protective guard and switch masks so the components are visible.](../../rev5_tester_revB/renders/tester-B-probe-points.png)
+![The two plugs on the left accept the Rev 6 test cable. The white blocks on the right are power resistors. This view leaves out the protective guard and switch masks so the components are visible.](../../rev5_tester_revB/renders/tester-B-probe-points.png)
 
-_The two plugs on the left connect the tester to the supply. The white blocks on the right are power resistors. This view leaves out the protective guard and switch masks so the components are visible._
+_The two plugs on the left accept the Rev 6 test cable. The white blocks on the right are power resistors. This view leaves out the protective guard and switch masks so the components are visible._
 
 #### Switches and test points
 
@@ -989,23 +989,23 @@ Each of the eleven switches connects one or more resistors to a supply output. S
 
 ### Load current and voltage sensing
 
-Two black posts let the meter sense ground. The third carries the load return. With the tester unplugged, the meter should read open between any two black posts.
+With the cable removed, the three black posts on the tester are separate. The test cable connects the load bank to J2.4 and gives the meter a separate reference at J2.7.
 
-![With S4 closed, load current returns through P3. The voltmeter between TST4 and TST3 draws very little current, so it introduces little voltage drop in the sense lead.](figures/returns.png)
+![With S4 closed, load current returns through P3 and the cable to J2.4. The voltmeter between TST4 and TST3 draws very little current, so it introduces little voltage drop in the sense lead.](figures/returns.png)
 
-_With S4 closed, load current returns through P3. The voltmeter between TST4 and TST3 draws very little current, so it introduces little voltage drop in the sense lead._
+_With S4 closed, load current returns through P3 and the cable to J2.4. The voltmeter between TST4 and TST3 draws very little current, so it introduces little voltage drop in the sense lead._
 
-#### Ground connections on P2 and P3
+#### How the supplier wires the test cable
 
-For most readings, the test engineer connects the black lead from the meter’s common terminal (COM) to TST3. That post connects to P2.7 through sense B, while TST6 connects to P2.4 through sense A. The two paths let the meter sample the two ground contacts on J2 independently. Neither path controls regulator feedback.
+The seven live pins on J2 go to the same pin numbers on P2. J2.7 connects only to P2.7. The meter’s black lead at TST3 senses supply ground through this wire. J2.4 carries the load current through a separate lead to all four pins of P3. A separate sense wire from the cable terminal at J2.4 goes to P2.4 (TST6).
 
-The load resistors share a return at TST10. Four contacts, P3.1 through P3.4, connect it to J3. With the red lead on TST10 and the black lead on TST3, the meter reads the voltage drop along that return. The sign can reverse if the negative loads draw more current. When the currents nearly cancel, even a weak connection can give a reading close to zero.
+With respect to TST3, TST6 shows the drop across the J2.4 contact. TST10 includes the lead and P3 as well. If the negative loads draw more current, the signs reverse. Balanced loads can conceal a bad contact.
 
-#### Consequences of a disconnected P3
+#### If the return opens
 
-Suppose S1 and S6 were both closed and P3 lost contact. Current could flow from +15 V through 50 Ω and then 22 Ω into +3.3 V. Assuming fixed voltages, the current would be (15 − 3.3)/72 ≈ 0.163 A. If the regulator cannot absorb that current, the +3.3 V rail could rise. Never try this on the hardware.
+Suppose S1 and S6 were both closed and the J2.4 return opened. Current could flow from +15 V through 50 Ω and then 22 Ω into +3.3 V. Assuming fixed voltages, the current would be (15 − 3.3)/72 ≈ 0.163 A. If the regulator cannot absorb that current, the +3.3 V rail could rise. Never try this on the hardware.
 
-> All seven voltages can look correct at idle even with P3 unplugged. Before each run the engineer must verify the return with power disconnected. One good contact can hide a break in any of the other three.
+> Never plug P2 alone into Rev 6. All seven idle voltages can look correct with the load return open. Check the [cable and contacts](#p49) with power disconnected.
 
 <a id="p42"></a>
 
@@ -1029,7 +1029,7 @@ Pin 2 of each SS-12D10-G050 switch connects to its supply rail. In the ON positi
 
 #### Current through S5
 
-S5 receives +5 V from P2.6 at TST4. Closing S5 connects TST15 to that voltage. Current divides between R6 and the series combination of R7 and R18. Both paths meet at TST10 and return through P3. When S5 opens, TST4 stays live while the resistors pull TST15 near zero if the return is intact. To estimate the load current, divide the voltage between TST15 and TST10 by the resistance of the branch.
+S5 receives +5 V from P2.6 at TST4. Closing S5 connects TST15 to that voltage. Current divides between R6 and the series combination of R7 and R18. Both paths meet at TST10 and return through P3 to J2.4. When S5 opens, TST4 stays live while the resistors pull TST15 near zero if the return is intact. To estimate the load current, divide the voltage between TST15 and TST10 by the resistance of the branch.
 
 White Keystone 5012 loops identify the live and switched posts. Black 5011 loops identify the two sense connections and the load return. The live posts follow the socket from top to bottom, and the switches run from S1 at the top to S11 at the bottom. Add ten to the switch number to find its switched post.
 
@@ -1069,7 +1069,7 @@ The power resistors can get hot enough to burn skin. The supports leave room for
 
 | Location | Purpose and completion requirements |
 | --- | --- |
-| P2 and P3 | With both boards facing up, the male 2.54 mm headers point left at a right angle, with P3 above P2. The sockets on the supply open to the right. Pin 1 sits at the bottom of each row. |
+| P2 and P3 | With the components facing up, P3 sits above P2 on the left. Pin 1 is at the bottom of each row. The supplier fits a labeled, polarized [test cable](#p41) with strain relief at both ends. |
 | H1 through H4 | Four insulating feet hold the tester level with the supply so the connectors carry no weight. H2 and H4 also support the guard. |
 | H10 through H13 | Two insulating bars rated for the operating temperature measure 7 × 170 × 4.5 mm. They support both ends of R1 through R15 at 4 to 5 mm above the board. The four chip resistors in 2512 packages sit flat. |
 | H8, H2, H9, H4 | Four 25 mm standoffs hold the 85 × 170 × 2 mm perforated insulating guard. Fingers and leads can still reach the resistors through the sides. |
@@ -1120,7 +1120,7 @@ Keep the tester completely disconnected. A branch with a missing resistor can sh
 
 Set the meter to resistance and touch the leads together. Record the lead resistance so you can subtract it from low readings. Measure between each live post and its switched post. Expect nearly zero ohms with the switch ON and an open circuit with it OFF. Record the ON direction of every switch. Stop if any switch disagrees or a mask allows a prohibited contact to close.
 
-With all switches off, measure from TST10 to each P3 pin. Each reading should be close to the lead resistance and below 1 Ω after correction. Check TST3, TST6 and TST10 in pairs. All three pairs must read open, as must each live post measured against TST10. Check P2 against the [J2 pin table](#p5), including both isolated sense contacts.
+Remove the cable and open every switch. Measure from TST10 to each P3 pin. Each reading should be close to the lead resistance and below 1 Ω after correction. Check TST3, TST6 and TST10 in pairs. All three pairs must read open, as must each live post measured against TST10. Check P2 against the [J2 pin table](#p5), including both isolated sense contacts.
 
 #### Resistance of each branch
 
@@ -1193,13 +1193,13 @@ Before release, the supplier must review reverse current paths and verify the re
 
 ### 4   Connections and checks without a load
 
-Even if all seven voltages look correct, P3 may have missed J3. Disconnect power and verify discharge before using the meter in resistance mode.
+Rev 6 has one output socket. The supplier must use the [test cable](#p41) to connect both tester headers. Before checking resistance, disconnect all sources and verify discharge.
 
-#### Checking all thirteen contacts
+#### Checking the test cable and return
 
-Keep both boards level with the components facing up and all loads off. Align P3 with J3 above the longer row where P2 meets J2. Engage both rows together. Pin 1 belongs at the bottom of each row. Inspect every pin from the side. Stop if the boards tilt, the rows shift or any pin fails to seat fully.
+With the cable off both boards, check every pin against the [wiring table](../README.md#rev-b-test-cable). Check for shorts between groups. Verify each P3 connection separately. With all switches off, seat the cable at J2, P2 and P3. Stop if any pin fails to seat.
 
-Before every powered run, keep power disconnected and measure from TST10 to TP4, then to TST3 and TST6. After subtracting lead resistance, each reading must be near zero, below 1 Ω and steady during a gentle seating check. These readings can reveal an open return. One intact contact can still hide a break in another, and even a fraction of an ohm can cause a voltage drop under load.
+Before every run, disconnect power and check TST10 against TP4, TST3 and TST6. Subtract lead resistance. Expect readings near zero, below 1 Ω and steady during a gentle seating check. One good P3 contact can hide a break in another.
 
 #### Recording the idle voltages
 
@@ -1271,7 +1271,7 @@ Never close all eleven switches. The nominal total of 19.72 W rises to 22.86 W i
 
 #### Applying a load profile
 
-After startup at 2.40 A, use 12.00 V with a limit no higher than 2.50 A. That setting corresponds to 30 W, so keep measured input strictly below 30 W with room for meter error. Add one load at a time and wait for current to settle without limiting. After five minutes at the full profile, record every output, including unused ones, and TST10 relative to TST3. Investigate any return voltage above about 20 mV in magnitude.
+After startup at 2.40 A, use 12.00 V with a limit no higher than 2.50 A. That setting corresponds to 30 W, so keep measured input strictly below 30 W with room for meter error. Add loads in the order shown and wait for current to settle at each step. Stop if the source limits current. After five minutes at the full profile, record every output, including unused ones, and TST10 relative to TST3. Investigate any return voltage above about 20 mV in magnitude.
 
 Measure each switched post relative to TST10. If both readings use TST3 as the reference, wait for them to settle and subtract the signed TST10 reading from the signed post reading. Divide by the actual branch resistance to estimate current. Add the currents on each rail and multiply their total magnitude by the voltage magnitude. Keep total output below 20 W and check each shared pair against the [current limits](#p5). Near a limit, verify currents independently while the resistors are hot.
 
@@ -1320,7 +1320,7 @@ An oscilloscope plots voltage against time. On most bench instruments the ground
 
 #### Choosing the probe reference
 
-For J1 and TP1 use an isolated differential probe with its negative lead on TP2. Measure TP3, TP5 and TP6 against TP4. At the tester, measure the seven output posts relative to TST3 and the load resistors relative to TST10. TST6 is the second independent sense contact.
+For J1 and TP1 use an isolated differential probe with its negative lead on TP2. Measure TP3, TP5 and TP6 against TP4. At the tester, measure the seven output posts relative to TST3 and the load resistors relative to TST10. TST6 senses the cable terminal at J2.4.
 
 Use the [Rev 6 locator](#p62) with the components facing up. Verify the copper and reference before attaching each probe. Never assume the nearest end of a capacitor connects to ground. C27 and C28 return to −15V_PRE, while C41 and C42 return to −5V_PRE.
 
@@ -1489,7 +1489,7 @@ _The divider returns one third of the output to pin 2. Feedback adjusts the outp
 
 | Connection | TL072CP dual amplifier in a DIP-8 package |
 | --- | --- |
-| Power | J2.8 supplies +12 V to pin 8 and J2.2 supplies −12 V to pin 4. J3 connects to a separate 0 V strip. Each supply pin has its own 100 nF ceramic capacitor to that strip. |
+| Power | J2.8 supplies +12 V to pin 8 and J2.2 supplies −12 V to pin 4. J2.4 connects to a separate 0 V strip. Each supply pin has its own 100 nF ceramic capacitor to that strip. |
 | Signal | A generator with low output impedance feeds pin 3 a 1 kHz sine wave at 1.00 V peak to peak with zero offset. The instructor verifies that the generator can share the circuit ground. Its return connects to 0 V. A 100 kΩ resistor connects pin 3 to 0 V so the input has a defined voltage even without the generator. |
 | Feedback | A 20 kΩ resistor connects output pin 1 to pin 2. A 10 kΩ resistor connects pin 2 to 0 V. The instructor measures pin 1 relative to 0 V with the oscilloscope set to high input impedance. |
 | Second amplifier | Pin 5 connects to 0 V. Pin 7 connects to pin 6 and drives no other load. |
@@ -1512,7 +1512,7 @@ _Feedback holds pin 2 near zero. Although its voltage nearly matches ground, the
 
 | Connection | LM741 in a DIP-8 package |
 | --- | --- |
-| Power | J2.9 supplies +15 V to pin 7 and J2.1 supplies −15 V to pin 4. J3 connects to 0 V. Each supply pin has a 100 nF ceramic capacitor to 0 V. |
+| Power | J2.9 supplies +15 V to pin 7 and J2.1 supplies −15 V to pin 4. J2.4 connects to 0 V. Each supply pin has a 100 nF ceramic capacitor to 0 V. |
 | Input | A 10 kΩ linear potentiometer connects between J2.5 (+3.3 V) and 0 V. The wiper feeds pin 2 through 10 kΩ. Pin 3 connects to 0 V. |
 | Feedback and meter | A 20 kΩ resistor connects output pin 6 to pin 2. With COM at 0 V, the instructor measures the DC voltage at the wiper with the load connected, then at pin 6. |
 | Unused pins | Offset adjustment pins 1 and 5 and unused pin 8 remain open. |
@@ -1536,7 +1536,7 @@ The [KiCad project](../kicad/12v-3a-to-8rail-rev6.kicad_pro) contains the editab
 | Record | What to check |
 | --- | --- |
 | [Assembly and fabrication notes](../README.md) | Supplier responsibilities, assembly options, mechanical fit, masks and the open qualification items. |
-| [BOM](../jlcpcb/12v-3a-to-8rail-rev6-jlcpcb-bom.csv) and [placement file](../jlcpcb/12v-3a-to-8rail-rev6-jlcpcb-cpl.csv) | 159 fitted parts, including four through hole parts. Check library rotations against the actual parts. |
+| [BOM](../jlcpcb/12v-3a-to-8rail-rev6-jlcpcb-bom.csv) and [placement file](../jlcpcb/12v-3a-to-8rail-rev6-jlcpcb-cpl.csv) | 158 fitted parts, including three through hole parts. Check library rotations against the actual parts. |
 | [Verification record](../verification/release-checks.txt) | Net assignments, matched parts, paste, holes, copper and ZIP comparison. |
 | [Simulation guide](../simulation/ltspice/README.md) | The test circuits, operating assumptions and data behind the plots. |
 | [Rev B mechanical files](../../rev5_tester_revB/mechanical/) | Guard, supports and mask options. Confirm switch direction before choosing a mask. |

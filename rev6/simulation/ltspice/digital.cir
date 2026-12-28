@@ -1,4 +1,4 @@
-* Rev 6 + Rev B / DIGITAL / schematic-based behavioral switching study
+* Rev 6 + cable + Rev B / DIGITAL / schematic-based behavioral switching study
 * S numbers in closing order: 6, 4, 7, 3, 9, 1, 10, 5, 8
 .param t1=50m t2=1000m t3=48m t4=46m t5=52m t6=45m t7=47m t8=53m t9=49m t10=51m t11=1000m
 .param contact=20m swres=30m capfactor=1

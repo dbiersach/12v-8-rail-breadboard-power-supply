@@ -22,7 +22,9 @@ Use the [assembly requirements](../README.md) and [bench procedure](../manual/Th
 | U11 and U12 pin 1, D2 bidirectional type, D15 cathode, electrolytic and LED polarity | |
 | Mechanical support, insulated standoffs, case clearance, plug depth and SW1 travel | |
 | J1 polarity, L5 winding continuity and no bypass across the two returns | |
-| All 13 mating contacts, P3 return, separate sense nodes and all 11 branch resistances | |
+| [Test cable](../README.md#rev-b-test-cable) disconnected, all nine J2 pins mapped to thirteen tester contacts, no unintended shorts, guide and strain relief fitted | |
+| J2.4 to all four P3 contacts, P2.4 sense tap, separate J2.7 reference and all eleven branch resistances | |
+| J2 ground leads and contacts under asymmetric load, voltage drop and temperature rise | |
 | Guard and mask fit, ON direction and blocked switches for every profile | |
 
 ## Startup and shutdown

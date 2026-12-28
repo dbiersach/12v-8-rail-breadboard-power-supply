@@ -1,18 +1,24 @@
-* Rev B from the KiCad XML nets. TST numbers are the physical post IDs.
-* P2 pin 4 and 7 are sense only. P3 has four separate return contacts.
-R_P2_1 n15v_out tst9 {contact}
-R_P2_2 n12v_out tst8 {contact}
-R_P2_3 n5v_out tst7 {contact}
-R_P2_4 0 tst6 {contact}
-R_P2_5 p3v3_out tst5 {contact}
-R_P2_6 p5v_out tst4 {contact}
-R_P2_7 0 tst3 {contact}
-R_P2_8 p12v_out tst2 {contact}
-R_P2_9 p15v_out tst1 {contact}
-R_P3_1 0 tst10 {contact}
-R_P3_2 0 tst10 {contact}
-R_P3_3 0 tst10 {contact}
-R_P3_4 0 tst10 {contact}
+* Rev 6 J2 to Rev B via a reusable supplier test cable
+* Contact resistance applies at each end. Lead resistance is an estimate
+.param lead=10m
+* Seven live positions, each with two contacts and a lead
+R_P2_1 n15v_out tst9 {2*contact+lead}
+R_P2_2 n12v_out tst8 {2*contact+lead}
+R_P2_3 n5v_out tst7 {2*contact+lead}
+R_P2_5 p3v3_out tst5 {2*contact+lead}
+R_P2_6 p5v_out tst4 {2*contact+lead}
+R_P2_8 p12v_out tst2 {2*contact+lead}
+R_P2_9 p15v_out tst1 {2*contact+lead}
+* J2.7 senses output ground. P2.4 senses the cable side of J2.4
+R_P2_7 0 tst3 {2*contact+lead}
+R_J2_4 0 tap4 {contact}
+R_P2_4 tap4 tst6 {contact+lead}
+* The return lead feeds all four P3 positions at a common splice
+R_lead tap4 splice {lead}
+R_P3_1 splice tst10 {contact}
+R_P3_2 splice tst10 {contact}
+R_P3_3 splice tst10 {contact}
+R_P3_4 splice tst10 {contact}
 V_S1 sel1 0 PWL(0 0 {t1} 0 {t1+2u} 1)
 S1 tst1 tst11 sel1 0 contact_sw
 V_S2 sel2 0 PWL(0 0 {t2} 0 {t2+2u} 1)

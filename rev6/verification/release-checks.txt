@@ -1,13 +1,14 @@
-PASS 159 fitted references agree in the board, BOM, KiCad placements and CPL
-PASS 57 distinct sourcing codes
+PASS J2 is the only output socket
+PASS 158 fitted references agree in the board, BOM, KiCad placements and CPL
+PASS 56 distinct sourcing codes
 PASS All values, LCSC fields, footprint names and quantities match
 PASS R56 is the YAGEO 1.5 ohm 5% surge resistor on 1206 lands
-PASS Top placements with six center shifts and ten rotation offsets
+PASS Top placements with 5 center shifts and 9 rotation offsets
 PASS Paste for 155 SMT parts only
-PASS 419 numbered pin assignments agree in the schematic, PCB and front copper
+PASS 415 numbered pin assignments agree in the schematic, PCB and front copper
 PASS U12 feeds the switched capacitors and filter without a parallel DC path
 PASS Enable networks and exposed pad references
-PASS Jack, switch, eFuses, input network, thirteen mating contacts and six test pads
+PASS Jack, switch, eFuses, input network, nine J2 contacts and six test pads
 PASS U11 RPW0010A land centers and dimensions
 PASS U11 stencil and split power apertures
 PASS U12 RPW0010A land centers and dimensions

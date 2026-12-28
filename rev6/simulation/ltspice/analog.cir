@@ -1,4 +1,4 @@
-* Rev 6 + Rev B / ANALOG / schematic-based behavioral switching study
+* Rev 6 + cable + Rev B / ANALOG / schematic-based behavioral switching study
 * S numbers in closing order: 3, 9, 1, 10, 2, 11
 .param t1=47m t2=49m t3=45m t4=1000m t5=1000m t6=1000m t7=1000m t8=1000m t9=46m t10=48m t11=50m
 .param contact=20m swres=30m capfactor=1

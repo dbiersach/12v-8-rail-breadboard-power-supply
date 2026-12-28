@@ -1,6 +1,6 @@
 # Rev 6 breadboard supply
 
-Rev 6 is an unbuilt prototype for engineering review. The board takes isolated, regulated 12 V DC at J1 and supplies seven voltages with a common return. U12 controls the rise of the main input, and C71 and C72 delay the two inverters. The mating interface matches the [Rev B load tester](../rev5_tester_revB/kicad/). Use the [Rev 6 theory guide](manual/Theory-of-Operation.md) or its [Rev 6 PDF](manual/Theory-of-Operation.pdf).
+Rev 6 is an unbuilt prototype for engineering review. The board takes isolated, regulated 12 V DC at J1 and supplies seven voltages with a common return. U12 controls the rise of the main input, and C71 and C72 delay the two inverters. J2 is the only output socket. The [Rev B load tester](../rev5_tester_revB/kicad/) requires a [test cable](#rev-b-test-cable). Never plug it directly into the board. Use the [Rev 6 theory guide](manual/Theory-of-Operation.md) or its [Rev 6 PDF](manual/Theory-of-Operation.pdf).
 
 **Hold for engineering review before ordering.** The files specify a populated board. They do not establish stock, assembly acceptance, fixture compatibility, safety, a continuous rating or a finished instrument. There is no supplier quote. The supplier or an integrator must deliver a complete assembled and tested unit with no customer fabrication, fitting, rework or testing.
 
@@ -11,8 +11,8 @@ Rev 6 is an unbuilt prototype for engineering review. The board takes isolated, 
 | File | Purpose |
 | --- | --- |
 | [Gerber ZIP](jlcpcb/12v-3a-to-8rail-rev6-gerbers.zip) | Four copper layers, two masks, two silkscreens, front paste, profile, job file and separate PTH and NPTH drills |
-| [BOM](jlcpcb/12v-3a-to-8rail-rev6-jlcpcb-bom.csv) | Per-board quantities, manufacturer part numbers and 57 LCSC codes |
-| [Component placement list](jlcpcb/12v-3a-to-8rail-rev6-jlcpcb-cpl.csv) | 159 top placements with centers in mm and rotations in degrees |
+| [BOM](jlcpcb/12v-3a-to-8rail-rev6-jlcpcb-bom.csv) | Per-board quantities, manufacturer part numbers and 56 LCSC codes |
+| [Component placement list](jlcpcb/12v-3a-to-8rail-rev6-jlcpcb-cpl.csv) | 158 top placements with centers in mm and rotations in degrees |
 | [KiCad project](kicad/12v-3a-to-8rail-rev6.kicad_pro) and [schematic](12v-3a-to-8rail-rev6-schematic.pdf) | KiCad 10 sources, local libraries and electrical reference |
 | [Assembly locator](renders/assembly-locator.pdf) and [fabrication view](renders/assembly-top.svg) | Component side, jack on the left. Check pad 1 against the schematic and footprint. |
 | [Copper plots](renders/copper-layers.pdf), [front](renders/board-top.png) and [rear](renders/board-bottom.png) | Layer review. The rear PNG looks from underneath. |
@@ -28,24 +28,38 @@ Only the three files in [jlcpcb](jlcpcb/) belong in the PCB and assembly upload 
 - The profile spans 105 × 77 mm with corner cutouts. Specify 1.6 mm four-layer FR-4, ENIG, green mask and white legend. The job file targets 35 µm outer copper and 15.2 µm inner copper. The outer dielectric gaps are 0.2104 mm and the core is 1.065 mm. Confirm the supplier stack and thickness tolerances.
 - Require filled and copper capped via-in-pad construction. The 16 plated 0.20 mm T1 via drills sit under U3, U4 and U7. Confirm treatment of the other 0.30 mm T2 vias and any process surcharge. Leave all component drills and three plated J1 slots open. H1 through H4 are 3.5 mm nonplated mounting holes. Gerber data alone cannot specify the filling process.
 - The top stencil has paste for 155 surface mount parts. Each TPS259470ARPWR has 16 paste openings, including split apertures over pads 5 and 6. Check stencil thickness, bridging and voids by inspection and X-ray. The U3 exposed pad is GND. U4 and U7 exposed pads are −15V_PRE and −5V_PRE. U2, U5 and U6 tabs are +3V3_OUT, GND and −15V_PRE respectively.
-- Fit and solder J1, SW1, J2 and J3 as through-hole parts. Verify stock, orientation, process and any hand assembly charges at the supplier. No bottom placements. Leave R22 through R25 and C57 through C60 empty. TP1 through TP6 and SH1 through SH8 are bare pads. No shield cans are specified.
+- Fit and solder J1, SW1 and J2 as through-hole parts. Verify stock, orientation, process and any hand assembly charges at the supplier. No bottom placements. Leave R22 through R25 and C57 through C60 empty. TP1 through TP6 and SH1 through SH8 are bare pads. No shield cans are specified.
 - Inspect C1, C19, C33, C47 and C64 polarity. C33 and C47 positives face GND. D15 pad 1 is the cathode on +12V_SW. D2 must be the bidirectional SMBJ13CA even though the generic SMB pattern has a bar. Inspect all rectifiers and LEDs. Do not substitute a unidirectional input TVS.
 
 ## Placement review
 
-The [KiCad positions](verification/placement-kicad.csv) use the lower left auxiliary origin, positive Y upward. Gerbers and drill files share KiCad’s original origin. Verify registration against the outline, J1 slots, H1 to H4 and sockets. The CPL applies the following center offsets in mm.
+The [KiCad positions](verification/placement-kicad.csv) use the lower left auxiliary origin, positive Y upward. Gerbers and drill files share KiCad’s original origin. Verify registration against the outline, J1 slots, H1 to H4 and J2. The CPL applies the following center offsets in mm.
 
 | Part | ΔX | ΔY | Rotation added |
 | --- | --- | --- | --- |
 | J1 | −3.000 | −2.325 | 0° |
 | J2 | 0 | +10.160 | −90° |
-| J3 | 0 | +3.810 | −90° |
 | SW1 | 0 | −2.000 | 0° |
 | U5 and U6 | −1.350 | 0 | 0° |
 | U3 | 0 | 0 | −90° |
 | LED1 through LED7 | 0 | 0 | 180° |
 
-All other offsets are zero. The supplier must compare each library preview with the footprint pin map, including U11 and U12 pin 1, LED8 polarity and SW1 operation. From the component side J1 and SW1 face left and J3 sits above J2. Both sockets face right with pin 1 at the bottom. Confirm P2 and P3 mate without lifting or bending the boards. No vendor preview, part reservation or DFM approval is on record.
+All other offsets are zero. The supplier must compare each library preview with the footprint pin map, including U11 and U12 pin 1, LED8 polarity and SW1 operation. From the component side J1 and SW1 face left and J2 opens to the right with pin 1 at the bottom. Check cable orientation and full engagement. No vendor preview, part reservation or DFM approval is on record.
+
+## Rev B test cable
+
+A Rev B tester plugged directly into J2 would leave the load bank floating. Even with all seven voltages correct at idle, a load could feed current into another output. The test supplier must provide and verify one reusable cable per test station. Quote the fixture separately from the per board price. No test cable is needed for normal breadboard use.
+
+| Supply end | Tester end | Function |
+| --- | --- | --- |
+| J2 pins 1, 2, 3, 5, 6, 8, 9 | P2 pins 1, 2, 3, 5, 6, 8, 9 respectively | Seven separate outputs |
+| J2.7 | P2.7 only | Meter reference at TST3 |
+| J2.4 | P3 pins 1 through 4 together | Load return from TST10 |
+| Cable terminal at J2.4 | Separate sense lead to P2.4 | TST6 measures the voltage on the cable side of the return contact |
+
+The supplier sources a nine pin male plug for J2 and female connectors for P2 and P3, all on 2.54 mm centers. With components facing up, pin 1 is at the bottom of each row. Provide insulated leads, a rated branch connection at the J2.4 terminal, an insulated splice at P3, strain relief, pin 1 marks and a guide that prevents reversal or offset. Keep J2.7 separate from the return throughout the cable. Verify fit and continuity with power removed [before loading](manual/Theory-of-Operation.md#p49).
+
+For breadboard use, J2.4 and J2.7 both connect to output ground. At the individual [test limits](manual/Theory-of-Operation.md#p5), positive rails alone could return 0.25 + 0.50 + 0.10 + 0.50 = 1.35 A. The negative rails alone could draw 1.10 A in the opposite direction. Both totals assume the shared limits also hold. [JLCPCB lists 3 A for J2](https://jlcpcb.com/partdetail/hanxia-HX_PM2_54_1x9P_WCY/C22438150). That catalog value cannot establish a safe current for a jumper, a breadboard strip or a group of adjacent loaded contacts. Qualify the full path, including uneven sharing and temperature rise, before release.
 
 ## Delivery and release conditions
 
@@ -54,7 +68,7 @@ All other offsets are zero. The supplier must compare each library preview with 
 | PCB assembler | Source every BOM line, fabricate and electrically test the board, solder both assembly types, clean, inspect, X-ray hidden joints and supply inspection results. Confirm minimum quantities, parts charges and any sourcing or process exclusions. |
 | Instrument integrator | Supply a certified isolated 12 V DC, 3 A adapter with 5.5 × 2.1 mm center positive plug, cable, strain relief and all insulating supports, mounting hardware, washers, spacers, screws and feet. Assemble and verify fit. Provide labeled output leads with insulated returns for the intended application. |
 | Enclosure supplier or integrator | For an enclosed instrument, supply the [Hammond 1591XXSSBK](https://www.hammfg.com/files/parts/pdf/1591XXSSBK.pdf), measure the assembled hardware, dimension and machine openings, install the board and lid and check plug engagement and actuator clearance. Quote machining and finish separately. No cutout coordinates are authorized by the STEP model. |
-| Test supplier | Provide the assembled [Rev B tester](../rev5_tester_revB/jlcpcb/) or an equivalent qualified fixture and run the [bench sequence](manual/Theory-of-Operation.md#p45). A Rev B fixture needs its own connectors, two support bars, insulating spacers, feet, screws, washers, nuts, guard and three correctly oriented [masks](../rev5_tester_revB/mechanical/). Include installation and verification of all contacts and blocked switch positions. |
+| Test supplier | Provide the assembled [Rev B tester](../rev5_tester_revB/jlcpcb/) or an equivalent qualified fixture and run the [bench sequence](manual/Theory-of-Operation.md#p45). A Rev B fixture needs the [test cable](#rev-b-test-cable), its own connectors, two support bars, insulating spacers, feet, screws, washers, nuts, guard and three correctly oriented [masks](../rev5_tester_revB/mechanical/). Include installation and verification of all contacts and blocked switch positions. |
 
 A separately delivered tester, alternative cases, guarded vents and heat sinks are optional and require separate prices. The qualified fixture and testing remain required. The costs of all items, minimum quantities, inspection, shipping and any extra operations remain unquoted. If a PCB assembler excludes any operation, a supplier must accept responsibility for that work before release.
 

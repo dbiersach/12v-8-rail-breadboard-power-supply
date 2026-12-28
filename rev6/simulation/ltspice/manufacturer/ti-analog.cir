@@ -1,4 +1,4 @@
-* Rev 6 + Rev B / ANALOG / TI transient models with U2/U5/U6/U11/U12 estimates
+* Rev 6 + cable + Rev B / ANALOG / TI transient models with U2/U5/U6/U11/U12 estimates
 * S numbers in closing order: 3, 9, 1, 10, 2, 11
 .param t1=250u t2=300u t3=200u t4=1000m t5=1000m t6=1000m t7=1000m t8=1000m t9=225u t10=275u t11=325u
 .param contact=20m swres=30m capfactor=1
