@@ -2,7 +2,7 @@
 
 These text decks simulate the active pair together. They use a switched behavioral model built from the board netlists, the fitted values and the project's control estimates. They require LTspice only. No third-party encrypted models, absolute library paths or custom symbols are required.
 
-For the [TI transient model comparison](manufacturer/), use the separate precharged decks, local model preparation instructions and time windows in that directory.
+[Appendix C of the theory guide](../../../output/pdf/Theory-of-Operation.md#p65) compares the TI and simplified models under identical switch commands. Use the [TI study directory](manufacturer/) for the precharged decks, model preparation instructions and measurement windows.
 
 ## Run a case
 

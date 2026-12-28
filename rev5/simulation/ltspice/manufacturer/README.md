@@ -1,6 +1,6 @@
 # Rev 5 with TI transient models and the Rev B tester
 
-The [illustrated supplement](../../../../output/pdf/TI-Model-Comparison.pdf) and [Markdown edition](../../../../output/pdf/TI-Model-Comparison.md) explain the waveforms and limitations. This study uses five TI PSpice libraries at seven IC positions. All four switching converters use TI's transient models. Four other ICs retain the [parent study](../README.md) approximations. The stimulus, starting conditions and timing differ from the original 50 ms experiment with a discharged board. These results describe a short load transient.
+[Appendix C of the theory guide](../../../../output/pdf/Theory-of-Operation.md#p65) explains the waveforms and limitations on [pages 65 to 70 of the PDF](../../../../output/pdf/Theory-of-Operation.pdf#page=65). This study uses five TI PSpice libraries at seven IC positions. All four switching converters use TI's transient models. Four other ICs retain the [parent study](../README.md) approximations. The stimulus, starting conditions and timing differ from the original 50 ms experiment with a discharged board. These results describe a short load transient.
 
 ## Run in LTspice
 
