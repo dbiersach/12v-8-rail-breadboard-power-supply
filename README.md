@@ -1,11 +1,12 @@
 # Breadboard power supplies
 
-Rev 5 takes 12 V and supplies seven voltages plus ground. **Keep the 19 V adapter away from Rev 5.** The Rev 6 prototype takes 19 V and supplies eight voltages plus one ground. The Rev B tester plugs directly into Rev 5. Its ground contacts land on live outputs on Rev 6. Use only a supplier-verified [adapter cable](rev6/README.md#rev-b-test-cable) for Rev 6.
+Rev 5 takes 12 V and supplies seven voltages plus ground. **Keep the 19 V adapter away from Rev 5.** The Rev 6 and Rev 7 prototypes take 19 V and supply eight voltages plus one ground. The Rev B tester plugs directly into Rev 5. Its ground contacts land on live outputs on both 19 V boards. Use a supplier-verified cable for [Rev 6](rev6/README.md#rev-b-test-cable) or [Rev 7](rev7/manual/Theory-of-Operation.md#the-rev-b-tester-and-its-return-cable).
 
 | Supply | Theory of operation | Design status |
 |---|---|---|
 | Rev 5 | [Markdown](rev5/manual/Theory-of-Operation.md) · [Rev 5 PDF](rev5/manual/Theory-of-Operation.pdf) | See the [inrush assessment](rev5/manual/Theory-of-Operation.md#p76) and [D1 cooling options](rev5/manual/Theory-of-Operation.md#p77). |
 | Rev 6 | [Markdown](rev6/manual/Theory-of-Operation.md) · [Rev 6 PDF](rev6/manual/Theory-of-Operation.pdf) | [Unbuilt prototype](rev6/README.md) with eight 500 mA design targets. Eight synchronous converters share a [passive heat sink](rev6/mechanical/passive-cooling.pdf). The board can restart after a thermal trip. Adapter and thermal qualification remain open. |
+| Rev 7 | [Markdown](rev7/manual/Theory-of-Operation.md) · [Rev 7 PDF](rev7/manual/Theory-of-Operation.pdf) | [185 × 115 mm prototype](rev7/README.md) with four current ranges, latched fault lights and manual reset. The [quote package](rev7/quotation/Rev7-turnkey-RFQ.zip) excludes a heat sink. Sensor sourcing and full-load qualification remain open. |
 
 ![Rev 5 power supply, component side](rev5/renders/board-top.png)
 

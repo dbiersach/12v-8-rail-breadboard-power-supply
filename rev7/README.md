@@ -1,0 +1,17 @@
+# Rev 7 adjustable protection prototype
+
+**Engineering hold.** This 185 × 115 mm, four-layer supply takes 19 V DC, 3.42 A through J1 (5.5 × 2.5 mm, center positive). The board uses natural airflow and copper spreading. The target of 500 mA from every rail at once below 60 °C requires supplier qualification. A higher-loss case exceeds the limit.
+
+![Component side of the compact Rev 7 supply](renders/rev7-3d-top.png)
+
+SW2 selects a nominal load of 25, 50, 100 or 500 mA per rail. A forward overload shuts down all eight converters. LED10 through LED17 identify the affected rails. SW3 resets the latches on release. A power interruption can clear the memory and a thermal trip can restart automatically. Disconnect all sources and verify discharge before moving SW2 or wiring. Never mate the Rev B tester directly.
+
+| Item | Files |
+|---|---|
+| Operation, limitations and safety | [Manual](manual/Theory-of-Operation.md) and [PDF](manual/Theory-of-Operation.pdf) |
+| KiCad 10 | [Project](kicad/19v-8rail-rev7.kicad_pro), [schematic PDF](19v-8rail-rev7-schematic.pdf), [board](kicad/19v-8rail-rev7.kicad_pcb), [mechanical model](19v-8rail-rev7-board.step) |
+| Electrical and thermal assumptions | [LTspice studies](simulation/ltspice/README.md) |
+| Fabrication and integration | [JLCPCB files](jlcpcb/README.md), [mechanical parts](mechanical/integration-bom.csv), [supplier tests](verification/supplier-test-record.pdf) |
+| Pricing only | [Quotation request](quotation/Rev7-turnkey-RFQ.pdf) and [complete supplier package](quotation/Rev7-turnkey-RFQ.zip) |
+
+Open the project with the KiCad 10 standard libraries and 3D packages installed. Keep the project library tables, local Rail6 footprints and models together. Use the [design checks](verification/release-checks.txt) and [placement export](verification/placement-kicad.csv) with the [layer views](renders/copper-layers.pdf). Inspect the supplier preview before any manufacturing approval. The eight current sensors require a sourcing decision. The request covers a complete, tested delivery.

@@ -1,0 +1,8 @@
+Rev 7 | 19 V | KiCad 10.0.9 | Engineering review only
+ERC and DRC reports accompany this file. KiCad checks schematic parity with zones refilled.
+988 schematic node assignments match PCB pad nets, including J2 pins 1 through 9.
+343 fitted references match the BOM, KiCad positions and assembly placements.
+65 BOM groups. Values and catalog codes match the schematic and PCB.
+339 surface mount parts have front paste. J1, J2, SW1 and SW2 require through-hole assembly.
+13 ZIP members match the exported Gerbers, drills and job file byte for byte.
+Open checks include jack fit, placement preview, thermal qualification, input protection and supplier acceptance.

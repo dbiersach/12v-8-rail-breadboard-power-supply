@@ -1,0 +1,20 @@
+* Rev 7 19 V / thermal / behavioral averaged stage study
+.param contact=20m swres=30m capfactor=1
+.param cramp=100n iramp=2u swdelay=1m pulseR=10 damping=10 inputL=10u inputDCR=22m localC=220n
+.param vs=19 vline=18.05 cable_l=1.5u cable_r=.100 ilim=2.98 cen=22n ibias=1.2u
+.include supply.inc
+Rreturn loadgnd 0 35m
+.options plotwinsize=0 method=gear threads=2
+.temp 27
+.save V(aux5) V(ldoin) V(resetn) I(R200) I(R207) V(enable) V(tempv) V(trip) V(jack) V(gin) I(Lcable) V(fused) V(pch) V(bus) V(tp5) V(tp6) V(rawn15) V(ctrl3) V(ctrl5) V(ctrl1) V(ctrl2) V(ctrl13) V(ctrl7) V(ctrl6) V(ctrl4) I(Blim) I(R56) I(R57) I(L7) V(p15v_out) V(p12v_out) V(p5v_out) V(p3v3_out) V(n3v3_out) V(n5v_out) V(n12v_out) V(n15v_out)
+.tran 0 360m 0 1u uic
+
+* Imposed example sensor die temperature, volts represent degrees C.
+Vtemp trip gin PWL(0 30 255m 54 257m 56 270m 56 280m 44 360m 40)
+Strip enable gin trip gin HOT
+.model HOT SW(Ron=50 Roff=1G Vt=50 Vh=5)
+.meas tran shutdown MIN V(enable,gin) FROM 258m TO 270m
+.meas tran peakoff MAX I(Blim) FROM 258m TO 270m
+.meas tran endbus AVG V(bus) FROM 359m TO 360m
+.meas tran vbias AVG V(tempv,gin) FROM 250m TO 255m
+.end

@@ -1,0 +1,12 @@
+deck,window,x_axis,y_axis,traces
+full.cir,0 to 40 us,time,current A,"I(Lcable) I(R56) I(R57)"
+full.cir,0 to 275 ms,time,current A,"I(Lcable) I(Blim)"
+full.cir,0 to 275 ms,time,voltage V,"V(bus) V(p15v_out) V(p12v_out) V(p5v_out) V(p3v3_out) V(n3v3_out) V(n5v_out) V(n12v_out) V(n15v_out)"
+return.cir,70 to 70.016 ms,time,current A,I(Lcable)
+comparison/baseline.cir,70 to 70.016 ms,time,current A,I(Lcable)
+trip.cir,0 to 440 us,time,current A as volts,V(selected)
+trip.cir,0 to 440 us,time,voltage V,"V(ref) V(trip) V(enable) V(energ) V(press)"
+trip.cir,150 to 170 us,time,current A,"I(Dled1) I(Dled2) I(Dled3) I(Dled4) I(Dled5) I(Dled6) I(Dled7) I(Dled8)"
+passive.cir,DC at 1 ms,loss W,board temperature C,30+V(n3y4)
+switching.cir,2.75 to 3 ms,time,current A,I(L3)
+switching.cir,2.75 to 3 ms,time,voltage V,V(r4)

@@ -1,0 +1,202 @@
+# Rev 7 theory of operation
+
+## Eight rails with a shared trip selector
+
+Rev 7 takes 19 V DC from a regulated, isolated 3.42 A adapter with a 5.5 × 2.5 mm center-positive plug. The 185 × 115 mm board measures 7.28 × 4.53 inches. It uses natural airflow over both faces. The quoted design excludes a heat sink and fan.
+
+![Rev 7 component side, angled KiCad view](../renders/rev7-3d-angle.png)
+
+**Prototype for engineering review.** The design target is 500 mA on each of eight outputs at the same time. In 30 °C air, the model estimates a peak board temperature of 56.7 °C under nominal conditions and 66.7 °C with higher losses. The supplier must verify continuous operation and the 60 °C limit before classroom use.
+
+SW2 selects one current range for all eight rails. Each rail has its own shunt, current monitor and red fault light. If one trips, the circuit shuts down all eight converters. A single failure can otherwise leave an amplifier running on one supply.
+
+The selector controls when shutdown starts. Stored energy can flow into a wiring error before the rail voltage falls. **Begin with 25 mA. Disconnect power and verify discharge before rewiring.**
+
+[Rev 7 schematic](../19v-8rail-rev7-schematic.pdf) and [assembly drawing](../renders/assembly-locator.pdf)
+
+## Reading the socket and fault lights
+
+With the component side up and J1 on the left, read J2 from top to bottom. The green RAIL lights indicate voltage upstream of the shunts. The red TRIP lights identify channels that crossed the selected threshold. LED8 near TP5 and TP6 reports the separate +15 V electronic fuse fault.
+
+| J2 | Rail | Full load | Red light | Power path, shunt and sensor |
+|---|---|---|---|---|
+| 9 | +15 V | +14.902 V | LED10 | U3, FB10, U8, R200, U20 |
+| 8 | +12 V | +11.863 V | LED11 | U5, FB11, F11, R201, U21 |
+| 7 | +5 V | +4.946 V | LED12 | U1, FB12, U11, R202, U22 |
+| 6 | +3.3 V | +3.233 V | LED13 | U2, FB13, F13, R203, U23 |
+| 5 | GND | 0 V | None | TP4, shared return |
+| 4 | -3.3 V | -3.233 V | LED14 | U13, FB14, F14, R204, U24 |
+| 3 | -5 V | -4.883 V | LED15 | U7, FB15, F15, R205, U25 |
+| 2 | -12 V | -11.863 V | LED16 | U6, FB16, F16, R206, U26 |
+| 1 | -15 V | -14.883 V | LED17 | U4, FB17, F17, R207, U27 |
+
+[Full-load results](../simulation/ltspice/results.csv) give average pin voltages relative to TP4 from 274 to 275 ms with eight 500 mA loads. The calculation includes 20 mΩ of estimated wiring per rail beyond each shunt. Contact and jumper drops can lower the voltage at a breadboard.
+
+For a dual-supply amplifier, connect J2.7 to its positive supply, J2.3 to its negative supply and J2.5 to circuit common with power disconnected. A meter with its black lead at J2.5 should read opposite signs. The voltage from J2.7 to J2.3 is about 10 V.
+
+Equal positive and negative currents can cancel at J2.5. Four positive rails alone at 500 mA each return 2 A through that single contact. The opposite load reverses the current. The supplier must qualify the contact and return lead in both cases.
+
+## What the four settings mean
+
+Use the smallest range that accommodates the circuit, including output current and capacitor charging. For example, a 100 Ω resistor from +5 V to J2.5 draws about 50 mA and dissipates 0.25 W. On the 25 mA range the +5 V channel should trip. A load near the 50 mA setting can trip early on some boards.
+
+R200 through R207 each drop 0.050 Ω × 0.500 A = 25 mV at full load and dissipate 12.5 mW. With both gain pins high, each [MAX49925XATB+T](https://www.analog.com/media/en/technical-documentation/data-sheets/max49925.pdf) multiplies that drop by 100. A 500 mA load produces about 2.5 V. On negative rails, conventional current flows from J2 toward the regulator, so the two sense inputs exchange sides.
+
+SW2 connects one tap on R230 through R234 to THRESH. R235 pulls an open selector toward zero. The divider allows about 7 to 8 percent above the range label to accommodate normal load current. These are nominal load ranges, not hard ceilings.
+
+| SW2 | Reference | Static trip | Ramp trip | Sensitivity example |
+|---|---|---|---|---|
+| 25 mA | 135 mV | 27.0 mA | 27.2 mA | 21.0 to 33.2 mA |
+| 50 mA | 270 mV | 54.0 mA | 54.3 mA | 46.6 to 61.6 mA |
+| 100 mA | 534 mV | 106.8 mA | 107.4 mA | 96.8 to 117.1 mA |
+| 500 mA | 2.694 V | 538.8 mA | 541.8 mA | 511.8 to 566.6 mA |
+
+[LTspice trip sweep](../simulation/ltspice/trip.csv) uses 5.00 V bias and a rising current. The [sensitivity calculation](../simulation/ltspice/sensitivity.csv) combines ±2% bias, ±1% divider and shunt, ±200 µV input offset, ±3.5 mV comparator offset and ±0.3% gain. These are illustrative assumptions. At gain 100 the data sheet gives the gain error over only ±8 mV of sense input. The 500 mA point exceeds that interval. Measure all 32 combinations.
+
+At 25 mA the shunt signal is only 1.25 mV. A shared copper path or switching spike can matter. A reverse current can escape detection because the reference pins sit at ground. Do not connect another supply to J2.
+
+## How the fault stays visible
+
+D46, R250 and R251 feed [U35](https://www.ti.com/lit/ds/symlink/tps7b69-q1.pdf) from SYS_IN ahead of U12. This 5 V supply keeps the comparators, latches and red LEDs powered when U12 turns off. AUX5 uses GND_IN at TP2. The load return is TP4 on the other side of the input filter.
+
+When a monitor output exceeds THRESH, [U28 or U29](https://www.ti.com/lit/ds/symlink/tlv1704.pdf) pulls the channel's preset input low. The corresponding half of [U30 through U33](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf) stores the fault. Its Q output lights the red LED through 2 kΩ and drives TRIP through D40 through D43. Several channels can latch during a single event.
+
+Q5 pulls U12 shutdown low. Q6 drives four pairs of optocouplers. U40 through U47 pull the converter enable pins toward their respective local grounds. This gives the converters a shutdown signal while the bus capacitors discharge. The outputs have no individual disconnect switches.
+
+### Reset after an overload
+
+Record the red lights before removing power. Turn SW1 off. Disconnect the adapter and any other energy source. Check discharge as described under supplier tests before touching wiring. Correct the cause before reenergizing the circuit.
+
+With the auxiliary supply alive, SW3 pulls the manual reset input of [U34](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX811-MAX812.pdf) low. D45 and R236 inhibit U12. Releasing SW3 starts the supervisor delay. The rising RESET_N edge clocks zeros into the latches. A persistent fault can trip the circuit again. Holding SW3 down inhibits operation.
+
+**The memory is volatile.** Moving SW1 to OFF alone leaves the fault stored. Loss and restoration of AUX5 can clear it. A thermal shutdown can also restart automatically. Keep SW1 off during power changes. Never rely on a dark LED as proof of discharge.
+
+[trip.cir](../simulation/ltspice/trip.cir) exercises eight channels on four ranges. Each case lights the intended LED alone, holds shutdown and trips again after the modeled reset. The model compresses the delay and assumes output decay. It cannot predict fault energy or prove that a student circuit survives a short.
+
+## Input protection and startup
+
+J1.1 feeds the 4 A fast fuse F1. J1.2 and J1.3 return to GND_IN. D2 limits short voltage excursions across the fused input. A current-limited adapter may never clear F1. Neither part sets a precise ceiling on jack current.
+
+![Current in the first 40 microseconds from full.cir](figures/first.png)
+
+L7 resists a sudden increase in current. With 19 V across 10 µH, the initial slope is about 1.9 A/µs. R56 in parallel with L7 conducts while that current builds and damps ringing. The slightly negative current in R56 indicates that the voltage across L7 briefly reverses.
+
+C61 provides local decoupling. R57 remains in series with C70 even during a quick reconnection. With C70 empty, the first estimate for this branch is 19 V / 10 Ω = 1.9 A. The nominal time constant is 10 Ω × 10 µF = 100 µs. The jack also supplies the other branches, including the protection electronics.
+
+The [full.cir](../simulation/ltspice/full.cir) model gives 2.62 A peak jack current during the first millisecond. Q2 and Q3 control reverse blocking ahead of [U12](https://www.ti.com/lit/ds/symlink/tps2663.pdf). The model uses a simplified forward path. Verify Q2 pin orientation, reverse feed, gate discharge and turnoff ringing on the assembled unit.
+
+**SW1 leaves the input filter and AUX5 live.** Disconnect every source before changing leads or the range.
+
+## Current when power returns
+
+An input bypass switch can remain on while the capacitor discharges. A returning adapter then charges the capacitor through a low resistance. The Rev 7 input uses passive damping throughout the interruption.
+
+![Input comparison for a 50 ms gap](figures/reconnect.png)
+
+With a 19.95 V source, a precharged 680 µF reservoir, a 0.3 µH cable and an assumed 2.3 A returning load, the [comparison circuit](../simulation/ltspice/comparison/baseline.cir) reaches 18.97 A. [Rev 7 return.cir](../simulation/ltspice/return.cir) reaches 4.34 A. The two circuits also differ in auxiliary loading. These are modeled peaks.
+
+| Study | Cases | Peak at J1 | Peak at SYS_IN |
+|---|---|---|---|
+| [Cold connection](../simulation/ltspice/cold.csv) | 64 | 3.39 A | 23.48 V |
+| [Residual charge](../simulation/ltspice/residual.csv) | 64 | 1.93 A | 21.85 V |
+| [Interruption](../simulation/ltspice/interruption.csv) | 14 | 4.34 A | 19.88 V |
+| [Contact bounce](../simulation/ltspice/bounce.csv) | 24 | 3.52 A | 20.10 V |
+| [Fast reconnection](../simulation/ltspice/fast.csv) | 12 | 4.22 A | 20.10 V |
+
+The reservoir can supply a pulse above the adapter's 3.42 A continuous rating. The supplier must check J1 contact wear, D2 clamp energy, L7 saturation, U12 recovery, adapter foldback and both 10 Ω pulse resistors. R56 reaches 45.70 W in bounce and R57 reaches 51.64 W on cold connection. Compare pulse width, energy and repetition with the [SR1206JR-7W10RL](https://jlcpcb.com/partdetail/C874067) curves. Never reproduce bounce by hand.
+
+## The main bus and the eight converters
+
+R52 through R54 set the input voltage window. When the voltage is in range, SW1 is on and the shutdown inputs release, U12 charges the bus. A nominal 2 µA into C69 (100 nF) gives a 20 V/s timing ramp. With a gain of 25, the output rises about 0.5 V/ms. A 19 V rise takes about 38 ms after enable.
+
+![Input and electronic fuse current in full.cir](figures/charge.png)
+
+L6, C52 through C54 and the two windings of L5 filter switching current. Measure TP1 relative to TP2 and TP3 relative to TP4. The return winding has finite resistance. Never bypass it with a grounded instrument lead.
+
+Each positive [LMR36520FADDAR](https://www.ti.com/lit/ds/symlink/lmr36520.pdf) steps the bus down. Its high-side transistor drives the inductor from VIN. Its low-side transistor carries current during the rest of the switching cycle. U8 protects +15 V and U11 protects +5 V. F11 and F13 protect the other positive outputs. Their fuse ratings do not set the SW2 threshold.
+
+U13, U7, U6 and U4 use the same regulator in an inverting connection. The inductor returns to TP4. The controller and its exposed pad sit at a negative voltage. The feedback divider runs from TP4 to that local reference. With an 18.25 V bus and a -15 V reservoir, U4 sees about 33.25 V across its supply pins.
+
+**Keep protective earth intact.** The supplier must use rated differential probes for floating measurements. Grounding a negative thermal pad through an instrument or a metal support can short the rail.
+
+## Startup and simultaneous loading
+
+![Eight rail voltages and the bus relative to TP4 in full.cir](figures/rise.png)
+
+In [full.cir](../simulation/ltspice/full.cir), SW1 turns on at 1 ms. The model releases the supervisor at 181 ms. Loads rise to 500 mA each between 251 and 252 ms. The source drops to 18.05 V at 260 ms and returns to 19 V at 265 ms. TP3 falls to 17.47 V relative to TP4 during the dip.
+
+Over the last millisecond the jack supplies 2.063 A and 38.62 W. The socket delivers 34.90 W, or 90.4% of the jack power. As a check, eight perfectly regulated outputs would supply 2 × (15 + 12 + 5 + 3.3) V × 0.5 A = 35.3 W. The difference includes losses between the regulators and J2.
+
+### Ripple and current peaks
+
+The averaged model assumes that no channel trips. A [fixed-duty switching study](../simulation/ltspice/switching.csv) separately estimates ripple at 400 kHz on an 18.25 V bus. The highest simulated inductor peak is 1.61 A in L3. The raw -15 V reservoir varies by about 12.3 mV peak to peak. The supplier must check inductance at temperature, effective capacitance at bias, loop stability and the minimum voltage at each ripple valley.
+
+The negative converter carries current during only part of each cycle to deliver charge to the load. Its inductor can therefore carry considerably more than the 500 mA delivered at the pin. The unused capacity of the adapter does not raise the rating of an individual output.
+
+## Board temperature without a heat sink
+
+At 30 °C ambient, [passive.cir](../simulation/ltspice/passive.cir) represents the board as 851 copper cells, each 5 × 5 mm. The middle estimate uses 55% effective copper and a combined heat transfer coefficient of 11 W/(m²·K) over the projected area. The estimate assumes free air above and below the board.
+
+| Load | Jack W | Socket W | Loss W | Peak board °C |
+|---|---|---|---|---|
+| Unloaded | 1.60 | 0.00 | 1.60 | 46.4 |
+| Base | 15.57 | 13.57 | 1.99 | 48.3 |
+| Analog | 16.89 | 14.82 | 2.07 | 48.7 |
+| Digital | 17.58 | 15.41 | 2.17 | 49.2 |
+| Eight at 500 mA | 38.62 | 34.90 | 3.71 | 56.7 |
+| Higher losses | 40.20 | 34.79 | 5.41 | 66.7 |
+
+Values round independently. The [thermal sweep](../simulation/ltspice/passive.csv) places the nominal full-load average at 45.9 °C. As a check, 3.713 W / (0.185 m × 0.115 m × 11 W/(m²·K)) gives a rise of 15.9 °C. The hottest modeled cell includes U35. Its estimated dissipation is 0.042 A × (18.6 V - 5 V - 94 Ω × 0.042 A) = 0.405 W.
+
+At the same load, reducing the heat transfer coefficient to 9 gives 60.9 °C. Reducing effective copper to 30% at the original coefficient gives 62.3 °C. Actual copper connections, guard clearance, airflow and sensor current need measurement. These are board estimates. Component junctions can run hotter.
+
+[U14 through U16](https://www.ti.com/lit/ds/symlink/tmp302.pdf) can shut down U12 near 55 °C and restart near 45 °C. A sensor may miss a hotter area or trip before the load test finishes. [thermal.cir](../simulation/ltspice/thermal.cir) imposes the sensor temperature. It verifies only the modeled shutdown and recovery.
+
+**Release requires a measured peak below 60 °C without cycling.** If the board fails, withhold the continuous rating. Check U35 and its copper first. A heat sink requires separate evidence and approval.
+
+## The Rev B tester and its return cable
+
+**Never plug the Rev B tester directly into Rev 7.** Two tester sense contacts would touch live rails. The supplier uses an inspected cable or a dedicated eight-channel load fixture. The cable is optional for the owner.
+
+| Supply socket | Tester contact | Function |
+|---|---|---|
+| J2.1, .2, .3 | P2.1, .2, .3 | -15, -12 and -5 V |
+| J2.4 | Insulated breakout | -3.3 V, separate load to J2.5 |
+| J2.5 | P2.4 and P2.7 | Separate sense leads to TST6 and TST3 |
+| J2.5 | P3.1 through P3.4 | Load return to TST10 |
+| J2.6, .7 | P2.5, .6 | +3.3 and +5 V |
+| J2.8, .9 | P2.8, .9 | +12 and +15 V |
+
+Both sense leads start at the cable side of J2.5. A missing P3 return can leave idle readings plausible. Check all thirteen contacts and the load return separately with the fixture disconnected. Check the eleven branch resistances before applying power.
+
+| Model | Closed tester switches | Negative 3.3 V output |
+|---|---|---|
+| [Base](../simulation/ltspice/base.cir) | 1, 3, 4, 6, 7, 9, 10 | Unloaded |
+| [Analog](../simulation/ltspice/analog.cir) | 1, 2, 3, 9, 10, 11 | Unloaded |
+| [Digital](../simulation/ltspice/digital.cir) | 1, 3, 4, 5, 6, 7, 8, 9, 10 | Unloaded |
+
+Use the [tester model](../simulation/ltspice/tester.inc) for branch values and connections. A reading from TST9 to TST10 should be negative. Compare it with the voltage from J2.1 to J2.5 to check cable loss. Keep the two sense nodes separate from TST10.
+
+The supplier must use a separate load bank for simultaneous 500 mA qualification. The three tester combinations do not exercise that condition. Change fixture connections only after discharge.
+
+## Supplier tests and release conditions
+
+**Engineering hold.** A qualified supplier must deliver the unit fully assembled and tested. The [acceptance record](../verification/supplier-test-record.md) lists the required measurements. No hardware results are available.
+
+### Before handling or changing the fixture
+
+Turn SW1 and all loads off, deenergize the bench source, unplug J1 and disconnect USB and all other supplies. Check TP1, C61, C70, AUX5 and the switched input relative to TP2. Check TP3, C64 and each output relative to TP4. Wait until every magnitude falls below 0.5 V and the load bank cools. Never short a capacitor to discharge it.
+
+### First article
+
+Inspect pad orientation, via fill and solder joints. Verify the jack, selector positions, reset contact, shunt sense paths and return continuity without power. Check every negative local ground for isolation from the supports. Use the [fabrication files](../jlcpcb/README.md) and [pad netlist](../19v-8rail-rev7-kicad-netlist.net).
+
+With SW1 off and loads disconnected, start with an isolated DC source at zero volts and a 0.10 A current limit. Raise voltage gradually. Stop for sustained limiting, wrong polarity, unexpected output or heating. Confirm the bias supply and supervisor delay before enabling the bus under a reviewed current budget.
+
+Use programmable loads with independent limits. Check all eight trip paths on every setting. Record maximum current, voltage decay, stored energy, shutdown of the other rails, reset and restart behavior. Never use a blind short. Stop for oscillation, smoke, unexpected restart, excessive voltage or any temperature limit.
+
+### Acceptance
+
+The supplier must verify the actual adapter, all fitted parts, control labels and protective guard. Repeat load tests at 30 °C in still air with the delivered supports. Record the hottest board location and package temperatures. Stop at 60 °C board temperature or a lower applicable component limit. A thermal trip during normal loading fails the test.
+
+[Simulation assumptions](../simulation/ltspice/README.md) and [design checks](../verification/release-checks.txt) identify what the files cover. The supplier must resolve open items before any release.
