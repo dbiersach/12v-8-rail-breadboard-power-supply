@@ -1,5 +1,7 @@
 # Rev 7 adjustable protection prototype
 
+Use the [fillable Rev 7 bench test guide](output/pdf/Rev7-Bench-Test-Guide.pdf) to record probe readings, current trips and manual reset checks for each supply.
+
 **Engineering hold.** This 185 × 115 mm, four-layer supply takes 19 V DC, 3.42 A through J1 (5.5 × 2.5 mm, center positive). The board uses natural airflow and copper spreading. The target of 500 mA from every rail at once below 60 °C requires bench qualification. At higher losses the hottest sensor location reaches an estimated 54.6 °C and the board hot spot reaches 57.3 °C. Any sensor can shut down the bus at a nominal 60 °C. The supply can restart automatically once all tripped sensors cool to about 50 °C.
 
 ![Component side of the compact Rev 7 supply](renders/rev7-3d-top.png)

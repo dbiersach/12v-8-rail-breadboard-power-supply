@@ -1,5 +1,7 @@
 # Rev 5 breadboard supply
 
+Use the [fillable bench test guide](output/pdf/Rev5-RevB-Bench-Test-Guide.pdf) to check the Rev 5 supply and Rev B tester when they arrive. Read the shutdown procedure on page 3 before applying power.
+
 The Rev 5 [theory guide](manual/Theory-of-Operation.md) and [PDF](manual/Theory-of-Operation.pdf) cover the supply and the [Rev B load tester](../rev5_tester_revB/kicad/). Use the [pin table](manual/Theory-of-Operation.md#p5) to check the individual outputs and the limits that apply when several rails share a load.
 
 Rev 5 is a prototype. Before ordering, review [input surge and D1 heating](manual/Theory-of-Operation.md#p76) and the [cooling options](manual/Theory-of-Operation.md#p77). The supplier must source all parts, assemble the complete unit with its mounting hardware and verify it under load. The [hardware requirements](manual/Theory-of-Operation.md#p44) cover the tester supports, guard and masks.

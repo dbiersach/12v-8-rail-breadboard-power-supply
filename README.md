@@ -8,6 +8,10 @@ Rev 5 takes 12 V and supplies seven voltages plus ground. **Keep the 19 V adapte
 | Rev 6 | [Markdown](rev6/manual/Theory-of-Operation.md) · [Rev 6 PDF](rev6/manual/Theory-of-Operation.pdf) | [Unbuilt prototype](rev6/README.md) with eight 500 mA design targets. Eight synchronous converters share a [passive heat sink](rev6/mechanical/passive-cooling.pdf). The board can restart after a thermal trip. Adapter and thermal qualification remain open. |
 | Rev 7 | [Markdown](rev7/manual/Theory-of-Operation.md) · [Rev 7 PDF](rev7/manual/Theory-of-Operation.pdf) | [185 × 115 mm prototype](rev7/README.md) with four current ranges, latched fault lights and manual reset. The [quote package](rev7/quotation/Rev7-turnkey-RFQ.zip) excludes a heat sink. The INA214C monitors share a buffered reference. Full-load thermal qualification remains open. |
 
+## Fillable bench test guides
+
+Use a separate copy of the [Rev 5 supply and Rev B tester guide](rev5/output/pdf/Rev5-RevB-Bench-Test-Guide.pdf) for each pair. Check the tester while detached and the supply alone before connecting them. The [Rev 7 guide](rev7/output/pdf/Rev7-Bench-Test-Guide.pdf) covers the 19 V prototype and its selectable current protection.
+
 ![Rev 5 power supply, component side](rev5/renders/board-top.png)
 
 ## Rev 5 guide to the circuit and tests
