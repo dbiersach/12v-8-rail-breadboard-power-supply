@@ -1,0 +1,5 @@
+layer,net,window_mm2,c439514_zone_fill_mm2,INA214C_zone_fill_mm2
+B.Cu,GND_IN,270.9,221.9,243.0
+In1.Cu,GND_IN,270.9,249.9,262.4
+In2.Cu,GND_IN,270.9,249.9,262.4
+F.Cu,GND_IN,270.9,149.5,149.6

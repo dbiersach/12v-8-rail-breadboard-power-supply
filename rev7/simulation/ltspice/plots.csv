@@ -10,3 +10,7 @@ trip.cir,150 to 170 us,time,current A,"I(Dled1) I(Dled2) I(Dled3) I(Dled4) I(Dle
 passive.cir,DC at 1 ms,loss W,board temperature C,30+V(n3y4)
 switching.cir,2.75 to 3 ms,time,current A,I(L3)
 switching.cir,2.75 to 3 ms,time,voltage V,V(r4)
+trip.cir,0 to 440 us,time,voltage V,"V(vzero) V(ref)"
+clamp.cir,0 to 150 us,time,voltage V,"V(mon) V(protected)"
+off.cir,0 to 2 s,time,voltage V,"V(z,gin) V(n3v3_local,gin) V(n5v_local,gin) V(n12v_local,gin) V(n15v_local,gin)"
+passive.cir,DC at 1 ms,loss W,board temperature C,"30+V(n3y18) 30+V(n5y16) 30+V(n8y7) 30+V(n17y7)"

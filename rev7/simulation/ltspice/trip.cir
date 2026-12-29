@@ -1,25 +1,29 @@
-* Rev 7. One selected channel ramped, seven at 5 mA. Each channel has separate fault memory.
+* Rev 7 INA214 30 kHz single pole at nominal gain. One selected channel ramped, seven at 5 mA. Each channel has separate fault memory.
 * The reset command compresses the MAX811 delay. Time is relative to power-good.
 .step param sel list 1 2 3 4
 .step param chan 1 8 1
 .param rated={table(sel,1,.025,2,.05,3,.1,4,.5)}
 .param vcc=5 gain=100 shunt=.05 offset=0
 Vaux aux 0 {vcc}
-R230 t1 0 510
+R252 aux div 40.2k
+R253 div 0 10k
+E36 vzero 0 div 0 1
+R230 t1 vzero 510
 R231 t2 t1 510
 R232 t3 t2 1k
 R233 t4 t3 8.2k
-R234 aux t4 8.66k
-R235 ref 0 1Meg
+R234 aux t4 4.87k
+R235 ref vzero 1Meg
 Rsw1 t1 ref {if(sel==1,.1,1G)}
 Rsw2 t2 ref {if(sel==2,.1,1G)}
 Rsw3 t3 ref {if(sel==3,.1,1G)}
 Rsw4 t4 ref {if(sel==4,.1,1G)}
 
-* Manual reset held between 180 and 250 us. A release edge follows at 270 us.
+* Manual reset held between 180 and 270 us. A release edge follows at 270 us.
 Vhold press 0 PWL(0 0 180u 0 180.1u 5 270u 5 270.1u 0)
 Vclock clear 0 PULSE(0 5 270.1u 5n 5n 100n 1)
 Vdemand demand 0 PWL(0 .8 40u .8 90u 1.3 140u 1.3 141u .8 340u .8 350u 1.4 450u 1.4)
+.model guard D(Ron=20 Roff=100Meg Vfwd=.36)
 .model logic SW(Ron=10 Roff=1T Vt=2.5 Vh=.05)
 .model red D(Ron=30m Roff=1G Vfwd=1.85)
 .model oring D(Ron=1 Roff=1G Vfwd=.32)
@@ -42,9 +46,9 @@ Cdecay energ 0 8n IC=1
 Brail1 r1 0 V=15*V(energ)
 R200 r1 j1 {shunt}
 Bload1 j1 0 I=1*V(energ)*if({chan}==1,V(demand)*{rated},.005)
-Bamp1 sense1 0 V=limit((V(r1,j1)+{offset})*{gain},0,{vcc}-.05)
+Bamp1 sense1 0 V=limit(V(vzero)+(V(r1,j1)+{offset})*{gain},0,{vcc}-.05)
 Rdelay1 sense1 filtered1 1k
-Cdelay1 filtered1 0 600p
+Cdelay1 filtered1 0 5.305n IC=.996016
 Bcmp1 set1 0 V=if(V(filtered1)>V(ref),5,0)
 Sset1 aux q1 set1 0 logic
 Sclear1 q1 0 clear 0 logic
@@ -60,9 +64,9 @@ Dled1 led1 0 red
 Brail2 r2 0 V=12*V(energ)
 R201 r2 j2 {shunt}
 Bload2 j2 0 I=1*V(energ)*if({chan}==2,V(demand)*{rated},.005)
-Bamp2 sense2 0 V=limit((V(r2,j2)+{offset})*{gain},0,{vcc}-.05)
+Bamp2 sense2 0 V=limit(V(vzero)+(V(r2,j2)+{offset})*{gain},0,{vcc}-.05)
 Rdelay2 sense2 filtered2 1k
-Cdelay2 filtered2 0 600p
+Cdelay2 filtered2 0 5.305n IC=.996016
 Bcmp2 set2 0 V=if(V(filtered2)>V(ref),5,0)
 Sset2 aux q2 set2 0 logic
 Sclear2 q2 0 clear 0 logic
@@ -78,9 +82,9 @@ Dled2 led2 0 red
 Brail3 r3 0 V=5*V(energ)
 R202 r3 j3 {shunt}
 Bload3 j3 0 I=1*V(energ)*if({chan}==3,V(demand)*{rated},.005)
-Bamp3 sense3 0 V=limit((V(r3,j3)+{offset})*{gain},0,{vcc}-.05)
+Bamp3 sense3 0 V=limit(V(vzero)+(V(r3,j3)+{offset})*{gain},0,{vcc}-.05)
 Rdelay3 sense3 filtered3 1k
-Cdelay3 filtered3 0 600p
+Cdelay3 filtered3 0 5.305n IC=.996016
 Bcmp3 set3 0 V=if(V(filtered3)>V(ref),5,0)
 Sset3 aux q3 set3 0 logic
 Sclear3 q3 0 clear 0 logic
@@ -96,9 +100,9 @@ Dled3 led3 0 red
 Brail4 r4 0 V=3.3*V(energ)
 R203 r4 j4 {shunt}
 Bload4 j4 0 I=1*V(energ)*if({chan}==4,V(demand)*{rated},.005)
-Bamp4 sense4 0 V=limit((V(r4,j4)+{offset})*{gain},0,{vcc}-.05)
+Bamp4 sense4 0 V=limit(V(vzero)+(V(r4,j4)+{offset})*{gain},0,{vcc}-.05)
 Rdelay4 sense4 filtered4 1k
-Cdelay4 filtered4 0 600p
+Cdelay4 filtered4 0 5.305n IC=.996016
 Bcmp4 set4 0 V=if(V(filtered4)>V(ref),5,0)
 Sset4 aux q4 set4 0 logic
 Sclear4 q4 0 clear 0 logic
@@ -114,10 +118,13 @@ Dled4 led4 0 red
 Brail5 r5 0 V=-3.3*V(energ)
 R204 j5 r5 {shunt}
 Bload5 j5 0 I=-1*V(energ)*if({chan}==5,V(demand)*{rated},.005)
-Bamp5 sense5 0 V=limit((V(j5,r5)+{offset})*{gain},0,{vcc}-.05)
+Bamp5 sense5 0 V=limit(V(vzero)+(V(j5,r5)+{offset})*{gain},0,{vcc}-.05)
 Rdelay5 sense5 filtered5 1k
-Cdelay5 filtered5 0 600p
-Bcmp5 set5 0 V=if(V(filtered5)>V(ref),5,0)
+Cdelay5 filtered5 0 5.305n IC=.996016
+R260 filtered5 protected5 22k
+D50 0 protected5 guard
+Cstray5 protected5 0 12p IC=.996016
+Bcmp5 set5 0 V=if(V(protected5)>V(ref),5,0)
 Sset5 aux q5 set5 0 logic
 Sclear5 q5 0 clear 0 logic
 Cmemory5 q5 0 1n IC=0
@@ -132,10 +139,13 @@ Dled5 led5 0 red
 Brail6 r6 0 V=-5*V(energ)
 R205 j6 r6 {shunt}
 Bload6 j6 0 I=-1*V(energ)*if({chan}==6,V(demand)*{rated},.005)
-Bamp6 sense6 0 V=limit((V(j6,r6)+{offset})*{gain},0,{vcc}-.05)
+Bamp6 sense6 0 V=limit(V(vzero)+(V(j6,r6)+{offset})*{gain},0,{vcc}-.05)
 Rdelay6 sense6 filtered6 1k
-Cdelay6 filtered6 0 600p
-Bcmp6 set6 0 V=if(V(filtered6)>V(ref),5,0)
+Cdelay6 filtered6 0 5.305n IC=.996016
+R261 filtered6 protected6 22k
+D51 0 protected6 guard
+Cstray6 protected6 0 12p IC=.996016
+Bcmp6 set6 0 V=if(V(protected6)>V(ref),5,0)
 Sset6 aux q6 set6 0 logic
 Sclear6 q6 0 clear 0 logic
 Cmemory6 q6 0 1n IC=0
@@ -150,10 +160,13 @@ Dled6 led6 0 red
 Brail7 r7 0 V=-12*V(energ)
 R206 j7 r7 {shunt}
 Bload7 j7 0 I=-1*V(energ)*if({chan}==7,V(demand)*{rated},.005)
-Bamp7 sense7 0 V=limit((V(j7,r7)+{offset})*{gain},0,{vcc}-.05)
+Bamp7 sense7 0 V=limit(V(vzero)+(V(j7,r7)+{offset})*{gain},0,{vcc}-.05)
 Rdelay7 sense7 filtered7 1k
-Cdelay7 filtered7 0 600p
-Bcmp7 set7 0 V=if(V(filtered7)>V(ref),5,0)
+Cdelay7 filtered7 0 5.305n IC=.996016
+R262 filtered7 protected7 22k
+D52 0 protected7 guard
+Cstray7 protected7 0 12p IC=.996016
+Bcmp7 set7 0 V=if(V(protected7)>V(ref),5,0)
 Sset7 aux q7 set7 0 logic
 Sclear7 q7 0 clear 0 logic
 Cmemory7 q7 0 1n IC=0
@@ -168,10 +181,13 @@ Dled7 led7 0 red
 Brail8 r8 0 V=-15*V(energ)
 R207 j8 r8 {shunt}
 Bload8 j8 0 I=-1*V(energ)*if({chan}==8,V(demand)*{rated},.005)
-Bamp8 sense8 0 V=limit((V(j8,r8)+{offset})*{gain},0,{vcc}-.05)
+Bamp8 sense8 0 V=limit(V(vzero)+(V(j8,r8)+{offset})*{gain},0,{vcc}-.05)
 Rdelay8 sense8 filtered8 1k
-Cdelay8 filtered8 0 600p
-Bcmp8 set8 0 V=if(V(filtered8)>V(ref),5,0)
+Cdelay8 filtered8 0 5.305n IC=.996016
+R263 filtered8 protected8 22k
+D53 0 protected8 guard
+Cstray8 protected8 0 12p IC=.996016
+Bcmp8 set8 0 V=if(V(protected8)>V(ref),5,0)
 Sset8 aux q8 set8 0 logic
 Sclear8 q8 0 clear 0 logic
 Cmemory8 q8 0 1n IC=0
@@ -185,7 +201,7 @@ Bselected selected 0 V=if({chan}==1,I(R200),0)+if({chan}==2,I(R201),0)+if({chan}
  .options method=gear plotwinsize=0 threads=1
 .temp 27
 .tran 0 440u 0 20n uic
-.save V(selected) V(ref) V(trip) V(enable) V(energ) V(press) V(inhibit) V(q1) V(q8) I(Dled1) I(Dled2) I(Dled3) I(Dled4) I(Dled5) I(Dled6) I(Dled7) I(Dled8)
+.save V(vzero) V(selected) V(ref) V(trip) V(enable) V(energ) V(press) V(inhibit) V(q1) V(q8) I(Dled1) I(Dled2) I(Dled3) I(Dled4) I(Dled5) I(Dled6) I(Dled7) I(Dled8)
 .meas tran pre MAX V(trip) FROM 15u TO 35u
 .meas tran threshold AVG V(ref) FROM 10u TO 20u
 .meas tran tripA FIND V(selected) WHEN V(trip)=2.5 RISE=1

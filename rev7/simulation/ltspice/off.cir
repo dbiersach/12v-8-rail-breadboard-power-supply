@@ -1,0 +1,27 @@
+* Rev 7 INA214 19 V / resistance / behavioral averaged stage study
+.param contact=20m swres=30m capfactor=0.45
+.param cramp=100n iramp=2u swdelay=2 pulseR=10 damping=10 inputL=10u inputDCR=31m localC=120n
+.param vs=18.05 vline=18.05 cable_l=1.5u cable_r=.150 ilim=2.98 cen=22n ibias=1.2u
+.include resistance.inc
+Rreturn loadgnd 0 35m
+Ip15 p15v_out loadgnd PWL(0 0 251m 0 252m .5)
+Ip12 p12v_out loadgnd PWL(0 0 251m 0 252m .5)
+Ip5 p5v_out loadgnd PWL(0 0 251m 0 252m .5)
+Ip3v3 p3v3_out loadgnd PWL(0 0 251m 0 252m .5)
+In3v3 loadgnd n3v3_out PWL(0 0 251m 0 252m .5)
+In5 loadgnd n5v_out PWL(0 0 251m 0 252m .5)
+In12 loadgnd n12v_out PWL(0 0 251m 0 252m .5)
+In15 loadgnd n15v_out PWL(0 0 251m 0 252m .5)
+.options plotwinsize=0 method=gear threads=2
+.temp 27
+.save V(z) V(n3v3_local) V(n5v_local) V(n12v_local) V(n15v_local) I(R250) I(B35) V(aux5) V(ldoin) V(resetn) I(R200) I(R207) V(jack) V(gin) I(Lcable) V(fused) V(pch) V(bus) V(tp5) V(tp6) V(rawn15) V(ctrl3) V(ctrl5) V(ctrl1) V(ctrl2) V(ctrl13) V(ctrl7) V(ctrl6) V(ctrl4) I(Blim) I(R56) I(R57) I(L7) V(p15v_out) V(p12v_out) V(p5v_out) V(p3v3_out) V(n3v3_out) V(n5v_out) V(n12v_out) V(n15v_out)
+.tran 0 2 0 20u uic
+.meas tran float0 MAX V(n3v3_local,gin) FROM 0 TO 2
+.meas tran room0 MIN V(z,n3v3_local) FROM 1m TO 2
+.meas tran float1 MAX V(n5v_local,gin) FROM 0 TO 2
+.meas tran room1 MIN V(z,n5v_local) FROM 1m TO 2
+.meas tran float2 MAX V(n12v_local,gin) FROM 0 TO 2
+.meas tran room2 MIN V(z,n12v_local) FROM 1m TO 2
+.meas tran float3 MAX V(n15v_local,gin) FROM 0 TO 2
+.meas tran room3 MIN V(z,n15v_local) FROM 1m TO 2
+.end

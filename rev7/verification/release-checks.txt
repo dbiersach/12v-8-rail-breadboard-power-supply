@@ -1,8 +1,14 @@
 Rev 7 | 19 V | KiCad 10.0.9 | Engineering review only
 ERC and DRC reports accompany this file. KiCad checks schematic parity with zones refilled.
-988 schematic node assignments match PCB pad nets, including J2 pins 1 through 9.
-343 fitted references match the BOM, KiCad positions and assembly placements.
-65 BOM groups. Values and catalog codes match the schematic and PCB.
-339 surface mount parts have front paste. J1, J2, SW1 and SW2 require through-hole assembly.
+959 schematic node assignments match PCB pad nets, including J2 pins 1 through 9.
+347 fitted references match the BOM, KiCad positions and assembly placements.
+66 BOM groups. Values and catalog codes match the schematic and PCB.
+343 surface mount parts have front paste. J1, J2, SW1 and SW2 require through-hole assembly.
 13 ZIP members match the exported Gerbers, drills and job file byte for byte.
 Open checks include jack fit, placement preview, thermal qualification, input protection and supplier acceptance.
+Copper areas in u12-copper.csv estimate the union of filled GND_IN zone polygons on a 0.01 mm grid. The 12.9 x 21 mm window extends from X 44.5 to 57.4 and Y 35 to 56 mm in KiCad sheet coordinates. It excludes separate trace and pad contributions. Reference geometry is commit c439514.
+Nine 0.20 mm drilled GND_IN vias connect U12 pad 25. Five nearby 0.25 mm drilled GND_IN vias connect the planes. U23 pin 2 uses a 0.20 mm via in its land. Require filled, planarized and copper-capped lands.
+All eight shunts, monitor polarities, local returns, bypass nets, reference, comparator inputs, latch presets, red LEDs and isolated enable connections match shutdown-paths.csv.
+All 66 public catalog titles match the fitted MPNs and cover one unit before attrition. Confirm allocation and assembly acceptance separately.
+The 23 LTspice decks include a comparison circuit. All 32 trip cases pass the modeled latch and reset sequence. The passive grid uses conductance stepping in 35 cases and agrees within 0.005 C with an independent solution of the same grid.
+Engineering hold. At the 4.439 W modeled loss U14 and U15 cells exceed the nominal shutdown temperature. Verify actual loads, local ground behavior, clamp limits, trip accuracy and stability on the supplier's protected fixture.

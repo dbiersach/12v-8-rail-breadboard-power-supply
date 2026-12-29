@@ -198,7 +198,7 @@ Bref13 set13 0 V=min(3.37*V(ramp13),max(V(bus)-.25,0)*0+30)
 Bctl13 cmd13 0 V=limit((V(set13)-V(0,rawn3v3))*40,0,1.18)
 Rctl13 cmd13 ctrl13 1k
 Cctl13 ctrl13 0 5n
-Gout13 rawn3v3 0 ctrl13 0 1
+Bstage13 rawn3v3 0 I=if(V(ramp13)>.001,V(ctrl13),0)
 Bdraw13 bus 0 I=(max(V(0,rawn3v3),0)*V(ctrl13)+0.23300*(V(ctrl13)*(1+max(V(0,rawn3v3),0)/max(V(bus),4)))**2+V(ramp13)*(0.078+0.086*V(ctrl13)))/max(4,V(bus))
 Cbank13 0 rawn3v3 {88u*capfactor} Rser=3m
 Rbead13 rawn3v3 nf33 25m
@@ -218,7 +218,7 @@ Bref7 set7 0 V=min(5.02*V(ramp7),max(V(bus)-.25,0)*0+30)
 Bctl7 cmd7 0 V=limit((V(set7)-V(0,rawn5))*40,0,1.18)
 Rctl7 cmd7 ctrl7 1k
 Cctl7 ctrl7 0 5n
-Gout7 rawn5 0 ctrl7 0 1
+Bstage7 rawn5 0 I=if(V(ramp7)>.001,V(ctrl7),0)
 Bdraw7 bus 0 I=(max(V(0,rawn5),0)*V(ctrl7)+0.23300*(V(ctrl7)*(1+max(V(0,rawn5),0)/max(V(bus),4)))**2+V(ramp7)*(0.078+0.086*V(ctrl7)))/max(4,V(bus))
 Cbank7 0 rawn5 {88u*capfactor} Rser=3m
 Rbead7 rawn5 nf5 25m
@@ -238,7 +238,7 @@ Bref6 set6 0 V=min(12*V(ramp6),max(V(bus)-.25,0)*0+30)
 Bctl6 cmd6 0 V=limit((V(set6)-V(0,rawn12))*40,0,1.18)
 Rctl6 cmd6 ctrl6 1k
 Cctl6 ctrl6 0 5n
-Gout6 rawn12 0 ctrl6 0 1
+Bstage6 rawn12 0 I=if(V(ramp6)>.001,V(ctrl6),0)
 Bdraw6 bus 0 I=(max(V(0,rawn12),0)*V(ctrl6)+0.24700*(V(ctrl6)*(1+max(V(0,rawn12),0)/max(V(bus),4)))**2+V(ramp6)*(0.078+0.086*V(ctrl6)))/max(4,V(bus))
 Cbank6 0 rawn12 {110u*capfactor} Rser=3m
 Rbead6 rawn12 nf12 25m
@@ -258,7 +258,7 @@ Bref4 set4 0 V=min(15.02*V(ramp4),max(V(bus)-.25,0)*0+30)
 Bctl4 cmd4 0 V=limit((V(set4)-V(0,rawn15))*40,0,1.18)
 Rctl4 cmd4 ctrl4 1k
 Cctl4 ctrl4 0 5n
-Gout4 rawn15 0 ctrl4 0 1
+Bstage4 rawn15 0 I=if(V(ramp4)>.001,V(ctrl4),0)
 Bdraw4 bus 0 I=(max(V(0,rawn15),0)*V(ctrl4)+0.24700*(V(ctrl4)*(1+max(V(0,rawn15),0)/max(V(bus),4)))**2+V(ramp4)*(0.078+0.086*V(ctrl4)))/max(4,V(bus))
 Cbank4 0 rawn15 {110u*capfactor} Rser=3m
 Rbead4 rawn15 nf15 25m
@@ -291,7 +291,7 @@ Rw6 n12v_tap n12v_out 20m
 R207 n15v_local n15v_tap 50m
 Rw7 n15v_tap n15v_out 20m
 
-.param logicload=42m
+.param logicload=2.10m sensorIq=65u
 * Rev 7 separate protection supply, simplified LDO pass path and monitor load
 D46 pch auxraw SCH
 R250 auxraw drop 47
@@ -305,3 +305,21 @@ Bprotect aux5 gin I={logicload}*limit(V(aux5,gin)/3,0,1)
 Breset resetn gin V=if(time>181m,V(aux5,gin),0)
 R236 enable block 4.7k
 D45 block resetn SCH
+
+* INA214 supply current estimate only. 100 nF per local bypass, 2.2 mA total support budget.
+Cpositive aux5 gin 400n
+Bpositive aux5 gin I=4*{sensorIq}*limit(V(aux5,gin)/3,0,1)
+Bneg0 aux5 n3v3_local I={sensorIq}*limit(V(aux5,n3v3_local)/3,0,1)
+Cneg0 aux5 n3v3_local 100n
+Bneg1 aux5 n5v_local I={sensorIq}*limit(V(aux5,n5v_local)/3,0,1)
+Cneg1 aux5 n5v_local 100n
+Bneg2 aux5 n12v_local I={sensorIq}*limit(V(aux5,n12v_local)/3,0,1)
+Cneg2 aux5 n12v_local 100n
+Bneg3 aux5 n15v_local I={sensorIq}*limit(V(aux5,n15v_local)/3,0,1)
+Cneg3 aux5 n15v_local 100n
+
+* OPA333 divider. Buffer quiescent current and comparator support included in logicload
+R252 aux5 div 40.2k
+R253 div gin 10k
+Ezero z gin div gin 1
+C249 aux5 gin 100n

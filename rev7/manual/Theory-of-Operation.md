@@ -6,7 +6,7 @@ Rev 7 takes 19 V DC from a regulated, isolated 3.42 A adapter with a 5.5 × 2.5 
 
 ![Rev 7 component side, angled KiCad view](../renders/rev7-3d-angle.png)
 
-**Prototype for engineering review.** The design target is 500 mA on each of eight outputs at the same time. In 30 °C air, the model estimates a peak board temperature of 56.7 °C under nominal conditions and 66.7 °C with higher losses. The supplier must verify continuous operation and the 60 °C limit before classroom use.
+**Prototype for engineering review.** The design target is 500 mA on each of eight outputs at the same time. In 30 °C air, the model estimates a peak board temperature of 49.6 °C under nominal conditions and 59.5 °C with higher losses. In the higher-loss case U14 and U15 may shut down the supply before it reaches equilibrium. The supplier must verify continuous operation and the 60 °C limit before classroom use.
 
 SW2 selects one current range for all eight rails. Each rail has its own shunt, current monitor and red fault light. If one trips, the circuit shuts down all eight converters. A single failure can otherwise leave an amplifier running on one supply.
 
@@ -40,20 +40,38 @@ Equal positive and negative currents can cancel at J2.5. Four positive rails alo
 
 Use the smallest range that accommodates the circuit, including output current and capacitor charging. For example, a 100 Ω resistor from +5 V to J2.5 draws about 50 mA and dissipates 0.25 W. On the 25 mA range the +5 V channel should trip. A load near the 50 mA setting can trip early on some boards.
 
-R200 through R207 each drop 0.050 Ω × 0.500 A = 25 mV at full load and dissipate 12.5 mW. With both gain pins high, each [MAX49925XATB+T](https://www.analog.com/media/en/technical-documentation/data-sheets/max49925.pdf) multiplies that drop by 100. A 500 mA load produces about 2.5 V. On negative rails, conventional current flows from J2 toward the regulator, so the two sense inputs exchange sides.
+R200 through R207 drop 0.050 Ω × 0.500 A = 25 mV at full load and dissipate 12.5 mW each. Each [INA214CIDCKR](https://www.ti.com/lit/ds/symlink/ina210.pdf) amplifies the drop by 100 and adds V_ZERO. At 5.00 V bias, 500 mA produces about 0.996 V + 2.500 V = 3.496 V relative to TP2.
 
-SW2 connects one tap on R230 through R234 to THRESH. R235 pulls an open selector toward zero. The divider allows about 7 to 8 percent above the range label to accommodate normal load current. These are nominal load ranges, not hard ceilings.
+SW2 connects one tap on R230 through R234 to THRESH. R235 pulls an open selector toward V_ZERO. The divider allows about 7 to 8 percent above the label so the circuit can carry the nominal load. The trip current also depends on how fast the load rises.
 
-| SW2 | Reference | Static trip | Ramp trip | Sensitivity example |
+| SW2 | THRESH | Static trip | Ramp (mA) | Sensitivity example |
 |---|---|---|---|---|
-| 25 mA | 135 mV | 27.0 mA | 27.2 mA | 21.0 to 33.2 mA |
-| 50 mA | 270 mV | 54.0 mA | 54.3 mA | 46.6 to 61.6 mA |
-| 100 mA | 534 mV | 106.8 mA | 107.4 mA | 96.8 to 117.1 mA |
-| 500 mA | 2.694 V | 538.8 mA | 541.8 mA | 511.8 to 566.6 mA |
+| 25 mA | 1.131 V | 27.1 mA | 28.4 to 28.5 | 22.8 to 31.4 mA |
+| 50 mA | 1.266 V | 54.1 mA | 56.7 to 56.9 | 48.3 to 60.1 mA |
+| 100 mA | 1.531 V | 107.0 mA | 112.3 to 112.7 | 98.4 to 116.0 mA |
+| 500 mA | 3.699 V | 540.6 mA | 567.1 to 568.6 | 513.7 to 568.4 mA |
 
-[LTspice trip sweep](../simulation/ltspice/trip.csv) uses 5.00 V bias and a rising current. The [sensitivity calculation](../simulation/ltspice/sensitivity.csv) combines ±2% bias, ±1% divider and shunt, ±200 µV input offset, ±3.5 mV comparator offset and ±0.3% gain. These are illustrative assumptions. At gain 100 the data sheet gives the gain error over only ±8 mV of sense input. The 500 mA point exceeds that interval. Measure all 32 combinations.
+In the [LTspice sweep](../simulation/ltspice/trip.csv), each ramp rises from 80% to 130% of the label in 50 µs. The [sensitivity calculation](../simulation/ltspice/sensitivity.csv) combines ±2% bias, ±1% resistors, ±80 µV input offset, ±5.7 mV of comparator and clamp error and ±0.5% gain. These assumptions illustrate static uncertainty. TI specifies gain error over only ±5 mV of shunt input. The supplier must measure all 32 combinations.
 
-At 25 mA the shunt signal is only 1.25 mV. A shared copper path or switching spike can matter. A reverse current can escape detection because the reference pins sit at ground. Do not connect another supply to J2.
+At 25 mA the shunt signal is only 1.25 mV. An input error of 60 µV alone shifts the indicated current by 1.2 mA. Check the voltage directly at the shunt pads. Reverse current can escape detection. Do not connect another supply to J2.
+
+## How the monitors read negative rails
+
+The four positive monitors use GND_IN at TP2. The INA214C cannot measure -15 V relative to its ground pin. Each negative monitor therefore connects its own ground to the regulator side of its shunt. Current flows from the socket toward the negative regulator, so IN+ connects to the socket side and IN- to the regulator side.
+
+For example, when the regulator side of R207 sits at -15.000 V and the socket side sits at -14.975 V, U27 sees +25 mV across its inputs. Its local supply spans about 20 V from its ground pin to AUX5. C227 bypasses those two pins. The four negative ground pins sit at four different voltages. **Never connect them together or to an earthed probe clip.**
+
+### A shared voltage reference
+
+R252 and R253 divide 5 V by 5.02. [U36](https://www.ti.com/lit/ds/symlink/opa333.pdf) buffers the resulting 0.996 V for all eight REF pins and the bottom of the selector ladder. R234 is 4.87 kΩ. Raising the reference leaves room for a negative rail to drift above TP2 while the converters are off.
+
+In [off.cir](../simulation/ltspice/off.cir), the modeled disabled rails rise as high as +0.534 V during two seconds with SW1 off. The ideal buffer leaves at least 0.461 V above those local references from 1 ms onward. Disconnect all sources before checking the 0.5 V discharge limit. Verify real buffer startup, bias loss, fuse opening and power removal.
+
+### Protecting the comparator inputs
+
+R260 through R263 limit current into D50 through D53. Each [BAS70H](https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf) has its cathode at the comparator and anode at GND_IN. The [clamp sweep](../simulation/ltspice/clamp.csv) forces a monitor output to -15 V through 22 kΩ. At the highest assumed diode drop, the comparator input reaches -0.493 V, close to its -0.5 V absolute limit. Measure clamp voltage and leakage over temperature before release. Never apply reverse power to the socket to reproduce this model.
+
+The [bias study](../simulation/ltspice/resistance-bias.csv) reaches a 20.02 V monitor supply span. TI rates the part for 26 V, but specifies the supply rejection test only through 18 V. Verify trip error at the actual voltage and temperature.
 
 ## How the fault stays visible
 
@@ -93,17 +111,17 @@ An input bypass switch can remain on while the capacitor discharges. A returning
 
 ![Input comparison for a 50 ms gap](figures/reconnect.png)
 
-With a 19.95 V source, a precharged 680 µF reservoir, a 0.3 µH cable and an assumed 2.3 A returning load, the [comparison circuit](../simulation/ltspice/comparison/baseline.cir) reaches 18.97 A. [Rev 7 return.cir](../simulation/ltspice/return.cir) reaches 4.34 A. The two circuits also differ in auxiliary loading. These are modeled peaks.
+With a 19.95 V source, a precharged 680 µF reservoir, a 0.3 µH cable and an assumed 2.3 A returning load, the [comparison circuit](../simulation/ltspice/comparison/baseline.cir) reaches 18.97 A. [Rev 7 return.cir](../simulation/ltspice/return.cir) reaches 4.06 A. The two circuits also differ in auxiliary loading. These are modeled peaks.
 
 | Study | Cases | Peak at J1 | Peak at SYS_IN |
 |---|---|---|---|
 | [Cold connection](../simulation/ltspice/cold.csv) | 64 | 3.39 A | 23.48 V |
 | [Residual charge](../simulation/ltspice/residual.csv) | 64 | 1.93 A | 21.85 V |
-| [Interruption](../simulation/ltspice/interruption.csv) | 14 | 4.34 A | 19.88 V |
-| [Contact bounce](../simulation/ltspice/bounce.csv) | 24 | 3.52 A | 20.10 V |
-| [Fast reconnection](../simulation/ltspice/fast.csv) | 12 | 4.22 A | 20.10 V |
+| [Interruption](../simulation/ltspice/interruption.csv) | 14 | 4.06 A | 19.90 V |
+| [Contact bounce](../simulation/ltspice/bounce.csv) | 24 | 3.47 A | 20.15 V |
+| [Fast reconnection](../simulation/ltspice/fast.csv) | 12 | 3.64 A | 20.15 V |
 
-The reservoir can supply a pulse above the adapter's 3.42 A continuous rating. The supplier must check J1 contact wear, D2 clamp energy, L7 saturation, U12 recovery, adapter foldback and both 10 Ω pulse resistors. R56 reaches 45.70 W in bounce and R57 reaches 51.64 W on cold connection. Compare pulse width, energy and repetition with the [SR1206JR-7W10RL](https://jlcpcb.com/partdetail/C874067) curves. Never reproduce bounce by hand.
+The reservoir can supply a pulse above the adapter's 3.42 A continuous rating. The supplier must check J1 contact wear, D2 clamp energy, L7 saturation, U12 recovery, adapter foldback and both 10 Ω pulse resistors. R56 reaches 45.81 W in bounce and R57 reaches 51.64 W on cold connection. Compare pulse width, energy and repetition with the [SR1206JR-7W10RL](https://jlcpcb.com/partdetail/C874067) curves. Never reproduce bounce by hand.
 
 ## The main bus and the eight converters
 
@@ -123,9 +141,9 @@ U13, U7, U6 and U4 use the same regulator in an inverting connection. The induct
 
 ![Eight rail voltages and the bus relative to TP4 in full.cir](figures/rise.png)
 
-In [full.cir](../simulation/ltspice/full.cir), SW1 turns on at 1 ms. The model releases the supervisor at 181 ms. Loads rise to 500 mA each between 251 and 252 ms. The source drops to 18.05 V at 260 ms and returns to 19 V at 265 ms. TP3 falls to 17.47 V relative to TP4 during the dip.
+In [full.cir](../simulation/ltspice/full.cir), SW1 turns on at 1 ms. The model releases the supervisor at 181 ms. Loads rise to 500 mA each between 251 and 252 ms. The source drops to 18.05 V at 260 ms and returns to 19 V at 265 ms. TP3 falls to 17.48 V relative to TP4 during the dip.
 
-Over the last millisecond the jack supplies 2.063 A and 38.62 W. The socket delivers 34.90 W, or 90.4% of the jack power. As a check, eight perfectly regulated outputs would supply 2 × (15 + 12 + 5 + 3.3) V × 0.5 A = 35.3 W. The difference includes losses between the regulators and J2.
+Over the last millisecond the jack supplies 2.023 A and 37.88 W. The socket delivers 34.90 W, or 92.1% of the jack power. As a check, eight perfectly regulated outputs would supply 2 × (15 + 12 + 5 + 3.3) V × 0.5 A = 35.3 W. The difference includes losses between the regulators and J2.
 
 ### Ripple and current peaks
 
@@ -139,20 +157,20 @@ At 30 °C ambient, [passive.cir](../simulation/ltspice/passive.cir) represents t
 
 | Load | Jack W | Socket W | Loss W | Peak board °C |
 |---|---|---|---|---|
-| Unloaded | 1.60 | 0.00 | 1.60 | 46.4 |
-| Base | 15.57 | 13.57 | 1.99 | 48.3 |
-| Analog | 16.89 | 14.82 | 2.07 | 48.7 |
-| Digital | 17.58 | 15.41 | 2.17 | 49.2 |
-| Eight at 500 mA | 38.62 | 34.90 | 3.71 | 56.7 |
-| Higher losses | 40.20 | 34.79 | 5.41 | 66.7 |
+| Unloaded | 0.85 | 0.00 | 0.85 | 35.7 |
+| Base | 14.82 | 13.57 | 1.25 | 38.3 |
+| Analog | 16.15 | 14.82 | 1.33 | 38.8 |
+| Digital | 16.84 | 15.41 | 1.43 | 39.4 |
+| Eight at 500 mA | 37.88 | 34.90 | 2.98 | 49.6 |
+| Higher losses | 39.23 | 34.79 | 4.44 | 59.5 |
 
-Values round independently. The [thermal sweep](../simulation/ltspice/passive.csv) places the nominal full-load average at 45.9 °C. As a check, 3.713 W / (0.185 m × 0.115 m × 11 W/(m²·K)) gives a rise of 15.9 °C. The hottest modeled cell includes U35. Its estimated dissipation is 0.042 A × (18.6 V - 5 V - 94 Ω × 0.042 A) = 0.405 W.
+Values round independently. As a check, 2.977 W / (0.185 m × 0.115 m × 11 W/(m²·K)) gives a 12.7 °C average rise at full load. The hottest cell includes U12. Its exposed pad connects to GND_IN through nine filled and copper-capped vias. Five more vias connect nearby copper. [Back copper fill](../verification/u12-copper.csv) covers 243 mm² of the 270.9 mm² window around U12. The model gives no extra cooling credit for the vias.
 
-At the same load, reducing the heat transfer coefficient to 9 gives 60.9 °C. Reducing effective copper to 30% at the original coefficient gives 62.3 °C. Actual copper connections, guard clearance, airflow and sensor current need measurement. These are board estimates. Component junctions can run hotter.
+In the [higher-loss study](../simulation/ltspice/passive.csv), reducing the heat transfer coefficient to 9 gives 64.4 °C. Reducing effective copper to 30% at the original coefficient gives 65.1 °C. These are board estimates. Component junctions can run hotter.
 
-[U14 through U16](https://www.ti.com/lit/ds/symlink/tmp302.pdf) can shut down U12 near 55 °C and restart near 45 °C. A sensor may miss a hotter area or trip before the load test finishes. [thermal.cir](../simulation/ltspice/thermal.cir) imposes the sensor temperature. It verifies only the modeled shutdown and recovery.
+[U14 through U16](https://www.ti.com/lit/ds/symlink/tmp302.pdf) can shut down U12 near 55 °C and restart near 45 °C. At nominal full load, the hottest sensor location reaches 47.7 °C. At higher losses, U14 reaches 56.6 °C and U15 reaches 55.8 °C in a calculation that holds the load on. Either could interrupt power first. [thermal.cir](../simulation/ltspice/thermal.cir) separately tests shutdown and recovery with an imposed temperature.
 
-**Release requires a measured peak below 60 °C without cycling.** If the board fails, withhold the continuous rating. Check U35 and its copper first. A heat sink requires separate evidence and approval.
+**Continuous operation remains unqualified.** The supplier must demonstrate all eight loads without cycling and a peak below 60 °C including uncertainty. Keep the thermal protection active throughout the test.
 
 ## The Rev B tester and its return cable
 

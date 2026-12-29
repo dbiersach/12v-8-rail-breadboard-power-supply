@@ -1,6 +1,6 @@
 # Rev 7 adjustable protection prototype
 
-**Engineering hold.** This 185 × 115 mm, four-layer supply takes 19 V DC, 3.42 A through J1 (5.5 × 2.5 mm, center positive). The board uses natural airflow and copper spreading. The target of 500 mA from every rail at once below 60 °C requires supplier qualification. A higher-loss case exceeds the limit.
+**Engineering hold.** This 185 × 115 mm, four-layer supply takes 19 V DC, 3.42 A through J1 (5.5 × 2.5 mm, center positive). The board uses natural airflow and copper spreading. The target of 500 mA from every rail at once below 60 °C requires supplier qualification. At higher losses the estimated hot spot reaches 59.5 °C and two sensor locations exceed the nominal 55 °C trip point.
 
 ![Component side of the compact Rev 7 supply](renders/rev7-3d-top.png)
 
@@ -14,4 +14,4 @@ SW2 selects a nominal load of 25, 50, 100 or 500 mA per rail. A forward overload
 | Fabrication and integration | [JLCPCB files](jlcpcb/README.md), [mechanical parts](mechanical/integration-bom.csv), [supplier tests](verification/supplier-test-record.pdf) |
 | Pricing only | [Quotation request](quotation/Rev7-turnkey-RFQ.pdf) and [complete supplier package](quotation/Rev7-turnkey-RFQ.zip) |
 
-Open the project with the KiCad 10 standard libraries and 3D packages installed. Keep the project library tables, local Rail6 footprints and models together. Use the [design checks](verification/release-checks.txt) and [placement export](verification/placement-kicad.csv) with the [layer views](renders/copper-layers.pdf). Inspect the supplier preview before any manufacturing approval. The eight current sensors require a sourcing decision. The request covers a complete, tested delivery.
+Open the project with the KiCad 10 standard libraries and 3D packages installed. Keep the project library tables, local Rail6 footprints and models together. Use the [design checks](verification/release-checks.txt) and [placement export](verification/placement-kicad.csv) with the [layer views](renders/copper-layers.pdf). Inspect the supplier preview before any manufacturing approval. U20 through U27 use the [INA214CIDCKR](https://jlcpcb.com/partdetail/C2058326). Confirm component allocation and the operating margin of the negative channels with the supplier. The request covers a complete, tested delivery.

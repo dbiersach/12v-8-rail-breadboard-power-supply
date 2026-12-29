@@ -6,7 +6,7 @@ Rev 5 takes 12 V and supplies seven voltages plus ground. **Keep the 19 V adapte
 |---|---|---|
 | Rev 5 | [Markdown](rev5/manual/Theory-of-Operation.md) · [Rev 5 PDF](rev5/manual/Theory-of-Operation.pdf) | See the [inrush assessment](rev5/manual/Theory-of-Operation.md#p76) and [D1 cooling options](rev5/manual/Theory-of-Operation.md#p77). |
 | Rev 6 | [Markdown](rev6/manual/Theory-of-Operation.md) · [Rev 6 PDF](rev6/manual/Theory-of-Operation.pdf) | [Unbuilt prototype](rev6/README.md) with eight 500 mA design targets. Eight synchronous converters share a [passive heat sink](rev6/mechanical/passive-cooling.pdf). The board can restart after a thermal trip. Adapter and thermal qualification remain open. |
-| Rev 7 | [Markdown](rev7/manual/Theory-of-Operation.md) · [Rev 7 PDF](rev7/manual/Theory-of-Operation.pdf) | [185 × 115 mm prototype](rev7/README.md) with four current ranges, latched fault lights and manual reset. The [quote package](rev7/quotation/Rev7-turnkey-RFQ.zip) excludes a heat sink. Sensor sourcing and full-load qualification remain open. |
+| Rev 7 | [Markdown](rev7/manual/Theory-of-Operation.md) · [Rev 7 PDF](rev7/manual/Theory-of-Operation.pdf) | [185 × 115 mm prototype](rev7/README.md) with four current ranges, latched fault lights and manual reset. The [quote package](rev7/quotation/Rev7-turnkey-RFQ.zip) excludes a heat sink. The INA214C monitors share a buffered reference. Full-load thermal qualification remains open. |
 
 ![Rev 5 power supply, component side](rev5/renders/board-top.png)
 

@@ -30,7 +30,7 @@ C61 pch gin {localC} Rser=8m
 Rctrl pch gin 420.2k
 Daux pch aux SCH
 Raux aux gin 23k
-.param logicload=42m
+.param logicload=3.12m
 * Rev 7 separate protection supply, simplified LDO pass path and monitor load
 D46 pch auxraw SCH
 R250 auxraw drop 47
@@ -38,7 +38,7 @@ R251 drop ldoin 47
 C247 ldoin gin 800n Rser=10m
 B35 ldoin aux5 I=limit(min(V(ldoin,gin)-0.3,5)-V(aux5,gin),0,.15)
 Rlogic aux5 gin 1Meg
-C248 aux5 gin 14u Rser=5m
+C248 aux5 gin 14.8u Rser=5m
 Bprotect aux5 gin I={logicload}*limit(V(aux5,gin)/3,0,1)
 .options plotwinsize=0 method=gear threads=1
 .temp 27

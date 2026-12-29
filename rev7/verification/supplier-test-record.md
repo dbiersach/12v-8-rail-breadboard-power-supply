@@ -20,7 +20,7 @@ Stop on sustained current limiting, unexpected output, oscillation, wrong sign, 
 | Approved limits and uncertainty | |
 | Net test, inspection and photos | |
 
-Confirm all polarities, the contact matrix, ground isolation, mounting clearances and shunt sense pickup at both resistor pads. Verify each SW2 position against the labels. Confirm that SW3 returns freely. Start with SW1 off and the isolated source at 0 V, limited to 0.10 A. Raise it slowly to 19 V and verify AUX5. Stop for sustained limiting or heating. Use a reviewed current budget before enabling the bus.
+Confirm all polarities, the contact matrix, ground isolation, mounting clearances and shunt sense pickup at both resistor pads. Verify the nine U12 pad vias, U23 pin 2 via and SW2 positions. Confirm U24 through U27 pin 2 connects only to its respective local return. Confirm that SW3 returns freely. Start with SW1 off and the isolated source at 0 V, limited to 0.10 A. Raise it slowly to 19 V and verify AUX5. Stop for sustained limiting or heating. Use a reviewed current budget before enabling the bus.
 
 ## Trip qualification by rail and setting
 
@@ -41,9 +41,9 @@ Copy this page for each setting. Use a controlled, current-limited ramp from zer
 | 2 | LED16 | | | | | |
 | 1 | LED17 | | | | | |
 
-Attach current and voltage traces, load slope and integrated fault energy. Measure AUX5 ripple and THRESH relative to TP2. Verify trip repeatability at room temperature and after thermal soak, including the lowest range. Check shared trace resistance, false triggering on capacitive loads and the inhibit delay at each converter. Verify bias margin with multiple fault LEDs and optocouplers on.
+Attach current and voltage traces, load slope and integrated fault energy. Record AUX5, V_ZERO and THRESH relative to TP2. Measure sensor supply and REF relative to each pin 2 through startup, inhibit and shutdown. Verify trip repeatability at room temperature and after thermal soak, including the lowest range. Check shared trace resistance, false triggering on capacitive loads and the inhibit delay at each converter. Verify bias margin with multiple fault LEDs and optocouplers on.
 
-With the fixture intact, verify fault retention after removing electronic load demand, holding SW3, releasing SW3, restarting into limited overload and interrupting bias. Confirm a held button cannot energize the outputs. Check brownout, thermal restart and loss of fault memory. Document any reverse drive with an independently protected fixture within reviewed limits.
+With the fixture intact, verify fault retention after removing electronic load demand, holding SW3, releasing SW3, restarting into limited overload and interrupting bias. Confirm a held button cannot energize the outputs. Check brownout, thermal restart and loss of fault memory. Verify D50 through D53 clamp voltage and leakage on a separate limited fixture. Do not reverse power J2.
 
 ## Input, loaded output and temperature
 
@@ -63,6 +63,6 @@ Copy this page for idle, Base, Analog, Digital, four positive, four negative and
 | 2 | -12 V | | | | | |
 | 1 | -15 V | | | | | |
 
-Measure each pin relative to TP4 and at the load relative to its return. Record J2.5 drop, ripple bandwidth and signed current. At 30 °C in still air, test the assembled unit with its guard. Log both faces, U35, R250, R251, converters, inductors, jacks, shunts and U14 through U16 to thermal equilibrium. Attach thermal images and contact measurements with uncertainty.
+Measure each pin relative to TP4 and at the load relative to its return. Record J2.5 drop, ripple bandwidth and signed current. At 30 °C in still air, test the assembled unit with its guard. Log both faces, U12, U35, R250, R251, converters, inductors, jacks, shunts and U14 through U16. Stop on any thermal trip. Record equilibrium only if stable. Attach thermal images and contact measurements with uncertainty.
 
 Require eight continuous 500 mA loads, no shutdown and a peak board temperature below 60 °C including uncertainty. A failed run remains on hold. Attach the test duration, equilibrium criterion, input and output power, measured limits, exceptions and signed disposition.

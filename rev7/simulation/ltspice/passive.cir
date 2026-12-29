@@ -1,8 +1,8 @@
 * Rev 7 | No plate | 185 x 115 mm | Approximate 5 mm square thermal cells
-.step param loss list 1.596 1.994 2.068 2.167 3.713 5.410 6
+.step param loss list .85275 1.25334 1.32739 1.42683 2.97665 4.43899 6
 .step param corner list 1 2 3 4 5
 .param area=25u coeff={table(corner,1,15,2,11,3,9,4,11,5,11)} coverage={table(corner,1,.55,2,.55,3,.55,4,.30,5,.22)}
-.param bias={if(loss>5,.058,.042)} vin={if(loss>5,17.5,18.6)} sense={if(loss>3,.1,if(loss<1.7,0,.025))}
+.param bias={if(loss>4,.003125,.002725)} vin={if(loss>4,17.5,18.6)} sense={if(loss>2,.1,if(loss<1,0,.025))}
 IU4 0 n17y5 {(loss-bias*vin-sense)*16/100}
 IU6 0 n8y5 {(loss-bias*vin-sense)*12/100}
 IU7 0 n17y9 {(loss-bias*vin-sense)*9/100}
@@ -32,7 +32,7 @@ IR250 0 n1y5 {47*bias*bias}
 IR251 0 n1y4 {47*bias*bias}
 IU20 0 n29y20 {bias*5/8}
 IR200 0 n28y20 {sense/8}
-IU21 0 n29y17 {bias*5/8}
+IU21 0 n29y18 {bias*5/8}
 IR201 0 n28y18 {sense/8}
 IU22 0 n29y15 {bias*5/8}
 IR202 0 n28y15 {sense/8}
@@ -44,7 +44,7 @@ IU25 0 n29y7 {bias*5/8}
 IR205 0 n28y7 {sense/8}
 IU26 0 n29y5 {bias*5/8}
 IR206 0 n28y5 {sense/8}
-IU27 0 n29y2 {bias*5/8}
+IU27 0 n29y3 {bias*5/8}
 IR207 0 n28y3 {sense/8}
 Ran0y0 n0y0 0 {1/(area*coeff)}
 Rxn0y0 n0y0 n1y0 {1/(385*210u*coverage)}
@@ -2571,7 +2571,7 @@ Ran36y22 n36y22 0 {1/(area*coeff)}
 .meas tran tR251 AVG (30+V(n1y4))
 .meas tran tU20 AVG (30+V(n29y20))
 .meas tran tR200 AVG (30+V(n28y20))
-.meas tran tU21 AVG (30+V(n29y17))
+.meas tran tU21 AVG (30+V(n29y18))
 .meas tran tR201 AVG (30+V(n28y18))
 .meas tran tU22 AVG (30+V(n29y15))
 .meas tran tR202 AVG (30+V(n28y15))
@@ -2583,6 +2583,9 @@ Ran36y22 n36y22 0 {1/(area*coeff)}
 .meas tran tR205 AVG (30+V(n28y7))
 .meas tran tU26 AVG (30+V(n29y5))
 .meas tran tR206 AVG (30+V(n28y5))
-.meas tran tU27 AVG (30+V(n29y2))
+.meas tran tU27 AVG (30+V(n29y3))
 .meas tran tR207 AVG (30+V(n28y3))
+.meas tran tU14 AVG (30+V(n5y16))
+.meas tran tU15 AVG (30+V(n8y7))
+.meas tran tU16 AVG (30+V(n17y7))
 .end
