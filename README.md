@@ -5,7 +5,7 @@ Rev 5 takes 12 V and supplies seven voltages plus ground. **Keep the 19 V adapte
 | Supply | Theory of operation | Design status |
 |---|---|---|
 | Rev 5 | [Markdown](rev5/manual/Theory-of-Operation.md) · [Rev 5 PDF](rev5/manual/Theory-of-Operation.pdf) | See the [inrush assessment](rev5/manual/Theory-of-Operation.md#p76) and [D1 cooling options](rev5/manual/Theory-of-Operation.md#p77). |
-| Rev 6 | [Markdown](rev6/manual/Theory-of-Operation.md) · [Rev 6 PDF](rev6/manual/Theory-of-Operation.pdf) | [Unbuilt prototype](rev6/README.md) with eight 500 mA design targets. A damped input filter limits the modeled reconnection surge. Adapter and open-air thermal tests remain open. |
+| Rev 6 | [Markdown](rev6/manual/Theory-of-Operation.md) · [Rev 6 PDF](rev6/manual/Theory-of-Operation.pdf) | [Unbuilt prototype](rev6/README.md) with eight 500 mA design targets. Eight synchronous converters share a [passive heat sink](rev6/mechanical/passive-cooling.pdf). The board can restart after a thermal trip. Adapter and thermal qualification remain open. |
 
 ![Rev 5 power supply, component side](rev5/renders/board-top.png)
 
@@ -70,13 +70,13 @@ The [assembly drawing](rev5_tester_revB/Rev%20B%20assembly%20drawing.pdf) specif
 
 ![Rev B switched loads and measurement posts](rev5_tester_revB/renders/tester-B-probe-points.png)
 
-The tester and supply need independent supports with the supply outside its case. With power disconnected, the engineer checks the P3 return to J3 on Rev 5 or through the cable to J2.5 on Rev 6 before each run. Every selected switch must belong to one [permitted profile](rev5/manual/Theory-of-Operation.md#p51). Never close all eleven switches. The resistors can get hot enough to burn skin.
+The tester and supply need independent supports. Test Rev 5 outside its case. Keep the passive cooler installed on Rev 6. With power disconnected, the engineer checks the P3 return to J3 on Rev 5 or through the cable to J2.5 on Rev 6 before each run. Every selected switch must belong to one [permitted profile](rev5/manual/Theory-of-Operation.md#p51). Never close all eleven switches. The resistors can get hot enough to burn skin.
 
 ## Simulation records
 
 ### Rev 6 input and load studies
 
-The [Rev 6 LTspice studies](rev6/simulation/ltspice/) cover startup, the three tester profiles, single-polarity loads, all eight outputs together, line variation, higher resistance and input interruptions. The [results](rev6/simulation/ltspice/results.csv) separate jack power from socket power.
+The [Rev 6 LTspice studies](rev6/simulation/ltspice/) cover startup, the three tester profiles, single-polarity loads, all eight outputs together, line variation, higher resistance and input interruptions. The [results](rev6/simulation/ltspice/results.csv) separate jack power from socket power. The [fanless thermal study](rev6/simulation/ltspice/passive.csv) estimates local PCB temperatures at 30 °C ambient and three cooling conditions.
 
 ### Rev 5 manufacturer model comparison
 

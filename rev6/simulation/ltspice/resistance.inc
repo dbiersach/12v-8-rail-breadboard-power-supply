@@ -4,12 +4,10 @@ Vadapter src gin PWL(0 {vs} 80m {vs} 80.1m {vline} 85m {vline} 85.1m {vs})
 Bsource src reservoir I=limit(V(src,reservoir)/.035,0,3.42)
 Csource reservoir gin 680u Rser=40m IC={vs}
 Lcable reservoir jack {cable_l} Rser={cable_r}
-RF1 jack fused 60m
-RF3 fn15 n15v_out 80m
-RF4 fn5 n5v_out 130m
+RF1 jack fused 25m
 L5a lc bus .25u Rser=15m
 L5b 0 gin .25u Rser=15m
-L6 qout lc 2.2u Rser=10m
+L6 qout lc 2.2u Rser=22m
 * Simplified TVS knee and estimated junction capacitance
 D2 fused tvmid TV22
 D2b gin tvmid TV22
@@ -45,31 +43,10 @@ Ruv uvok gin 10k
 Sov logic over ov12 gin UVH
 Rov over gin 10k
 .model UVH SW(Ron=1 Roff=1G Vt=1.161 Vh=.039)
-Bok12 ok12 gin V=if((V(uvok,gin)>.5)&(V(over,gin)<.5)&(V(enable,gin)>1),1,0)
+Bok12 ok12 gin V=if((V(uvok,gin)>.5)&(V(over,gin)<.5)&(V(enable,gin)>2),1,0)
 Bss12 gin slew12 I=if(V(ok12,gin)>.5,limit((1.3-V(slew12,gin))*.001,0,{iramp}),-V(slew12,gin)*.001)
 Blim hv qout I=limit((min(V(hv,gin),25*V(slew12,gin))-V(qout,gin))/.050,0,if(V(ok12,gin)>.5,{ilim},0))
 Bimon gin ilm12 I=I(Blim)*.000333
-C71 u7_en n5 100n
-C72 u4_en n15 {cen}
-Bbias4 n15 u4_en I=if(V(bus,n15)>4.3,if(V(u4_en,n15)>1.2,{ibias+3.4u},{ibias}),0)
-Bbias7 n5 u7_en I=if(V(bus,n5)>4.3,if(V(u7_en,n5)>1.2,{ibias+3.4u},{ibias}),0)
-Dcl4 n15 u4_en ENCL
-.model ENCL D(Ron=10 Roff=1G Vfwd=.6 Vrev=5.8)
-* Fitted resistors (including dividers, compensation and LED loads)
-R1 p5 u1_fb 75k
-R2 u1_fb 0 10k
-R3 tp5 u3_fb 243k
-R4 u3_fb 0 10k
-R5 bus u3_en 240k
-R6 u3_en 0 22k
-R7 u4_rt n15 200k
-R8 0 u4_fb 178k
-R9 u4_fb n15 10k
-R10 u4_comp u4_cz 33k
-R11 u7_rt n5 200k
-R12 0 u7_fb 52.3k
-R13 u7_fb n5 10k
-R14 u7_comp u7_cz 10k
 R15 tp5 u8_uv 82k
 R16 u8_uv 0 10k
 R17 tp5 u8_ov 113k
@@ -83,93 +60,19 @@ R30 p5v_out led5_a 2k
 R31 p12v_out led6_a 10k
 R32 p15v_out led7_a 10k
 R33 tp5 led8_a 10k
-R41 bus u1_en 178k
-R42 u1_en 0 27k
-R43 bus u7_en 178k
-R44 u7_en n5 27k
-R45 p12v_out 0 2.2k
-R46 0 n12v_out 2.2k
 R47 f5 u11_uv 33k
 R48 u11_uv u11_ov 5.1k
 R49 u11_ov 0 10k
 R50 u11_ilm 0 2.2k
-R51 f5 0 2.2k
-* Cbulk ESR per project. capfactor scales only the large ceramics.
 C1 bus 0 100u Rser=.60
-C2 bus 0 {10u*capfactor} Rser=5m
-C3 bus 0 {10u*capfactor} Rser=5m
-C5 bus 0 100n Rser=10m
-C6 p5 u1_fb 100p
-C7 p5 0 {22u*capfactor} Rser=5m
-C8 p5 0 {22u*capfactor} Rser=5m
-C9 f5 0 {22u*capfactor} Rser=5m
-C10 f5 0 100n Rser=10m
-C11 p5 0 {4.7u*capfactor} Rser=5m
-C12 p3v3_out 0 {10u*capfactor} Rser=5m
-C13 p3v3_out 0 100n Rser=10m
-C14 bus 0 {10u*capfactor} Rser=5m
-C15 bus 0 {10u*capfactor} Rser=5m
-
-C17 tp5 u3_fb 22p
-C18 bus 0 100n
-
-C20 tp5 0 {22u*capfactor} Rser=5m
-C21 tp5 0 {22u*capfactor} Rser=5m
-C22 p15v_out 0 {22u*capfactor} Rser=5m
-C23 p15v_out 0 100n Rser=10m
-C24 tp6 0 {22u*capfactor} Rser=5m
-C25 p12v_out 0 {22u*capfactor} Rser=5m
-C26 p12v_out 0 100n Rser=10m
-C27 bus n15 {10u*capfactor} Rser=5m
-C28 bus n15 {10u*capfactor} Rser=5m
-C29 bus 0 {10u*capfactor} Rser=5m
-C31 u4_cz n15 22n
-C32 u4_comp n15 100p
-C33 0 n15 220u Rser=.028
-C34 0 n15 {22u*capfactor} Rser=5m
-C35 0 n15 {22u*capfactor} Rser=5m
-C36 0 fn15 {22u*capfactor} Rser=5m
-C37 0 fn15 100n Rser=10m
-C38 0 n15 {22u*capfactor} Rser=5m
-C39 0 n12v_out {22u*capfactor} Rser=5m
-C40 0 n12v_out 100n Rser=10m
-C41 bus n5 {10u*capfactor} Rser=5m
-C42 bus n5 {10u*capfactor} Rser=5m
-C43 bus 0 {10u*capfactor} Rser=5m
-C45 u7_cz n5 22n
-C46 u7_comp n5 100p
-C47 0 n5 220u Rser=.028
-C48 0 n5 {22u*capfactor} Rser=5m
-C49 0 n5 {22u*capfactor} Rser=5m
-C50 0 fn5 {22u*capfactor} Rser=5m
-C51 0 fn5 100n Rser=10m
 C52 qout gin {10u*capfactor} Rser=5m
 C53 qout gin {10u*capfactor} Rser=5m
 C54 lc gin {10u*capfactor} Rser=5m
 C55 u8_ss 0 4.7n
 C56 tp5 0 100n Rser=10m
-C62 p5v_out 0 {22u*capfactor} Rser=5m
-C63 p3v3_out 0 {22u*capfactor} Rser=5m
 C64 bus 0 100u Rser=.60
-C65 bus n15 100n Rser=10m
-C66 bus n5 100n Rser=10m
 C67 u11_slew 0 4.7n
 C68 p5v_out 0 100n Rser=10m
-LFB1 p5 f5 .30u Rser=40m Rpar=200
-LFB2 tp6 p15v_out .30u Rser=40m Rpar=200
-LFB3 n15 fn15 .30u Rser=40m Rpar=200
-LFB4 n5 fn5 .30u Rser=40m Rpar=200
-
-D4 n15 u4_sw SCH
-D5 n15 0 SCH
-D6 n12v_out 0 SCH
-D7 n5 u7_sw SCH
-D8 n5 0 SCH
-D9 0 p12v_out SCH
-D10 0 p15v_out SCH
-D11 0 p5v_out SCH
-D12 0 p3v3_out SCH
-D13 0 p5v_out TV5
 DLED1 led1_a n15v_out GREEN
 DLED2 led2_a n12v_out GREEN
 DLED3 led3_a n5v_out GREEN
@@ -181,63 +84,8 @@ DLED8 led8_a u8_flt RED
 .model GREEN D(Ron=50 Roff=1G Vfwd=2.1)
 .model RED D(Ron=50 Roff=1G Vfwd=1.8)
 .model SCH D(Ron=40m Roff=10Meg Vfwd=.38)
-.model TV5 D(Ron=.25 Roff=100Meg Vfwd=.8 Vrev=6.6)
-* Power inductors. Sense elements are ideal, series zero-volt meters.
-L1 u1_sw i1s 10u Rser=65m
-V1s i1s p5 0
-L2 u3_sw i2s 10u Rser=54m
-V2s i2s tp5 0
-L3 u4_sw i3s 10u Rser=54m
-V3s i3s 0 0
-L4 u7_sw i4s 10u Rser=54m
-V4s i4s 0 0
-H1sense i1 0 V1s 1
-H2sense i2 0 V2s 1
-H3sense i3 0 V3s 1
-H4sense i4 0 V4s 1
-* U1 compensation is an estimate. Its low-side device uses diode emulation.
-Ru1c u1_comp u1_cz 28k
-Cu1c u1_cz 0 2.2n
-Cu1p u1_comp 0 33p
-Dlow 0 u1_sw DL
-.model DL D(Ron=40m Roff=10Meg Vfwd=.01)
-* Normalized (0 to 1 V) soft start ramps. U4 EN current estimate.
-Rref1 ss1 0 1T
-Rref4 ss4 0 1T
-Rref7 ss7 0 1T
-Rref3 u3_ss 0 1T
 Rref8 u8_ss 0 1T
 Rref11 u11_slew 0 1T
-Cstart1 ss1 0 1n
-Cstart4 ss4 0 1n
-Cstart7 ss7 0 1n
-Bstart1 0 ss1 I=if(V(u1_en)>1.215,limit((1-V(ss1))*1m,0,.2u),-V(ss1)*.001)
-Bstart3 0 u3_ss I=if(V(u3_en)>1.215,limit((1-V(u3_ss))*1m,0,.2u),-V(u3_ss)*.001)
-Bstart4 0 ss4 I=if((V(bus,n15)>4.3)&(V(u4_en,n15)>1.2),limit((1-V(ss4))*1m,0,.473u),-V(ss4)*.001)
-Bstart7 0 ss7 I=if(V(u7_en,n5)>1.2,limit((1-V(ss7))*1m,0,.473u),-V(ss7)*.001)
-* Switch terminals, FB, local return, COMP, inductor current, soft start
-XU1 bus u1_sw u1_fb 0 u1_comp i1 ss1 PWM fs=400k ronx=.085 vrf=.596 gm=240u gp=8 sl=.30Meg pk=5 dm=.95 ph=.3u
-XU3 bus u3_sw u3_fb 0 u3_comp i2 u3_ss PWM fs=400k ronx=.085 vrf=.596 gm=240u gp=8 sl=.9Meg pk=5 dm=.95 ph=0
-XU4 bus u4_sw u4_fb n15 u4_comp i3 ss4 PWM fs=484k ronx=.092 vrf=.8 gm=350u gp=17 sl=.80Meg pk=7.5 dm=.95 ph=0
-XU7 bus u7_sw u7_fb n5 u7_comp i4 ss7 PWM fs=484k ronx=.092 vrf=.8 gm=350u gp=17 sl=.35Meg pk=7.5 dm=.95 ph=.5u
-* Behavioral peak-current PWM from the project control estimates.
-* The actual external divider and compensation nodes drive each controller.
-.subckt PWM a b fb ref comp is ss params: fs=1 ronx=1 vrf=1 gm=1 gp=1 sl=1 pk=1 dm=.95 ph=0
-Vclk ck 0 PULSE(0 1 {ph} 5n 5n 60n {1/fs})
-Vramp rp 0 PULSE(0 1 {ph} {1/fs-10n} 5n 1n {1/fs})
-Vd dmnode 0 PULSE(0 1 {ph+dm/fs} 5n 5n {(1-dm)/fs-30n} {1/fs})
-Bg ref comp I=limit(gm*(vrf*V(ss)-V(fb,ref)),-30u,30u)
-Rg comp ref 10Meg
-Dcl ref comp DCL
-.model DCL D(Ron=1 Roff=1G Vfwd=.001 Vrev={pk/gp})
-Bs s 0 V=if((V(ck)>.5)&(V(comp,ref)*gp>.20)&(V(ss)>.001),1,0)
-Br r 0 V=max(V(dmnode),min(1-V(ck),limit(.5+50*(V(is)-min(V(comp,ref)*gp,pk)+sl*V(rp)/fs),0,1)))
-A1 s r 0 0 0 0 q 0 SRFLOP Trise=5n
-S1 a b q 0 SWM
-.model SWM SW(Ron={ronx} Roff=10Meg Vt=.5 Vh=-.3)
-.ends PWM
-* Output switches: ramp to a voltage ceiling, then operate as resistances
-* with unidirectional, current-limited transfer. No latch, retry or foldback.
 Bok8 ok8 0 V=if((V(u8_uv)>1.39)&(V(u8_ov)<1.39),1,0)
 Bok11 ok11 0 V=if((V(u11_uv)>1.2)&(V(u11_ov)<1.2),1,0)
 Bss8 0 u8_ss I=if(V(ok8)>.5,limit((18-V(u8_ss))*.001,0,4.783u),-V(u8_ss)*.001)
@@ -245,35 +93,176 @@ Bss11 0 u11_slew I=if(V(ok11)>.5,limit((6-V(u11_slew))*.001,0,2u),-V(u11_slew)*.
 BU8 tp5 tp6 I=limit((min(V(tp5),V(u8_ss))-V(tp6))/.090,0,1.35)
 BU11 f5 p5v_out I=limit((min(V(f5),V(u11_slew))-V(p5v_out))/.028,0,1.515)
 Bflt u8_flt 0 I=if(V(ok8)>.5,V(u8_flt)*1n,V(u8_flt)/26)
-* Linear pass currents are drawn from parent rails. Assumed simple dropout and Rout.
-BU2 p5 p3v3_out I=limit((min(V(p5)-.35,3.3)-V(p3v3_out))/.05,0,1.2)
-BU5 tp6 p12v_out I=limit((min(V(tp6)-.4,12)-V(p12v_out))/.04,0,1)
-BU6 n12v_out n15 I=limit((min(-V(n15)-.4,11.985)+V(n12v_out))/.04,0,1)
-* Estimated ground currents at operating voltage
-Biq5 tp6 0 I=.005*limit(V(tp6)/10,0,1)
-Biq6 0 n15 I=.004*limit(-V(n15)/10,0,1)
-Biq2 p5 0 I=.0005*limit(V(p5)/3,0,1)
-
-Dlow3 0 u3_sw DL
-Ru3c u3_comp u3_cz 28k
-Cu3c u3_cz 0 2.2n
-Cu3p u3_comp 0 33p
-Cstart3 u3_ss 0 1n
-C81 tp6 0 {22u*capfactor} Rser=5m
-C82 p12v_out 0 {22u*capfactor} Rser=5m
-C84 0 n15 {22u*capfactor} Rser=5m
-C85 0 n12v_out {22u*capfactor} Rser=5m
-C75 0 n5v_out {22u*capfactor} Rser=5m
-C76 0 n3v3_out {22u*capfactor} Rser=5m
-C79 0 n3v3_out {22u*capfactor} Rser=5m
-BU13 n3v3_out n5v_out I=limit((min(-V(n5v_out)-.4,3.2665)+V(n3v3_out))/.04,0,1)
-Biq13 0 n5v_out I=.004*limit(-V(n5v_out)/3,0,1)
-R60 n3v3_out negfb 17.8k
-R61 negfb 0 10k
-R63 n12v_out mid 82k
-R64 mid u6fb 10k
-R65 u6fb 0 10k
-C78 n3v3_out negfb 10n
-C87 n12v_out u6fb 10n
 R62 0 led9_a 1k
 DLED9 led9_a n3v3_out GREEN
+
+* Supply divider for three temperature switches. Thermal state is external.
+Daux pch aux SCH
+Raux aux tempv 20k
+Raux2 tempv gin 3k
+Caux tempv gin 300n
+Baux tempv gin I=24u*limit(V(tempv,gin),0,1)
+* Power-balanced behavioral output stages. Finite response and estimated fixed losses.
+.param gain=10
+
+* U3 p15  L2
+Cin3 bus 0 {10u*capfactor} Rser=5m
+Cloc3 bus 0 {10.22u*capfactor} Rser=5m
+Ren3 bus 0 110.0k
+Rfb3 rawp15 0 150.2k
+Bstart3 0 ramp3 I=if(V(bus,0)>13.541,limit((1-V(ramp3))*1,0,222.22u),-V(ramp3)*.05)
+Cramp3 ramp3 0 1u Rpar=1G
+Bref3 set3 0 V=min(15.02*V(ramp3),max(V(bus)-.25,0)*1+0)
+Bctl3 cmd3 0 V=limit((V(set3)-V(rawp15,0))*40,0,1.95)
+Rctl3 cmd3 ctrl3 1k
+Cctl3 ctrl3 0 5n
+Gout3 0 rawp15 ctrl3 0 1
+Bdraw3 bus 0 I=(max(V(rawp15,0),0)*V(ctrl3)+0.38670*(V(ctrl3))**2+V(ramp3)*(0.115+0.122*V(ctrl3)))/max(4,V(bus))
+Cbank3 rawp15 0 {88u*capfactor} Rser=3m
+Rbead3 rawp15 tp5 40m
+Cfilter3 tp5 0 {22u*capfactor} Rser=5m
+Dclamp3 0 rawp15 SCH
+Rpath tp6 p15v_out 25m
+Cload3 p15v_out 0 {22u*capfactor} Rser=5m
+Ds3 0 p15v_out SCH
+
+* U5 p12  L8
+Cin5 bus 0 {10u*capfactor} Rser=5m
+Cloc5 bus 0 {10.22u*capfactor} Rser=5m
+Ren5 bus 0 92.0k
+Rfb5 rawp12 0 120k
+Bstart5 0 ramp5 I=if(V(bus,0)>11.3252,limit((1-V(ramp5))*1,0,222.22u),-V(ramp5)*.05)
+Cramp5 ramp5 0 1u Rpar=1G
+Bref5 set5 0 V=min(12*V(ramp5),max(V(bus)-.25,0)*1+0)
+Bctl5 cmd5 0 V=limit((V(set5)-V(rawp12,0))*40,0,1.95)
+Rctl5 cmd5 ctrl5 1k
+Cctl5 ctrl5 0 5n
+Gout5 0 rawp12 ctrl5 0 1
+Bdraw5 bus 0 I=(max(V(rawp12,0),0)*V(ctrl5)+0.38670*(V(ctrl5))**2+V(ramp5)*(0.115+0.122*V(ctrl5)))/max(4,V(bus))
+Cbank5 rawp12 0 {88u*capfactor} Rser=3m
+Rbead5 rawp12 f12 40m
+Cfilter5 f12 0 {22u*capfactor} Rser=5m
+Dclamp5 0 rawp12 SCH
+RF5x f12 p12v_out 210m
+Cload5 p12v_out 0 {22u*capfactor} Rser=5m
+
+* U1 p5  L1
+Cin1 bus 0 {10u*capfactor} Rser=5m
+Cloc1 bus 0 {10.22u*capfactor} Rser=5m
+Ren1 bus 0 62.3k
+Rfb1 rawp5 0 50.2k
+Bstart1 0 ramp1 I=if(V(bus,0)>7.66913,limit((1-V(ramp1))*1,0,222.22u),-V(ramp1)*.05)
+Cramp1 ramp1 0 1u Rpar=1G
+Bref1 set1 0 V=min(5.02*V(ramp1),max(V(bus)-.25,0)*1+0)
+Bctl1 cmd1 0 V=limit((V(set1)-V(rawp5,0))*40,0,1.95)
+Rctl1 cmd1 ctrl1 1k
+Cctl1 ctrl1 0 5n
+Gout1 0 rawp5 ctrl1 0 1
+Bdraw1 bus 0 I=(max(V(rawp5,0),0)*V(ctrl1)+0.36780*(V(ctrl1))**2+V(ramp1)*(0.115+0.122*V(ctrl1)))/max(4,V(bus))
+Cbank1 rawp5 0 {66u*capfactor} Rser=3m
+Rbead1 rawp5 f5 40m
+Cfilter1 f5 0 {22u*capfactor} Rser=5m
+Dclamp1 0 rawp5 SCH
+Cload1 p5v_out 0 {22u*capfactor} Rser=5m
+D13 0 p5v_out TV5
+.model TV5 D(Ron=.2 Roff=10Meg Vfwd=.7 Vrev=6.4)
+
+* U2 p3v3  L9
+Cin2 bus 0 {10u*capfactor} Rser=5m
+Cloc2 bus 0 {10.22u*capfactor} Rser=5m
+Ren2 bus 0 50.2k
+Rfb2 rawp3v3 0 33.7k
+Bstart2 0 ramp2 I=if(V(bus,0)>6.17962,limit((1-V(ramp2))*1,0,222.22u),-V(ramp2)*.05)
+Cramp2 ramp2 0 1u Rpar=1G
+Bref2 set2 0 V=min(3.37*V(ramp2),max(V(bus)-.25,0)*1+0)
+Bctl2 cmd2 0 V=limit((V(set2)-V(rawp3v3,0))*40,0,1.95)
+Rctl2 cmd2 ctrl2 1k
+Cctl2 ctrl2 0 5n
+Gout2 0 rawp3v3 ctrl2 0 1
+Bdraw2 bus 0 I=(max(V(rawp3v3,0),0)*V(ctrl2)+0.36780*(V(ctrl2))**2+V(ramp2)*(0.115+0.122*V(ctrl2)))/max(4,V(bus))
+Cbank2 rawp3v3 0 {66u*capfactor} Rser=3m
+Rbead2 rawp3v3 f33 40m
+Cfilter2 f33 0 {22u*capfactor} Rser=5m
+Dclamp2 0 rawp3v3 SCH
+RF2x f33 p3v3_out 210m
+Cload2 p3v3_out 0 {22u*capfactor} Rser=5m
+
+* U13 n3v3  L10
+Cin13 bus 0 {10u*capfactor} Rser=5m
+Cloc13 bus rawn3v3 {10.22u*capfactor} Rser=5m
+Ren13 bus rawn3v3 50.2k
+Rfb13 0 rawn3v3 33.7k
+Bstart13 0 ramp13 I=if(V(bus,rawn3v3)>6.17962,limit((1-V(ramp13))*1,0,222.22u),-V(ramp13)*.05)
+Cramp13 ramp13 0 1u Rpar=1G
+Bref13 set13 0 V=min(3.37*V(ramp13),max(V(bus)-.25,0)*0+30)
+Bctl13 cmd13 0 V=limit((V(set13)-V(0,rawn3v3))*40,0,1.18)
+Rctl13 cmd13 ctrl13 1k
+Cctl13 ctrl13 0 5n
+Gout13 rawn3v3 0 ctrl13 0 1
+Bdraw13 bus 0 I=(max(V(0,rawn3v3),0)*V(ctrl13)+0.36780*(V(ctrl13)*(1+max(V(0,rawn3v3),0)/max(V(bus),4)))**2+V(ramp13)*(0.115+0.122*V(ctrl13)))/max(4,V(bus))
+Cbank13 0 rawn3v3 {88u*capfactor} Rser=3m
+Rbead13 rawn3v3 nf33 40m
+Cfilter13 nf33 0 {22u*capfactor} Rser=5m
+Dclamp13 rawn3v3 0 SCH
+RF13x nf33 n3v3_out 210m
+Cload13 n3v3_out 0 {22u*capfactor} Rser=5m
+
+* U7 n5  L4
+Cin7 bus 0 {10u*capfactor} Rser=5m
+Cloc7 bus rawn5 {10.22u*capfactor} Rser=5m
+Ren7 bus rawn5 62.3k
+Rfb7 0 rawn5 50.2k
+Bstart7 0 ramp7 I=if(V(bus,rawn5)>7.66913,limit((1-V(ramp7))*1,0,222.22u),-V(ramp7)*.05)
+Cramp7 ramp7 0 1u Rpar=1G
+Bref7 set7 0 V=min(5.02*V(ramp7),max(V(bus)-.25,0)*0+30)
+Bctl7 cmd7 0 V=limit((V(set7)-V(0,rawn5))*40,0,1.18)
+Rctl7 cmd7 ctrl7 1k
+Cctl7 ctrl7 0 5n
+Gout7 rawn5 0 ctrl7 0 1
+Bdraw7 bus 0 I=(max(V(0,rawn5),0)*V(ctrl7)+0.36780*(V(ctrl7)*(1+max(V(0,rawn5),0)/max(V(bus),4)))**2+V(ramp7)*(0.115+0.122*V(ctrl7)))/max(4,V(bus))
+Cbank7 0 rawn5 {88u*capfactor} Rser=3m
+Rbead7 rawn5 nf5 40m
+Cfilter7 nf5 0 {22u*capfactor} Rser=5m
+Dclamp7 rawn5 0 SCH
+RF7x nf5 n5v_out 210m
+Cload7 n5v_out 0 {22u*capfactor} Rser=5m
+
+* U6 n12  L11
+Cin6 bus 0 {10u*capfactor} Rser=5m
+Cloc6 bus rawn12 {10.22u*capfactor} Rser=5m
+Ren6 bus rawn12 92.0k
+Rfb6 0 rawn12 120k
+Bstart6 0 ramp6 I=if(V(bus,rawn12)>11.325,limit((1-V(ramp6))*1,0,222.22u),-V(ramp6)*.05)
+Cramp6 ramp6 0 1u Rpar=1G
+Bref6 set6 0 V=min(12*V(ramp6),max(V(bus)-.25,0)*0+30)
+Bctl6 cmd6 0 V=limit((V(set6)-V(0,rawn12))*40,0,1.18)
+Rctl6 cmd6 ctrl6 1k
+Cctl6 ctrl6 0 5n
+Gout6 rawn12 0 ctrl6 0 1
+Bdraw6 bus 0 I=(max(V(0,rawn12),0)*V(ctrl6)+0.38670*(V(ctrl6)*(1+max(V(0,rawn12),0)/max(V(bus),4)))**2+V(ramp6)*(0.115+0.122*V(ctrl6)))/max(4,V(bus))
+Cbank6 0 rawn12 {110u*capfactor} Rser=3m
+Rbead6 rawn12 nf12 40m
+Cfilter6 nf12 0 {22u*capfactor} Rser=5m
+Dclamp6 rawn12 0 SCH
+RF6x nf12 n12v_out 210m
+Cload6 n12v_out 0 {22u*capfactor} Rser=5m
+
+* U4 n15  L3
+Cin4 bus 0 {10u*capfactor} Rser=5m
+Cloc4 bus rawn15 {10.22u*capfactor} Rser=5m
+Ren4 bus rawn15 110.0k
+Rfb4 0 rawn15 150.2k
+Bstart4 0 ramp4 I=if(V(bus,rawn15)>13.541,limit((1-V(ramp4))*1,0,222.22u),-V(ramp4)*.05)
+Cramp4 ramp4 0 1u Rpar=1G
+Bref4 set4 0 V=min(15.02*V(ramp4),max(V(bus)-.25,0)*0+30)
+Bctl4 cmd4 0 V=limit((V(set4)-V(0,rawn15))*40,0,1.18)
+Rctl4 cmd4 ctrl4 1k
+Cctl4 ctrl4 0 5n
+Gout4 rawn15 0 ctrl4 0 1
+Bdraw4 bus 0 I=(max(V(0,rawn15),0)*V(ctrl4)+0.38670*(V(ctrl4)*(1+max(V(0,rawn15),0)/max(V(bus),4)))**2+V(ramp4)*(0.115+0.122*V(ctrl4)))/max(4,V(bus))
+Cbank4 0 rawn15 {110u*capfactor} Rser=3m
+Rbead4 rawn15 nf15 40m
+Cfilter4 nf15 0 {22u*capfactor} Rser=5m
+Dclamp4 rawn15 0 SCH
+RF4x nf15 n15v_out 210m
+Cload4 n15v_out 0 {22u*capfactor} Rser=5m

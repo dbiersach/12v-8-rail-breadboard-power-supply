@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-28T23:52:39-05:00"
+    "CreationDate": "2026-12-29T00:30:09-05:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -14,8 +14,8 @@
       "Revision": "6"
     },
     "Size": {
-      "X": 105.1,
-      "Y": 77.1
+      "X": 150.05,
+      "Y": 100.05
     },
     "LayerNumber": 4,
     "BoardThickness": 1.6,
@@ -27,17 +27,17 @@
       "PadToPad": 0.2,
       "PadToTrack": 0.2,
       "TrackToTrack": 0.2,
-      "MinLineWidth": 0.2,
-      "TrackToRegion": 0.25,
-      "RegionToRegion": 0.25
+      "MinLineWidth": 0.15,
+      "TrackToRegion": 0.23,
+      "RegionToRegion": 0.23
     },
     {
       "Layers": "Inner",
       "PadToPad": 0.0,
       "PadToTrack": 0.0,
       "TrackToTrack": 0.2,
-      "TrackToRegion": 0.25,
-      "RegionToRegion": 0.25
+      "TrackToRegion": 0.23,
+      "RegionToRegion": 0.23
     }
   ],
   "FilesAttributes": [
@@ -108,7 +108,7 @@
     },
     {
       "Type": "Copper",
-      "Thickness": 0.035,
+      "Thickness": 0.07,
       "Name": "F.Cu"
     },
     {
@@ -120,19 +120,19 @@
     },
     {
       "Type": "Copper",
-      "Thickness": 0.0152,
+      "Thickness": 0.035,
       "Name": "In1.Cu"
     },
     {
       "Type": "Dielectric",
-      "Thickness": 1.065,
+      "Thickness": 0.9554,
       "Material": "FR4",
       "Name": "In1.Cu/In2.Cu",
       "Notes": "Type: dielectric layer 2 (from In1.Cu to In2.Cu)"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.0152,
+      "Thickness": 0.035,
       "Name": "In2.Cu"
     },
     {
@@ -144,7 +144,7 @@
     },
     {
       "Type": "Copper",
-      "Thickness": 0.035,
+      "Thickness": 0.07,
       "Name": "B.Cu"
     },
     {

@@ -3,7 +3,7 @@ Vground gin 0 0
 .param vs=19.95 vline=19.95
 .step param gap list 5u 25u 100u 500u 2m 10m 50m
 .step param cable_l list .3u 3u
-.param cable_r=.05 capfactor=1 pulseR=10 junction=1n damping=10 inputL=10u inputDCR=67m localC=220n
+.param cable_r=.05 capfactor=1 pulseR=10 junction=1n damping=10 inputL=10u inputDCR=22m localC=220n
 Vadapter src gin PWL(0 {vs} 80m {vs} 80.1m {vline} 85m {vline} 85.1m {vs})
 Bsource src reservoir I=limit(V(src,reservoir)/.035,0,3.42)
 Csource reservoir gin 680u Rser=40m IC={vs}
@@ -13,7 +13,7 @@ Sadapter reservoir lead ctl gin CONTACT
 .model CONTACT SW(Ron=.01 Roff=1G Vt=.5 Vh=-.4)
 Dfree gin lead SCH
 Bload pch gin I=2.3*limit((V(pch,gin)-15.6)/.5,0,1)*limit((time-15m)/1m,0,1)
-RF1 jack fused 25m
+RF1 jack fused 16m
 * Simplified TVS knee and estimated junction capacitance
 D2 fused tvmid TV22
 D2b gin tvmid TV22
@@ -27,6 +27,8 @@ C70 damp gin {10u*capfactor} Rser=5m
 C61 pch gin {localC} Rser=8m
 .model SCH D(Ron=40m Roff=10Meg Vfwd=.38)
 Rctrl pch gin 420.2k
+Daux pch aux SCH
+Raux aux gin 23k
 .options plotwinsize=0 method=gear threads=1
 .temp 27
 .tran 0 {20.51m+gap} 0 100n uic

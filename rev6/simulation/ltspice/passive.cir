@@ -1,0 +1,20 @@
+* Rev 6 steady thermal sensitivity. 1 V = 1 degree C, 1 A = 1 W.
+* Ambient at 30 C. Hot patch carries one sixth of loss.
+.step param loss list 2.783 4.239 6
+.step param caseid list 1 2 3
+.param htop={table(caseid,1,11,2,9,3,7)} hfin={table(caseid,1,6,2,4,3,2)}
+.param hrad={table(caseid,1,5,2,4,3,3)} rlink={table(caseid,1,1,2,1.5,3,2.5)}
+.param rlocal={table(caseid,1,6,2,8,3,10)}
+Vambient air 0 30
+Ibulk 0 board {loss*5/6}
+Ipatch 0 patch {loss/6}
+Rpatch patch board {rlocal}
+Rtop board air {1/(htop*.015)}
+Rlink board sink {rlink}
+Rfin sink air {1/(hfin*(.04416+.0138)+hrad*.0138)}
+.tran 0 1m 0 10u
+.meas tran mean AVG V(board)
+.meas tran metal AVG V(sink)
+.meas tran local AVG V(patch)
+.meas tran resistance AVG ((V(board)-V(air))/{loss})
+.end
