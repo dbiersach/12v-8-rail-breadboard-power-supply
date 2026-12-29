@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "kicad/19v-8rail-rev7.kicad_sch")
-		(date "2026-12-29T10:09:20")
+		(date "2026-12-29T10:15:20")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -17346,7 +17346,7 @@
 			(value "TMP302ADRLR")
 			(footprint "Package_TO_SOT_SMD:Texas_R-PDSO-N6_DRL-6")
 			(datasheet "https://www.ti.com/lit/ds/symlink/tmp302.pdf")
-			(description "55 C thermal switch")
+			(description "60 C trip, 50 C automatic restart")
 			(fields
 				(field
 					(name "LCSC") "C2877557")
@@ -17355,7 +17355,7 @@
 				(field
 					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmp302.pdf")
 				(field
-					(name "Description") "55 C thermal switch")
+					(name "Description") "60 C trip, 50 C automatic restart")
 			)
 			(libsource
 				(lib "rail8")
@@ -17410,7 +17410,7 @@
 			(value "TMP302ADRLR")
 			(footprint "Package_TO_SOT_SMD:Texas_R-PDSO-N6_DRL-6")
 			(datasheet "https://www.ti.com/lit/ds/symlink/tmp302.pdf")
-			(description "55 C thermal switch")
+			(description "60 C trip, 50 C automatic restart")
 			(fields
 				(field
 					(name "LCSC") "C2877557")
@@ -17419,7 +17419,7 @@
 				(field
 					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmp302.pdf")
 				(field
-					(name "Description") "55 C thermal switch")
+					(name "Description") "60 C trip, 50 C automatic restart")
 			)
 			(libsource
 				(lib "rail8")
@@ -17474,7 +17474,7 @@
 			(value "TMP302ADRLR")
 			(footprint "Package_TO_SOT_SMD:Texas_R-PDSO-N6_DRL-6")
 			(datasheet "https://www.ti.com/lit/ds/symlink/tmp302.pdf")
-			(description "55 C thermal switch")
+			(description "60 C trip, 50 C automatic restart")
 			(fields
 				(field
 					(name "LCSC") "C2877557")
@@ -17483,7 +17483,7 @@
 				(field
 					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tmp302.pdf")
 				(field
-					(name "Description") "55 C thermal switch")
+					(name "Description") "60 C trip, 50 C automatic restart")
 			)
 			(libsource
 				(lib "rail8")
@@ -24496,14 +24496,20 @@
 			)
 			(node
 				(ref "U14")
-				(pin "2")
-				(pinfunction "GND_2")
+				(pin "1")
+				(pinfunction "SET0_1")
 				(pintype "passive")
 			)
 			(node
 				(ref "U14")
-				(pin "6")
-				(pinfunction "SET1_6")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "1")
+				(pinfunction "SET0_1")
 				(pintype "passive")
 			)
 			(node
@@ -24513,21 +24519,15 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U15")
-				(pin "6")
-				(pinfunction "SET1_6")
+				(ref "U16")
+				(pin "1")
+				(pinfunction "SET0_1")
 				(pintype "passive")
 			)
 			(node
 				(ref "U16")
 				(pin "2")
 				(pinfunction "GND_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U16")
-				(pin "6")
-				(pinfunction "SET1_6")
 				(pintype "passive")
 			)
 			(node
@@ -25767,12 +25767,6 @@
 			)
 			(node
 				(ref "U14")
-				(pin "1")
-				(pinfunction "SET0_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U14")
 				(pin "4")
 				(pinfunction "HYST_4")
 				(pintype "passive")
@@ -25784,9 +25778,9 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U15")
-				(pin "1")
-				(pinfunction "SET0_1")
+				(ref "U14")
+				(pin "6")
+				(pinfunction "SET1_6")
 				(pintype "passive")
 			)
 			(node
@@ -25802,9 +25796,9 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U16")
-				(pin "1")
-				(pinfunction "SET0_1")
+				(ref "U15")
+				(pin "6")
+				(pinfunction "SET1_6")
 				(pintype "passive")
 			)
 			(node
@@ -25817,6 +25811,12 @@
 				(ref "U16")
 				(pin "5")
 				(pinfunction "VS_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U16")
+				(pin "6")
+				(pinfunction "SET1_6")
 				(pintype "passive")
 			)
 		)

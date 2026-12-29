@@ -45,6 +45,24 @@ Attach current and voltage traces, load slope and integrated fault energy. Recor
 
 With the fixture intact, verify fault retention after removing electronic load demand, holding SW3, releasing SW3, restarting into limited overload and interrupting bias. Confirm a held button cannot energize the outputs. Check brownout, thermal restart and loss of fault memory. Verify D50 through D53 clamp voltage and leakage on a separate limited fixture. Do not reverse power J2.
 
+## Thermal switches and automatic restart
+
+Apply the isolation, stop and discharge rules on page 1. Check each unpowered board against the [pin table](thermal-switches.csv). Confirm U14, U15 and U16 pins 1 and 2 connect to GND_IN, pin 3 to ENABLE, and pins 4, 5 and 6 to THERM_BIAS. Verify the signal path to U12 and the absence of bridges between these nets.
+
+Verify switching temperatures on a separate, guarded, temperature-controlled fixture with the actual sensors before assembly. Keep the power board below its 60 °C stop limit. Track each part to its installation site. Record calibrated temperatures, local bias, ramp rate, dwell, measurement uncertainty and observed hysteresis. Use the [TMP302A data sheet](https://www.ti.com/lit/ds/symlink/tmp302.pdf) for limits. The nominal thresholds are 60 °C rising and 50 °C falling.
+
+| Sensor | Trip °C | Release °C | Bias V | Hyst. °C | Record | Result |
+|---|---|---|---|---|---|---|
+| U14 | | | | | | |
+| U15 | | | | | | |
+| U16 | | | | | | |
+
+On the assembled unit use an isolated, current-limited fixture with no external load. With power disconnected fit a controlled open-drain emulator on ENABLE relative to TP2. Connect only after confirming its limits. Use two independently controlled sinks to check overlapping trips. Never drive ENABLE high or bypass a sensor.
+
+With the guard in place, verify that either sink inhibits U12. Release the first sink while the second holds the bus off. After the final release, verify automatic restart with SW1 on and no fault. Confirm SW1 off or a stored overcurrent fault prevents restart. Retain voltage and current traces. This checks the common shutdown path. It cannot establish sensor temperature accuracy.
+
+Record any exclusions and a proposed equivalent test for review. Do not release hardware with missing thermal evidence. Disconnect all sources and verify discharge before removing the fixture.
+
 ## Input, loaded output and temperature
 
 Capture J1 current, F1, D2, L7, R56, R57, Q2, SYS_IN, U12, C61, C70, the bus, TP5 and TP6 at startup, controlled interruptions and shutdown. Use an automated protected fixture. Record peak current, voltage, pulse width, energy, ringing, adapter recovery and cable impedance. Compare with component pulse, bias, saturation and thermal limits.

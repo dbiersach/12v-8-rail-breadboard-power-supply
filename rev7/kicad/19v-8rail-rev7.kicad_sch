@@ -5320,7 +5320,7 @@
 	)
 	(wire (pts (xy 378.46 88.9) (xy 375.92 88.9)) (stroke (width 0) (type default)) (uuid "3186b53b-3cc9-55bb-9ebc-8dce4ccd89a0"))
 	(global_label "GND_IN" (shape passive) (at 375.92 88.9 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "2af88d9c-1ad0-57f9-a550-0ade096b7acb"))
-	(text "02    INPUT FILTER AND THERMAL SHUTDOWN     /     55 C nominal, automatic reset" (exclude_from_sim no) (at 425.91 17.7 0) (effects (font (size 1.85 1.85) (bold yes)) (justify left bottom)) (uuid "59c32eb1-4cf4-55e0-acdc-d2f93d1ce756"))
+	(text "02    INPUT FILTER AND THERMAL SHUTDOWN     /     60 C shutdown, 50 C automatic restart" (exclude_from_sim no) (at 425.91 17.7 0) (effects (font (size 1.85 1.85) (bold yes)) (justify left bottom)) (uuid "59c32eb1-4cf4-55e0-acdc-d2f93d1ce756"))
 	(rectangle (start 422.91 11.7) (end 829.91 99.7) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "6ed95eea-9bf6-518e-9ac7-7f4470c18f59"))
 	(symbol
 		(lib_id "rail8:ACM7060")
@@ -5424,7 +5424,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "55 C thermal switch"
+		(property "Description" "60 C trip, 50 C automatic restart"
 			(at 463.55 50.8 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -5451,7 +5451,7 @@
 		)
 	)
 	(wire (pts (xy 452.12 48.26) (xy 449.58 48.26)) (stroke (width 0) (type default)) (uuid "0490120e-f4e1-558b-a96e-466ec7389124"))
-	(global_label "THERM_BIAS" (shape passive) (at 449.58 48.26 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "05eb449d-a462-5a1b-acf8-c05f8cfd65f0"))
+	(global_label "GND_IN" (shape passive) (at 449.58 48.26 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "05eb449d-a462-5a1b-acf8-c05f8cfd65f0"))
 	(wire (pts (xy 452.12 50.8) (xy 449.58 50.8)) (stroke (width 0) (type default)) (uuid "04f4a0d5-ceb5-5773-b728-c7f7df352bef"))
 	(global_label "GND_IN" (shape passive) (at 449.58 50.8 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "1cfc6063-e5d7-526e-9889-2d58bb40c749"))
 	(wire (pts (xy 452.12 53.34) (xy 449.58 53.34)) (stroke (width 0) (type default)) (uuid "1a2e526a-8e25-5872-abcf-810f7afb0f6e"))
@@ -5461,7 +5461,7 @@
 	(wire (pts (xy 474.98 50.8) (xy 477.52 50.8)) (stroke (width 0) (type default)) (uuid "510a72c3-ff0f-527b-b87a-2d5fe265cd91"))
 	(global_label "THERM_BIAS" (shape passive) (at 477.52 50.8 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "5c5a57d3-47a9-55c2-983e-ef175190f0d1"))
 	(wire (pts (xy 474.98 53.34) (xy 477.52 53.34)) (stroke (width 0) (type default)) (uuid "397c818b-fa0e-58c2-92c7-04de08ff0cff"))
-	(global_label "GND_IN" (shape passive) (at 477.52 53.34 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "8ba66766-0412-50e6-a456-7a438052ab23"))
+	(global_label "THERM_BIAS" (shape passive) (at 477.52 53.34 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "8ba66766-0412-50e6-a456-7a438052ab23"))
 	(symbol
 		(lib_id "rail8:TMP302A")
 		(at 463.55 71.12 0)
@@ -5497,7 +5497,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "55 C thermal switch"
+		(property "Description" "60 C trip, 50 C automatic restart"
 			(at 463.55 71.12 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -5524,7 +5524,7 @@
 		)
 	)
 	(wire (pts (xy 452.12 68.58) (xy 449.58 68.58)) (stroke (width 0) (type default)) (uuid "b4a005a3-27df-5414-a58d-4546332e5074"))
-	(global_label "THERM_BIAS" (shape passive) (at 449.58 68.58 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "a3dac466-bffd-5f6b-a926-d043b9bb946c"))
+	(global_label "GND_IN" (shape passive) (at 449.58 68.58 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "a3dac466-bffd-5f6b-a926-d043b9bb946c"))
 	(wire (pts (xy 452.12 71.12) (xy 449.58 71.12)) (stroke (width 0) (type default)) (uuid "d0598270-95f1-5637-ad3f-d4013c0407fc"))
 	(global_label "GND_IN" (shape passive) (at 449.58 71.12 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "4ff30207-9f30-5012-8d47-b509f55ba204"))
 	(wire (pts (xy 452.12 73.66) (xy 449.58 73.66)) (stroke (width 0) (type default)) (uuid "ab58921c-85a0-5de3-b843-fee08ad7fbed"))
@@ -5534,7 +5534,7 @@
 	(wire (pts (xy 474.98 71.12) (xy 477.52 71.12)) (stroke (width 0) (type default)) (uuid "7d4dfa2a-e2f5-5752-9ea1-30f6d8bb0e05"))
 	(global_label "THERM_BIAS" (shape passive) (at 477.52 71.12 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "cd987e14-9f4e-56b7-82a5-718d109b9f01"))
 	(wire (pts (xy 474.98 73.66) (xy 477.52 73.66)) (stroke (width 0) (type default)) (uuid "c21fb7b8-26b8-5665-a7a8-7c905ab2804b"))
-	(global_label "GND_IN" (shape passive) (at 477.52 73.66 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "9742bbef-7870-593e-823a-f8b3adda5ac5"))
+	(global_label "THERM_BIAS" (shape passive) (at 477.52 73.66 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "9742bbef-7870-593e-823a-f8b3adda5ac5"))
 	(symbol
 		(lib_id "rail8:TMP302A")
 		(at 463.55 91.44 0)
@@ -5570,7 +5570,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "55 C thermal switch"
+		(property "Description" "60 C trip, 50 C automatic restart"
 			(at 463.55 91.44 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -5597,7 +5597,7 @@
 		)
 	)
 	(wire (pts (xy 452.12 88.9) (xy 449.58 88.9)) (stroke (width 0) (type default)) (uuid "6595aed5-9380-58b9-88c4-760969ffb2ac"))
-	(global_label "THERM_BIAS" (shape passive) (at 449.58 88.9 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "5db4ec74-32a2-5ccd-9482-8409dcefd825"))
+	(global_label "GND_IN" (shape passive) (at 449.58 88.9 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "5db4ec74-32a2-5ccd-9482-8409dcefd825"))
 	(wire (pts (xy 452.12 91.44) (xy 449.58 91.44)) (stroke (width 0) (type default)) (uuid "8657a109-b70c-5a77-91a6-3661ce2f5c32"))
 	(global_label "GND_IN" (shape passive) (at 449.58 91.44 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "8703ee84-b6f7-5577-8344-a688f2575dd5"))
 	(wire (pts (xy 452.12 93.98) (xy 449.58 93.98)) (stroke (width 0) (type default)) (uuid "2621b792-55ec-5586-b3a8-435462d2225a"))
@@ -5607,7 +5607,7 @@
 	(wire (pts (xy 474.98 91.44) (xy 477.52 91.44)) (stroke (width 0) (type default)) (uuid "55ea8f66-c50e-5bc0-8959-a7a016cf505a"))
 	(global_label "THERM_BIAS" (shape passive) (at 477.52 91.44 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "8ff5eb5f-22b1-50a7-adc1-36651ddffdd6"))
 	(wire (pts (xy 474.98 93.98) (xy 477.52 93.98)) (stroke (width 0) (type default)) (uuid "e35cf036-0d1f-545d-862e-abf0ddeff5c1"))
-	(global_label "GND_IN" (shape passive) (at 477.52 93.98 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "292d89d6-0086-5621-be45-5da28e25f3e2"))
+	(global_label "THERM_BIAS" (shape passive) (at 477.52 93.98 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "292d89d6-0086-5621-be45-5da28e25f3e2"))
 	(symbol
 		(lib_id "rail8:L")
 		(at 532.13 27.94 0)

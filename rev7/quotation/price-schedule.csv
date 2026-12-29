@@ -17,7 +17,7 @@ Item,Scope,Basis,Description,Contractor,Included,Currency,Setup,Recurring,Minimu
 16,Required,1 set,Output leads,,,,,,,,,
 17,Required,1 lot,Integration and drawings,,,,,,,,,
 18,Required,1 lot,Functional test fixture and qualification of all 32 trip cases,,,,,,,,,
-19,Required,1 lot,Input and thermal qualification with reports,,,,,,,,,
+19,Required,1 lot,Input and load tests plus 60 C trip and 50 C restart checks for all three sensors with reports,,,,,,,,,
 20,Required,1 lot,Packing and documentation,,,,,,,,,
 21,Required,1 lot,Freight and taxes,,,,,,,,,
 22,Optional,1 set,Rev B tester and mapping cable,,,,,,,,,

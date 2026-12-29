@@ -8,6 +8,10 @@ The [catalog snapshot](../verification/catalog-check.csv) lists 66 exact matches
 
 Quote 185 × 115 mm, four-layer 1.6 mm FR-4, ENIG, 70 µm outer and 35 µm inner copper. Confirm [available fabrication tolerances](https://jlcpcb.com/capabilities/pcb-capabilities/), 0.15 mm outer tracks and gaps, 0.20 mm drilled vias, mask webs, finished annular rings and the stack in writing. Require resin fill, planarization and copper caps for vias in pads. U12 pad 25 has nine 0.20 mm drilled vias on a 0.8 mm grid. Inspect the five adjacent ground vias and the filled via at U23 pin 2. Confirm planarity, copper caps and paste coverage. Inspect the J1 plated slots, SW2 anchors and four 3.5 mm nonplated mounting holes. Test against the [IPC-D-356 netlist](../verification/19v-8rail-rev7-d356.net).
 
+## Thermal switch connections
+
+Fit TMP302ADRLR (C2877557) at U14, U15 and U16. Check the [sensor connections](../verification/thermal-switches.csv) against the schematic and copper before assembly. Pins 1 and 2 connect to GND_IN. Pin 3 connects to ENABLE. Pins 4, 5 and 6 connect to THERM_BIAS. The pin settings select 60 °C shutdown and 10 °C hysteresis. Preserve automatic restart near 50 °C and the warning on the board. Include the separate thermal switch test in the quote. The normal load test stops at a board temperature of 60 °C even if no sensor has tripped.
+
 ## Assembly review
 
 Install 343 front surface-mount parts and solder J1, J2, SW1 and SW2 through the board. TP1 through TP6 and the corner holes take no components. Check paste windows, solder voids and the negative regulator pads by optical and X-ray inspection as applicable. Compare the [assembly drawing](../renders/assembly-locator.pdf) and [component view](../renders/rev7-3d-top.png) with the supplier overlay.

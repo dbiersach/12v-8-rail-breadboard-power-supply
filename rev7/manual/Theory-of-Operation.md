@@ -6,7 +6,7 @@ Rev 7 takes 19 V DC from a regulated, isolated 3.42 A adapter with a 5.5 × 2.5 
 
 ![Rev 7 component side, angled KiCad view](../renders/rev7-3d-angle.png)
 
-**Prototype for engineering review.** The design target is 500 mA on each of eight outputs at the same time. In 30 °C air, the model estimates a peak board temperature of 49.6 °C under nominal conditions and 59.5 °C with higher losses. In the higher-loss case U14 and U15 may shut down the supply before it reaches equilibrium. The supplier must verify continuous operation and the 60 °C limit before classroom use.
+**Prototype for engineering review.** The design target is 500 mA on each of eight outputs at the same time. In 30 °C air, the model estimates a peak board temperature of 49.6 °C under nominal conditions and 59.5 °C with higher losses. The hottest sensor location reaches 56.6 °C in the higher-loss case, below the nominal 60 °C trip point. The supplier must verify continuous operation and the 60 °C limit before classroom use.
 
 SW2 selects one current range for all eight rails. Each rail has its own shunt, current monitor and red fault light. If one trips, the circuit shuts down all eight converters. A single failure can otherwise leave an amplifier running on one supply.
 
@@ -87,7 +87,7 @@ Record the red lights before removing power. Turn SW1 off. Disconnect the adapte
 
 With the auxiliary supply alive, SW3 pulls the manual reset input of [U34](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX811-MAX812.pdf) low. D45 and R236 inhibit U12. Releasing SW3 starts the supervisor delay. The rising RESET_N edge clocks zeros into the latches. A persistent fault can trip the circuit again. Holding SW3 down inhibits operation.
 
-**The memory is volatile.** Moving SW1 to OFF alone leaves the fault stored. Loss and restoration of AUX5 can clear it. A thermal shutdown can also restart automatically. Keep SW1 off during power changes. Never rely on a dark LED as proof of discharge.
+**The memory is volatile.** Moving SW1 to OFF alone leaves the fault stored. Loss and restoration of AUX5 can clear it. After a thermal shutdown, the supply can restart automatically when the tripped sensors cool to about 50 °C. Keep SW1 off during power changes. Never rely on a dark LED as proof of discharge.
 
 [trip.cir](../simulation/ltspice/trip.cir) exercises eight channels on four ranges. Each case lights the intended LED alone, holds shutdown and trips again after the modeled reset. The model compresses the delay and assumes output decay. It cannot predict fault energy or prove that a student circuit survives a short.
 
@@ -164,13 +164,25 @@ At 30 °C ambient, [passive.cir](../simulation/ltspice/passive.cir) represents t
 | Eight at 500 mA | 37.88 | 34.90 | 2.98 | 49.6 |
 | Higher losses | 39.23 | 34.79 | 4.44 | 59.5 |
 
-Values round independently. As a check, 2.977 W / (0.185 m × 0.115 m × 11 W/(m²·K)) gives a 12.7 °C average rise at full load. The hottest cell includes U12. Its exposed pad connects to GND_IN through nine filled and copper-capped vias. Five more vias connect nearby copper. [Back copper fill](../verification/u12-copper.csv) covers 243 mm² of the 270.9 mm² window around U12. The model gives no extra cooling credit for the vias.
+Values round independently. As a check, 2.977 W / (0.185 m × 0.115 m × 11 W/(m²·K)) gives a 12.7 °C average rise at full load. The hottest cell includes U12. Its exposed pad connects to GND_IN through nine filled and copper-capped vias. Five more vias connect nearby copper. [Back copper fill](../verification/u12-copper.csv) covers 245.4 mm² of the 270.9 mm² window around U12. The model gives no extra cooling credit for the vias.
 
 In the [higher-loss study](../simulation/ltspice/passive.csv), reducing the heat transfer coefficient to 9 gives 64.4 °C. Reducing effective copper to 30% at the original coefficient gives 65.1 °C. These are board estimates. Component junctions can run hotter.
 
-[U14 through U16](https://www.ti.com/lit/ds/symlink/tmp302.pdf) can shut down U12 near 55 °C and restart near 45 °C. At nominal full load, the hottest sensor location reaches 47.7 °C. At higher losses, U14 reaches 56.6 °C and U15 reaches 55.8 °C in a calculation that holds the load on. Either could interrupt power first. [thermal.cir](../simulation/ltspice/thermal.cir) separately tests shutdown and recovery with an imposed temperature.
+The [sensor locations](../simulation/ltspice/passive.csv) reach 56.6 °C at U14, 55.8 °C at U15 and 53.7 °C at U16 in the higher-loss case. U14 has 3.4 °C of nominal trip margin. U12 has only 0.5 °C of margin to the board limit. The thermal switches measure their own temperature, so a hotter location can exceed 60 °C before a switch trips.
 
 **Continuous operation remains unqualified.** The supplier must demonstrate all eight loads without cycling and a peak below 60 °C including uncertainty. Keep the thermal protection active throughout the test.
+
+## Thermal shutdown and automatic restart
+
+Each [TMP302ADRLR](https://www.ti.com/lit/ds/symlink/tmp302.pdf) can pull ENABLE low and shut down U12. On U14, U15 and U16, pin 6 (TRIPSET1) connects to THERM_BIAS and pin 1 (TRIPSET0) to GND_IN. Pin 4 (HYSTSET) connects to THERM_BIAS. Tables 1 and 2 specify a nominal 60 °C trip with 10 °C hysteresis. Each tripped switch holds the supply off until it cools to about 50 °C.
+
+![LTspice thermal shutdown with overlapping U14 and U15 trips](figures/thermal.png)
+
+In [thermal.cir](../simulation/ltspice/thermal.cir), U14 trips at 253 ms. U15 trips while U14 is hot. U14 releases at 284 ms, but U15 holds ENABLE low until 294 ms. C74 then charges. ENABLE crosses the modeled 2 V threshold at 313.2 ms. The imposed temperature ramps illustrate the sequence. They do not predict how long a physical board takes to cool.
+
+The [12 simulated cases](../simulation/ltspice/thermal.csv) exercise each sensor alone and two together. TI lists ±2 °C trip accuracy. With a 58 °C trip, the higher-loss estimate at U14 leaves about 1.4 °C of margin before other uncertainties. Verify the actual thresholds and hysteresis on a separate supplier fixture.
+
+**Power can return without pressing SW3.** Automatic restart requires SW1 on, valid input and no other shutdown request. A stored overcurrent fault still requires reset while AUX5 stays powered. Disconnect all sources and verify discharge before handling the wiring.
 
 ## The Rev B tester and its return cable
 

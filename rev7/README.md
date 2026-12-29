@@ -1,6 +1,6 @@
 # Rev 7 adjustable protection prototype
 
-**Engineering hold.** This 185 × 115 mm, four-layer supply takes 19 V DC, 3.42 A through J1 (5.5 × 2.5 mm, center positive). The board uses natural airflow and copper spreading. The target of 500 mA from every rail at once below 60 °C requires supplier qualification. At higher losses the estimated hot spot reaches 59.5 °C and two sensor locations exceed the nominal 55 °C trip point.
+**Engineering hold.** This 185 × 115 mm, four-layer supply takes 19 V DC, 3.42 A through J1 (5.5 × 2.5 mm, center positive). The board uses natural airflow and copper spreading. The target of 500 mA from every rail at once below 60 °C requires supplier qualification. At higher losses the hottest sensor location reaches an estimated 56.6 °C and the board hot spot reaches 59.5 °C. Any sensor can shut down the bus at a nominal 60 °C. The supply can restart automatically once all tripped sensors cool to about 50 °C.
 
 ![Component side of the compact Rev 7 supply](renders/rev7-3d-top.png)
 

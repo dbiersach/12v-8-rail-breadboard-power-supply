@@ -10,7 +10,17 @@ Open the .cir files with LTspice 26.2.1 for Windows. Keep the .inc files in this
 
 Light, base, analog and digital cases use the loads in their decks. [tester.inc](tester.inc) includes the separate sense paths, P3 return and switch contacts. Lowline and highline vary input conditions. The [resistance case](resistance.cir) uses 18.05 V, 150 mΩ cable resistance, reduced effective capacitance, increased conduction losses and 115 µA per monitor. The nominal value is 65 µA. The model adds 2.10 mA for support circuits plus R252 and R253 divider current. See [normal bias](full-bias.csv) and [higher-loss bias](resistance-bias.csv) for the four disabled rail maxima, maximum local supply spans, current in R250 (A) and dissipation in U35 (W). The indices 0 through 3 correspond to U24 through U27. The model treats Q2 as a one-way switch and estimates converter loss using fixed, linear and quadratic terms. Zero peak-to-peak values in a settled averaged run say nothing about switching noise.
 
-[switching.cir](switching.cir) drives ideal switches at fixed duty from an 18.25 V bus. Its [table](switching.csv) covers 2.75 to 3 ms with 10 ns maximum steps. The open-loop estimate excludes closed-loop compensation, magnetic saturation and switching transitions. Compare the [thermal switch results](thermal.csv) with [thermal.cir](thermal.cir). The imposed temperature rises through 55 °C, holds shutdown over 258 to 270 ms and falls through 45 °C. Bus recovery is sampled at 359 to 360 ms.
+[switching.cir](switching.cir) drives ideal switches at fixed duty from an 18.25 V bus. Its [table](switching.csv) covers 2.75 to 3 ms with 10 ns maximum steps. The open-loop estimate excludes closed-loop compensation, magnetic saturation and switching transitions.
+
+## Shutdown and recovery
+
+[thermal.cir](thermal.cir) tests the three TMP302A open-drain switches on ENABLE with SW1 on and external loads disconnected. Each switch model has a 55 °C midpoint and a 5 °C half-width. It closes on heating through 60 °C and opens on cooling through 50 °C. The three outputs share one ideal ammeter. A nominal 50 Ω on-resistance and 1 GΩ off-resistance approximate their output stages. One volt represents 1 °C. The temperature sources impose ramps independent of board power.
+
+The [switch table](thermal.csv) uses channel 14, 15 or 16 for one heated sensor and 0 for overlapping U14 and U15 ramps. The errorc column shifts the trip and release thresholds together by -2, 0 or +2 °C. This is a sensitivity example with fixed hysteresis. It excludes differences between sensors, supply sensitivity, propagation delays and thermal lag. See the [TMP302 data sheet](https://www.ti.com/lit/ds/symlink/tmp302.pdf) for the hardware limits.
+
+The first 5 µA rising crossing of total drain current after 249 ms marks shutdown. The falling crossing after 270 ms marks release of the final active sensor. The table reports the highest imposed temperature at each crossing. Times ending in _s are seconds. In each run check ENABLE before the event, maximum ENABLE voltage and absolute U12 model current from 258 to 280 ms, recovery past 2 V and average bus voltage over 379 to 380 ms. The overlap column records maximum ENABLE from 287 to 291 ms while U15 still inhibits case 0. The [nominal overlapping trace](thermal-traces.csv) samples 240 to 331 ms at 25 µs by interpolation. The solver uses Gear integration, a 1 µs step limit and 27 °C electrical parameters.
+
+Keep the sensor test separate from the [steady board model](passive.csv). The grid assumes uninterrupted load and reports the three sensor locations. The temperature of U12 or another hot component can exceed any of these readings.
 
 ## Input and reconnection
 
