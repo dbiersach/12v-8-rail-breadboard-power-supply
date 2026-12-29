@@ -109,15 +109,15 @@ Baux tempv gin I=24u*limit(V(tempv,gin),0,1)
 Cin3 bus 0 {10u*capfactor} Rser=5m
 Cloc3 bus 0 {10.22u*capfactor} Rser=5m
 Ren3 bus 0 110.0k
-Rfb3 rawp15 0 150.2k
-Bstart3 0 ramp3 I=if(V(bus,0)>13.541,limit((1-V(ramp3))*1,0,222.22u),-V(ramp3)*.05)
+Rfb3 rawp15 0 128.1k
+Bstart3 0 ramp3 I=if(V(bus,0)>13.49700,limit((1-V(ramp3))*1,0,250u),-V(ramp3)*.05)
 Cramp3 ramp3 0 1u Rpar=1G
-Bref3 set3 0 V=min(15.02*V(ramp3),max(V(bus)-.25,0)*1+0)
+Bref3 set3 0 V=min(15.0705882*V(ramp3),max(V(bus)-.25,0)*1+0)
 Bctl3 cmd3 0 V=limit((V(set3)-V(rawp15,0))*40,0,1.95)
 Rctl3 cmd3 ctrl3 1k
 Cctl3 ctrl3 0 5n
 Gout3 0 rawp15 ctrl3 0 1
-Bdraw3 bus 0 I=(max(V(rawp15,0),0)*V(ctrl3)+0.24700*(V(ctrl3))**2+V(ramp3)*(0.078+0.086*V(ctrl3)))/max(4,V(bus))
+Bdraw3 bus 0 I=(max(V(rawp15,0),0)*V(ctrl3)+0.1532893*(V(ctrl3))**2+V(ramp3)*(0.0975+0.1075*V(ctrl3)))/max(4,V(bus))
 Cbank3 rawp15 0 {88u*capfactor} Rser=3m
 Rbead3 rawp15 tp5 25m
 Cfilter3 tp5 0 {22u*capfactor} Rser=5m
@@ -130,15 +130,15 @@ Ds3 0 p15v_local SCH
 Cin5 bus 0 {10u*capfactor} Rser=5m
 Cloc5 bus 0 {10.22u*capfactor} Rser=5m
 Ren5 bus 0 92.0k
-Rfb5 rawp12 0 120k
-Bstart5 0 ramp5 I=if(V(bus,0)>11.3252,limit((1-V(ramp5))*1,0,222.22u),-V(ramp5)*.05)
+Rfb5 rawp12 0 97.37k
+Bstart5 0 ramp5 I=if(V(bus,0)>11.28840,limit((1-V(ramp5))*1,0,250u),-V(ramp5)*.05)
 Cramp5 ramp5 0 1u Rpar=1G
-Bref5 set5 0 V=min(12*V(ramp5),max(V(bus)-.25,0)*1+0)
+Bref5 set5 0 V=min(11.9963039*V(ramp5),max(V(bus)-.25,0)*1+0)
 Bctl5 cmd5 0 V=limit((V(set5)-V(rawp12,0))*40,0,1.95)
 Rctl5 cmd5 ctrl5 1k
 Cctl5 ctrl5 0 5n
 Gout5 0 rawp12 ctrl5 0 1
-Bdraw5 bus 0 I=(max(V(rawp12,0),0)*V(ctrl5)+0.24700*(V(ctrl5))**2+V(ramp5)*(0.078+0.086*V(ctrl5)))/max(4,V(bus))
+Bdraw5 bus 0 I=(max(V(rawp12,0),0)*V(ctrl5)+0.1448666*(V(ctrl5))**2+V(ramp5)*(0.0975+0.1075*V(ctrl5)))/max(4,V(bus))
 Cbank5 rawp12 0 {88u*capfactor} Rser=3m
 Rbead5 rawp12 f12 25m
 Cfilter5 f12 0 {22u*capfactor} Rser=5m
@@ -150,15 +150,15 @@ Cload5 p12v_local 0 {22u*capfactor} Rser=5m
 Cin1 bus 0 {10u*capfactor} Rser=5m
 Cloc1 bus 0 {10.22u*capfactor} Rser=5m
 Ren1 bus 0 62.3k
-Rfb1 rawp5 0 50.2k
-Bstart1 0 ramp1 I=if(V(bus,0)>7.66913,limit((1-V(ramp1))*1,0,222.22u),-V(ramp1)*.05)
+Rfb1 rawp5 0 83.2k
+Bstart1 0 ramp1 I=if(V(bus,0)>7.64421,limit((1-V(ramp1))*1,0,250u),-V(ramp1)*.05)
 Cramp1 ramp1 0 1u Rpar=1G
-Bref1 set1 0 V=min(5.02*V(ramp1),max(V(bus)-.25,0)*1+0)
+Bref1 set1 0 V=min(4.9920000*V(ramp1),max(V(bus)-.25,0)*1+0)
 Bctl1 cmd1 0 V=limit((V(set1)-V(rawp5,0))*40,0,1.95)
 Rctl1 cmd1 ctrl1 1k
 Cctl1 ctrl1 0 5n
 Gout1 0 rawp5 ctrl1 0 1
-Bdraw1 bus 0 I=(max(V(rawp5,0),0)*V(ctrl1)+0.23300*(V(ctrl1))**2+V(ramp1)*(0.078+0.086*V(ctrl1)))/max(4,V(bus))
+Bdraw1 bus 0 I=(max(V(rawp5,0),0)*V(ctrl1)+0.1116767*(V(ctrl1))**2+V(ramp1)*(0.0975+0.1075*V(ctrl1)))/max(4,V(bus))
 Cbank1 rawp5 0 {66u*capfactor} Rser=3m
 Rbead1 rawp5 f5 25m
 Cfilter1 f5 0 {22u*capfactor} Rser=5m
@@ -171,15 +171,15 @@ D13 0 p5v_local TV5
 Cin2 bus 0 {10u*capfactor} Rser=5m
 Cloc2 bus 0 {10.22u*capfactor} Rser=5m
 Ren2 bus 0 50.2k
-Rfb2 rawp3v3 0 33.7k
-Bstart2 0 ramp2 I=if(V(bus,0)>6.17962,limit((1-V(ramp2))*1,0,222.22u),-V(ramp2)*.05)
+Rfb2 rawp3v3 0 28.8k
+Bstart2 0 ramp2 I=if(V(bus,0)>6.15954,limit((1-V(ramp2))*1,0,250u),-V(ramp2)*.05)
 Cramp2 ramp2 0 1u Rpar=1G
-Bref2 set2 0 V=min(3.37*V(ramp2),max(V(bus)-.25,0)*1+0)
+Bref2 set2 0 V=min(3.3882353*V(ramp2),max(V(bus)-.25,0)*1+0)
 Bctl2 cmd2 0 V=limit((V(set2)-V(rawp3v3,0))*40,0,1.95)
 Rctl2 cmd2 ctrl2 1k
 Cctl2 ctrl2 0 5n
 Gout2 0 rawp3v3 ctrl2 0 1
-Bdraw2 bus 0 I=(max(V(rawp3v3,0),0)*V(ctrl2)+0.23300*(V(ctrl2))**2+V(ramp2)*(0.078+0.086*V(ctrl2)))/max(4,V(bus))
+Bdraw2 bus 0 I=(max(V(rawp3v3,0),0)*V(ctrl2)+0.1072828*(V(ctrl2))**2+V(ramp2)*(0.0975+0.1075*V(ctrl2)))/max(4,V(bus))
 Cbank2 rawp3v3 0 {66u*capfactor} Rser=3m
 Rbead2 rawp3v3 f33 25m
 Cfilter2 f33 0 {22u*capfactor} Rser=5m
@@ -191,15 +191,15 @@ Cload2 p3v3_local 0 {22u*capfactor} Rser=5m
 Cin13 bus 0 {10u*capfactor} Rser=5m
 Cloc13 bus rawn3v3 {10.22u*capfactor} Rser=5m
 Ren13 bus rawn3v3 50.2k
-Rfb13 0 rawn3v3 33.7k
-Bstart13 0 ramp13 I=if(V(bus,rawn3v3)>6.17962,limit((1-V(ramp13))*1,0,222.22u),-V(ramp13)*.05)
+Rfb13 0 rawn3v3 28.8k
+Bstart13 0 ramp13 I=if(V(bus,rawn3v3)>6.15954,limit((1-V(ramp13))*1,0,250u),-V(ramp13)*.05)
 Cramp13 ramp13 0 1u Rpar=1G
-Bref13 set13 0 V=min(3.37*V(ramp13),max(V(bus)-.25,0)*0+30)
+Bref13 set13 0 V=min(3.3882353*V(ramp13),max(V(bus)-.25,0)*0+30)
 Bctl13 cmd13 0 V=limit((V(set13)-V(0,rawn3v3))*40,0,1.18)
 Rctl13 cmd13 ctrl13 1k
 Cctl13 ctrl13 0 5n
 Bstage13 rawn3v3 0 I=if(V(ramp13)>.001,V(ctrl13),0)
-Bdraw13 bus 0 I=(max(V(0,rawn3v3),0)*V(ctrl13)+0.23300*(V(ctrl13)*(1+max(V(0,rawn3v3),0)/max(V(bus),4)))**2+V(ramp13)*(0.078+0.086*V(ctrl13)))/max(4,V(bus))
+Bdraw13 bus 0 I=(max(V(0,rawn3v3),0)*V(ctrl13)+0.1058293*(V(ctrl13)*(1+max(V(0,rawn3v3),0)/max(V(bus),4)))**2+V(ramp13)*(0.0975+0.1075*V(ctrl13)))/max(4,V(bus))
 Cbank13 0 rawn3v3 {88u*capfactor} Rser=3m
 Rbead13 rawn3v3 nf33 25m
 Cfilter13 nf33 0 {22u*capfactor} Rser=5m
@@ -211,15 +211,15 @@ Cload13 n3v3_local 0 {22u*capfactor} Rser=5m
 Cin7 bus 0 {10u*capfactor} Rser=5m
 Cloc7 bus rawn5 {10.22u*capfactor} Rser=5m
 Ren7 bus rawn5 62.3k
-Rfb7 0 rawn5 50.2k
-Bstart7 0 ramp7 I=if(V(bus,rawn5)>7.66913,limit((1-V(ramp7))*1,0,222.22u),-V(ramp7)*.05)
+Rfb7 0 rawn5 83.2k
+Bstart7 0 ramp7 I=if(V(bus,rawn5)>7.64421,limit((1-V(ramp7))*1,0,250u),-V(ramp7)*.05)
 Cramp7 ramp7 0 1u Rpar=1G
-Bref7 set7 0 V=min(5.02*V(ramp7),max(V(bus)-.25,0)*0+30)
+Bref7 set7 0 V=min(4.9920000*V(ramp7),max(V(bus)-.25,0)*0+30)
 Bctl7 cmd7 0 V=limit((V(set7)-V(0,rawn5))*40,0,1.18)
 Rctl7 cmd7 ctrl7 1k
 Cctl7 ctrl7 0 5n
 Bstage7 rawn5 0 I=if(V(ramp7)>.001,V(ctrl7),0)
-Bdraw7 bus 0 I=(max(V(0,rawn5),0)*V(ctrl7)+0.23300*(V(ctrl7)*(1+max(V(0,rawn5),0)/max(V(bus),4)))**2+V(ramp7)*(0.078+0.086*V(ctrl7)))/max(4,V(bus))
+Bdraw7 bus 0 I=(max(V(0,rawn5),0)*V(ctrl7)+0.1087392*(V(ctrl7)*(1+max(V(0,rawn5),0)/max(V(bus),4)))**2+V(ramp7)*(0.0975+0.1075*V(ctrl7)))/max(4,V(bus))
 Cbank7 0 rawn5 {88u*capfactor} Rser=3m
 Rbead7 rawn5 nf5 25m
 Cfilter7 nf5 0 {22u*capfactor} Rser=5m
@@ -232,14 +232,14 @@ Cin6 bus 0 {10u*capfactor} Rser=5m
 Cloc6 bus rawn12 {10.22u*capfactor} Rser=5m
 Ren6 bus rawn12 92.0k
 Rfb6 0 rawn12 120k
-Bstart6 0 ramp6 I=if(V(bus,rawn12)>11.325,limit((1-V(ramp6))*1,0,222.22u),-V(ramp6)*.05)
+Bstart6 0 ramp6 I=if(V(bus,rawn12)>11.07680,limit((1-V(ramp6))*1,0,158.73u),-V(ramp6)*.05)
 Cramp6 ramp6 0 1u Rpar=1G
-Bref6 set6 0 V=min(12*V(ramp6),max(V(bus)-.25,0)*0+30)
+Bref6 set6 0 V=min(12.0720000*V(ramp6),max(V(bus)-.25,0)*0+30)
 Bctl6 cmd6 0 V=limit((V(set6)-V(0,rawn12))*40,0,1.18)
 Rctl6 cmd6 ctrl6 1k
 Cctl6 ctrl6 0 5n
 Bstage6 rawn12 0 I=if(V(ramp6)>.001,V(ctrl6),0)
-Bdraw6 bus 0 I=(max(V(0,rawn12),0)*V(ctrl6)+0.24700*(V(ctrl6)*(1+max(V(0,rawn12),0)/max(V(bus),4)))**2+V(ramp6)*(0.078+0.086*V(ctrl6)))/max(4,V(bus))
+Bdraw6 bus 0 I=(max(V(0,rawn12),0)*V(ctrl6)+0.1069063*(V(ctrl6)*(1+max(V(0,rawn12),0)/max(V(bus),4)))**2+V(ramp6)*(0.0975+0.1075*V(ctrl6)))/max(4,V(bus))
 Cbank6 0 rawn12 {110u*capfactor} Rser=3m
 Rbead6 rawn12 nf12 25m
 Cfilter6 nf12 0 {22u*capfactor} Rser=5m
@@ -252,14 +252,14 @@ Cin4 bus 0 {10u*capfactor} Rser=5m
 Cloc4 bus rawn15 {10.22u*capfactor} Rser=5m
 Ren4 bus rawn15 110.0k
 Rfb4 0 rawn15 150.2k
-Bstart4 0 ramp4 I=if(V(bus,rawn15)>13.541,limit((1-V(ramp4))*1,0,222.22u),-V(ramp4)*.05)
+Bstart4 0 ramp4 I=if(V(bus,rawn15)>13.24400,limit((1-V(ramp4))*1,0,158.73u),-V(ramp4)*.05)
 Cramp4 ramp4 0 1u Rpar=1G
-Bref4 set4 0 V=min(15.02*V(ramp4),max(V(bus)-.25,0)*0+30)
+Bref4 set4 0 V=min(15.1101200*V(ramp4),max(V(bus)-.25,0)*0+30)
 Bctl4 cmd4 0 V=limit((V(set4)-V(0,rawn15))*40,0,1.18)
 Rctl4 cmd4 ctrl4 1k
 Cctl4 ctrl4 0 5n
 Bstage4 rawn15 0 I=if(V(ramp4)>.001,V(ctrl4),0)
-Bdraw4 bus 0 I=(max(V(0,rawn15),0)*V(ctrl4)+0.24700*(V(ctrl4)*(1+max(V(0,rawn15),0)/max(V(bus),4)))**2+V(ramp4)*(0.078+0.086*V(ctrl4)))/max(4,V(bus))
+Bdraw4 bus 0 I=(max(V(0,rawn15),0)*V(ctrl4)+0.1096470*(V(ctrl4)*(1+max(V(0,rawn15),0)/max(V(bus),4)))**2+V(ramp4)*(0.0975+0.1075*V(ctrl4)))/max(4,V(bus))
 Cbank4 0 rawn15 {110u*capfactor} Rser=3m
 Rbead4 rawn15 nf15 25m
 Cfilter4 nf15 0 {22u*capfactor} Rser=5m

@@ -1,122 +1,144 @@
 * Rev 7 | Eight synchronous stages at a fixed 18.25 V bus
 * Fixed PWM for ripple and peak current. Losses include winding and FET resistance only.
 Vbus bus 0 18.25
-.model high SW(Ron=.245 Roff=10Meg Vt=.5)
-.model low SW(Ron=.165 Roff=10Meg Vt=.5)
 .options plotwinsize=0 method=gear
 .temp 27
-.tran 0 3m 0 10n uic
-.meas tran pin AVG (-V(bus)*I(Vbus)) FROM 2.75m TO 3m
+.tran 0 3m 2.7m 1n uic
+.meas tran pin AVG (-V(bus)*I(Vbus)) FROM 50u TO 300u
 
-* U3 / 15.02 V
-Vp3 ctl3 0 PULSE(0 1 0 1n 1n 2.07526304u 2.5u)
+.model high3 SW(Ron=0.12 Roff=10Meg Vt=.5)
+.model low3 SW(Ron=0.07 Roff=10Meg Vt=.5)
+* U3 / 15.0705882 V
+Vp3 ctl3 0 PULSE(0 1 0 1n 1n 1.6589822442u 2.0u)
 Binv3 inv3 0 V=1-V(ctl3)
-Sh3 bus sw3 ctl3 0 high
-Sl3 sw3 0 inv3 0 low
+Sh3 bus sw3 ctl3 0 high3
+Sl3 sw3 0 inv3 0 low3
 L2 sw3 r3 15u Rser=0.042 IC=0.286387
-Co3 r3 0 44u Rser=3m IC=15.02
-Ci3 bus 0 5u Rser=5m IC=18.25
+Co3 r3 0 44u Rser=3m IC=15.0705882
+Ci3 bus 0 5u Rser=5m IC=18.2500000
 Iout3 r3 0 .5
-.meas tran avg3 AVG V(r3) FROM 2.75m TO 3m
-.meas tran pp3 PP V(r3) FROM 2.75m TO 3m
-.meas tran peak3 MAX I(L2) FROM 2.75m TO 3m
-.meas tran valley3 MIN I(L2) FROM 2.75m TO 3m
+.meas tran avg3 AVG V(r3) FROM 50u TO 300u
+.meas tran pp3 PP V(r3) FROM 50u TO 300u
+.meas tran peak3 MAX I(L2) FROM 50u TO 300u
+.meas tran valley3 MIN I(L2) FROM 50u TO 300u
 
-* U5 / 12 V
-Vp5 ctl5 0 PULSE(0 1 0 1n 1n 1.66065568u 2.5u)
+
+.model high5 SW(Ron=0.12 Roff=10Meg Vt=.5)
+.model low5 SW(Ron=0.07 Roff=10Meg Vt=.5)
+* U5 / 11.9963039 V
+Vp5 ctl5 0 PULSE(0 1 0 1n 1n 1.3216122250u 2.0u)
 Binv5 inv5 0 V=1-V(ctl5)
-Sh5 bus sw5 ctl5 0 high
-Sl5 sw5 0 inv5 0 low
+Sh5 bus sw5 ctl5 0 high5
+Sl5 sw5 0 inv5 0 low5
 L8 sw5 r5 15u Rser=0.042 IC=0.161770
-Co5 r5 0 44u Rser=3m IC=12
-Ci5 bus 0 5u Rser=5m IC=18.25
+Co5 r5 0 44u Rser=3m IC=11.9963039
+Ci5 bus 0 5u Rser=5m IC=18.2500000
 Iout5 r5 0 .5
-.meas tran avg5 AVG V(r5) FROM 2.75m TO 3m
-.meas tran pp5 PP V(r5) FROM 2.75m TO 3m
-.meas tran peak5 MAX I(L8) FROM 2.75m TO 3m
-.meas tran valley5 MIN I(L8) FROM 2.75m TO 3m
+.meas tran avg5 AVG V(r5) FROM 50u TO 300u
+.meas tran pp5 PP V(r5) FROM 50u TO 300u
+.meas tran peak5 MAX I(L8) FROM 50u TO 300u
+.meas tran valley5 MIN I(L8) FROM 50u TO 300u
 
-* U1 / 5.02 V
-Vp1 ctl1 0 PULSE(0 1 0 1n 1n 0.70142998u 2.5u)
+
+.model high1 SW(Ron=0.12 Roff=10Meg Vt=.5)
+.model low1 SW(Ron=0.07 Roff=10Meg Vt=.5)
+* U1 / 4.9920000 V
+Vp1 ctl1 0 PULSE(0 1 0 1n 1n 0.5521961591u 2.0u)
 Binv1 inv1 0 V=1-V(ctl1)
-Sh1 bus sw1 ctl1 0 high
-Sl1 sw1 0 inv1 0 low
+Sh1 bus sw1 ctl1 0 high1
+Sl1 sw1 0 inv1 0 low1
 L1 sw1 r1 10u Rser=0.028 IC=0.040137
-Co1 r1 0 33u Rser=3m IC=5.02
-Ci1 bus 0 5u Rser=5m IC=18.25
+Co1 r1 0 33u Rser=3m IC=4.9920000
+Ci1 bus 0 5u Rser=5m IC=18.2500000
 Iout1 r1 0 .5
-.meas tran avg1 AVG V(r1) FROM 2.75m TO 3m
-.meas tran pp1 PP V(r1) FROM 2.75m TO 3m
-.meas tran peak1 MAX I(L1) FROM 2.75m TO 3m
-.meas tran valley1 MIN I(L1) FROM 2.75m TO 3m
+.meas tran avg1 AVG V(r1) FROM 50u TO 300u
+.meas tran pp1 PP V(r1) FROM 50u TO 300u
+.meas tran peak1 MAX I(L1) FROM 50u TO 300u
+.meas tran valley1 MIN I(L1) FROM 50u TO 300u
 
-* U2 / 3.37 V
-Vp2 ctl2 0 PULSE(0 1 0 1n 1n 0.47490610u 2.5u)
+
+.model high2 SW(Ron=0.12 Roff=10Meg Vt=.5)
+.model low2 SW(Ron=0.07 Roff=10Meg Vt=.5)
+* U2 / 3.3882353 V
+Vp2 ctl2 0 PULSE(0 1 0 1n 1n 0.3762000329u 2.0u)
 Binv2 inv2 0 V=1-V(ctl2)
-Sh2 bus sw2 ctl2 0 high
-Sl2 sw2 0 inv2 0 low
+Sh2 bus sw2 ctl2 0 high2
+Sl2 sw2 0 inv2 0 low2
 L9 sw2 r2 10u Rser=0.028 IC=0.149174
-Co2 r2 0 33u Rser=3m IC=3.37
-Ci2 bus 0 5u Rser=5m IC=18.25
+Co2 r2 0 33u Rser=3m IC=3.3882353
+Ci2 bus 0 5u Rser=5m IC=18.2500000
 Iout2 r2 0 .5
-.meas tran avg2 AVG V(r2) FROM 2.75m TO 3m
-.meas tran pp2 PP V(r2) FROM 2.75m TO 3m
-.meas tran peak2 MAX I(L9) FROM 2.75m TO 3m
-.meas tran valley2 MIN I(L9) FROM 2.75m TO 3m
+.meas tran avg2 AVG V(r2) FROM 50u TO 300u
+.meas tran pp2 PP V(r2) FROM 50u TO 300u
+.meas tran peak2 MAX I(L9) FROM 50u TO 300u
+.meas tran valley2 MIN I(L9) FROM 50u TO 300u
 
-* U13 / -3.37 V
-Vp13 ctl13 0 PULSE(0 1 0 1n 1n 0.40288543u 2.5u)
+
+.model high13 SW(Ron=0.12 Roff=10Meg Vt=.5)
+.model low13 SW(Ron=0.07 Roff=10Meg Vt=.5)
+* U13 / -3.3882353 V
+Vp13 ctl13 0 PULSE(0 1 0 1n 1n 0.3179981054u 2.0u)
 Binv13 inv13 0 V=1-V(ctl13)
-Sh13 bus sw13 ctl13 0 high
-Sl13 sw13 r13 inv13 0 low
+Sh13 bus sw13 ctl13 0 high13
+Sl13 sw13 r13 inv13 0 low13
 L10 sw13 0 10u Rser=0.028 IC=0.231084
-Co13 0 r13 44u Rser=3m IC=3.37
-Ci13 bus r13 5u Rser=5m IC=21.62
+Co13 0 r13 44u Rser=3m IC=3.3882353
+Ci13 bus r13 5u Rser=5m IC=21.6382353
 Iout13 0 r13 .5
-.meas tran avg13 AVG V(r13) FROM 2.75m TO 3m
-.meas tran pp13 PP V(r13) FROM 2.75m TO 3m
-.meas tran peak13 MAX I(L10) FROM 2.75m TO 3m
-.meas tran valley13 MIN I(L10) FROM 2.75m TO 3m
+.meas tran avg13 AVG V(r13) FROM 50u TO 300u
+.meas tran pp13 PP V(r13) FROM 50u TO 300u
+.meas tran peak13 MAX I(L10) FROM 50u TO 300u
+.meas tran valley13 MIN I(L10) FROM 50u TO 300u
 
-* U7 / -5.02 V
-Vp7 ctl7 0 PULSE(0 1 0 1n 1n 0.55286198u 2.5u)
+
+.model high7 SW(Ron=0.12 Roff=10Meg Vt=.5)
+.model low7 SW(Ron=0.07 Roff=10Meg Vt=.5)
+* U7 / -4.9920000 V
+Vp7 ctl7 0 PULSE(0 1 0 1n 1n 0.4345565210u 2.0u)
 Binv7 inv7 0 V=1-V(ctl7)
-Sh7 bus sw7 ctl7 0 high
-Sl7 sw7 r7 inv7 0 low
+Sh7 bus sw7 ctl7 0 high7
+Sl7 sw7 r7 inv7 0 low7
 L4 sw7 0 10u Rser=0.028 IC=0.141755
-Co7 0 r7 44u Rser=3m IC=5.02
-Ci7 bus r7 5u Rser=5m IC=23.27
+Co7 0 r7 44u Rser=3m IC=4.9920000
+Ci7 bus r7 5u Rser=5m IC=23.2420000
 Iout7 0 r7 .5
-.meas tran avg7 AVG V(r7) FROM 2.75m TO 3m
-.meas tran pp7 PP V(r7) FROM 2.75m TO 3m
-.meas tran peak7 MAX I(L4) FROM 2.75m TO 3m
-.meas tran valley7 MIN I(L4) FROM 2.75m TO 3m
+.meas tran avg7 AVG V(r7) FROM 50u TO 300u
+.meas tran pp7 PP V(r7) FROM 50u TO 300u
+.meas tran peak7 MAX I(L4) FROM 50u TO 300u
+.meas tran valley7 MIN I(L4) FROM 50u TO 300u
 
-* U6 / -12 V
-Vp6 ctl6 0 PULSE(0 1 0 1n 1n 1.00730565u 2.5u)
+
+.model high6 SW(Ron=0.095 Roff=10Meg Vt=.5)
+.model low6 SW(Ron=0.045 Roff=10Meg Vt=.5)
+* U6 / -12.0720000 V
+Vp6 ctl6 0 PULSE(0 1 0 1n 1n 0.8011483693u 2.0u)
 Binv6 inv6 0 V=1-V(ctl6)
-Sh6 bus sw6 ctl6 0 high
-Sl6 sw6 r6 inv6 0 low
+Sh6 bus sw6 ctl6 0 high6
+Sl6 sw6 r6 inv6 0 low6
 L11 sw6 0 15u Rser=0.042 IC=0.232671
-Co6 0 r6 55u Rser=3m IC=12
-Ci6 bus r6 5u Rser=5m IC=30.25
+Co6 0 r6 55u Rser=3m IC=12.0720000
+Ci6 bus r6 5u Rser=5m IC=30.3220000
 Iout6 0 r6 .5
-.meas tran avg6 AVG V(r6) FROM 2.75m TO 3m
-.meas tran pp6 PP V(r6) FROM 2.75m TO 3m
-.meas tran peak6 MAX I(L11) FROM 2.75m TO 3m
-.meas tran valley6 MIN I(L11) FROM 2.75m TO 3m
+.meas tran avg6 AVG V(r6) FROM 50u TO 300u
+.meas tran pp6 PP V(r6) FROM 50u TO 300u
+.meas tran peak6 MAX I(L11) FROM 50u TO 300u
+.meas tran valley6 MIN I(L11) FROM 50u TO 300u
 
-* U4 / -15.02 V
-Vp4 ctl4 0 PULSE(0 1 0 1n 1n 1.14454148u 2.5u)
+
+.model high4 SW(Ron=0.095 Roff=10Meg Vt=.5)
+.model low4 SW(Ron=0.045 Roff=10Meg Vt=.5)
+* U4 / -15.1101200 V
+Vp4 ctl4 0 PULSE(0 1 0 1n 1n 0.9109290281u 2.0u)
 Binv4 inv4 0 V=1-V(ctl4)
-Sh4 bus sw4 ctl4 0 high
-Sl4 sw4 r4 inv4 0 low
+Sh4 bus sw4 ctl4 0 high4
+Sl4 sw4 r4 inv4 0 low4
 L3 sw4 0 15u Rser=0.042 IC=0.236121
-Co4 0 r4 55u Rser=3m IC=15.02
-Ci4 bus r4 5u Rser=5m IC=33.269999999999996
+Co4 0 r4 55u Rser=3m IC=15.1101200
+Ci4 bus r4 5u Rser=5m IC=33.3601200
 Iout4 0 r4 .5
-.meas tran avg4 AVG V(r4) FROM 2.75m TO 3m
-.meas tran pp4 PP V(r4) FROM 2.75m TO 3m
-.meas tran peak4 MAX I(L3) FROM 2.75m TO 3m
-.meas tran valley4 MIN I(L3) FROM 2.75m TO 3m
+.meas tran avg4 AVG V(r4) FROM 50u TO 300u
+.meas tran pp4 PP V(r4) FROM 50u TO 300u
+.meas tran peak4 MAX I(L3) FROM 50u TO 300u
+.meas tran valley4 MIN I(L3) FROM 50u TO 300u
+
 .end

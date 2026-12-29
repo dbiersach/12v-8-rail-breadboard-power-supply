@@ -3197,19 +3197,19 @@
 				(pin passive line (at 11.43 -2.54 180) (length 2.54) (name "SET1" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
 			)
 		)
-		(symbol "rail8:LMR36520F"
+		(symbol "rail8:LMR51420XFDDCR"
 			(pin_names (offset 0.7))
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "U"
-				(at 0 11.620000000000001 0)
+				(at 0 9.08 0)
 				(effects
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Value" "LMR36520F"
-				(at 0 9.42 0)
+			(property "Value" "LMR51420XFDDCR"
+				(at 0 6.88 0)
 				(effects
 					(font (size 1.27 1.27))
 				)
@@ -3235,17 +3235,87 @@
 					(hide yes)
 				)
 			)
-			(symbol "LMR36520F_0_1" (rectangle (start -8.89 7.62) (end 8.89 -7.62) (stroke (width 0.254) (type default)) (fill (type background))))
-			(symbol "LMR36520F_1_1"
-				(pin passive line (at -11.43 5.08 0) (length 2.54) (name "PGND" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
-				(pin passive line (at -11.43 2.54 0) (length 2.54) (name "VIN" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
-				(pin passive line (at -11.43 0.0 0) (length 2.54) (name "EN" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
-				(pin passive line (at -11.43 -2.54 0) (length 2.54) (name "PG" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
-				(pin passive line (at -11.43 -5.08 0) (length 2.54) (name "FB" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
-				(pin passive line (at 11.43 5.08 180) (length 2.54) (name "VCC" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
-				(pin passive line (at 11.43 2.54 180) (length 2.54) (name "BOOT" (effects (font (size 1 1)))) (number "7" (effects (font (size 1 1)))))
-				(pin passive line (at 11.43 0.0 180) (length 2.54) (name "SW" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1)))))
-				(pin passive line (at 11.43 -2.54 180) (length 2.54) (name "EP" (effects (font (size 1 1)))) (number "9" (effects (font (size 1 1)))))
+			(symbol "LMR51420XFDDCR_0_1" (rectangle (start -8.89 5.08) (end 8.89 -5.08) (stroke (width 0.254) (type default)) (fill (type background))))
+			(symbol "LMR51420XFDDCR_1_1"
+				(pin passive line (at -11.43 2.54 0) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 0.0 0) (length 2.54) (name "SW" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 -2.54 0) (length 2.54) (name "VIN" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 2.54 180) (length 2.54) (name "FB" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 0.0 180) (length 2.54) (name "EN" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 -2.54 180) (length 2.54) (name "CB" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
+			)
+		)
+		(symbol "rail8:LM76003RNPR"
+			(pin_names (offset 0.7))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 25.59 0)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "LM76003RNPR"
+				(at 0 23.39 0)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(symbol "LM76003RNPR_0_1" (rectangle (start -8.89 21.59) (end 8.89 -21.59) (stroke (width 0.254) (type default)) (fill (type background))))
+			(symbol "LM76003RNPR_1_1"
+				(pin passive line (at -11.43 19.05 0) (length 2.54) (name "SW" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 16.51 0) (length 2.54) (name "SW" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 13.97 0) (length 2.54) (name "SW" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 11.43 0) (length 2.54) (name "SW" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 8.89 0) (length 2.54) (name "SW" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 6.35 0) (length 2.54) (name "BOOT" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 3.81 0) (length 2.54) (name "NC" (effects (font (size 1 1)))) (number "7" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 1.27 0) (length 2.54) (name "VCC" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 -1.27 0) (length 2.54) (name "BIAS" (effects (font (size 1 1)))) (number "9" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 -3.81 0) (length 2.54) (name "RT" (effects (font (size 1 1)))) (number "10" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 -6.35 0) (length 2.54) (name "SS/TRK" (effects (font (size 1 1)))) (number "11" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 -8.89 0) (length 2.54) (name "FB" (effects (font (size 1 1)))) (number "12" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 -11.43 0) (length 2.54) (name "AGND" (effects (font (size 1 1)))) (number "13" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 -13.97 0) (length 2.54) (name "AGND" (effects (font (size 1 1)))) (number "14" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 -16.51 0) (length 2.54) (name "AGND" (effects (font (size 1 1)))) (number "15" (effects (font (size 1 1)))))
+				(pin passive line (at -11.43 -19.05 0) (length 2.54) (name "PGOOD" (effects (font (size 1 1)))) (number "16" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 19.05 180) (length 2.54) (name "SYNC/MODE" (effects (font (size 1 1)))) (number "17" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 16.51 180) (length 2.54) (name "EN" (effects (font (size 1 1)))) (number "18" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 13.97 180) (length 2.54) (name "NC" (effects (font (size 1 1)))) (number "19" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 11.43 180) (length 2.54) (name "PVIN" (effects (font (size 1 1)))) (number "20" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 8.89 180) (length 2.54) (name "PVIN" (effects (font (size 1 1)))) (number "21" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 6.35 180) (length 2.54) (name "PVIN" (effects (font (size 1 1)))) (number "22" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 3.81 180) (length 2.54) (name "NC" (effects (font (size 1 1)))) (number "23" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 1.27 180) (length 2.54) (name "PGND" (effects (font (size 1 1)))) (number "24" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 -1.27 180) (length 2.54) (name "PGND" (effects (font (size 1 1)))) (number "25" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 -3.81 180) (length 2.54) (name "PGND" (effects (font (size 1 1)))) (number "26" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 -6.35 180) (length 2.54) (name "NC" (effects (font (size 1 1)))) (number "27" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 -8.89 180) (length 2.54) (name "NC" (effects (font (size 1 1)))) (number "28" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 -11.43 180) (length 2.54) (name "NC" (effects (font (size 1 1)))) (number "29" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 -13.97 180) (length 2.54) (name "NC" (effects (font (size 1 1)))) (number "30" (effects (font (size 1 1)))))
+				(pin passive line (at 11.43 -16.51 180) (length 2.54) (name "EP" (effects (font (size 1 1)))) (number "31" (effects (font (size 1 1)))))
 			)
 		)
 		(symbol "rail8:INA214C"
@@ -8957,7 +9027,7 @@
 	(text "05    +15V     /     U3     /     Synchronous buck" (exclude_from_sim no) (at 15.7 198.04 0) (effects (font (size 1.85 1.85) (bold yes)) (justify left bottom)) (uuid "1606f8f7-c3c7-5709-8c49-6f5fc55de821"))
 	(rectangle (start 12.7 192.04) (end 419.7 280.04) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "9f71efc1-dc26-5206-8671-7e36c9e0e641"))
 	(symbol
-		(lib_id "rail8:LMR36520F")
+		(lib_id "rail8:LMR51420XFDDCR")
 		(at 53.34 222.25 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8966,39 +9036,39 @@
 		(dnp no)
 		(uuid "3a20aff1-22ab-50df-82f0-95f95d158ade")
 		(property "Reference" "U3"
-			(at 53.34 210.83 0)
+			(at 53.34 213.37 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "LMR36520FADDAR"
-			(at 53.34 212.83 0)
+		(property "Value" "LMR51420XFDDCR"
+			(at 53.34 215.37 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
 			(at 53.34 222.25 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr36520.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr51420.pdf"
 			(at 53.34 222.25 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Description" "400 kHz synchronous regulator"
+		(property "Description" "500 kHz forced PWM buck"
 			(at 53.34 222.25 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1858395"
+		(property "LCSC" "C5752071"
 			(at 53.34 222.25 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -9011,32 +9081,24 @@
 		(pin "4" (uuid "72c27bb6-dca6-5173-b4e2-0f47ad98716a"))
 		(pin "5" (uuid "34c4a216-2c5a-59f4-81ec-4db978a42b83"))
 		(pin "6" (uuid "233dd42a-27df-596d-98eb-6db3bc58d7ee"))
-		(pin "7" (uuid "f495c320-27bd-5fe8-a4cb-bd5d80b474f7"))
-		(pin "8" (uuid "7ecca5a2-332d-572f-8ca5-5a75e201f921"))
-		(pin "9" (uuid "ef4cc9cc-66ff-5266-83e4-012f7f6946d7"))
 		(instances
 			(project "19v-8rail-rev7"
 				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "U3") (unit 1))
 			)
 		)
 	)
-	(wire (pts (xy 41.91 217.17) (xy 39.37 217.17)) (stroke (width 0) (type default)) (uuid "f6f31523-8a06-550a-9f24-fbd6f378e700"))
-	(global_label "GND" (shape passive) (at 39.37 217.17 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "4e86261a-1063-5b84-9caa-f830bb4965da"))
 	(wire (pts (xy 41.91 219.71) (xy 39.37 219.71)) (stroke (width 0) (type default)) (uuid "5196f684-1789-551b-be23-326e4e839625"))
-	(global_label "+19V_BUS" (shape passive) (at 39.37 219.71 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "a9b2c611-563b-5a41-857a-154830541edf"))
+	(global_label "GND" (shape passive) (at 39.37 219.71 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "a9b2c611-563b-5a41-857a-154830541edf"))
 	(wire (pts (xy 41.91 222.25) (xy 39.37 222.25)) (stroke (width 0) (type default)) (uuid "9e48d808-1e23-5179-a258-775de67c46ec"))
-	(global_label "U3_EN" (shape passive) (at 39.37 222.25 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "52203cec-4712-5012-aaae-ca70b04717ea"))
-	(no_connect (at 41.91 224.79) (uuid "eac45825-f48b-57a4-9b6a-e98ad8f979e4"))
-	(wire (pts (xy 41.91 227.33) (xy 39.37 227.33)) (stroke (width 0) (type default)) (uuid "8da78d40-3487-56c0-9365-c51104f24a54"))
-	(global_label "U3_FB" (shape passive) (at 39.37 227.33 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "46a23a22-5809-5213-a67a-e3946bfebab7"))
-	(wire (pts (xy 64.77 217.17) (xy 67.31 217.17)) (stroke (width 0) (type default)) (uuid "150011de-c2e4-53cf-b759-4226f05d3deb"))
-	(global_label "U3_VCC" (shape passive) (at 67.31 217.17 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "01808d49-a8af-5e9c-bbcd-e3ff1aaad74c"))
+	(global_label "U3_SW" (shape passive) (at 39.37 222.25 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "52203cec-4712-5012-aaae-ca70b04717ea"))
+	(wire (pts (xy 41.91 224.79) (xy 39.37 224.79)) (stroke (width 0) (type default)) (uuid "eac45825-f48b-57a4-9b6a-e98ad8f979e4"))
+	(global_label "+19V_BUS" (shape passive) (at 39.37 224.79 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6f1d0d0a-1c11-58e5-be9f-92130dd32c20"))
 	(wire (pts (xy 64.77 219.71) (xy 67.31 219.71)) (stroke (width 0) (type default)) (uuid "dbd76f03-c4cd-5277-aed4-680aef576d92"))
-	(global_label "U3_BOOT" (shape passive) (at 67.31 219.71 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "69a3b594-16d4-5946-8427-adbdaa6c1d6d"))
+	(global_label "U3_FB" (shape passive) (at 67.31 219.71 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "69a3b594-16d4-5946-8427-adbdaa6c1d6d"))
 	(wire (pts (xy 64.77 222.25) (xy 67.31 222.25)) (stroke (width 0) (type default)) (uuid "50e538b5-528c-58b5-b40b-d36e2f841a81"))
-	(global_label "U3_SW" (shape passive) (at 67.31 222.25 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "6e810ec8-e83e-50fb-8c73-3c9fbc1e4ddd"))
+	(global_label "U3_EN" (shape passive) (at 67.31 222.25 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "6e810ec8-e83e-50fb-8c73-3c9fbc1e4ddd"))
 	(wire (pts (xy 64.77 224.79) (xy 67.31 224.79)) (stroke (width 0) (type default)) (uuid "d016b017-1b99-5969-b469-9985db192c29"))
-	(global_label "GND" (shape passive) (at 67.31 224.79 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "245aadfc-1033-546f-8e68-071e98a5e900"))
+	(global_label "U3_BOOT" (shape passive) (at 67.31 224.79 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "245aadfc-1033-546f-8e68-071e98a5e900"))
 	(symbol
 		(lib_id "rail8:C")
 		(at 121.92 208.28 0)
@@ -9281,67 +9343,6 @@
 	(global_label "U3_BOOT" (shape passive) (at 308.61 208.28 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6e517ee5-45d6-5f02-a735-467cbff24b4a"))
 	(wire (pts (xy 321.31 208.28) (xy 323.85 208.28)) (stroke (width 0) (type default)) (uuid "bbfbd63d-1e03-5968-a713-6c095dfed739"))
 	(global_label "U3_SW" (shape passive) (at 323.85 208.28 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "2b387d3f-10d9-53e8-91fa-2b07a1517de2"))
-	(symbol
-		(lib_id "rail8:C")
-		(at 381.0 208.28 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "7e5de660-cb0d-5ee3-a086-c04b8a38ae1d")
-		(property "Reference" "C104"
-			(at 381.0 204.78 0)
-			(effects
-				(font (size 1.1 1.1))
-			)
-		)
-		(property "Value" "1uF 50V"
-			(at 381.0 211.78 0)
-			(effects
-				(font (size 1.1 1.1))
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 381.0 208.28 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 381.0 208.28 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Description" "Power stage or sensor capacitor"
-			(at 381.0 208.28 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C15849"
-			(at 381.0 208.28 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(pin "1" (uuid "70da8d64-883b-5532-ae32-9d4a8156ea76"))
-		(pin "2" (uuid "66bbe0ee-0c83-5c73-bb5c-3eae98da0fc4"))
-		(instances
-			(project "19v-8rail-rev7"
-				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "C104") (unit 1))
-			)
-		)
-	)
-	(wire (pts (xy 375.92 208.28) (xy 373.38 208.28)) (stroke (width 0) (type default)) (uuid "76dad1f0-d75b-560d-9a27-dfbd1d4ee2c0"))
-	(global_label "U3_VCC" (shape passive) (at 373.38 208.28 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "ff12e271-2560-587d-936e-205724ceafc3"))
-	(wire (pts (xy 386.08 208.28) (xy 388.62 208.28)) (stroke (width 0) (type default)) (uuid "1c5111c5-8e3d-5f9a-ab4b-4380f4923ad9"))
-	(global_label "GND" (shape passive) (at 388.62 208.28 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "8a234f00-13ab-5a3a-b629-4ee9b16c98ff"))
 	(symbol
 		(lib_id "rail8:L")
 		(at 121.92 223.52 0)
@@ -10028,7 +10029,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "10k 1%"
+		(property "Value" "5.1k 1%"
 			(at 186.69 257.5 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -10048,14 +10049,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Feedback divider"
 			(at 186.69 254.0 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C23186"
 			(at 186.69 254.0 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -10089,7 +10090,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "113k 1%"
 			(at 251.46 257.5 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -10109,14 +10110,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Feedback divider"
 			(at 251.46 254.0 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C22862"
 			(at 251.46 254.0 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -10150,7 +10151,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "40.2k 1%"
+		(property "Value" "10k 1%"
 			(at 316.23 257.5 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -10170,14 +10171,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Divider"
+		(property "Description" "Feedback divider"
 			(at 316.23 254.0 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C12447"
+		(property "LCSC" "C25804"
 			(at 316.23 254.0 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -10196,12 +10197,12 @@
 	(global_label "+15V_REG" (shape passive) (at 308.61 254.0 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "c75066c8-f32b-5ec2-a474-c2fdfbd13cea"))
 	(wire (pts (xy 321.31 254.0) (xy 323.85 254.0)) (stroke (width 0) (type default)) (uuid "35856a84-3c39-5681-b468-882aa7af0d62"))
 	(global_label "U3_MID" (shape passive) (at 323.85 254.0 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "48e2881b-3312-5b4b-8f19-912fc349ed24"))
-	(text "400 kHz   /   0.50 A target" (exclude_from_sim no) (at 24.7 245.04 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "fcc4d870-25ca-515d-bb2d-fa15a856f72a"))
-	(text "EP to GND" (exclude_from_sim no) (at 24.7 253.04 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "a7c29ef8-cae4-5c79-98a5-fb308e7161c5"))
+	(text "500 kHz   /   0.50 A target" (exclude_from_sim no) (at 24.7 245.04 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "fcc4d870-25ca-515d-bb2d-fa15a856f72a"))
+	(text "Pin 1 to GND" (exclude_from_sim no) (at 24.7 253.04 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "a7c29ef8-cae4-5c79-98a5-fb308e7161c5"))
 	(text "06    +12V     /     U5     /     Synchronous buck" (exclude_from_sim no) (at 425.91 198.04 0) (effects (font (size 1.85 1.85) (bold yes)) (justify left bottom)) (uuid "384abf91-ba29-53e6-9432-f712b4fd3827"))
 	(rectangle (start 422.91 192.04) (end 829.91 280.04) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "66c28692-4832-51a4-b7b8-007a25a3b425"))
 	(symbol
-		(lib_id "rail8:LMR36520F")
+		(lib_id "rail8:LMR51420XFDDCR")
 		(at 463.55 222.25 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10210,39 +10211,39 @@
 		(dnp no)
 		(uuid "c5cf27f9-5811-5e3e-8144-39836b284f0d")
 		(property "Reference" "U5"
-			(at 463.55 210.83 0)
+			(at 463.55 213.37 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "LMR36520FADDAR"
-			(at 463.55 212.83 0)
+		(property "Value" "LMR51420XFDDCR"
+			(at 463.55 215.37 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
 			(at 463.55 222.25 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr36520.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr51420.pdf"
 			(at 463.55 222.25 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Description" "400 kHz synchronous regulator"
+		(property "Description" "500 kHz forced PWM buck"
 			(at 463.55 222.25 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1858395"
+		(property "LCSC" "C5752071"
 			(at 463.55 222.25 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -10255,32 +10256,24 @@
 		(pin "4" (uuid "c16b727f-8e6f-50b4-a9cb-c5aba051ae8e"))
 		(pin "5" (uuid "724baf8a-455d-5e03-bed2-ac22e20edad2"))
 		(pin "6" (uuid "b511e8e8-778a-5993-91e9-c7a13d2500a4"))
-		(pin "7" (uuid "81d062bb-3ff0-5a5e-ad9b-e9d59d7ca2cc"))
-		(pin "8" (uuid "e8ee6d5e-82e6-589d-b961-e987127d9453"))
-		(pin "9" (uuid "a7067a81-3d7a-5a17-bad5-8c56b19180c1"))
 		(instances
 			(project "19v-8rail-rev7"
 				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "U5") (unit 1))
 			)
 		)
 	)
-	(wire (pts (xy 452.12 217.17) (xy 449.58 217.17)) (stroke (width 0) (type default)) (uuid "7033a220-237d-5da7-8a0b-56bbaf8b637b"))
-	(global_label "GND" (shape passive) (at 449.58 217.17 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "847d9b74-39d1-5e12-9c48-2068b1ca9035"))
 	(wire (pts (xy 452.12 219.71) (xy 449.58 219.71)) (stroke (width 0) (type default)) (uuid "96758080-b461-5b35-90eb-36e4349d27c6"))
-	(global_label "+19V_BUS" (shape passive) (at 449.58 219.71 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "46e01679-f5a1-55e0-9397-f8cbe9aca5dd"))
+	(global_label "GND" (shape passive) (at 449.58 219.71 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "46e01679-f5a1-55e0-9397-f8cbe9aca5dd"))
 	(wire (pts (xy 452.12 222.25) (xy 449.58 222.25)) (stroke (width 0) (type default)) (uuid "a1348577-437f-589f-a18e-972ac35a0815"))
-	(global_label "U5_EN" (shape passive) (at 449.58 222.25 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6c155481-7ca8-5f48-aae9-9c725358e18d"))
-	(no_connect (at 452.12 224.79) (uuid "26e6de78-8747-5967-a4f3-845fbdd9de4d"))
-	(wire (pts (xy 452.12 227.33) (xy 449.58 227.33)) (stroke (width 0) (type default)) (uuid "9c38f10f-a10d-594e-99f7-9c8151061fda"))
-	(global_label "U5_FB" (shape passive) (at 449.58 227.33 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "2b9e6326-700c-55e9-88b1-50744f24d5c3"))
-	(wire (pts (xy 474.98 217.17) (xy 477.52 217.17)) (stroke (width 0) (type default)) (uuid "4b3937c0-8a5a-5991-ac63-fc3f0458525a"))
-	(global_label "U5_VCC" (shape passive) (at 477.52 217.17 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "d06414b4-e8a3-5e86-bd3f-cdd172583a55"))
+	(global_label "U5_SW" (shape passive) (at 449.58 222.25 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6c155481-7ca8-5f48-aae9-9c725358e18d"))
+	(wire (pts (xy 452.12 224.79) (xy 449.58 224.79)) (stroke (width 0) (type default)) (uuid "26e6de78-8747-5967-a4f3-845fbdd9de4d"))
+	(global_label "+19V_BUS" (shape passive) (at 449.58 224.79 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "42117431-7210-5c18-ba30-e0be682608fd"))
 	(wire (pts (xy 474.98 219.71) (xy 477.52 219.71)) (stroke (width 0) (type default)) (uuid "286d9bd8-1e01-5557-824d-f728b0f0eed5"))
-	(global_label "U5_BOOT" (shape passive) (at 477.52 219.71 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "69533e8c-bd59-5b7b-a7aa-5f774e458e8c"))
+	(global_label "U5_FB" (shape passive) (at 477.52 219.71 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "69533e8c-bd59-5b7b-a7aa-5f774e458e8c"))
 	(wire (pts (xy 474.98 222.25) (xy 477.52 222.25)) (stroke (width 0) (type default)) (uuid "e56fb90e-4263-5663-8c16-09859f648c5d"))
-	(global_label "U5_SW" (shape passive) (at 477.52 222.25 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "c358131e-ee48-582f-a840-4e759c1e2373"))
+	(global_label "U5_EN" (shape passive) (at 477.52 222.25 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "c358131e-ee48-582f-a840-4e759c1e2373"))
 	(wire (pts (xy 474.98 224.79) (xy 477.52 224.79)) (stroke (width 0) (type default)) (uuid "f502cf44-4c2e-52ea-8336-da265781db73"))
-	(global_label "GND" (shape passive) (at 477.52 224.79 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "505d38b5-a0fd-5933-b6a8-f9bc03383739"))
+	(global_label "U5_BOOT" (shape passive) (at 477.52 224.79 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "505d38b5-a0fd-5933-b6a8-f9bc03383739"))
 	(symbol
 		(lib_id "rail8:C")
 		(at 532.13 208.28 0)
@@ -10525,67 +10518,6 @@
 	(global_label "U5_BOOT" (shape passive) (at 718.82 208.28 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "56cc06ee-7500-5f25-8eef-8595ede13b92"))
 	(wire (pts (xy 731.52 208.28) (xy 734.06 208.28)) (stroke (width 0) (type default)) (uuid "212029e5-fd75-503d-8411-d2f754f20558"))
 	(global_label "U5_SW" (shape passive) (at 734.06 208.28 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "14f0d0c7-31c9-5077-9746-34863eb3d9a6"))
-	(symbol
-		(lib_id "rail8:C")
-		(at 791.21 208.28 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "2ea4b982-1c24-5222-87a9-8adb29cdb364")
-		(property "Reference" "C116"
-			(at 791.21 204.78 0)
-			(effects
-				(font (size 1.1 1.1))
-			)
-		)
-		(property "Value" "1uF 50V"
-			(at 791.21 211.78 0)
-			(effects
-				(font (size 1.1 1.1))
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 791.21 208.28 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 791.21 208.28 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Description" "Power stage or sensor capacitor"
-			(at 791.21 208.28 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C15849"
-			(at 791.21 208.28 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(pin "1" (uuid "515325e8-52da-5bdc-8c74-78b943986d96"))
-		(pin "2" (uuid "dee701f8-723a-5711-995a-a90df25a919b"))
-		(instances
-			(project "19v-8rail-rev7"
-				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "C116") (unit 1))
-			)
-		)
-	)
-	(wire (pts (xy 786.13 208.28) (xy 783.59 208.28)) (stroke (width 0) (type default)) (uuid "0d360f8c-da20-5a28-bd1f-e0a081ace8c2"))
-	(global_label "U5_VCC" (shape passive) (at 783.59 208.28 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6898833e-efdb-5ea8-afe9-19dcd7427844"))
-	(wire (pts (xy 796.29 208.28) (xy 798.83 208.28)) (stroke (width 0) (type default)) (uuid "210abfea-11de-564f-8d9f-46e2fff49de8"))
-	(global_label "GND" (shape passive) (at 798.83 208.28 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "76cd4888-92c3-5c45-9b52-68a5c290c4b9"))
 	(symbol
 		(lib_id "rail8:L")
 		(at 532.13 223.52 0)
@@ -11333,7 +11265,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "10k 1%"
+		(property "Value" "4.87k 1%"
 			(at 661.67 257.5 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -11353,14 +11285,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Feedback divider"
 			(at 661.67 254.0 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C23045"
 			(at 661.67 254.0 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -11394,7 +11326,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "52.3k 1%"
 			(at 726.44 257.5 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -11414,14 +11346,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Feedback divider"
 			(at 726.44 254.0 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C23198"
 			(at 726.44 254.0 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -11455,7 +11387,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "10k 1%"
+		(property "Value" "40.2k 1%"
 			(at 791.21 257.5 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -11475,14 +11407,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Feedback divider"
 			(at 791.21 254.0 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C12447"
 			(at 791.21 254.0 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -11501,12 +11433,12 @@
 	(global_label "+12V_REG" (shape passive) (at 783.59 254.0 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "2dacd1f9-5355-5b89-9b4b-57f1bca0377c"))
 	(wire (pts (xy 796.29 254.0) (xy 798.83 254.0)) (stroke (width 0) (type default)) (uuid "d3e379fb-6bf2-5ccd-892b-a8c0d36be732"))
 	(global_label "U5_MID" (shape passive) (at 798.83 254.0 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "14ff0edb-9fe1-5ce6-bc3f-1374d644524d"))
-	(text "400 kHz   /   0.50 A target" (exclude_from_sim no) (at 434.91 245.04 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "fcc4d870-25ca-515d-bb2d-fa15a856f72a"))
-	(text "EP to GND" (exclude_from_sim no) (at 434.91 253.04 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "a7c29ef8-cae4-5c79-98a5-fb308e7161c5"))
+	(text "500 kHz   /   0.50 A target" (exclude_from_sim no) (at 434.91 245.04 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "12b33f2a-2c0e-5c17-805c-b765d96e9ed6"))
+	(text "Pin 1 to GND" (exclude_from_sim no) (at 434.91 253.04 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "5ae1aa6f-6a3e-5ca3-884f-f19554f0e6cc"))
 	(text "07    +5V     /     U1     /     Synchronous buck" (exclude_from_sim no) (at 15.7 288.21 0) (effects (font (size 1.85 1.85) (bold yes)) (justify left bottom)) (uuid "25ffa478-d813-5b18-85fb-6da0c09a07e0"))
 	(rectangle (start 12.7 282.21) (end 419.7 370.21) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "acab1b4d-2857-5512-b4b7-b440ded3f813"))
 	(symbol
-		(lib_id "rail8:LMR36520F")
+		(lib_id "rail8:LMR51420XFDDCR")
 		(at 53.34 312.42 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11515,39 +11447,39 @@
 		(dnp no)
 		(uuid "dd6c217b-d2f2-5267-9d51-032e94e0aa5b")
 		(property "Reference" "U1"
-			(at 53.34 301.0 0)
+			(at 53.34 303.54 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "LMR36520FADDAR"
-			(at 53.34 303.0 0)
+		(property "Value" "LMR51420XFDDCR"
+			(at 53.34 305.54 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
 			(at 53.34 312.42 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr36520.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr51420.pdf"
 			(at 53.34 312.42 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Description" "400 kHz synchronous regulator"
+		(property "Description" "500 kHz forced PWM buck"
 			(at 53.34 312.42 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1858395"
+		(property "LCSC" "C5752071"
 			(at 53.34 312.42 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -11560,32 +11492,24 @@
 		(pin "4" (uuid "706ade77-9231-54cc-af83-28dd483017b5"))
 		(pin "5" (uuid "8b06a2e0-0164-5654-9266-59d20dd15ebf"))
 		(pin "6" (uuid "48b0f911-d787-5b8e-a5ef-a15f119e5429"))
-		(pin "7" (uuid "d9b91174-c052-5eb4-a398-862efa923d78"))
-		(pin "8" (uuid "83764298-76ef-5829-8bcb-8b1dad124d32"))
-		(pin "9" (uuid "f692756b-08b9-55cb-8121-c15e6b462cd3"))
 		(instances
 			(project "19v-8rail-rev7"
 				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "U1") (unit 1))
 			)
 		)
 	)
-	(wire (pts (xy 41.91 307.34) (xy 39.37 307.34)) (stroke (width 0) (type default)) (uuid "261d9eab-d6f3-51cb-a6b5-7285fb3a32af"))
-	(global_label "GND" (shape passive) (at 39.37 307.34 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "bd8c9496-53d9-5d1a-9471-81c8462dca04"))
 	(wire (pts (xy 41.91 309.88) (xy 39.37 309.88)) (stroke (width 0) (type default)) (uuid "364c68d6-fbd7-57bb-8780-3055b7d1f820"))
-	(global_label "+19V_BUS" (shape passive) (at 39.37 309.88 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "1aee2d1c-095c-5470-8cea-6c2b26b43f74"))
+	(global_label "GND" (shape passive) (at 39.37 309.88 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "1aee2d1c-095c-5470-8cea-6c2b26b43f74"))
 	(wire (pts (xy 41.91 312.42) (xy 39.37 312.42)) (stroke (width 0) (type default)) (uuid "f80d43d9-5476-5905-a77a-2b5a48c7ec96"))
-	(global_label "U1_EN" (shape passive) (at 39.37 312.42 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "ae84e664-730a-58b6-be93-9a11d3143b10"))
-	(no_connect (at 41.91 314.96) (uuid "cdc78f90-1e73-5479-b6f2-95c6f0640ebf"))
-	(wire (pts (xy 41.91 317.5) (xy 39.37 317.5)) (stroke (width 0) (type default)) (uuid "49f92694-42ea-5a56-8de3-bd2db4eb7388"))
-	(global_label "U1_FB" (shape passive) (at 39.37 317.5 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6f8fcb11-d702-5e29-9d92-3a97c94eee07"))
-	(wire (pts (xy 64.77 307.34) (xy 67.31 307.34)) (stroke (width 0) (type default)) (uuid "ab31de62-99b9-5af2-a2a5-520b22b3f225"))
-	(global_label "U1_VCC" (shape passive) (at 67.31 307.34 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "c30d9bb7-44c0-5458-9ca9-16bbd688f807"))
+	(global_label "U1_SW" (shape passive) (at 39.37 312.42 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "ae84e664-730a-58b6-be93-9a11d3143b10"))
+	(wire (pts (xy 41.91 314.96) (xy 39.37 314.96)) (stroke (width 0) (type default)) (uuid "cdc78f90-1e73-5479-b6f2-95c6f0640ebf"))
+	(global_label "+19V_BUS" (shape passive) (at 39.37 314.96 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "a7c60999-9b5f-5416-a1fa-213a803556ed"))
 	(wire (pts (xy 64.77 309.88) (xy 67.31 309.88)) (stroke (width 0) (type default)) (uuid "5dc7db69-7630-51c1-adb4-bb1ee16c83be"))
-	(global_label "U1_BOOT" (shape passive) (at 67.31 309.88 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "adedfa40-ae1c-5e20-b293-016e8d69fdd8"))
+	(global_label "U1_FB" (shape passive) (at 67.31 309.88 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "adedfa40-ae1c-5e20-b293-016e8d69fdd8"))
 	(wire (pts (xy 64.77 312.42) (xy 67.31 312.42)) (stroke (width 0) (type default)) (uuid "281ce505-f515-5cb1-a4f7-78531a150013"))
-	(global_label "U1_SW" (shape passive) (at 67.31 312.42 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "4cd386aa-03f9-5fe8-87fc-9e552c5f5c5b"))
+	(global_label "U1_EN" (shape passive) (at 67.31 312.42 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "4cd386aa-03f9-5fe8-87fc-9e552c5f5c5b"))
 	(wire (pts (xy 64.77 314.96) (xy 67.31 314.96)) (stroke (width 0) (type default)) (uuid "f274f596-6847-545c-a98d-39e9e1d1d1a7"))
-	(global_label "GND" (shape passive) (at 67.31 314.96 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "8c55848a-74a1-59b5-8d10-49357eca461b"))
+	(global_label "U1_BOOT" (shape passive) (at 67.31 314.96 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "8c55848a-74a1-59b5-8d10-49357eca461b"))
 	(symbol
 		(lib_id "rail8:C")
 		(at 121.92 298.45 0)
@@ -11830,67 +11754,6 @@
 	(global_label "U1_BOOT" (shape passive) (at 308.61 298.45 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "3987b1ef-2053-50eb-901d-e9ee0aafae54"))
 	(wire (pts (xy 321.31 298.45) (xy 323.85 298.45)) (stroke (width 0) (type default)) (uuid "c080a72a-dad1-5adf-a44c-77165aa8b50b"))
 	(global_label "U1_SW" (shape passive) (at 323.85 298.45 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "374234a8-c752-5a87-bd31-d9afb40a8dcf"))
-	(symbol
-		(lib_id "rail8:C")
-		(at 381.0 298.45 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b0a9b34e-d47b-53c5-a5c0-3fc099d478e7")
-		(property "Reference" "C128"
-			(at 381.0 294.95 0)
-			(effects
-				(font (size 1.1 1.1))
-			)
-		)
-		(property "Value" "1uF 50V"
-			(at 381.0 301.95 0)
-			(effects
-				(font (size 1.1 1.1))
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 381.0 298.45 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 381.0 298.45 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Description" "Power stage or sensor capacitor"
-			(at 381.0 298.45 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C15849"
-			(at 381.0 298.45 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(pin "1" (uuid "51dbeb82-9316-5fea-8f51-0cdb60b2e1f7"))
-		(pin "2" (uuid "211411b1-2d9f-5345-8a22-5777524a7b8f"))
-		(instances
-			(project "19v-8rail-rev7"
-				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "C128") (unit 1))
-			)
-		)
-	)
-	(wire (pts (xy 375.92 298.45) (xy 373.38 298.45)) (stroke (width 0) (type default)) (uuid "ed78f4f3-cc83-5424-9236-ab8f5b792e19"))
-	(global_label "U1_VCC" (shape passive) (at 373.38 298.45 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "0adc18ed-4cec-5203-a75b-dedf9f28c6e5"))
-	(wire (pts (xy 386.08 298.45) (xy 388.62 298.45)) (stroke (width 0) (type default)) (uuid "6963174e-c84d-5b59-813a-a7ba6a7baa08"))
-	(global_label "GND" (shape passive) (at 388.62 298.45 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "7c59e36b-37d0-5a40-b5fa-b90914788c8c"))
 	(symbol
 		(lib_id "rail8:L")
 		(at 121.92 313.69 0)
@@ -12516,7 +12379,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "40.2k 1%"
+		(property "Value" "73.2k 1%"
 			(at 121.92 347.67 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -12536,14 +12399,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Divider"
+		(property "Description" "Feedback divider"
 			(at 121.92 344.17 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C12447"
+		(property "LCSC" "C14890"
 			(at 121.92 344.17 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -12562,12 +12425,12 @@
 	(global_label "+5V_REG" (shape passive) (at 114.3 344.17 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "52bcfb49-cb4a-5c04-aff4-8920dd169e09"))
 	(wire (pts (xy 127.0 344.17) (xy 129.54 344.17)) (stroke (width 0) (type default)) (uuid "817a4fc9-bbc0-5b00-a045-8a9a02054bd8"))
 	(global_label "U1_FB" (shape passive) (at 129.54 344.17 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "35399509-1a6b-53eb-9e51-59a0abdea95b"))
-	(text "400 kHz   /   0.50 A target" (exclude_from_sim no) (at 24.7 335.21 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "b294cedd-52a5-54d7-b3a0-6de398882ebf"))
-	(text "EP to GND" (exclude_from_sim no) (at 24.7 343.21 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "879afbd8-1ecc-5426-92f2-4f1f72ba14bc"))
+	(text "500 kHz   /   0.50 A target" (exclude_from_sim no) (at 24.7 335.21 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "b294cedd-52a5-54d7-b3a0-6de398882ebf"))
+	(text "Pin 1 to GND" (exclude_from_sim no) (at 24.7 343.21 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "879afbd8-1ecc-5426-92f2-4f1f72ba14bc"))
 	(text "08    +3V3     /     U2     /     Synchronous buck" (exclude_from_sim no) (at 425.91 288.21 0) (effects (font (size 1.85 1.85) (bold yes)) (justify left bottom)) (uuid "9487bf3c-e651-5ca5-a018-59e312382e12"))
 	(rectangle (start 422.91 282.21) (end 829.91 370.21) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "7c416608-2e60-57e6-9cd4-cf9a3bb1f3ff"))
 	(symbol
-		(lib_id "rail8:LMR36520F")
+		(lib_id "rail8:LMR51420XFDDCR")
 		(at 463.55 312.42 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12576,39 +12439,39 @@
 		(dnp no)
 		(uuid "4fb7c340-5bac-5c23-aace-8ceb5220a5b6")
 		(property "Reference" "U2"
-			(at 463.55 301.0 0)
+			(at 463.55 303.54 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "LMR36520FADDAR"
-			(at 463.55 303.0 0)
+		(property "Value" "LMR51420XFDDCR"
+			(at 463.55 305.54 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
 			(at 463.55 312.42 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr36520.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr51420.pdf"
 			(at 463.55 312.42 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Description" "400 kHz synchronous regulator"
+		(property "Description" "500 kHz forced PWM buck"
 			(at 463.55 312.42 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1858395"
+		(property "LCSC" "C5752071"
 			(at 463.55 312.42 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -12621,32 +12484,24 @@
 		(pin "4" (uuid "7ae6709d-8bbc-5744-8817-d13ea69c81fd"))
 		(pin "5" (uuid "5c44e8ae-ee19-5869-ae2b-8fe6160fcc8a"))
 		(pin "6" (uuid "f6e0f47d-ab28-54f2-af32-96b156d06077"))
-		(pin "7" (uuid "0c87cf0d-fcc7-533c-a19b-bf31480b9afd"))
-		(pin "8" (uuid "faf26d21-91dd-5dfe-839b-de5b210c7d5b"))
-		(pin "9" (uuid "2dce3d95-21b4-5cea-a3c5-f97386f7fb09"))
 		(instances
 			(project "19v-8rail-rev7"
 				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "U2") (unit 1))
 			)
 		)
 	)
-	(wire (pts (xy 452.12 307.34) (xy 449.58 307.34)) (stroke (width 0) (type default)) (uuid "596cd65d-47c4-5744-9df2-d38bb6f78b13"))
-	(global_label "GND" (shape passive) (at 449.58 307.34 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "948b1f55-04cd-518a-b7a5-55c3f08e1e3f"))
 	(wire (pts (xy 452.12 309.88) (xy 449.58 309.88)) (stroke (width 0) (type default)) (uuid "6160f9fe-fc99-5aab-a51e-b1f48fca2415"))
-	(global_label "+19V_BUS" (shape passive) (at 449.58 309.88 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "43111151-c566-51a2-9e7a-b344e60b9388"))
+	(global_label "GND" (shape passive) (at 449.58 309.88 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "43111151-c566-51a2-9e7a-b344e60b9388"))
 	(wire (pts (xy 452.12 312.42) (xy 449.58 312.42)) (stroke (width 0) (type default)) (uuid "342d749d-3a6f-506e-8718-e3e0fb1aa40d"))
-	(global_label "U2_EN" (shape passive) (at 449.58 312.42 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "1cb4619c-1cd2-532e-aa22-9e73e31148e6"))
-	(no_connect (at 452.12 314.96) (uuid "1f3e0604-9445-5311-a424-2713b24d6477"))
-	(wire (pts (xy 452.12 317.5) (xy 449.58 317.5)) (stroke (width 0) (type default)) (uuid "89938dbf-1406-59a1-963d-d1cee9fd5e91"))
-	(global_label "U2_FB" (shape passive) (at 449.58 317.5 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6df1ec58-1720-55c5-b6e6-e2a446a961b5"))
-	(wire (pts (xy 474.98 307.34) (xy 477.52 307.34)) (stroke (width 0) (type default)) (uuid "820cbecc-a772-5bd6-a44b-6aa647ffd41d"))
-	(global_label "U2_VCC" (shape passive) (at 477.52 307.34 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "31fadb4d-6bae-5177-9d3c-fd3c7f191c5b"))
+	(global_label "U2_SW" (shape passive) (at 449.58 312.42 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "1cb4619c-1cd2-532e-aa22-9e73e31148e6"))
+	(wire (pts (xy 452.12 314.96) (xy 449.58 314.96)) (stroke (width 0) (type default)) (uuid "1f3e0604-9445-5311-a424-2713b24d6477"))
+	(global_label "+19V_BUS" (shape passive) (at 449.58 314.96 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "ed1509c5-f8ba-5e14-82d6-f5789f3ed6b7"))
 	(wire (pts (xy 474.98 309.88) (xy 477.52 309.88)) (stroke (width 0) (type default)) (uuid "a4a3b5b0-cb79-538c-8daa-e156b3256d77"))
-	(global_label "U2_BOOT" (shape passive) (at 477.52 309.88 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "b7ddb768-896e-5028-ac1e-913dc12c6967"))
+	(global_label "U2_FB" (shape passive) (at 477.52 309.88 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "b7ddb768-896e-5028-ac1e-913dc12c6967"))
 	(wire (pts (xy 474.98 312.42) (xy 477.52 312.42)) (stroke (width 0) (type default)) (uuid "72765239-ff63-5a6e-88d6-1c94d7e6100f"))
-	(global_label "U2_SW" (shape passive) (at 477.52 312.42 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "c96871cc-4d86-581f-bb2a-b6341b11da28"))
+	(global_label "U2_EN" (shape passive) (at 477.52 312.42 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "c96871cc-4d86-581f-bb2a-b6341b11da28"))
 	(wire (pts (xy 474.98 314.96) (xy 477.52 314.96)) (stroke (width 0) (type default)) (uuid "9d0ee49f-ff33-51e5-a24a-3d9652c5ffbb"))
-	(global_label "GND" (shape passive) (at 477.52 314.96 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "b34e93a1-0116-5437-8e2e-98ff03cf4316"))
+	(global_label "U2_BOOT" (shape passive) (at 477.52 314.96 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "b34e93a1-0116-5437-8e2e-98ff03cf4316"))
 	(symbol
 		(lib_id "rail8:C")
 		(at 532.13 298.45 0)
@@ -12891,67 +12746,6 @@
 	(global_label "U2_BOOT" (shape passive) (at 718.82 298.45 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "bea54486-8dac-51d6-be7b-47e17dc9f894"))
 	(wire (pts (xy 731.52 298.45) (xy 734.06 298.45)) (stroke (width 0) (type default)) (uuid "cdae1937-48b2-57bb-ae5f-621b2bb1f344"))
 	(global_label "U2_SW" (shape passive) (at 734.06 298.45 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "33fe95b0-27c4-5cca-985a-f687d696a7b1"))
-	(symbol
-		(lib_id "rail8:C")
-		(at 791.21 298.45 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4acf51ad-f258-589c-9d04-5665a8c4ff5f")
-		(property "Reference" "C140"
-			(at 791.21 294.95 0)
-			(effects
-				(font (size 1.1 1.1))
-			)
-		)
-		(property "Value" "1uF 50V"
-			(at 791.21 301.95 0)
-			(effects
-				(font (size 1.1 1.1))
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 791.21 298.45 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 791.21 298.45 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Description" "Power stage or sensor capacitor"
-			(at 791.21 298.45 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C15849"
-			(at 791.21 298.45 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(pin "1" (uuid "2123d19e-80fa-5434-ace6-a11ef9977b51"))
-		(pin "2" (uuid "b1cd497f-0dba-5554-afbf-07ee23d792b8"))
-		(instances
-			(project "19v-8rail-rev7"
-				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "C140") (unit 1))
-			)
-		)
-	)
-	(wire (pts (xy 786.13 298.45) (xy 783.59 298.45)) (stroke (width 0) (type default)) (uuid "5ae99293-9c24-5c65-8330-e60074538dc7"))
-	(global_label "U2_VCC" (shape passive) (at 783.59 298.45 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "8137c2bd-4215-5af3-95f7-bc966ed852c4"))
-	(wire (pts (xy 796.29 298.45) (xy 798.83 298.45)) (stroke (width 0) (type default)) (uuid "f070d6a7-e8bc-552b-8dc7-92180f681c72"))
-	(global_label "GND" (shape passive) (at 798.83 298.45 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "c48766a5-a394-55c6-842d-6dff738563e8"))
 	(symbol
 		(lib_id "rail8:L")
 		(at 532.13 313.69 0)
@@ -13638,7 +13432,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "10k 1%"
+		(property "Value" "5.1k 1%"
 			(at 596.9 347.67 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -13658,14 +13452,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Feedback divider"
 			(at 596.9 344.17 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C23186"
 			(at 596.9 344.17 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -13745,12 +13539,12 @@
 	(global_label "+3V3_REG" (shape passive) (at 654.05 344.17 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6b5716e7-9b03-56b0-a7dd-1353983a56f7"))
 	(wire (pts (xy 666.75 344.17) (xy 669.29 344.17)) (stroke (width 0) (type default)) (uuid "0d59eeba-9edc-5f2c-9dea-ae62f1c725e6"))
 	(global_label "U2_FB" (shape passive) (at 669.29 344.17 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "f9fc6452-7961-5f6f-9b5a-a51c65cdaa30"))
-	(text "400 kHz   /   0.50 A target" (exclude_from_sim no) (at 434.91 335.21 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "b294cedd-52a5-54d7-b3a0-6de398882ebf"))
-	(text "EP to GND" (exclude_from_sim no) (at 434.91 343.21 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "879afbd8-1ecc-5426-92f2-4f1f72ba14bc"))
+	(text "500 kHz   /   0.50 A target" (exclude_from_sim no) (at 434.91 335.21 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "ccb45a15-ef16-5255-bdf8-b68ee6d2e44f"))
+	(text "Pin 1 to GND" (exclude_from_sim no) (at 434.91 343.21 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "a73a538d-0b37-58cf-9874-26e3a0c6d394"))
 	(text "09    -3V3     /     U13     /     Inverting buck-boost, local PGND on negative reservoir" (exclude_from_sim no) (at 15.7 378.38 0) (effects (font (size 1.85 1.85) (bold yes)) (justify left bottom)) (uuid "30174be8-333a-5f67-83a2-17696a3d27b7"))
 	(rectangle (start 12.7 372.38) (end 419.7 460.38) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "edcaad25-1e74-5304-a78d-041e4c27b3b2"))
 	(symbol
-		(lib_id "rail8:LMR36520F")
+		(lib_id "rail8:LMR51420XFDDCR")
 		(at 53.34 402.59 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13759,39 +13553,39 @@
 		(dnp no)
 		(uuid "7ce7ef60-d602-5a32-bb08-538802d23a20")
 		(property "Reference" "U13"
-			(at 53.34 391.17 0)
+			(at 53.34 393.71 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "LMR36520FADDAR"
-			(at 53.34 393.17 0)
+		(property "Value" "LMR51420XFDDCR"
+			(at 53.34 395.71 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
 			(at 53.34 402.59 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr36520.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr51420.pdf"
 			(at 53.34 402.59 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Description" "400 kHz synchronous regulator"
+		(property "Description" "500 kHz forced PWM buck"
 			(at 53.34 402.59 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1858395"
+		(property "LCSC" "C5752071"
 			(at 53.34 402.59 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -13804,32 +13598,24 @@
 		(pin "4" (uuid "fe719e30-b072-58c1-bf64-e87685627208"))
 		(pin "5" (uuid "d0c9979e-3dfd-58ec-b133-751ad4ddfdf8"))
 		(pin "6" (uuid "bfe7856f-cab8-57a8-b719-92bf8dc9a467"))
-		(pin "7" (uuid "74785c1d-976c-5169-b28c-c2809cc66f0e"))
-		(pin "8" (uuid "a1576400-b3da-51c0-8209-a80966031921"))
-		(pin "9" (uuid "3043c37d-d414-5f6b-8119-5f376a625fad"))
 		(instances
 			(project "19v-8rail-rev7"
 				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "U13") (unit 1))
 			)
 		)
 	)
-	(wire (pts (xy 41.91 397.51) (xy 39.37 397.51)) (stroke (width 0) (type default)) (uuid "17473a1c-e344-5c2e-963c-689290f5174f"))
-	(global_label "-3V3_REG" (shape passive) (at 39.37 397.51 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "e418d811-bfee-53d5-93d5-ea5faca9fea7"))
 	(wire (pts (xy 41.91 400.05) (xy 39.37 400.05)) (stroke (width 0) (type default)) (uuid "b74bed4b-6035-5e58-a56e-d0bbb130e9be"))
-	(global_label "+19V_BUS" (shape passive) (at 39.37 400.05 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "75b06756-72a7-5f9c-89a6-abebe1f3fa23"))
+	(global_label "-3V3_REG" (shape passive) (at 39.37 400.05 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "75b06756-72a7-5f9c-89a6-abebe1f3fa23"))
 	(wire (pts (xy 41.91 402.59) (xy 39.37 402.59)) (stroke (width 0) (type default)) (uuid "072c05c5-2c67-56f3-99ef-0dc4f6c50582"))
-	(global_label "U13_EN" (shape passive) (at 39.37 402.59 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "b8b07460-4fb2-5fe9-b3a2-eb620a381887"))
-	(no_connect (at 41.91 405.13) (uuid "937e2410-1cdb-5da6-afb9-463c0064c152"))
-	(wire (pts (xy 41.91 407.67) (xy 39.37 407.67)) (stroke (width 0) (type default)) (uuid "dc712003-9ad0-5fe6-a6ec-2b0970b882df"))
-	(global_label "U13_FB" (shape passive) (at 39.37 407.67 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6f6a513f-a108-5df8-b2ad-17065f8053a4"))
-	(wire (pts (xy 64.77 397.51) (xy 67.31 397.51)) (stroke (width 0) (type default)) (uuid "307d30e2-69fc-5d63-bfe0-b14b1b335c28"))
-	(global_label "U13_VCC" (shape passive) (at 67.31 397.51 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "cf1555c2-93b4-5f5a-8821-358454c48bdf"))
+	(global_label "U13_SW" (shape passive) (at 39.37 402.59 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "b8b07460-4fb2-5fe9-b3a2-eb620a381887"))
+	(wire (pts (xy 41.91 405.13) (xy 39.37 405.13)) (stroke (width 0) (type default)) (uuid "937e2410-1cdb-5da6-afb9-463c0064c152"))
+	(global_label "+19V_BUS" (shape passive) (at 39.37 405.13 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "af33cdda-46d8-5262-8a7b-35860705b4ac"))
 	(wire (pts (xy 64.77 400.05) (xy 67.31 400.05)) (stroke (width 0) (type default)) (uuid "3e866ebf-56fa-5343-9550-17732d78103f"))
-	(global_label "U13_BOOT" (shape passive) (at 67.31 400.05 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "67ae5ba6-7bd3-567c-a094-8add3de0a38c"))
+	(global_label "U13_FB" (shape passive) (at 67.31 400.05 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "67ae5ba6-7bd3-567c-a094-8add3de0a38c"))
 	(wire (pts (xy 64.77 402.59) (xy 67.31 402.59)) (stroke (width 0) (type default)) (uuid "adb61dcd-ab6f-5088-ab21-247af5685475"))
-	(global_label "U13_SW" (shape passive) (at 67.31 402.59 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "c10b19a8-35cd-5a6d-8735-b981db6b8871"))
+	(global_label "U13_EN" (shape passive) (at 67.31 402.59 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "c10b19a8-35cd-5a6d-8735-b981db6b8871"))
 	(wire (pts (xy 64.77 405.13) (xy 67.31 405.13)) (stroke (width 0) (type default)) (uuid "2a2a6356-941b-5b97-8572-1b2477994205"))
-	(global_label "-3V3_REG" (shape passive) (at 67.31 405.13 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "6b835d94-cad1-5140-9b14-6666ab2872c8"))
+	(global_label "U13_BOOT" (shape passive) (at 67.31 405.13 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "6b835d94-cad1-5140-9b14-6666ab2872c8"))
 	(symbol
 		(lib_id "rail8:C")
 		(at 121.92 388.62 0)
@@ -14135,67 +13921,6 @@
 	(global_label "U13_BOOT" (shape passive) (at 373.38 388.62 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "2636d2f8-2fe9-5ad4-9134-510bebba6b72"))
 	(wire (pts (xy 386.08 388.62) (xy 388.62 388.62)) (stroke (width 0) (type default)) (uuid "d8caf50b-bd0f-50ce-a71e-c0bc867c1185"))
 	(global_label "U13_SW" (shape passive) (at 388.62 388.62 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "9f6d0ccf-a251-56bc-895f-5d6299a94dec"))
-	(symbol
-		(lib_id "rail8:C")
-		(at 121.92 403.86 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c6512cc1-6516-54a5-81c1-e6a18706de90")
-		(property "Reference" "C152"
-			(at 121.92 400.36 0)
-			(effects
-				(font (size 1.1 1.1))
-			)
-		)
-		(property "Value" "1uF 50V"
-			(at 121.92 407.36 0)
-			(effects
-				(font (size 1.1 1.1))
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 121.92 403.86 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 121.92 403.86 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Description" "Power stage or sensor capacitor"
-			(at 121.92 403.86 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C15849"
-			(at 121.92 403.86 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(pin "1" (uuid "909d0f65-4e12-5bf4-a232-20ec20fa0bea"))
-		(pin "2" (uuid "acef38ff-dbf4-5961-8e8c-a511998e6f25"))
-		(instances
-			(project "19v-8rail-rev7"
-				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "C152") (unit 1))
-			)
-		)
-	)
-	(wire (pts (xy 116.84 403.86) (xy 114.3 403.86)) (stroke (width 0) (type default)) (uuid "0cd689cc-1e4c-5578-ae80-2996afd46c08"))
-	(global_label "U13_VCC" (shape passive) (at 114.3 403.86 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "7c0b6a81-64ae-5915-876c-adc3a891891c"))
-	(wire (pts (xy 127.0 403.86) (xy 129.54 403.86)) (stroke (width 0) (type default)) (uuid "b2d91b81-5cf3-5d64-bfbc-3fa29d5bbeab"))
-	(global_label "-3V3_REG" (shape passive) (at 129.54 403.86 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "b2f25f07-8b09-5a38-8879-c6fa36e2d962"))
 	(symbol
 		(lib_id "rail8:L")
 		(at 186.69 403.86 0)
@@ -14882,7 +14607,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "10k 1%"
+		(property "Value" "5.1k 1%"
 			(at 251.46 437.84 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -14902,14 +14627,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Feedback divider"
 			(at 251.46 434.34 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C23186"
 			(at 251.46 434.34 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -14989,12 +14714,12 @@
 	(global_label "GND" (shape passive) (at 308.61 434.34 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "a66002be-bdff-56e3-a7a0-58b0d32a4587"))
 	(wire (pts (xy 321.31 434.34) (xy 323.85 434.34)) (stroke (width 0) (type default)) (uuid "117cd980-e9b5-5543-a282-0091870b081b"))
 	(global_label "U13_FB" (shape passive) (at 323.85 434.34 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "b840e8d2-69ba-527b-aa46-d01bdc13edd1"))
-	(text "400 kHz   /   0.50 A target" (exclude_from_sim no) (at 24.7 425.38 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "8579bae0-2156-5504-956e-ca3766cdcd94"))
-	(text "EP to -3V3_REG" (exclude_from_sim no) (at 24.7 433.38 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "2a550d8f-fabb-54ad-8b32-f899fead0ba2"))
+	(text "500 kHz   /   0.50 A target" (exclude_from_sim no) (at 24.7 425.38 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "8579bae0-2156-5504-956e-ca3766cdcd94"))
+	(text "Pin 1 to -3V3_REG" (exclude_from_sim no) (at 24.7 433.38 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "2a550d8f-fabb-54ad-8b32-f899fead0ba2"))
 	(text "10    -5V     /     U7     /     Inverting buck-boost, local PGND on negative reservoir" (exclude_from_sim no) (at 425.91 378.38 0) (effects (font (size 1.85 1.85) (bold yes)) (justify left bottom)) (uuid "60f8fadf-ad94-52a2-8683-4ba5ee66ab63"))
 	(rectangle (start 422.91 372.38) (end 829.91 460.38) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "7e23246e-9e25-553d-ac89-53710699657b"))
 	(symbol
-		(lib_id "rail8:LMR36520F")
+		(lib_id "rail8:LMR51420XFDDCR")
 		(at 463.55 402.59 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15003,39 +14728,39 @@
 		(dnp no)
 		(uuid "f7025902-9c86-5759-95e8-1506938bb559")
 		(property "Reference" "U7"
-			(at 463.55 391.17 0)
+			(at 463.55 393.71 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "LMR36520FADDAR"
-			(at 463.55 393.17 0)
+		(property "Value" "LMR51420XFDDCR"
+			(at 463.55 395.71 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
 			(at 463.55 402.59 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr36520.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr51420.pdf"
 			(at 463.55 402.59 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Description" "400 kHz synchronous regulator"
+		(property "Description" "500 kHz forced PWM buck"
 			(at 463.55 402.59 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1858395"
+		(property "LCSC" "C5752071"
 			(at 463.55 402.59 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -15048,32 +14773,24 @@
 		(pin "4" (uuid "2d8445eb-052f-5366-9e87-26cf58b92344"))
 		(pin "5" (uuid "7382bc5f-c795-524e-9165-630fd44ad407"))
 		(pin "6" (uuid "939c8ddc-53e4-59b2-bcc0-13d69af281b7"))
-		(pin "7" (uuid "dc283439-6de5-513a-9c12-7a494e27fd09"))
-		(pin "8" (uuid "68a8f23c-18f0-56c2-993d-f4f3c85f025a"))
-		(pin "9" (uuid "81d3fa3a-b472-5db3-879f-aeead338c646"))
 		(instances
 			(project "19v-8rail-rev7"
 				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "U7") (unit 1))
 			)
 		)
 	)
-	(wire (pts (xy 452.12 397.51) (xy 449.58 397.51)) (stroke (width 0) (type default)) (uuid "13da955b-7f94-55ad-9321-9ab453a5b7bc"))
-	(global_label "-5V_REG" (shape passive) (at 449.58 397.51 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "3653fab1-441b-5d53-b9a4-9ef0dc31eaba"))
 	(wire (pts (xy 452.12 400.05) (xy 449.58 400.05)) (stroke (width 0) (type default)) (uuid "1112e62b-b79f-5afb-9822-86345ee25197"))
-	(global_label "+19V_BUS" (shape passive) (at 449.58 400.05 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "3eb5054d-f0b4-548e-86b6-22863ab96de4"))
+	(global_label "-5V_REG" (shape passive) (at 449.58 400.05 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "3eb5054d-f0b4-548e-86b6-22863ab96de4"))
 	(wire (pts (xy 452.12 402.59) (xy 449.58 402.59)) (stroke (width 0) (type default)) (uuid "cf1fff1b-5d5e-5aec-a126-64e5e77e4656"))
-	(global_label "U7_EN" (shape passive) (at 449.58 402.59 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "df1517a3-1d7d-55e0-adef-baa1fcdead02"))
-	(no_connect (at 452.12 405.13) (uuid "45a1fd9a-f86b-502a-a902-43a67d7a6f8b"))
-	(wire (pts (xy 452.12 407.67) (xy 449.58 407.67)) (stroke (width 0) (type default)) (uuid "e55965a2-6991-536a-8e5c-95b18be4f4d3"))
-	(global_label "U7_FB" (shape passive) (at 449.58 407.67 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "473608cc-5db4-5a93-8e66-2c939b7ff149"))
-	(wire (pts (xy 474.98 397.51) (xy 477.52 397.51)) (stroke (width 0) (type default)) (uuid "bf0b48a7-20db-51a0-9962-231a38cb9e67"))
-	(global_label "U7_VCC" (shape passive) (at 477.52 397.51 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "3bd5c162-f3ff-53c4-a7a0-4e95913897d0"))
+	(global_label "U7_SW" (shape passive) (at 449.58 402.59 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "df1517a3-1d7d-55e0-adef-baa1fcdead02"))
+	(wire (pts (xy 452.12 405.13) (xy 449.58 405.13)) (stroke (width 0) (type default)) (uuid "45a1fd9a-f86b-502a-a902-43a67d7a6f8b"))
+	(global_label "+19V_BUS" (shape passive) (at 449.58 405.13 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "c2e7c291-453a-5d77-b184-b78a3b0a1326"))
 	(wire (pts (xy 474.98 400.05) (xy 477.52 400.05)) (stroke (width 0) (type default)) (uuid "c246ae92-2307-5870-817a-24ca138dfae6"))
-	(global_label "U7_BOOT" (shape passive) (at 477.52 400.05 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "c59fc4ef-6d2b-527b-b9d5-ea94c1c05930"))
+	(global_label "U7_FB" (shape passive) (at 477.52 400.05 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "c59fc4ef-6d2b-527b-b9d5-ea94c1c05930"))
 	(wire (pts (xy 474.98 402.59) (xy 477.52 402.59)) (stroke (width 0) (type default)) (uuid "e53ab65f-bcdd-5b83-9327-be2c3944d720"))
-	(global_label "U7_SW" (shape passive) (at 477.52 402.59 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "d246bd9f-0771-5713-9a93-7c4947d4febb"))
+	(global_label "U7_EN" (shape passive) (at 477.52 402.59 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "d246bd9f-0771-5713-9a93-7c4947d4febb"))
 	(wire (pts (xy 474.98 405.13) (xy 477.52 405.13)) (stroke (width 0) (type default)) (uuid "aa583586-5352-5a4d-bb63-53262b5544f2"))
-	(global_label "-5V_REG" (shape passive) (at 477.52 405.13 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "d1343182-007a-50a9-9e9f-ef26d3868f45"))
+	(global_label "U7_BOOT" (shape passive) (at 477.52 405.13 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "d1343182-007a-50a9-9e9f-ef26d3868f45"))
 	(symbol
 		(lib_id "rail8:C")
 		(at 532.13 388.62 0)
@@ -15379,67 +15096,6 @@
 	(global_label "U7_BOOT" (shape passive) (at 783.59 388.62 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "58978020-b50a-57fd-af05-d383f5ab9997"))
 	(wire (pts (xy 796.29 388.62) (xy 798.83 388.62)) (stroke (width 0) (type default)) (uuid "3133bcf2-d6ff-5a94-a6ae-4522862ad7f1"))
 	(global_label "U7_SW" (shape passive) (at 798.83 388.62 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "5ef1abd6-c934-5c30-a954-5daf75becda3"))
-	(symbol
-		(lib_id "rail8:C")
-		(at 532.13 403.86 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b6f3c662-1ae1-502a-91ce-364c854c81e1")
-		(property "Reference" "C164"
-			(at 532.13 400.36 0)
-			(effects
-				(font (size 1.1 1.1))
-			)
-		)
-		(property "Value" "1uF 50V"
-			(at 532.13 407.36 0)
-			(effects
-				(font (size 1.1 1.1))
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 532.13 403.86 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 532.13 403.86 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Description" "Power stage or sensor capacitor"
-			(at 532.13 403.86 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C15849"
-			(at 532.13 403.86 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(pin "1" (uuid "bd825801-67bd-5daa-bb2d-1e69f5a8bab7"))
-		(pin "2" (uuid "3c1de7e1-1ac8-5940-99f0-0f6cafa83dc5"))
-		(instances
-			(project "19v-8rail-rev7"
-				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "C164") (unit 1))
-			)
-		)
-	)
-	(wire (pts (xy 527.05 403.86) (xy 524.51 403.86)) (stroke (width 0) (type default)) (uuid "b9ac03af-c6b1-58ae-ab95-ef9fa791a0f0"))
-	(global_label "U7_VCC" (shape passive) (at 524.51 403.86 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "d3254b88-d765-578f-9aae-c657a96a6264"))
-	(wire (pts (xy 537.21 403.86) (xy 539.75 403.86)) (stroke (width 0) (type default)) (uuid "fa70c636-5ea2-5db2-aa20-2d2bc62d2dc6"))
-	(global_label "-5V_REG" (shape passive) (at 539.75 403.86 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "1cca9c6d-ec32-5715-a037-acfa05aea278"))
 	(symbol
 		(lib_id "rail8:L")
 		(at 596.9 403.86 0)
@@ -16187,7 +15843,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "40.2k 1%"
+		(property "Value" "73.2k 1%"
 			(at 726.44 437.84 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -16207,14 +15863,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Divider"
+		(property "Description" "Feedback divider"
 			(at 726.44 434.34 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C12447"
+		(property "LCSC" "C14890"
 			(at 726.44 434.34 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -16233,13 +15889,13 @@
 	(global_label "GND" (shape passive) (at 718.82 434.34 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "73678205-ecb3-5d8e-9b3c-571bed078c4a"))
 	(wire (pts (xy 731.52 434.34) (xy 734.06 434.34)) (stroke (width 0) (type default)) (uuid "c9cc9bc7-954b-54ef-b4fd-fb0d1614a57b"))
 	(global_label "U7_FB" (shape passive) (at 734.06 434.34 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "99fc913c-1b3e-54d6-b91e-8a264c47f692"))
-	(text "400 kHz   /   0.50 A target" (exclude_from_sim no) (at 434.91 425.38 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "8579bae0-2156-5504-956e-ca3766cdcd94"))
-	(text "EP to -5V_REG" (exclude_from_sim no) (at 434.91 433.38 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "a23db8d3-0354-569b-abd6-0ac122d95569"))
+	(text "500 kHz   /   0.50 A target" (exclude_from_sim no) (at 434.91 425.38 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "7bad4bf5-4006-5e80-be84-48cf5e675868"))
+	(text "Pin 1 to -5V_REG" (exclude_from_sim no) (at 434.91 433.38 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "a23db8d3-0354-569b-abd6-0ac122d95569"))
 	(text "11    -12V     /     U6     /     Inverting buck-boost, local PGND on negative reservoir" (exclude_from_sim no) (at 15.7 468.55 0) (effects (font (size 1.85 1.85) (bold yes)) (justify left bottom)) (uuid "839cd800-c714-59fc-a95f-79ca19e1e4f9"))
 	(rectangle (start 12.7 462.55) (end 419.7 550.55) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "b67abb90-57fa-5a49-8322-bf6e69e33678"))
 	(symbol
-		(lib_id "rail8:LMR36520F")
-		(at 53.34 492.76 0)
+		(lib_id "rail8:LM76003RNPR")
+		(at 53.34 502.92 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -16247,40 +15903,40 @@
 		(dnp no)
 		(uuid "aafd307f-e894-59c6-82c2-49047f4b526c")
 		(property "Reference" "U6"
-			(at 53.34 481.34 0)
+			(at 53.34 477.53 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "LMR36520FADDAR"
-			(at 53.34 483.34 0)
+		(property "Value" "LM76003RNPR"
+			(at 53.34 479.53 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
-			(at 53.34 492.76 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr36520.pdf"
-			(at 53.34 492.76 0)
+		(property "Footprint" "Package_DFN_QFN:Texas_RNP0030B_WQFN-30-1EP_4x6mm_P0.5mm_EP1.8x4.5mm"
+			(at 53.34 502.92 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Description" "400 kHz synchronous regulator"
-			(at 53.34 492.76 0)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm76003.pdf"
+			(at 53.34 502.92 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1858395"
-			(at 53.34 492.76 0)
+		(property "Description" "500 kHz forced PWM inverting stage"
+			(at 53.34 502.92 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C470958"
+			(at 53.34 502.92 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
@@ -16295,29 +15951,93 @@
 		(pin "7" (uuid "f19b136e-772d-51a2-a25d-187a42de29be"))
 		(pin "8" (uuid "3f70af12-4db6-59c6-aa0c-cc7293de859c"))
 		(pin "9" (uuid "c05c2170-e913-571a-8631-d5b138d211fe"))
+		(pin "10" (uuid "c3cac9b2-2907-5cc4-b456-9ec6841bb2ed"))
+		(pin "11" (uuid "04527279-b3db-55e6-9b43-4118057804d0"))
+		(pin "12" (uuid "cd2fe1f6-0586-51eb-b7df-655ecb03ebd3"))
+		(pin "13" (uuid "b9123889-cc58-571b-8749-b2ee4ca1f6cc"))
+		(pin "14" (uuid "ebd6ef3b-f356-5d6e-9921-e6e18229caa4"))
+		(pin "15" (uuid "2bd69e3f-c93a-5ea0-b104-40f9579b22c8"))
+		(pin "16" (uuid "954d4a9c-b9ab-54d1-aa61-9470ba326b3a"))
+		(pin "17" (uuid "1fe6dd3c-c301-5996-b7ea-bbea24055d36"))
+		(pin "18" (uuid "7eb8f2dd-8bbf-58f6-88c4-25ab2fedc91c"))
+		(pin "19" (uuid "5fad866a-7550-5f76-aff0-082f51255350"))
+		(pin "20" (uuid "0097d6ad-c6a4-54b5-91ac-7198fd4b4308"))
+		(pin "21" (uuid "5cd5f198-55fc-562f-aacb-646d7bbff43c"))
+		(pin "22" (uuid "fde622aa-9327-57c5-8b9f-f297844b10a7"))
+		(pin "23" (uuid "6bd6bed5-e143-56a0-86e1-f874565b3913"))
+		(pin "24" (uuid "799b3d6d-cf5b-596b-b637-d3c45e26da19"))
+		(pin "25" (uuid "a5a260b4-3596-5ba2-af38-28faf85939df"))
+		(pin "26" (uuid "c19bdeab-ae0e-5c79-a9d9-a3a9649cc33f"))
+		(pin "27" (uuid "00230883-2e63-5a66-b263-1e9fa68bc7d9"))
+		(pin "28" (uuid "2d0998db-f606-57cb-9504-1502c187cf12"))
+		(pin "29" (uuid "c476b8e3-3899-557e-ac18-7d1f9fec6824"))
+		(pin "30" (uuid "a849acd3-dc30-54c4-ba47-b47226269ca4"))
+		(pin "31" (uuid "6aeece7f-3d96-517f-b1ea-c330d68f3be8"))
 		(instances
 			(project "19v-8rail-rev7"
 				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "U6") (unit 1))
 			)
 		)
 	)
-	(wire (pts (xy 41.91 487.68) (xy 39.37 487.68)) (stroke (width 0) (type default)) (uuid "4bedc624-1a7a-5035-b359-2b39749a3527"))
-	(global_label "-12V_REG" (shape passive) (at 39.37 487.68 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "f2be92a1-789b-5922-8d9a-5bd860d205f2"))
-	(wire (pts (xy 41.91 490.22) (xy 39.37 490.22)) (stroke (width 0) (type default)) (uuid "6c1c3164-06bd-5b8c-9c29-391f745ed7a8"))
-	(global_label "+19V_BUS" (shape passive) (at 39.37 490.22 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "0d725984-f3a2-5ff4-9780-d84210060a18"))
-	(wire (pts (xy 41.91 492.76) (xy 39.37 492.76)) (stroke (width 0) (type default)) (uuid "614b70fd-c0f7-5225-8cf3-829729953f6e"))
-	(global_label "U6_EN" (shape passive) (at 39.37 492.76 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "b288279f-cf71-59e6-bba5-c422d4720ffe"))
-	(no_connect (at 41.91 495.3) (uuid "398f430e-30ef-5620-ad7c-0ca5d870f471"))
-	(wire (pts (xy 41.91 497.84) (xy 39.37 497.84)) (stroke (width 0) (type default)) (uuid "e2533d91-b155-5c91-adfd-fe7b9c411965"))
-	(global_label "U6_FB" (shape passive) (at 39.37 497.84 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "793f53dc-e285-518c-9b37-9eeea26fcd17"))
-	(wire (pts (xy 64.77 487.68) (xy 67.31 487.68)) (stroke (width 0) (type default)) (uuid "c0ac71b5-a955-5a74-ac47-a2979ba23662"))
-	(global_label "U6_VCC" (shape passive) (at 67.31 487.68 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "74fad562-9acf-56e9-b3eb-90d768efc295"))
-	(wire (pts (xy 64.77 490.22) (xy 67.31 490.22)) (stroke (width 0) (type default)) (uuid "f1f018a7-0e74-5b23-b174-adf96cbf6a60"))
-	(global_label "U6_BOOT" (shape passive) (at 67.31 490.22 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "b8f82817-75a3-5719-93ce-153b3b367652"))
-	(wire (pts (xy 64.77 492.76) (xy 67.31 492.76)) (stroke (width 0) (type default)) (uuid "0c30dbc1-9aa7-54e1-b648-cacb88099ba3"))
-	(global_label "U6_SW" (shape passive) (at 67.31 492.76 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "9b4de19a-d662-50c7-a947-968b22a73545"))
-	(wire (pts (xy 64.77 495.3) (xy 67.31 495.3)) (stroke (width 0) (type default)) (uuid "d308d203-b228-57aa-944d-03605fd5533c"))
-	(global_label "-12V_REG" (shape passive) (at 67.31 495.3 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "db220af8-5f9b-5db2-bace-e4327da610cd"))
+	(wire (pts (xy 41.91 483.87) (xy 39.37 483.87)) (stroke (width 0) (type default)) (uuid "5e791115-8cf3-5f63-9d60-4bdf514c1223"))
+	(global_label "U6_SW" (shape passive) (at 39.37 483.87 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "0b680600-d1eb-5cde-aba8-9edb90e116cb"))
+	(wire (pts (xy 41.91 486.41) (xy 39.37 486.41)) (stroke (width 0) (type default)) (uuid "9274bd42-330a-5767-a116-503205a914c3"))
+	(global_label "U6_SW" (shape passive) (at 39.37 486.41 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "8fe6940f-a92b-5116-9b48-251c796efbea"))
+	(wire (pts (xy 41.91 488.95) (xy 39.37 488.95)) (stroke (width 0) (type default)) (uuid "83d1c98a-9022-53b4-bd04-84c0a786d43e"))
+	(global_label "U6_SW" (shape passive) (at 39.37 488.95 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "da4e9528-3d9c-5042-ac61-85eea11a6584"))
+	(wire (pts (xy 41.91 491.49) (xy 39.37 491.49)) (stroke (width 0) (type default)) (uuid "575a1a0b-aa8f-5d3f-9af0-71b43fa2a18c"))
+	(global_label "U6_SW" (shape passive) (at 39.37 491.49 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "4340890c-7e0b-531a-a131-0c4d72a90309"))
+	(wire (pts (xy 41.91 494.03) (xy 39.37 494.03)) (stroke (width 0) (type default)) (uuid "d89ee232-d4af-5530-b505-fad0dc6b1523"))
+	(global_label "U6_SW" (shape passive) (at 39.37 494.03 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "b1075fa5-0450-5160-b952-bfd1e0326d8b"))
+	(wire (pts (xy 41.91 496.57) (xy 39.37 496.57)) (stroke (width 0) (type default)) (uuid "1937047f-fd8a-570a-822c-84808b64056c"))
+	(global_label "U6_BOOT" (shape passive) (at 39.37 496.57 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6e6e2c85-aa01-5a83-bee3-9cda6823ff31"))
+	(wire (pts (xy 41.91 499.11) (xy 39.37 499.11)) (stroke (width 0) (type default)) (uuid "7d17b6d3-a9c3-5bbd-9f60-0a0b284b484a"))
+	(global_label "-12V_REG" (shape passive) (at 39.37 499.11 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "bc72a8e3-8da5-5b46-9a49-1cd8daaf6d5c"))
+	(wire (pts (xy 41.91 501.65) (xy 39.37 501.65)) (stroke (width 0) (type default)) (uuid "439f1ecf-f4ae-5525-b788-2504b1a38d20"))
+	(global_label "U6_VCC" (shape passive) (at 39.37 501.65 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "b30f2991-5429-5f83-8b42-f86ffa7260f6"))
+	(wire (pts (xy 41.91 504.19) (xy 39.37 504.19)) (stroke (width 0) (type default)) (uuid "6fa75c63-1fa6-5d73-a50e-7a3081d3dd91"))
+	(global_label "-12V_REG" (shape passive) (at 39.37 504.19 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "cd171d83-84c5-5a4e-9edd-951beb604c14"))
+	(no_connect (at 41.91 506.73) (uuid "b3df362b-4717-5611-b21e-6fa6a1f433a9"))
+	(no_connect (at 41.91 509.27) (uuid "9f459230-c07b-517d-8407-dedefb7b9bbd"))
+	(wire (pts (xy 41.91 511.81) (xy 39.37 511.81)) (stroke (width 0) (type default)) (uuid "c60478dd-ee94-56d8-93cf-083dd6c1b82a"))
+	(global_label "U6_FB" (shape passive) (at 39.37 511.81 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "e41477eb-0e27-536d-8a01-8ce6e02e61f6"))
+	(wire (pts (xy 41.91 514.35) (xy 39.37 514.35)) (stroke (width 0) (type default)) (uuid "2bb4fd28-8e23-5049-96f0-5c8ddf0c0669"))
+	(global_label "-12V_REG" (shape passive) (at 39.37 514.35 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "3042d518-78ed-5700-af62-b00091812ced"))
+	(wire (pts (xy 41.91 516.89) (xy 39.37 516.89)) (stroke (width 0) (type default)) (uuid "17ca3c90-7538-5eaa-813e-d729b634f760"))
+	(global_label "-12V_REG" (shape passive) (at 39.37 516.89 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "dc7775dd-242e-51fc-9a85-c987a0018d04"))
+	(wire (pts (xy 41.91 519.43) (xy 39.37 519.43)) (stroke (width 0) (type default)) (uuid "904b2683-c077-5a9e-b95f-a6f381fd9fd5"))
+	(global_label "-12V_REG" (shape passive) (at 39.37 519.43 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "34a0f28b-2739-5213-8615-819d34367786"))
+	(no_connect (at 41.91 521.97) (uuid "da12ef8e-0546-530a-9fdb-ebf3af45a85f"))
+	(wire (pts (xy 64.77 483.87) (xy 67.31 483.87)) (stroke (width 0) (type default)) (uuid "9ab90527-97ea-58ac-a458-400b13698b9c"))
+	(global_label "U6_VCC" (shape passive) (at 67.31 483.87 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "a8d59ea0-f2c5-5ec8-97fc-fec7633bfe61"))
+	(wire (pts (xy 64.77 486.41) (xy 67.31 486.41)) (stroke (width 0) (type default)) (uuid "a936e960-59d4-50ae-b31e-be0a87d8d7b5"))
+	(global_label "U6_EN" (shape passive) (at 67.31 486.41 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "794440ea-cc2f-5fcb-b85a-707e3d807303"))
+	(wire (pts (xy 64.77 488.95) (xy 67.31 488.95)) (stroke (width 0) (type default)) (uuid "791b316f-ffbb-54e6-af86-cc63d3800030"))
+	(global_label "-12V_REG" (shape passive) (at 67.31 488.95 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "7e6eff89-2786-5b08-9f87-8be4f8f374f4"))
+	(wire (pts (xy 64.77 491.49) (xy 67.31 491.49)) (stroke (width 0) (type default)) (uuid "3d52ae0e-a4b0-519d-82e8-7c3f39e6d9b5"))
+	(global_label "+19V_BUS" (shape passive) (at 67.31 491.49 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "4451a2f7-5a3d-57a0-8e47-d7892dba74c0"))
+	(wire (pts (xy 64.77 494.03) (xy 67.31 494.03)) (stroke (width 0) (type default)) (uuid "62f62351-950b-5a6c-9ffd-0f3765c762cb"))
+	(global_label "+19V_BUS" (shape passive) (at 67.31 494.03 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "ceff8727-acad-5c31-8210-64934388f693"))
+	(wire (pts (xy 64.77 496.57) (xy 67.31 496.57)) (stroke (width 0) (type default)) (uuid "024869d8-5253-5310-b0f3-4947ed046fe4"))
+	(global_label "+19V_BUS" (shape passive) (at 67.31 496.57 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "973a2f65-7cad-5dd8-bbfd-1ce5458dfd42"))
+	(wire (pts (xy 64.77 499.11) (xy 67.31 499.11)) (stroke (width 0) (type default)) (uuid "74c7634f-2d28-5494-b3dc-efdd901b33f2"))
+	(global_label "-12V_REG" (shape passive) (at 67.31 499.11 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "9fc39d8f-31a8-598e-a499-1baeb0b6ac03"))
+	(wire (pts (xy 64.77 501.65) (xy 67.31 501.65)) (stroke (width 0) (type default)) (uuid "d7b0dd24-57ff-5c2d-9474-822321dc1ddb"))
+	(global_label "-12V_REG" (shape passive) (at 67.31 501.65 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "e6cddda7-4d30-5f55-8f79-7df6e9a5a682"))
+	(wire (pts (xy 64.77 504.19) (xy 67.31 504.19)) (stroke (width 0) (type default)) (uuid "ae652e95-c3ef-5660-a406-cf429133ec5f"))
+	(global_label "-12V_REG" (shape passive) (at 67.31 504.19 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "344db100-1c86-5fbd-8a50-07c9d716e40e"))
+	(wire (pts (xy 64.77 506.73) (xy 67.31 506.73)) (stroke (width 0) (type default)) (uuid "812b6914-494c-539a-95b1-006b6f9aeb56"))
+	(global_label "-12V_REG" (shape passive) (at 67.31 506.73 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "1c10e50e-ab52-501a-96ed-4db29b551451"))
+	(wire (pts (xy 64.77 509.27) (xy 67.31 509.27)) (stroke (width 0) (type default)) (uuid "63b54ca4-52f4-58f2-b6d5-6213017b27ab"))
+	(global_label "-12V_REG" (shape passive) (at 67.31 509.27 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "85e83178-6ebf-5da9-885f-6891e7b988b8"))
+	(wire (pts (xy 64.77 511.81) (xy 67.31 511.81)) (stroke (width 0) (type default)) (uuid "20e1c47f-0a07-5dce-bfd7-925c65a484f7"))
+	(global_label "-12V_REG" (shape passive) (at 67.31 511.81 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "33d93b8f-e04b-5ea8-875b-f7a7fbac1286"))
+	(wire (pts (xy 64.77 514.35) (xy 67.31 514.35)) (stroke (width 0) (type default)) (uuid "226dc348-c8d7-5195-8f3c-dca2c243d853"))
+	(global_label "-12V_REG" (shape passive) (at 67.31 514.35 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "dcdc5253-6ede-5467-b10d-161081fb0f43"))
+	(wire (pts (xy 64.77 516.89) (xy 67.31 516.89)) (stroke (width 0) (type default)) (uuid "177ae95b-db83-5ec0-ae7b-fa0be8c16002"))
+	(global_label "-12V_REG" (shape passive) (at 67.31 516.89 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "e83283d9-3b77-5f52-ad93-4ad1769ae90b"))
+	(wire (pts (xy 64.77 519.43) (xy 67.31 519.43)) (stroke (width 0) (type default)) (uuid "a519c665-0103-54a9-8d29-e9fe34f53439"))
+	(global_label "-12V_REG" (shape passive) (at 67.31 519.43 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "cf499797-1732-5ba9-86b4-8ec8bd744ccd"))
 	(symbol
 		(lib_id "rail8:C")
 		(at 121.92 478.79 0)
@@ -16577,7 +16297,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "100nF 50V"
+		(property "Value" "470nF 25V"
 			(at 381.0 482.29 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -16597,14 +16317,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power stage or sensor capacitor"
+		(property "Description" "Bootstrap capacitor"
 			(at 381.0 478.79 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C1623"
 			(at 381.0 478.79 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -16638,7 +16358,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "1uF 50V"
+		(property "Value" "2.2uF 16V"
 			(at 121.92 497.53 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -16658,14 +16378,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power stage or sensor capacitor"
+		(property "Description" "Internal supply bypass"
 			(at 121.92 494.03 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849"
+		(property "LCSC" "C23630"
 			(at 121.92 494.03 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -17599,13 +17319,13 @@
 	(global_label "GND" (shape passive) (at 114.3 539.75 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "432d2591-2147-575a-9fce-1db65860a90e"))
 	(wire (pts (xy 127.0 539.75) (xy 129.54 539.75)) (stroke (width 0) (type default)) (uuid "51105ffc-bd85-5921-b68f-0c689a0fe8f9"))
 	(global_label "U6_MID" (shape passive) (at 129.54 539.75 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "e9971309-fc8f-5b3d-81f0-a344a8693a19"))
-	(text "400 kHz   /   0.50 A target" (exclude_from_sim no) (at 24.7 515.55 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "d9f84bc6-43db-52c3-8371-6f9ceb244ef9"))
-	(text "EP to -12V_REG" (exclude_from_sim no) (at 24.7 523.55 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "94b321d3-8fd6-5dcc-aef1-e4ff3b9108f3"))
+	(text "500 kHz   /   0.50 A target" (exclude_from_sim no) (at 24.7 532.55 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "d9f84bc6-43db-52c3-8371-6f9ceb244ef9"))
+	(text "EP to -12V_REG   /   MODE to VCC" (exclude_from_sim no) (at 24.7 540.55 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "94b321d3-8fd6-5dcc-aef1-e4ff3b9108f3"))
 	(text "12    -15V     /     U4     /     Inverting buck-boost, local PGND on negative reservoir" (exclude_from_sim no) (at 425.91 468.55 0) (effects (font (size 1.85 1.85) (bold yes)) (justify left bottom)) (uuid "d3d3ee36-240e-5a69-b205-8653efed484b"))
 	(rectangle (start 422.91 462.55) (end 829.91 550.55) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "4165dd38-087a-504b-90c2-873b73e69ccb"))
 	(symbol
-		(lib_id "rail8:LMR36520F")
-		(at 463.55 492.76 0)
+		(lib_id "rail8:LM76003RNPR")
+		(at 463.55 502.92 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -17613,40 +17333,40 @@
 		(dnp no)
 		(uuid "e0965421-26a9-5230-8e93-4092b3c9b8f2")
 		(property "Reference" "U4"
-			(at 463.55 481.34 0)
+			(at 463.55 477.53 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "LMR36520FADDAR"
-			(at 463.55 483.34 0)
+		(property "Value" "LM76003RNPR"
+			(at 463.55 479.53 0)
 			(effects
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
-			(at 463.55 492.76 0)
-			(effects
-				(font (size 1.1 1.1))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr36520.pdf"
-			(at 463.55 492.76 0)
+		(property "Footprint" "Package_DFN_QFN:Texas_RNP0030B_WQFN-30-1EP_4x6mm_P0.5mm_EP1.8x4.5mm"
+			(at 463.55 502.92 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "Description" "400 kHz synchronous regulator"
-			(at 463.55 492.76 0)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm76003.pdf"
+			(at 463.55 502.92 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1858395"
-			(at 463.55 492.76 0)
+		(property "Description" "500 kHz forced PWM inverting stage"
+			(at 463.55 502.92 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C470958"
+			(at 463.55 502.92 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
@@ -17661,29 +17381,93 @@
 		(pin "7" (uuid "ef8236cc-84c8-5ea3-a7ae-740817a78882"))
 		(pin "8" (uuid "fd09a0fa-54de-5fbd-866b-22b263405b11"))
 		(pin "9" (uuid "491be342-cb55-5a6e-948a-6d43b7aaa179"))
+		(pin "10" (uuid "549904e0-2dec-5c69-9faf-41e9f0602146"))
+		(pin "11" (uuid "0f675b18-6fb5-5f34-a5cd-c1a98a909df3"))
+		(pin "12" (uuid "3e9869c0-df87-5fb6-9466-6621a0de84d8"))
+		(pin "13" (uuid "c2d8da83-c9bb-5508-aec7-4402ebcb6260"))
+		(pin "14" (uuid "01d8c8a3-114c-583f-bb8d-c47b666f41fa"))
+		(pin "15" (uuid "563eaacb-1bb4-5717-9928-5802a8efad98"))
+		(pin "16" (uuid "1bf2b293-a32f-59bb-be7a-21291d041a86"))
+		(pin "17" (uuid "1bcb8821-16ca-509c-bdd0-cd800f151577"))
+		(pin "18" (uuid "6e749010-9394-5985-bf19-40c168e37b4e"))
+		(pin "19" (uuid "aa9d3217-d5ad-59aa-a04c-e512e5006208"))
+		(pin "20" (uuid "b173adab-aff3-5567-b277-352129407efd"))
+		(pin "21" (uuid "ca8c6c3d-e6ae-5e1c-a4d8-f0295fbfaaa1"))
+		(pin "22" (uuid "db845df6-5961-5771-aec1-15efc9a36355"))
+		(pin "23" (uuid "6f756f3f-16b4-540b-b364-21fc2a6b9ff8"))
+		(pin "24" (uuid "9277e96e-f963-5043-8016-e91f4f6f6bfa"))
+		(pin "25" (uuid "3a6483ba-ca5a-5de4-8f21-312199a2febd"))
+		(pin "26" (uuid "cadb9388-76c1-5e36-981f-fe4581a30077"))
+		(pin "27" (uuid "f4c679fc-9163-5c88-a471-b97c5d6006e3"))
+		(pin "28" (uuid "5319d397-51e4-575e-b665-a21dc9397f7e"))
+		(pin "29" (uuid "4880fe9c-3e2a-58dd-82a6-6376f6c2f1c8"))
+		(pin "30" (uuid "5733e287-e14c-549c-b628-147305e32a10"))
+		(pin "31" (uuid "510564f0-27fa-5fe5-a6df-6dff620e3aff"))
 		(instances
 			(project "19v-8rail-rev7"
 				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "U4") (unit 1))
 			)
 		)
 	)
-	(wire (pts (xy 452.12 487.68) (xy 449.58 487.68)) (stroke (width 0) (type default)) (uuid "dc6ad081-17aa-5f02-a8b5-866e0cb6cca7"))
-	(global_label "-15V_REG" (shape passive) (at 449.58 487.68 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "d6d1a6d4-e63b-5277-8228-ac4b58e6a6c4"))
-	(wire (pts (xy 452.12 490.22) (xy 449.58 490.22)) (stroke (width 0) (type default)) (uuid "f45d3904-dd92-5747-ac2c-b044aaf04bf2"))
-	(global_label "+19V_BUS" (shape passive) (at 449.58 490.22 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "035b762d-40a3-5281-ac03-60435904ca7d"))
-	(wire (pts (xy 452.12 492.76) (xy 449.58 492.76)) (stroke (width 0) (type default)) (uuid "69ad8aed-054f-5c67-a5bc-a0d5ba22c928"))
-	(global_label "U4_EN" (shape passive) (at 449.58 492.76 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6f4df97e-fb63-5efb-8350-2b783348b940"))
-	(no_connect (at 452.12 495.3) (uuid "9ee6c5fa-a0f9-530a-a494-7f1fe1ae89e1"))
-	(wire (pts (xy 452.12 497.84) (xy 449.58 497.84)) (stroke (width 0) (type default)) (uuid "d7d39eb9-efbc-54d9-bb5a-566189297658"))
-	(global_label "U4_FB" (shape passive) (at 449.58 497.84 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "908a9dd4-b640-54f5-80ad-0992e0bfa88e"))
-	(wire (pts (xy 474.98 487.68) (xy 477.52 487.68)) (stroke (width 0) (type default)) (uuid "d311f248-7a56-51ac-817a-bdb4d2325d94"))
-	(global_label "U4_VCC" (shape passive) (at 477.52 487.68 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "bec20fdd-55ab-550c-916f-aa4fcb0c41de"))
-	(wire (pts (xy 474.98 490.22) (xy 477.52 490.22)) (stroke (width 0) (type default)) (uuid "31898b4e-da1a-5415-b591-8e9106a03754"))
-	(global_label "U4_BOOT" (shape passive) (at 477.52 490.22 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "82c5f002-8ded-5b0c-87e7-616ba4adfe2a"))
-	(wire (pts (xy 474.98 492.76) (xy 477.52 492.76)) (stroke (width 0) (type default)) (uuid "fea9d9f8-984b-5245-be3b-ea0a7545b493"))
-	(global_label "U4_SW" (shape passive) (at 477.52 492.76 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "95579c0b-e2a5-5061-83e8-7633b6989d8b"))
-	(wire (pts (xy 474.98 495.3) (xy 477.52 495.3)) (stroke (width 0) (type default)) (uuid "85a5c2bf-d496-53a3-af10-00b2cda2ae00"))
-	(global_label "-15V_REG" (shape passive) (at 477.52 495.3 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "448cba52-3e58-559e-8b65-b95a299eff7d"))
+	(wire (pts (xy 452.12 483.87) (xy 449.58 483.87)) (stroke (width 0) (type default)) (uuid "c3ff6290-27ec-5cc0-8cb4-1e138e4e36d9"))
+	(global_label "U4_SW" (shape passive) (at 449.58 483.87 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "56efae9d-2e9c-59e3-86dc-5aa5fedcfa00"))
+	(wire (pts (xy 452.12 486.41) (xy 449.58 486.41)) (stroke (width 0) (type default)) (uuid "2f239d1e-87b0-5055-82bd-7f2df9fc4402"))
+	(global_label "U4_SW" (shape passive) (at 449.58 486.41 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "fb38c916-c421-5c14-841b-0e7929e28a41"))
+	(wire (pts (xy 452.12 488.95) (xy 449.58 488.95)) (stroke (width 0) (type default)) (uuid "afa21c18-8dbc-5a16-95fc-1e20fb11e3e8"))
+	(global_label "U4_SW" (shape passive) (at 449.58 488.95 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "9a600fde-8bae-5afa-a350-2be944676e59"))
+	(wire (pts (xy 452.12 491.49) (xy 449.58 491.49)) (stroke (width 0) (type default)) (uuid "d358d169-5301-5345-ae75-dbdc4a779ea8"))
+	(global_label "U4_SW" (shape passive) (at 449.58 491.49 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "be28dca3-6ebd-511f-988e-9ec6ac8cf144"))
+	(wire (pts (xy 452.12 494.03) (xy 449.58 494.03)) (stroke (width 0) (type default)) (uuid "3eb3ab7e-02c8-52ec-b1e4-f8107a7e1d9a"))
+	(global_label "U4_SW" (shape passive) (at 449.58 494.03 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "1c9333d9-9925-57cd-88ad-ded81198922a"))
+	(wire (pts (xy 452.12 496.57) (xy 449.58 496.57)) (stroke (width 0) (type default)) (uuid "b9352825-ba2f-52ca-9024-958b056f3aaf"))
+	(global_label "U4_BOOT" (shape passive) (at 449.58 496.57 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "b9040eb0-f04a-50e0-8016-e1aa9af6aeb2"))
+	(wire (pts (xy 452.12 499.11) (xy 449.58 499.11)) (stroke (width 0) (type default)) (uuid "f180ac95-f9dd-5fbf-829d-2e528a83e200"))
+	(global_label "-15V_REG" (shape passive) (at 449.58 499.11 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "c81287ca-4752-5c01-862c-85d0e1ef3d67"))
+	(wire (pts (xy 452.12 501.65) (xy 449.58 501.65)) (stroke (width 0) (type default)) (uuid "5b79cf37-cfb3-5ce9-97ed-894ef6b363b3"))
+	(global_label "U4_VCC" (shape passive) (at 449.58 501.65 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "bb434947-d0a5-53d6-b771-53a36d8fb968"))
+	(wire (pts (xy 452.12 504.19) (xy 449.58 504.19)) (stroke (width 0) (type default)) (uuid "acd5fe06-c4cf-5587-bab6-cfa6ee09fcbd"))
+	(global_label "-15V_REG" (shape passive) (at 449.58 504.19 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "662123bf-4507-57b7-aa51-d01169d400e5"))
+	(no_connect (at 452.12 506.73) (uuid "e7e37cd0-1fbc-5d4d-912b-79f8b994a363"))
+	(no_connect (at 452.12 509.27) (uuid "5dfabcd4-b1de-55af-8abe-ab219e3ea7be"))
+	(wire (pts (xy 452.12 511.81) (xy 449.58 511.81)) (stroke (width 0) (type default)) (uuid "78392792-5a58-5760-88ee-e2dffab7168d"))
+	(global_label "U4_FB" (shape passive) (at 449.58 511.81 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "dbbb877f-4a52-51ba-aa59-ba610663c184"))
+	(wire (pts (xy 452.12 514.35) (xy 449.58 514.35)) (stroke (width 0) (type default)) (uuid "4279d5e6-0a52-5611-a529-e2ba2f38c2db"))
+	(global_label "-15V_REG" (shape passive) (at 449.58 514.35 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "3413416f-cfc7-5f9d-ba13-155184ff9af1"))
+	(wire (pts (xy 452.12 516.89) (xy 449.58 516.89)) (stroke (width 0) (type default)) (uuid "7e88ae43-e844-531e-be66-e628fd6d6bb0"))
+	(global_label "-15V_REG" (shape passive) (at 449.58 516.89 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "ea9a1ab9-4282-57db-ae52-41efbe6e31eb"))
+	(wire (pts (xy 452.12 519.43) (xy 449.58 519.43)) (stroke (width 0) (type default)) (uuid "6e15554d-1a78-5eb0-a785-f18874c0ea15"))
+	(global_label "-15V_REG" (shape passive) (at 449.58 519.43 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "495ca14d-1509-5ff8-b988-ab0937a5e2aa"))
+	(no_connect (at 452.12 521.97) (uuid "ccd45dd5-05ec-59c6-ae1a-41b4076a2ce5"))
+	(wire (pts (xy 474.98 483.87) (xy 477.52 483.87)) (stroke (width 0) (type default)) (uuid "9954b804-6cd4-50ec-9309-5a1ef455a810"))
+	(global_label "U4_VCC" (shape passive) (at 477.52 483.87 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "4870212e-cd33-5b9e-9bf4-c1267c86c0b0"))
+	(wire (pts (xy 474.98 486.41) (xy 477.52 486.41)) (stroke (width 0) (type default)) (uuid "3c0ebb5d-ad77-5a8c-849d-0dc9b7beadd9"))
+	(global_label "U4_EN" (shape passive) (at 477.52 486.41 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "cfaf1fe4-bc84-5751-8acc-f380e68613ca"))
+	(wire (pts (xy 474.98 488.95) (xy 477.52 488.95)) (stroke (width 0) (type default)) (uuid "95ca3e5d-7671-5868-b89e-0ed9afa3ac26"))
+	(global_label "-15V_REG" (shape passive) (at 477.52 488.95 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "7afd8690-7dab-5a7e-875c-840b684482b2"))
+	(wire (pts (xy 474.98 491.49) (xy 477.52 491.49)) (stroke (width 0) (type default)) (uuid "0ce963ef-7b40-51cc-93f9-cd6fbb95387b"))
+	(global_label "+19V_BUS" (shape passive) (at 477.52 491.49 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "7ab082cf-5327-5bd3-addf-674ed3138034"))
+	(wire (pts (xy 474.98 494.03) (xy 477.52 494.03)) (stroke (width 0) (type default)) (uuid "44f99ada-eb70-5e5a-b28a-9cea8676636e"))
+	(global_label "+19V_BUS" (shape passive) (at 477.52 494.03 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "fed674d7-4bcb-5e17-ae05-d5dbc90fe5f6"))
+	(wire (pts (xy 474.98 496.57) (xy 477.52 496.57)) (stroke (width 0) (type default)) (uuid "c27a178f-5a99-53aa-89d8-9dc7235e6681"))
+	(global_label "+19V_BUS" (shape passive) (at 477.52 496.57 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "d7443bc7-8e7c-5f54-8f70-2b259b7c3f08"))
+	(wire (pts (xy 474.98 499.11) (xy 477.52 499.11)) (stroke (width 0) (type default)) (uuid "9981b81d-f4aa-558f-82fc-c667693d9f45"))
+	(global_label "-15V_REG" (shape passive) (at 477.52 499.11 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "b2ee27b7-7d6a-5619-9fc2-8372f65810b2"))
+	(wire (pts (xy 474.98 501.65) (xy 477.52 501.65)) (stroke (width 0) (type default)) (uuid "df7748ba-af7c-5743-9226-03ee63c40aee"))
+	(global_label "-15V_REG" (shape passive) (at 477.52 501.65 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "15238828-5a04-5b50-86bc-917bf66f5658"))
+	(wire (pts (xy 474.98 504.19) (xy 477.52 504.19)) (stroke (width 0) (type default)) (uuid "3cda0803-4e0a-5d04-a1b0-8472e951fb8d"))
+	(global_label "-15V_REG" (shape passive) (at 477.52 504.19 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "c4c29e8f-75b8-57e1-8646-ce5b6c560df5"))
+	(wire (pts (xy 474.98 506.73) (xy 477.52 506.73)) (stroke (width 0) (type default)) (uuid "2b0f4b79-f756-5dbc-86aa-ce9d59766d96"))
+	(global_label "-15V_REG" (shape passive) (at 477.52 506.73 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "6da0a074-1ec5-5cfa-8c48-45879e9f1e91"))
+	(wire (pts (xy 474.98 509.27) (xy 477.52 509.27)) (stroke (width 0) (type default)) (uuid "80d9c80c-fdf4-54fc-9e20-be10fb6d1ab2"))
+	(global_label "-15V_REG" (shape passive) (at 477.52 509.27 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "bb844d88-9f43-570a-a0b3-5fc6e980db39"))
+	(wire (pts (xy 474.98 511.81) (xy 477.52 511.81)) (stroke (width 0) (type default)) (uuid "d5583e7b-c437-570e-aa30-24a450a2ebca"))
+	(global_label "-15V_REG" (shape passive) (at 477.52 511.81 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "d706cd6e-5411-5c66-a235-6c3639d10310"))
+	(wire (pts (xy 474.98 514.35) (xy 477.52 514.35)) (stroke (width 0) (type default)) (uuid "9c0df586-abad-529b-ad0e-971160d38aa8"))
+	(global_label "-15V_REG" (shape passive) (at 477.52 514.35 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "67a52caa-9edb-561b-bb7b-79ef61db2d43"))
+	(wire (pts (xy 474.98 516.89) (xy 477.52 516.89)) (stroke (width 0) (type default)) (uuid "410e3128-0236-5f58-ae4c-06e4287288de"))
+	(global_label "-15V_REG" (shape passive) (at 477.52 516.89 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "b91c8381-8c85-5d2e-9e10-28f26b8f41f1"))
+	(wire (pts (xy 474.98 519.43) (xy 477.52 519.43)) (stroke (width 0) (type default)) (uuid "00cc62de-33cf-57d5-8989-6d283fa4001f"))
+	(global_label "-15V_REG" (shape passive) (at 477.52 519.43 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "243a81b7-8f76-5da9-991c-271795bf7c72"))
 	(symbol
 		(lib_id "rail8:C")
 		(at 532.13 478.79 0)
@@ -17943,7 +17727,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "100nF 50V"
+		(property "Value" "470nF 25V"
 			(at 791.21 482.29 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -17963,14 +17747,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power stage or sensor capacitor"
+		(property "Description" "Bootstrap capacitor"
 			(at 791.21 478.79 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C1623"
 			(at 791.21 478.79 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -18004,7 +17788,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "1uF 50V"
+		(property "Value" "2.2uF 16V"
 			(at 532.13 497.53 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -18024,14 +17808,14 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power stage or sensor capacitor"
+		(property "Description" "Internal supply bypass"
 			(at 532.13 494.03 0)
 			(effects
 				(font (size 1.1 1.1))
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C15849"
+		(property "LCSC" "C23630"
 			(at 532.13 494.03 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -18965,8 +18749,8 @@
 	(global_label "GND" (shape passive) (at 524.51 539.75 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6fa7bc3f-f310-5866-aca5-099d7932048b"))
 	(wire (pts (xy 537.21 539.75) (xy 539.75 539.75)) (stroke (width 0) (type default)) (uuid "b9883b0c-f1c9-510e-b3e0-f4eece84dd3c"))
 	(global_label "U4_MID" (shape passive) (at 539.75 539.75 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "9926f288-af4f-55e1-9d3e-83fe118c256a"))
-	(text "400 kHz   /   0.50 A target" (exclude_from_sim no) (at 434.91 515.55 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "d9f84bc6-43db-52c3-8371-6f9ceb244ef9"))
-	(text "EP to -15V_REG" (exclude_from_sim no) (at 434.91 523.55 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "af39da23-4474-5032-a175-ab6c6fb72c16"))
+	(text "500 kHz   /   0.50 A target" (exclude_from_sim no) (at 434.91 532.55 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "de7e3b65-0413-5817-8581-755adc88a5a4"))
+	(text "EP to -15V_REG   /   MODE to VCC" (exclude_from_sim no) (at 434.91 540.55 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left bottom)) (uuid "af39da23-4474-5032-a175-ab6c6fb72c16"))
 	(text "Disconnect all power before rewiring.   /   J1 stays live with SW1 off.   /   Verify discharge.   /   Do not mate Rev B directly." (exclude_from_sim no) (at 16 568 0) (effects (font (size 1.85 1.85) (bold yes)) (justify left bottom)) (uuid "aab7b30c-999c-5780-adbd-01baeb20ba89"))
 	(text "13    +15V   /   current monitor, red fault LED and local shutdown" (exclude_from_sim no) (at 15.7 586.39 0) (effects (font (size 1.7 1.7) (bold yes)) (justify left bottom)) (uuid "f033fef8-a85e-5576-86b2-c1a264a6301a"))
 	(rectangle (start 12.7 580.39) (end 419.7 636.39) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "afc38027-330a-5e29-8d2d-199a97bff6d0"))
@@ -26118,6 +25902,1340 @@
 	(global_label "AUX5" (shape passive) (at 1107.44 788.67 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "1eaf7859-26d2-5145-acd4-20ab581cc504"))
 	(wire (pts (xy 1120.14 788.67) (xy 1122.68 788.67)) (stroke (width 0) (type default)) (uuid "08547a32-d14a-54aa-96b3-5e55d064995a"))
 	(global_label "GND_IN" (shape passive) (at 1122.68 788.67 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "76626d1c-c265-555c-bd7d-8f832a3cac9a"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 251.46 269.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "3e9b0a7e-dede-562d-a860-d332e4833ac1")
+		(property "Reference" "TP7"
+			(at 251.46 265.74 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "+15V_REG"
+			(at 251.46 272.74 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 251.46 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 251.46 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 251.46 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "17c4e471-4c01-54a0-a6d3-4a70f7fa3d9b"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP7") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 246.38 269.24) (xy 243.84 269.24)) (stroke (width 0) (type default)) (uuid "6ba339c7-6a41-5213-8a49-8d163b5ae2f3"))
+	(global_label "+15V_REG" (shape passive) (at 243.84 269.24 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "78e3d92b-8c58-5cec-830c-d838d29d46dc"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 661.67 269.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "a0538f80-a5cd-5438-9395-a6004f57a5c9")
+		(property "Reference" "TP8"
+			(at 661.67 265.74 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "+12V_REG"
+			(at 661.67 272.74 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 661.67 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 661.67 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 661.67 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 661.67 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "2bb0c61f-8366-5dbb-a981-d72c4fe548b3"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP8") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 656.59 269.24) (xy 654.05 269.24)) (stroke (width 0) (type default)) (uuid "0f0fcd53-ddce-5cd7-b9a5-dbdd2faec4a7"))
+	(global_label "+12V_REG" (shape passive) (at 654.05 269.24 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "8f1b4744-a97a-5489-a6b0-4867c9628aa2"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 251.46 359.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "e9f7a1f5-2750-53be-9ba7-de7567aa1fa3")
+		(property "Reference" "TP9"
+			(at 251.46 355.91 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "+5V_REG"
+			(at 251.46 362.91 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 251.46 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 251.46 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 251.46 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "e67c0189-dab5-5a11-b577-36ee128d11f2"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP9") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 246.38 359.41) (xy 243.84 359.41)) (stroke (width 0) (type default)) (uuid "e3161c6a-2802-5745-b6b8-4bc29917d2e3"))
+	(global_label "+5V_REG" (shape passive) (at 243.84 359.41 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "6c5a9ca9-6983-5c0d-b5d8-dd1c35ef6dcc"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 661.67 359.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "7907099f-9ec0-55ee-b963-cc224e6b8504")
+		(property "Reference" "TP10"
+			(at 661.67 355.91 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "+3V3_REG"
+			(at 661.67 362.91 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 661.67 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 661.67 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 661.67 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 661.67 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "483621b8-f9fe-5359-9fdf-b3949a8a9744"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP10") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 656.59 359.41) (xy 654.05 359.41)) (stroke (width 0) (type default)) (uuid "31a92e7f-93ae-5ef2-9905-e672b47895d2"))
+	(global_label "+3V3_REG" (shape passive) (at 654.05 359.41 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "d5207278-bbed-5145-9105-616003cd6600"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 251.46 449.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "66f92237-bc21-5084-ace1-603e2bbdfef6")
+		(property "Reference" "TP11"
+			(at 251.46 446.08 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "-3V3_REG"
+			(at 251.46 453.08 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 251.46 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 251.46 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 251.46 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "dfe1817a-b2d9-5929-904f-8a0ce0df1dd8"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP11") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 246.38 449.58) (xy 243.84 449.58)) (stroke (width 0) (type default)) (uuid "7355cc8e-61fc-5c64-b7fb-6b5756e40ea7"))
+	(global_label "-3V3_REG" (shape passive) (at 243.84 449.58 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "0a229442-4498-53f9-a5a0-0fbb4d3a3676"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 661.67 449.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "8adc5753-92d0-5308-b726-1dea29fb28f9")
+		(property "Reference" "TP12"
+			(at 661.67 446.08 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "-5V_REG"
+			(at 661.67 453.08 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 661.67 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 661.67 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 661.67 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 661.67 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "7129a7f4-4ca7-5d86-afea-f6082c2ae869"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP12") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 656.59 449.58) (xy 654.05 449.58)) (stroke (width 0) (type default)) (uuid "a7421346-d400-595f-b5e2-1ae6006fbc64"))
+	(global_label "-5V_REG" (shape passive) (at 654.05 449.58 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "29656247-f602-552b-8651-79caf318bbde"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 251.46 539.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "9e8a9dbb-b547-573d-8f11-6ccd3da08e67")
+		(property "Reference" "TP13"
+			(at 251.46 536.25 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "-12V_REG"
+			(at 251.46 543.25 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 251.46 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 251.46 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 251.46 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "ae01e2bf-764c-53b1-8e0c-85a6d786a1bf"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP13") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 246.38 539.75) (xy 243.84 539.75)) (stroke (width 0) (type default)) (uuid "c5b95bde-4f41-512e-969a-ff458b19fd96"))
+	(global_label "-12V_REG" (shape passive) (at 243.84 539.75 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "91ac4e4e-79c5-563c-a22d-3f4475ca4a7b"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 661.67 539.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "ba287e9b-bd35-5106-89de-cb467b718ab4")
+		(property "Reference" "TP14"
+			(at 661.67 536.25 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "-15V_REG"
+			(at 661.67 543.25 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 661.67 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 661.67 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 661.67 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 661.67 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "1710e047-4431-562e-b5a1-5a17b6f7b99a"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP14") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 656.59 539.75) (xy 654.05 539.75)) (stroke (width 0) (type default)) (uuid "3ef5e38a-e96a-54f1-8f8a-cad976044b34"))
+	(global_label "-15V_REG" (shape passive) (at 654.05 539.75 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "cb90dfc9-2e88-517b-b221-dd94888df0f7"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 316.23 269.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "6b4b543c-975b-57bc-ac70-7df58c98d4b3")
+		(property "Reference" "TP15"
+			(at 316.23 265.74 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "+15V_J2"
+			(at 316.23 272.74 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 316.23 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 316.23 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 316.23 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 316.23 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "ab72c1b4-5d71-5319-9541-e88f0639e836"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP15") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 311.15 269.24) (xy 308.61 269.24)) (stroke (width 0) (type default)) (uuid "f07a475d-bace-5b9b-bca1-f453d6ce0689"))
+	(global_label "+15V_J2" (shape passive) (at 308.61 269.24 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "683c9c31-1de0-5113-b69c-163b8162b041"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 726.44 269.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "856f200d-3f2f-54c7-ac98-2010c8aef526")
+		(property "Reference" "TP16"
+			(at 726.44 265.74 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "+12V_J2"
+			(at 726.44 272.74 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 726.44 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 726.44 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 726.44 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 726.44 269.24 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "f2952f4f-bec0-54cd-9a6e-10c27962604d"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP16") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 721.36 269.24) (xy 718.82 269.24)) (stroke (width 0) (type default)) (uuid "ae598aab-9361-5b93-9ea8-c39acdfc89dd"))
+	(global_label "+12V_J2" (shape passive) (at 718.82 269.24 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "8a628cbb-55b6-56f7-8340-c220f4eaa7e7"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 316.23 359.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "3dcc252f-9dbd-58be-912a-addfc52ca323")
+		(property "Reference" "TP17"
+			(at 316.23 355.91 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "+5V_J2"
+			(at 316.23 362.91 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 316.23 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 316.23 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 316.23 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 316.23 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "e7841987-9897-578c-a520-246de5dddadc"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP17") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 311.15 359.41) (xy 308.61 359.41)) (stroke (width 0) (type default)) (uuid "32d72b11-78ad-5df7-83ec-a83718539742"))
+	(global_label "+5V_J2" (shape passive) (at 308.61 359.41 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "a88b6e76-1042-5cbd-9877-8c0043447109"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 726.44 359.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "d8b03cd3-aaa4-52b6-bf8e-6ee1d809ec17")
+		(property "Reference" "TP18"
+			(at 726.44 355.91 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "+3V3_J2"
+			(at 726.44 362.91 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 726.44 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 726.44 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 726.44 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 726.44 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "9ab89170-5cb9-569c-b20c-57b3456dd95b"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP18") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 721.36 359.41) (xy 718.82 359.41)) (stroke (width 0) (type default)) (uuid "df985ca3-2640-5f06-a407-e2208a2c964d"))
+	(global_label "+3V3_J2" (shape passive) (at 718.82 359.41 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "718efa26-a124-58d7-a6f7-1e7cf40bab29"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 316.23 449.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "cc059d74-67a7-5d59-bcef-564f68fb364d")
+		(property "Reference" "TP19"
+			(at 316.23 446.08 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "-3V3_J2"
+			(at 316.23 453.08 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 316.23 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 316.23 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 316.23 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 316.23 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "a6d546f8-5411-5ca9-bbd5-92669cd1da06"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP19") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 311.15 449.58) (xy 308.61 449.58)) (stroke (width 0) (type default)) (uuid "8ebe82b8-78fe-5e1e-93ef-fa7f2f72db0e"))
+	(global_label "-3V3_J2" (shape passive) (at 308.61 449.58 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "516df6f7-72d6-59f3-9610-13cd92e720f8"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 726.44 449.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "c281197f-0a0b-5779-9f52-72d01cc8d76b")
+		(property "Reference" "TP20"
+			(at 726.44 446.08 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "-5V_J2"
+			(at 726.44 453.08 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 726.44 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 726.44 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 726.44 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 726.44 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "23fa1d11-daea-509c-867c-5b58aa153b1e"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP20") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 721.36 449.58) (xy 718.82 449.58)) (stroke (width 0) (type default)) (uuid "4bb5f833-5584-5782-b4f6-db0a642c92eb"))
+	(global_label "-5V_J2" (shape passive) (at 718.82 449.58 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "91c55cc3-3dfd-55ae-a0d7-87a821904d2e"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 316.23 539.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "2637389f-fab8-5e11-bd57-25084f9b88a1")
+		(property "Reference" "TP21"
+			(at 316.23 536.25 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "-12V_J2"
+			(at 316.23 543.25 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 316.23 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 316.23 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 316.23 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 316.23 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "1582ed73-8a4f-50db-bf88-8a4c64fbfbe9"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP21") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 311.15 539.75) (xy 308.61 539.75)) (stroke (width 0) (type default)) (uuid "1d6469ae-425f-5c82-8577-2dd96a143565"))
+	(global_label "-12V_J2" (shape passive) (at 308.61 539.75 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "ee44eb6c-0f59-53f2-a07a-ffe2e6baf279"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 726.44 539.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "0b5d6d27-087c-5dc1-a239-f6c9c01de4dd")
+		(property "Reference" "TP22"
+			(at 726.44 536.25 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "-15V_J2"
+			(at 726.44 543.25 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 726.44 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 726.44 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 726.44 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 726.44 539.75 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "9632f31b-fa1f-5af5-a128-611e366116f4"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP22") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 721.36 539.75) (xy 718.82 539.75)) (stroke (width 0) (type default)) (uuid "1515a171-8ef1-524e-9480-d7f896a3bb13"))
+	(global_label "-15V_J2" (shape passive) (at 718.82 539.75 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "1ef47ceb-6a59-5950-bb00-005381d242e6"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 302.26 566.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "639a46ef-f12e-5937-9501-8cf1fc314677")
+		(property "Reference" "TP23"
+			(at 302.26 562.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "AUX5"
+			(at 302.26 569.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 302.26 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 302.26 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 302.26 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "654b0218-791c-5b71-97bb-b4b1c81eacea"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP23") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 297.18 566.42) (xy 294.64 566.42)) (stroke (width 0) (type default)) (uuid "659568f6-f6d3-5824-85b2-4bfa51343c69"))
+	(global_label "AUX5" (shape passive) (at 294.64 566.42 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "ec1c7f85-2784-5850-86ba-c106f5ec46b0"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 381.0 566.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "6132a736-0191-5d29-b8c1-317459729d31")
+		(property "Reference" "TP24"
+			(at 381.0 562.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "V_ZERO"
+			(at 381.0 569.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 381.0 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 381.0 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 381.0 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 381.0 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "6ed56048-1731-5af8-b07a-821146c259e6"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP24") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 375.92 566.42) (xy 373.38 566.42)) (stroke (width 0) (type default)) (uuid "c90c30b5-3c65-5bfb-947b-a806c6c2ebb0"))
+	(global_label "V_ZERO" (shape passive) (at 373.38 566.42 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "f2405800-76ba-552a-b677-9df62ea4449f"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 459.74 566.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "bb0d0607-3b56-5593-8aec-61851166e365")
+		(property "Reference" "TP25"
+			(at 459.74 562.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "THRESH"
+			(at 459.74 569.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 459.74 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 459.74 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 459.74 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 459.74 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "9720f06b-98b7-550a-9148-23fccda119ea"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP25") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 454.66 566.42) (xy 452.12 566.42)) (stroke (width 0) (type default)) (uuid "d28b48df-8255-57fe-8712-96f7c5e6b6bc"))
+	(global_label "THRESH" (shape passive) (at 452.12 566.42 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "e53d33cd-d790-5f6e-a16a-21a5f021fae6"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 538.48 566.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "ecd1234b-5a60-500d-9bf8-22504ce48253")
+		(property "Reference" "TP26"
+			(at 538.48 562.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "RESET_N"
+			(at 538.48 569.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 538.48 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 538.48 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 538.48 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 538.48 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "68b2fd96-1fbc-5172-96c6-3230ae48f290"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP26") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 533.4 566.42) (xy 530.86 566.42)) (stroke (width 0) (type default)) (uuid "10e55c61-95a6-582d-a7f6-37f36b295983"))
+	(global_label "RESET_N" (shape passive) (at 530.86 566.42 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "1849fc29-bdec-5005-b8ee-4be459d1b754"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 617.22 566.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "f5cce3c1-d9bd-581e-af4e-ca592a881a8e")
+		(property "Reference" "TP27"
+			(at 617.22 562.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "KILL"
+			(at 617.22 569.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 617.22 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 617.22 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 617.22 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 617.22 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "640648a6-b746-5a18-85ec-254a8fd1c595"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP27") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 612.14 566.42) (xy 609.6 566.42)) (stroke (width 0) (type default)) (uuid "d6d628fa-01c1-5ad5-83cf-2b6e194b70b8"))
+	(global_label "KILL" (shape passive) (at 609.6 566.42 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "76418878-d314-5368-a1e2-f87384e7d6ba"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 695.96 566.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "0d6eeb44-f5a5-5e21-aeea-789146c22be7")
+		(property "Reference" "TP28"
+			(at 695.96 562.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "ENABLE"
+			(at 695.96 569.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 695.96 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 695.96 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 695.96 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 695.96 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "e45cdb5a-a34a-5550-a384-fc59c7dd225f"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP28") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 690.88 566.42) (xy 688.34 566.42)) (stroke (width 0) (type default)) (uuid "1a45a7ea-dbe7-59e2-b7c3-0fb6ea77b6fc"))
+	(global_label "ENABLE" (shape passive) (at 688.34 566.42 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "cdd3c7b2-ff6f-5ee0-884b-dbaec798172e"))
+	(symbol
+		(lib_id "rail8:PAD")
+		(at 774.7 566.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "afdb2f19-e8a8-5384-85e0-7fd8a0072725")
+		(property "Reference" "TP29"
+			(at 774.7 562.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "GND_IN"
+			(at 774.7 569.92 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Rail6:TP_1.4mm"
+			(at 774.7 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 774.7 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Bare copper pad, NOT FITTED"
+			(at 774.7 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 774.7 566.42 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "f0fb169e-bff2-55fb-a013-ed1c91150c67"))
+		(instances
+			(project "19v-8rail-rev7"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "TP29") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 769.62 566.42) (xy 767.08 566.42)) (stroke (width 0) (type default)) (uuid "c3bf9845-3371-5758-b3f4-20d33406628f"))
+	(global_label "GND_IN" (shape passive) (at 767.08 566.42 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "bef69dcd-78d6-5c32-8a9a-367bb30299a0"))
 	(sheet_instances
 		(path "/" (page "1"))
 	)

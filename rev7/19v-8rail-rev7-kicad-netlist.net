@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "kicad/19v-8rail-rev7.kicad_sch")
-		(date "2026-12-29T10:15:20")
+		(date "2026-12-29T10:57:16")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -1199,58 +1199,6 @@
 			)
 		)
 		(comp
-			(ref "C104")
-			(value "1uF 50V")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Power stage or sensor capacitor")
-			(fields
-				(field
-					(name "LCSC") "C15849")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Power stage or sensor capacitor")
-			)
-			(libsource
-				(lib "rail8")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C15849")
-			)
-			(property
-				(name "Sheetname")
-				(value "19v-8rail-rev7")
-			)
-			(property
-				(name "Sheetfile")
-				(value "19v-8rail-rev7.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "7e5de660-cb0d-5ee3-a086-c04b8a38ae1d")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "C105")
 			(value "22uF 25V")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
@@ -1704,58 +1652,6 @@
 				(tstamps "/")
 			)
 			(tstamps "3fb90521-d7ec-52aa-8397-0de8704599f8")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C116")
-			(value "1uF 50V")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Power stage or sensor capacitor")
-			(fields
-				(field
-					(name "LCSC") "C15849")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Power stage or sensor capacitor")
-			)
-			(libsource
-				(lib "rail8")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C15849")
-			)
-			(property
-				(name "Sheetname")
-				(value "19v-8rail-rev7")
-			)
-			(property
-				(name "Sheetfile")
-				(value "19v-8rail-rev7.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "2ea4b982-1c24-5222-87a9-8adb29cdb364")
 			(units
 				(unit
 					(name "A")
@@ -2291,58 +2187,6 @@
 			)
 		)
 		(comp
-			(ref "C128")
-			(value "1uF 50V")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Power stage or sensor capacitor")
-			(fields
-				(field
-					(name "LCSC") "C15849")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Power stage or sensor capacitor")
-			)
-			(libsource
-				(lib "rail8")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C15849")
-			)
-			(property
-				(name "Sheetname")
-				(value "19v-8rail-rev7")
-			)
-			(property
-				(name "Sheetfile")
-				(value "19v-8rail-rev7.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "b0a9b34e-d47b-53c5-a5c0-3fc099d478e7")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "C129")
 			(value "22uF 25V")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
@@ -2744,58 +2588,6 @@
 				(tstamps "/")
 			)
 			(tstamps "31ee156e-d610-5f0b-b2f2-5341f7407498")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C140")
-			(value "1uF 50V")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Power stage or sensor capacitor")
-			(fields
-				(field
-					(name "LCSC") "C15849")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Power stage or sensor capacitor")
-			)
-			(libsource
-				(lib "rail8")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C15849")
-			)
-			(property
-				(name "Sheetname")
-				(value "19v-8rail-rev7")
-			)
-			(property
-				(name "Sheetfile")
-				(value "19v-8rail-rev7.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "4acf51ad-f258-589c-9d04-5665a8c4ff5f")
 			(units
 				(unit
 					(name "A")
@@ -3279,58 +3071,6 @@
 			)
 		)
 		(comp
-			(ref "C152")
-			(value "1uF 50V")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Power stage or sensor capacitor")
-			(fields
-				(field
-					(name "LCSC") "C15849")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Power stage or sensor capacitor")
-			)
-			(libsource
-				(lib "rail8")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C15849")
-			)
-			(property
-				(name "Sheetname")
-				(value "19v-8rail-rev7")
-			)
-			(property
-				(name "Sheetfile")
-				(value "19v-8rail-rev7.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "c6512cc1-6516-54a5-81c1-e6a18706de90")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "C153")
 			(value "22uF 25V")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
@@ -3799,58 +3539,6 @@
 			)
 		)
 		(comp
-			(ref "C164")
-			(value "1uF 50V")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Power stage or sensor capacitor")
-			(fields
-				(field
-					(name "LCSC") "C15849")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Power stage or sensor capacitor")
-			)
-			(libsource
-				(lib "rail8")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C15849")
-			)
-			(property
-				(name "Sheetname")
-				(value "19v-8rail-rev7")
-			)
-			(property
-				(name "Sheetfile")
-				(value "19v-8rail-rev7.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "b6f3c662-1ae1-502a-91ce-364c854c81e1")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "C165")
 			(value "22uF 25V")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
@@ -4268,19 +3956,19 @@
 		)
 		(comp
 			(ref "C175")
-			(value "100nF 50V")
+			(value "470nF 25V")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Power stage or sensor capacitor")
+			(description "Bootstrap capacitor")
 			(fields
 				(field
-					(name "LCSC") "C14663")
+					(name "LCSC") "C1623")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Power stage or sensor capacitor")
+					(name "Description") "Bootstrap capacitor")
 			)
 			(libsource
 				(lib "rail8")
@@ -4289,7 +3977,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C14663")
+				(value "C1623")
 			)
 			(property
 				(name "Sheetname")
@@ -4320,19 +4008,19 @@
 		)
 		(comp
 			(ref "C176")
-			(value "1uF 50V")
+			(value "2.2uF 16V")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Power stage or sensor capacitor")
+			(description "Internal supply bypass")
 			(fields
 				(field
-					(name "LCSC") "C15849")
+					(name "LCSC") "C23630")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Power stage or sensor capacitor")
+					(name "Description") "Internal supply bypass")
 			)
 			(libsource
 				(lib "rail8")
@@ -4341,7 +4029,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C15849")
+				(value "C23630")
 			)
 			(property
 				(name "Sheetname")
@@ -4840,19 +4528,19 @@
 		)
 		(comp
 			(ref "C187")
-			(value "100nF 50V")
+			(value "470nF 25V")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Power stage or sensor capacitor")
+			(description "Bootstrap capacitor")
 			(fields
 				(field
-					(name "LCSC") "C14663")
+					(name "LCSC") "C1623")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Power stage or sensor capacitor")
+					(name "Description") "Bootstrap capacitor")
 			)
 			(libsource
 				(lib "rail8")
@@ -4861,7 +4549,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C14663")
+				(value "C1623")
 			)
 			(property
 				(name "Sheetname")
@@ -4892,19 +4580,19 @@
 		)
 		(comp
 			(ref "C188")
-			(value "1uF 50V")
+			(value "2.2uF 16V")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Power stage or sensor capacitor")
+			(description "Internal supply bypass")
 			(fields
 				(field
-					(name "LCSC") "C15849")
+					(name "LCSC") "C23630")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Power stage or sensor capacitor")
+					(name "Description") "Internal supply bypass")
 			)
 			(libsource
 				(lib "rail8")
@@ -4913,7 +4601,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C15849")
+				(value "C23630")
 			)
 			(property
 				(name "Sheetname")
@@ -11877,19 +11565,19 @@
 		)
 		(comp
 			(ref "R102")
-			(value "10k 1%")
+			(value "5.1k 1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
+			(description "Feedback divider")
 			(fields
 				(field
-					(name "LCSC") "C25804")
+					(name "LCSC") "C23186")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Resistor")
+					(name "Description") "Feedback divider")
 			)
 			(libsource
 				(lib "rail8")
@@ -11898,7 +11586,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25804")
+				(value "C23186")
 			)
 			(property
 				(name "Sheetname")
@@ -11929,19 +11617,19 @@
 		)
 		(comp
 			(ref "R103")
-			(value "100k 1%")
+			(value "113k 1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
+			(description "Feedback divider")
 			(fields
 				(field
-					(name "LCSC") "C25803")
+					(name "LCSC") "C22862")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Resistor")
+					(name "Description") "Feedback divider")
 			)
 			(libsource
 				(lib "rail8")
@@ -11950,7 +11638,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25803")
+				(value "C22862")
 			)
 			(property
 				(name "Sheetname")
@@ -11981,19 +11669,19 @@
 		)
 		(comp
 			(ref "R104")
-			(value "40.2k 1%")
+			(value "10k 1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Divider")
+			(description "Feedback divider")
 			(fields
 				(field
-					(name "LCSC") "C12447")
+					(name "LCSC") "C25804")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Divider")
+					(name "Description") "Feedback divider")
 			)
 			(libsource
 				(lib "rail8")
@@ -12002,7 +11690,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C12447")
+				(value "C25804")
 			)
 			(property
 				(name "Sheetname")
@@ -12137,19 +11825,19 @@
 		)
 		(comp
 			(ref "R107")
-			(value "10k 1%")
+			(value "4.87k 1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
+			(description "Feedback divider")
 			(fields
 				(field
-					(name "LCSC") "C25804")
+					(name "LCSC") "C23045")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Resistor")
+					(name "Description") "Feedback divider")
 			)
 			(libsource
 				(lib "rail8")
@@ -12158,7 +11846,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25804")
+				(value "C23045")
 			)
 			(property
 				(name "Sheetname")
@@ -12189,19 +11877,19 @@
 		)
 		(comp
 			(ref "R108")
-			(value "100k 1%")
+			(value "52.3k 1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
+			(description "Feedback divider")
 			(fields
 				(field
-					(name "LCSC") "C25803")
+					(name "LCSC") "C23198")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Resistor")
+					(name "Description") "Feedback divider")
 			)
 			(libsource
 				(lib "rail8")
@@ -12210,7 +11898,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25803")
+				(value "C23198")
 			)
 			(property
 				(name "Sheetname")
@@ -12241,19 +11929,19 @@
 		)
 		(comp
 			(ref "R109")
-			(value "10k 1%")
+			(value "40.2k 1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
+			(description "Feedback divider")
 			(fields
 				(field
-					(name "LCSC") "C25804")
+					(name "LCSC") "C12447")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Resistor")
+					(name "Description") "Feedback divider")
 			)
 			(libsource
 				(lib "rail8")
@@ -12262,7 +11950,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25804")
+				(value "C12447")
 			)
 			(property
 				(name "Sheetname")
@@ -12449,19 +12137,19 @@
 		)
 		(comp
 			(ref "R113")
-			(value "40.2k 1%")
+			(value "73.2k 1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Divider")
+			(description "Feedback divider")
 			(fields
 				(field
-					(name "LCSC") "C12447")
+					(name "LCSC") "C14890")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Divider")
+					(name "Description") "Feedback divider")
 			)
 			(libsource
 				(lib "rail8")
@@ -12470,7 +12158,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C12447")
+				(value "C14890")
 			)
 			(property
 				(name "Sheetname")
@@ -12605,19 +12293,19 @@
 		)
 		(comp
 			(ref "R117")
-			(value "10k 1%")
+			(value "5.1k 1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
+			(description "Feedback divider")
 			(fields
 				(field
-					(name "LCSC") "C25804")
+					(name "LCSC") "C23186")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Resistor")
+					(name "Description") "Feedback divider")
 			)
 			(libsource
 				(lib "rail8")
@@ -12626,7 +12314,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25804")
+				(value "C23186")
 			)
 			(property
 				(name "Sheetname")
@@ -12813,19 +12501,19 @@
 		)
 		(comp
 			(ref "R122")
-			(value "10k 1%")
+			(value "5.1k 1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
+			(description "Feedback divider")
 			(fields
 				(field
-					(name "LCSC") "C25804")
+					(name "LCSC") "C23186")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Resistor")
+					(name "Description") "Feedback divider")
 			)
 			(libsource
 				(lib "rail8")
@@ -12834,7 +12522,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25804")
+				(value "C23186")
 			)
 			(property
 				(name "Sheetname")
@@ -13073,19 +12761,19 @@
 		)
 		(comp
 			(ref "R128")
-			(value "40.2k 1%")
+			(value "73.2k 1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Divider")
+			(description "Feedback divider")
 			(fields
 				(field
-					(name "LCSC") "C12447")
+					(name "LCSC") "C14890")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Divider")
+					(name "Description") "Feedback divider")
 			)
 			(libsource
 				(lib "rail8")
@@ -13094,7 +12782,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C12447")
+				(value "C14890")
 			)
 			(property
 				(name "Sheetname")
@@ -16491,29 +16179,1317 @@
 			)
 		)
 		(comp
-			(ref "U1")
-			(value "LMR36520FADDAR")
-			(footprint "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
-			(description "400 kHz synchronous regulator")
+			(ref "TP7")
+			(value "+15V_REG")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
 			(fields
 				(field
-					(name "LCSC") "C1858395")
+					(name "LCSC")
+				)
 				(field
-					(name "Footprint") "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
+					(name "Footprint") "Rail6:TP_1.4mm")
 				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "400 kHz synchronous regulator")
+					(name "Description") "Bare copper pad, NOT FITTED")
 			)
 			(libsource
 				(lib "rail8")
-				(part "LMR36520F")
+				(part "PAD")
 				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C1858395")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3e9b0a7e-dede-562d-a860-d332e4833ac1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP8")
+			(value "+12V_REG")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a0538f80-a5cd-5438-9395-a6004f57a5c9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP9")
+			(value "+5V_REG")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e9f7a1f5-2750-53be-9ba7-de7567aa1fa3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP10")
+			(value "+3V3_REG")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7907099f-9ec0-55ee-b963-cc224e6b8504")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP11")
+			(value "-3V3_REG")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "66f92237-bc21-5084-ace1-603e2bbdfef6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP12")
+			(value "-5V_REG")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8adc5753-92d0-5308-b726-1dea29fb28f9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP13")
+			(value "-12V_REG")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9e8a9dbb-b547-573d-8f11-6ccd3da08e67")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP14")
+			(value "-15V_REG")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ba287e9b-bd35-5106-89de-cb467b718ab4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP15")
+			(value "+15V_J2")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6b4b543c-975b-57bc-ac70-7df58c98d4b3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP16")
+			(value "+12V_J2")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "856f200d-3f2f-54c7-ac98-2010c8aef526")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP17")
+			(value "+5V_J2")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3dcc252f-9dbd-58be-912a-addfc52ca323")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP18")
+			(value "+3V3_J2")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d8b03cd3-aaa4-52b6-bf8e-6ee1d809ec17")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP19")
+			(value "-3V3_J2")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cc059d74-67a7-5d59-bcef-564f68fb364d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP20")
+			(value "-5V_J2")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c281197f-0a0b-5779-9f52-72d01cc8d76b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP21")
+			(value "-12V_J2")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2637389f-fab8-5e11-bd57-25084f9b88a1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP22")
+			(value "-15V_J2")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0b5d6d27-087c-5dc1-a239-f6c9c01de4dd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP23")
+			(value "AUX5")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "639a46ef-f12e-5937-9501-8cf1fc314677")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP24")
+			(value "V_ZERO")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6132a736-0191-5d29-b8c1-317459729d31")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP25")
+			(value "THRESH")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bb0d0607-3b56-5593-8aec-61851166e365")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP26")
+			(value "RESET_N")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ecd1234b-5a60-500d-9bf8-22504ce48253")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP27")
+			(value "KILL")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f5cce3c1-d9bd-581e-af4e-ca592a881a8e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP28")
+			(value "ENABLE")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0d6eeb44-f5a5-5e21-aeea-789146c22be7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP29")
+			(value "GND_IN")
+			(footprint "Rail6:TP_1.4mm")
+			(description "Bare copper pad, NOT FITTED")
+			(fields
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Rail6:TP_1.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Bare copper pad, NOT FITTED")
+			)
+			(libsource
+				(lib "rail8")
+				(part "PAD")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev7")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev7.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "afdb2f19-e8a8-5384-85e0-7fd8a0072725")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "LMR51420XFDDCR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(datasheet "https://www.ti.com/lit/ds/symlink/lmr51420.pdf")
+			(description "500 kHz forced PWM buck")
+			(fields
+				(field
+					(name "LCSC") "C5752071")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr51420.pdf")
+				(field
+					(name "Description") "500 kHz forced PWM buck")
+			)
+			(libsource
+				(lib "rail8")
+				(part "LMR51420XFDDCR")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C5752071")
 			)
 			(property
 				(name "Sheetname")
@@ -16550,43 +17526,34 @@
 						(pin
 							(num "6")
 						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
-						)
 					)
 				)
 			)
 		)
 		(comp
 			(ref "U2")
-			(value "LMR36520FADDAR")
-			(footprint "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
-			(description "400 kHz synchronous regulator")
+			(value "LMR51420XFDDCR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(datasheet "https://www.ti.com/lit/ds/symlink/lmr51420.pdf")
+			(description "500 kHz forced PWM buck")
 			(fields
 				(field
-					(name "LCSC") "C1858395")
+					(name "LCSC") "C5752071")
 				(field
-					(name "Footprint") "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
 				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr51420.pdf")
 				(field
-					(name "Description") "400 kHz synchronous regulator")
+					(name "Description") "500 kHz forced PWM buck")
 			)
 			(libsource
 				(lib "rail8")
-				(part "LMR36520F")
+				(part "LMR51420XFDDCR")
 				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C1858395")
+				(value "C5752071")
 			)
 			(property
 				(name "Sheetname")
@@ -16623,43 +17590,34 @@
 						(pin
 							(num "6")
 						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
-						)
 					)
 				)
 			)
 		)
 		(comp
 			(ref "U3")
-			(value "LMR36520FADDAR")
-			(footprint "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
-			(description "400 kHz synchronous regulator")
+			(value "LMR51420XFDDCR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(datasheet "https://www.ti.com/lit/ds/symlink/lmr51420.pdf")
+			(description "500 kHz forced PWM buck")
 			(fields
 				(field
-					(name "LCSC") "C1858395")
+					(name "LCSC") "C5752071")
 				(field
-					(name "Footprint") "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
 				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr51420.pdf")
 				(field
-					(name "Description") "400 kHz synchronous regulator")
+					(name "Description") "500 kHz forced PWM buck")
 			)
 			(libsource
 				(lib "rail8")
-				(part "LMR36520F")
+				(part "LMR51420XFDDCR")
 				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C1858395")
+				(value "C5752071")
 			)
 			(property
 				(name "Sheetname")
@@ -16696,43 +17654,34 @@
 						(pin
 							(num "6")
 						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
-						)
 					)
 				)
 			)
 		)
 		(comp
 			(ref "U4")
-			(value "LMR36520FADDAR")
-			(footprint "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
-			(description "400 kHz synchronous regulator")
+			(value "LM76003RNPR")
+			(footprint "Package_DFN_QFN:Texas_RNP0030B_WQFN-30-1EP_4x6mm_P0.5mm_EP1.8x4.5mm")
+			(datasheet "https://www.ti.com/lit/ds/symlink/lm76003.pdf")
+			(description "500 kHz forced PWM inverting stage")
 			(fields
 				(field
-					(name "LCSC") "C1858395")
+					(name "LCSC") "C470958")
 				(field
-					(name "Footprint") "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
+					(name "Footprint") "Package_DFN_QFN:Texas_RNP0030B_WQFN-30-1EP_4x6mm_P0.5mm_EP1.8x4.5mm")
 				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lm76003.pdf")
 				(field
-					(name "Description") "400 kHz synchronous regulator")
+					(name "Description") "500 kHz forced PWM inverting stage")
 			)
 			(libsource
 				(lib "rail8")
-				(part "LMR36520F")
+				(part "LM76003RNPR")
 				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C1858395")
+				(value "C470958")
 			)
 			(property
 				(name "Sheetname")
@@ -16778,34 +17727,100 @@
 						(pin
 							(num "9")
 						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "31")
+						)
 					)
 				)
 			)
 		)
 		(comp
 			(ref "U5")
-			(value "LMR36520FADDAR")
-			(footprint "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
-			(description "400 kHz synchronous regulator")
+			(value "LMR51420XFDDCR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(datasheet "https://www.ti.com/lit/ds/symlink/lmr51420.pdf")
+			(description "500 kHz forced PWM buck")
 			(fields
 				(field
-					(name "LCSC") "C1858395")
+					(name "LCSC") "C5752071")
 				(field
-					(name "Footprint") "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
 				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr51420.pdf")
 				(field
-					(name "Description") "400 kHz synchronous regulator")
+					(name "Description") "500 kHz forced PWM buck")
 			)
 			(libsource
 				(lib "rail8")
-				(part "LMR36520F")
+				(part "LMR51420XFDDCR")
 				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C1858395")
+				(value "C5752071")
 			)
 			(property
 				(name "Sheetname")
@@ -16842,43 +17857,34 @@
 						(pin
 							(num "6")
 						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
-						)
 					)
 				)
 			)
 		)
 		(comp
 			(ref "U6")
-			(value "LMR36520FADDAR")
-			(footprint "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
-			(description "400 kHz synchronous regulator")
+			(value "LM76003RNPR")
+			(footprint "Package_DFN_QFN:Texas_RNP0030B_WQFN-30-1EP_4x6mm_P0.5mm_EP1.8x4.5mm")
+			(datasheet "https://www.ti.com/lit/ds/symlink/lm76003.pdf")
+			(description "500 kHz forced PWM inverting stage")
 			(fields
 				(field
-					(name "LCSC") "C1858395")
+					(name "LCSC") "C470958")
 				(field
-					(name "Footprint") "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
+					(name "Footprint") "Package_DFN_QFN:Texas_RNP0030B_WQFN-30-1EP_4x6mm_P0.5mm_EP1.8x4.5mm")
 				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lm76003.pdf")
 				(field
-					(name "Description") "400 kHz synchronous regulator")
+					(name "Description") "500 kHz forced PWM inverting stage")
 			)
 			(libsource
 				(lib "rail8")
-				(part "LMR36520F")
+				(part "LM76003RNPR")
 				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C1858395")
+				(value "C470958")
 			)
 			(property
 				(name "Sheetname")
@@ -16924,34 +17930,100 @@
 						(pin
 							(num "9")
 						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "31")
+						)
 					)
 				)
 			)
 		)
 		(comp
 			(ref "U7")
-			(value "LMR36520FADDAR")
-			(footprint "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
-			(description "400 kHz synchronous regulator")
+			(value "LMR51420XFDDCR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(datasheet "https://www.ti.com/lit/ds/symlink/lmr51420.pdf")
+			(description "500 kHz forced PWM buck")
 			(fields
 				(field
-					(name "LCSC") "C1858395")
+					(name "LCSC") "C5752071")
 				(field
-					(name "Footprint") "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
 				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr51420.pdf")
 				(field
-					(name "Description") "400 kHz synchronous regulator")
+					(name "Description") "500 kHz forced PWM buck")
 			)
 			(libsource
 				(lib "rail8")
-				(part "LMR36520F")
+				(part "LMR51420XFDDCR")
 				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C1858395")
+				(value "C5752071")
 			)
 			(property
 				(name "Sheetname")
@@ -16987,15 +18059,6 @@
 						)
 						(pin
 							(num "6")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
 						)
 					)
 				)
@@ -17270,28 +18333,28 @@
 		)
 		(comp
 			(ref "U13")
-			(value "LMR36520FADDAR")
-			(footprint "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
-			(description "400 kHz synchronous regulator")
+			(value "LMR51420XFDDCR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(datasheet "https://www.ti.com/lit/ds/symlink/lmr51420.pdf")
+			(description "500 kHz forced PWM buck")
 			(fields
 				(field
-					(name "LCSC") "C1858395")
+					(name "LCSC") "C5752071")
 				(field
-					(name "Footprint") "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
 				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr36520.pdf")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lmr51420.pdf")
 				(field
-					(name "Description") "400 kHz synchronous regulator")
+					(name "Description") "500 kHz forced PWM buck")
 			)
 			(libsource
 				(lib "rail8")
-				(part "LMR36520F")
+				(part "LMR51420XFDDCR")
 				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C1858395")
+				(value "C5752071")
 			)
 			(property
 				(name "Sheetname")
@@ -17327,15 +18390,6 @@
 						)
 						(pin
 							(num "6")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
 						)
 					)
 				)
@@ -19699,12 +20753,12 @@
 		)
 		(libpart
 			(lib "rail8")
-			(part "LMR36520F")
+			(part "LM76003RNPR")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "LMR36520F")
+					(name "Value") "LM76003RNPR")
 				(field
 					(name "Footprint")
 				)
@@ -19718,47 +20772,208 @@
 			(pins
 				(pin
 					(num "1")
-					(name "PGND")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "VIN")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "EN")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "PG")
-					(type "passive")
-				)
-				(pin
-					(num "5")
-					(name "FB")
-					(type "passive")
-				)
-				(pin
-					(num "6")
-					(name "VCC")
-					(type "passive")
-				)
-				(pin
-					(num "7")
-					(name "BOOT")
-					(type "passive")
-				)
-				(pin
-					(num "8")
 					(name "SW")
 					(type "passive")
 				)
 				(pin
+					(num "2")
+					(name "SW")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "SW")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "SW")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "SW")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "BOOT")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "VCC")
+					(type "passive")
+				)
+				(pin
 					(num "9")
+					(name "BIAS")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "RT")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "SS/TRK")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "FB")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "AGND")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "AGND")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "AGND")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "PGOOD")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "SYNC/MODE")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "EN")
+					(type "passive")
+				)
+				(pin
+					(num "19")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "PVIN")
+					(type "passive")
+				)
+				(pin
+					(num "21")
+					(name "PVIN")
+					(type "passive")
+				)
+				(pin
+					(num "22")
+					(name "PVIN")
+					(type "passive")
+				)
+				(pin
+					(num "23")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "24")
+					(name "PGND")
+					(type "passive")
+				)
+				(pin
+					(num "25")
+					(name "PGND")
+					(type "passive")
+				)
+				(pin
+					(num "26")
+					(name "PGND")
+					(type "passive")
+				)
+				(pin
+					(num "27")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "28")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "29")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "30")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "31")
 					(name "EP")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "rail8")
+			(part "LMR51420XFDDCR")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LMR51420XFDDCR")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "SW")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "VIN")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "FB")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "EN")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "CB")
 					(type "passive")
 				)
 			)
@@ -20816,6 +22031,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP18")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U23")
 				(pin "5")
 				(pinfunction "IN-_5")
@@ -20903,6 +22124,12 @@
 				(pinfunction "1_1")
 				(pintype "passive")
 			)
+			(node
+				(ref "TP10")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
 		)
 		(net
 			(code "5")
@@ -20947,6 +22174,12 @@
 				(ref "R202")
 				(pin "2")
 				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP17")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -21049,6 +22282,12 @@
 				(pinfunction "1_1")
 				(pintype "passive")
 			)
+			(node
+				(ref "TP9")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
 		)
 		(net
 			(code "9")
@@ -21087,6 +22326,12 @@
 				(ref "R201")
 				(pin "2")
 				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP16")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -21183,6 +22428,12 @@
 				(pinfunction "1_1")
 				(pintype "passive")
 			)
+			(node
+				(ref "TP8")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
 		)
 		(net
 			(code "13")
@@ -21198,6 +22449,12 @@
 				(ref "R200")
 				(pin "2")
 				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP15")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -21349,6 +22606,12 @@
 			)
 			(node
 				(ref "R104")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP7")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
@@ -21599,50 +22862,74 @@
 			)
 			(node
 				(ref "U1")
-				(pin "2")
-				(pinfunction "VIN_2")
+				(pin "3")
+				(pinfunction "VIN_3")
 				(pintype "passive")
 			)
 			(node
 				(ref "U13")
-				(pin "2")
-				(pinfunction "VIN_2")
+				(pin "3")
+				(pinfunction "VIN_3")
 				(pintype "passive")
 			)
 			(node
 				(ref "U2")
-				(pin "2")
-				(pinfunction "VIN_2")
+				(pin "3")
+				(pinfunction "VIN_3")
 				(pintype "passive")
 			)
 			(node
 				(ref "U3")
-				(pin "2")
-				(pinfunction "VIN_2")
+				(pin "3")
+				(pinfunction "VIN_3")
 				(pintype "passive")
 			)
 			(node
 				(ref "U4")
-				(pin "2")
-				(pinfunction "VIN_2")
+				(pin "20")
+				(pinfunction "PVIN_20")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "21")
+				(pinfunction "PVIN_21")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "22")
+				(pinfunction "PVIN_22")
 				(pintype "passive")
 			)
 			(node
 				(ref "U5")
-				(pin "2")
-				(pinfunction "VIN_2")
+				(pin "3")
+				(pinfunction "VIN_3")
 				(pintype "passive")
 			)
 			(node
 				(ref "U6")
-				(pin "2")
-				(pinfunction "VIN_2")
+				(pin "20")
+				(pinfunction "PVIN_20")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "21")
+				(pinfunction "PVIN_21")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "22")
+				(pinfunction "PVIN_22")
 				(pintype "passive")
 			)
 			(node
 				(ref "U7")
-				(pin "2")
-				(pinfunction "VIN_2")
+				(pin "3")
+				(pinfunction "VIN_3")
 				(pintype "passive")
 			)
 		)
@@ -21802,6 +23089,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP19")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U24")
 				(pin "4")
 				(pinfunction "IN+_4")
@@ -21872,12 +23165,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C152")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "C153")
 				(pin "2")
 				(pinfunction "2_2")
@@ -21926,15 +23213,15 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U13")
+				(ref "TP11")
 				(pin "1")
-				(pinfunction "PGND_1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
 				(ref "U13")
-				(pin "9")
-				(pinfunction "EP_9")
+				(pin "1")
+				(pinfunction "GND_1")
 				(pintype "passive")
 			)
 			(node
@@ -21981,6 +23268,12 @@
 				(ref "R205")
 				(pin "2")
 				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP20")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -22054,12 +23347,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C164")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "C165")
 				(pin "2")
 				(pinfunction "2_2")
@@ -22108,6 +23395,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP12")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U45")
 				(pin "3")
 				(pinfunction "E_3")
@@ -22116,13 +23409,7 @@
 			(node
 				(ref "U7")
 				(pin "1")
-				(pinfunction "PGND_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U7")
-				(pin "9")
-				(pinfunction "EP_9")
+				(pinfunction "GND_1")
 				(pintype "passive")
 			)
 		)
@@ -22163,6 +23450,12 @@
 				(ref "R206")
 				(pin "2")
 				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP21")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -22296,6 +23589,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP13")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U46")
 				(pin "3")
 				(pinfunction "E_3")
@@ -22303,14 +23602,92 @@
 			)
 			(node
 				(ref "U6")
-				(pin "1")
-				(pinfunction "PGND_1")
+				(pin "13")
+				(pinfunction "AGND_13")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "14")
+				(pinfunction "AGND_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "15")
+				(pinfunction "AGND_15")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "19")
+				(pinfunction "NC_19")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "23")
+				(pinfunction "NC_23")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "24")
+				(pinfunction "PGND_24")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "25")
+				(pinfunction "PGND_25")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "26")
+				(pinfunction "PGND_26")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "27")
+				(pinfunction "NC_27")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "28")
+				(pinfunction "NC_28")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "29")
+				(pinfunction "NC_29")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "30")
+				(pinfunction "NC_30")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "31")
+				(pinfunction "EP_31")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "7")
+				(pinfunction "NC_7")
 				(pintype "passive")
 			)
 			(node
 				(ref "U6")
 				(pin "9")
-				(pinfunction "EP_9")
+				(pinfunction "BIAS_9")
 				(pintype "passive")
 			)
 		)
@@ -22351,6 +23728,12 @@
 				(ref "R207")
 				(pin "2")
 				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP22")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -22484,15 +23867,99 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U4")
+				(ref "TP14")
 				(pin "1")
-				(pinfunction "PGND_1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "13")
+				(pinfunction "AGND_13")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "14")
+				(pinfunction "AGND_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "15")
+				(pinfunction "AGND_15")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "19")
+				(pinfunction "NC_19")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "23")
+				(pinfunction "NC_23")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "24")
+				(pinfunction "PGND_24")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "25")
+				(pinfunction "PGND_25")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "26")
+				(pinfunction "PGND_26")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "27")
+				(pinfunction "NC_27")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "28")
+				(pinfunction "NC_28")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "29")
+				(pinfunction "NC_29")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "30")
+				(pinfunction "NC_30")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "31")
+				(pinfunction "EP_31")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "NC_7")
 				(pintype "passive")
 			)
 			(node
 				(ref "U4")
 				(pin "9")
-				(pinfunction "EP_9")
+				(pinfunction "BIAS_9")
 				(pintype "passive")
 			)
 			(node
@@ -22688,6 +24155,12 @@
 			)
 			(node
 				(ref "R252")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP23")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
@@ -23028,6 +24501,12 @@
 				(ref "R59")
 				(pin "2")
 				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP28")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -23404,12 +24883,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C104")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "C105")
 				(pin "2")
 				(pinfunction "2_2")
@@ -23453,12 +24926,6 @@
 			)
 			(node
 				(ref "C114")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C116")
 				(pin "2")
 				(pinfunction "2_2")
 				(pintype "passive")
@@ -23518,12 +24985,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C128")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "C129")
 				(pin "2")
 				(pinfunction "2_2")
@@ -23561,12 +25022,6 @@
 			)
 			(node
 				(ref "C138")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C140")
 				(pin "2")
 				(pinfunction "2_2")
 				(pintype "passive")
@@ -24078,13 +25533,7 @@
 			(node
 				(ref "U1")
 				(pin "1")
-				(pinfunction "PGND_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "9")
-				(pinfunction "EP_9")
+				(pinfunction "GND_1")
 				(pintype "passive")
 			)
 			(node
@@ -24096,25 +25545,13 @@
 			(node
 				(ref "U2")
 				(pin "1")
-				(pinfunction "PGND_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U2")
-				(pin "9")
-				(pinfunction "EP_9")
+				(pinfunction "GND_1")
 				(pintype "passive")
 			)
 			(node
 				(ref "U3")
 				(pin "1")
-				(pinfunction "PGND_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U3")
-				(pin "9")
-				(pinfunction "EP_9")
+				(pinfunction "GND_1")
 				(pintype "passive")
 			)
 			(node
@@ -24144,13 +25581,7 @@
 			(node
 				(ref "U5")
 				(pin "1")
-				(pinfunction "PGND_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "9")
-				(pinfunction "EP_9")
+				(pinfunction "GND_1")
 				(pintype "passive")
 			)
 			(node
@@ -24477,6 +25908,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP29")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U12")
 				(pin "15")
 				(pinfunction "PGTH_15")
@@ -24706,6 +26143,12 @@
 				(ref "Q6")
 				(pin "3")
 				(pinfunction "D_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP27")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -25331,6 +26774,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP26")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U30")
 				(pin "11")
 				(pinfunction "CLK2_11")
@@ -25843,6 +27292,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP25")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U28")
 				(pin "11")
 				(pinfunction "IN4+_11")
@@ -25950,8 +27405,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "7")
-				(pinfunction "BOOT_7")
+				(pin "6")
+				(pinfunction "CB_6")
 				(pintype "passive")
 			)
 		)
@@ -25973,8 +27428,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "3")
-				(pinfunction "EN_3")
+				(pin "5")
+				(pinfunction "EN_5")
 				(pintype "passive")
 			)
 			(node
@@ -26002,8 +27457,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "5")
-				(pinfunction "FB_5")
+				(pin "4")
+				(pinfunction "FB_4")
 				(pintype "passive")
 			)
 		)
@@ -26025,30 +27480,13 @@
 			)
 			(node
 				(ref "U1")
-				(pin "8")
-				(pinfunction "SW_8")
+				(pin "2")
+				(pinfunction "SW_2")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "123")
-			(name "U1_VCC")
-			(class "Default")
-			(node
-				(ref "C128")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "6")
-				(pinfunction "VCC_6")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "124")
 			(name "U2_BOOT")
 			(class "Default")
 			(node
@@ -26059,13 +27497,13 @@
 			)
 			(node
 				(ref "U2")
-				(pin "7")
-				(pinfunction "BOOT_7")
+				(pin "6")
+				(pinfunction "CB_6")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "125")
+			(code "124")
 			(name "U2_EN")
 			(class "Default")
 			(node
@@ -26082,8 +27520,8 @@
 			)
 			(node
 				(ref "U2")
-				(pin "3")
-				(pinfunction "EN_3")
+				(pin "5")
+				(pinfunction "EN_5")
 				(pintype "passive")
 			)
 			(node
@@ -26094,7 +27532,7 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "125")
 			(name "U2_FB")
 			(class "Default")
 			(node
@@ -26111,13 +27549,13 @@
 			)
 			(node
 				(ref "U2")
-				(pin "5")
-				(pinfunction "FB_5")
+				(pin "4")
+				(pinfunction "FB_4")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "127")
+			(code "126")
 			(name "U2_SW")
 			(class "Power")
 			(node
@@ -26134,30 +27572,13 @@
 			)
 			(node
 				(ref "U2")
-				(pin "8")
-				(pinfunction "SW_8")
+				(pin "2")
+				(pinfunction "SW_2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "128")
-			(name "U2_VCC")
-			(class "Default")
-			(node
-				(ref "C140")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U2")
-				(pin "6")
-				(pinfunction "VCC_6")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "129")
+			(code "127")
 			(name "U3_BOOT")
 			(class "Default")
 			(node
@@ -26168,13 +27589,13 @@
 			)
 			(node
 				(ref "U3")
-				(pin "7")
-				(pinfunction "BOOT_7")
+				(pin "6")
+				(pinfunction "CB_6")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "130")
+			(code "128")
 			(name "U3_EN")
 			(class "Default")
 			(node
@@ -26191,8 +27612,8 @@
 			)
 			(node
 				(ref "U3")
-				(pin "3")
-				(pinfunction "EN_3")
+				(pin "5")
+				(pinfunction "EN_5")
 				(pintype "passive")
 			)
 			(node
@@ -26203,7 +27624,7 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "129")
 			(name "U3_FB")
 			(class "Default")
 			(node
@@ -26220,13 +27641,13 @@
 			)
 			(node
 				(ref "U3")
-				(pin "5")
-				(pinfunction "FB_5")
+				(pin "4")
+				(pinfunction "FB_4")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "132")
+			(code "130")
 			(name "U3_MID")
 			(class "Default")
 			(node
@@ -26243,7 +27664,7 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "131")
 			(name "U3_SW")
 			(class "Power")
 			(node
@@ -26260,30 +27681,13 @@
 			)
 			(node
 				(ref "U3")
-				(pin "8")
-				(pinfunction "SW_8")
+				(pin "2")
+				(pinfunction "SW_2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "134")
-			(name "U3_VCC")
-			(class "Default")
-			(node
-				(ref "C104")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U3")
-				(pin "6")
-				(pinfunction "VCC_6")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "135")
+			(code "132")
 			(name "U4_BOOT")
 			(class "Default")
 			(node
@@ -26294,13 +27698,13 @@
 			)
 			(node
 				(ref "U4")
-				(pin "7")
-				(pinfunction "BOOT_7")
+				(pin "6")
+				(pinfunction "BOOT_6")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "136")
+			(code "133")
 			(name "U4_EN")
 			(class "Default")
 			(node
@@ -26317,8 +27721,8 @@
 			)
 			(node
 				(ref "U4")
-				(pin "3")
-				(pinfunction "EN_3")
+				(pin "18")
+				(pinfunction "EN_18")
 				(pintype "passive")
 			)
 			(node
@@ -26329,7 +27733,7 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "134")
 			(name "U4_FB")
 			(class "Default")
 			(node
@@ -26346,13 +27750,13 @@
 			)
 			(node
 				(ref "U4")
-				(pin "5")
-				(pinfunction "FB_5")
+				(pin "12")
+				(pinfunction "FB_12")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "138")
+			(code "135")
 			(name "U4_MID")
 			(class "Default")
 			(node
@@ -26369,7 +27773,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "136")
 			(name "U4_SW")
 			(class "Power")
 			(node
@@ -26386,13 +27790,37 @@
 			)
 			(node
 				(ref "U4")
-				(pin "8")
-				(pinfunction "SW_8")
+				(pin "1")
+				(pinfunction "SW_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "SW_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "SW_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "SW_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "SW_5")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "140")
+			(code "137")
 			(name "U4_VCC")
 			(class "Default")
 			(node
@@ -26403,13 +27831,19 @@
 			)
 			(node
 				(ref "U4")
-				(pin "6")
-				(pinfunction "VCC_6")
+				(pin "17")
+				(pinfunction "SYNC/MODE_17")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "VCC_8")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "141")
+			(code "138")
 			(name "U5_BOOT")
 			(class "Default")
 			(node
@@ -26420,13 +27854,13 @@
 			)
 			(node
 				(ref "U5")
-				(pin "7")
-				(pinfunction "BOOT_7")
+				(pin "6")
+				(pinfunction "CB_6")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "142")
+			(code "139")
 			(name "U5_EN")
 			(class "Default")
 			(node
@@ -26449,13 +27883,13 @@
 			)
 			(node
 				(ref "U5")
-				(pin "3")
-				(pinfunction "EN_3")
+				(pin "5")
+				(pinfunction "EN_5")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "143")
+			(code "140")
 			(name "U5_FB")
 			(class "Default")
 			(node
@@ -26472,13 +27906,13 @@
 			)
 			(node
 				(ref "U5")
-				(pin "5")
-				(pinfunction "FB_5")
+				(pin "4")
+				(pinfunction "FB_4")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "144")
+			(code "141")
 			(name "U5_MID")
 			(class "Default")
 			(node
@@ -26495,7 +27929,7 @@
 			)
 		)
 		(net
-			(code "145")
+			(code "142")
 			(name "U5_SW")
 			(class "Power")
 			(node
@@ -26512,30 +27946,13 @@
 			)
 			(node
 				(ref "U5")
-				(pin "8")
-				(pinfunction "SW_8")
+				(pin "2")
+				(pinfunction "SW_2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "146")
-			(name "U5_VCC")
-			(class "Default")
-			(node
-				(ref "C116")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "6")
-				(pinfunction "VCC_6")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "147")
+			(code "143")
 			(name "U6_BOOT")
 			(class "Default")
 			(node
@@ -26546,13 +27963,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "7")
-				(pinfunction "BOOT_7")
+				(pin "6")
+				(pinfunction "BOOT_6")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "148")
+			(code "144")
 			(name "U6_EN")
 			(class "Default")
 			(node
@@ -26575,13 +27992,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "3")
-				(pinfunction "EN_3")
+				(pin "18")
+				(pinfunction "EN_18")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "149")
+			(code "145")
 			(name "U6_FB")
 			(class "Default")
 			(node
@@ -26598,13 +28015,13 @@
 			)
 			(node
 				(ref "U6")
-				(pin "5")
-				(pinfunction "FB_5")
+				(pin "12")
+				(pinfunction "FB_12")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "150")
+			(code "146")
 			(name "U6_MID")
 			(class "Default")
 			(node
@@ -26621,7 +28038,7 @@
 			)
 		)
 		(net
-			(code "151")
+			(code "147")
 			(name "U6_SW")
 			(class "Power")
 			(node
@@ -26638,13 +28055,37 @@
 			)
 			(node
 				(ref "U6")
-				(pin "8")
-				(pinfunction "SW_8")
+				(pin "1")
+				(pinfunction "SW_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pinfunction "SW_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "SW_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pinfunction "SW_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "5")
+				(pinfunction "SW_5")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "152")
+			(code "148")
 			(name "U6_VCC")
 			(class "Default")
 			(node
@@ -26655,13 +28096,19 @@
 			)
 			(node
 				(ref "U6")
-				(pin "6")
-				(pinfunction "VCC_6")
+				(pin "17")
+				(pinfunction "SYNC/MODE_17")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "8")
+				(pinfunction "VCC_8")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "153")
+			(code "149")
 			(name "U7_BOOT")
 			(class "Default")
 			(node
@@ -26672,13 +28119,13 @@
 			)
 			(node
 				(ref "U7")
-				(pin "7")
-				(pinfunction "BOOT_7")
+				(pin "6")
+				(pinfunction "CB_6")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "154")
+			(code "150")
 			(name "U7_EN")
 			(class "Default")
 			(node
@@ -26701,13 +28148,13 @@
 			)
 			(node
 				(ref "U7")
-				(pin "3")
-				(pinfunction "EN_3")
+				(pin "5")
+				(pinfunction "EN_5")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "155")
+			(code "151")
 			(name "U7_FB")
 			(class "Default")
 			(node
@@ -26724,13 +28171,13 @@
 			)
 			(node
 				(ref "U7")
-				(pin "5")
-				(pinfunction "FB_5")
+				(pin "4")
+				(pinfunction "FB_4")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "156")
+			(code "152")
 			(name "U7_SW")
 			(class "Power")
 			(node
@@ -26747,30 +28194,13 @@
 			)
 			(node
 				(ref "U7")
-				(pin "8")
-				(pinfunction "SW_8")
+				(pin "2")
+				(pinfunction "SW_2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "157")
-			(name "U7_VCC")
-			(class "Default")
-			(node
-				(ref "C164")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U7")
-				(pin "6")
-				(pinfunction "VCC_6")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "158")
+			(code "153")
 			(name "U8_FLT")
 			(class "Default")
 			(node
@@ -26787,7 +28217,7 @@
 			)
 		)
 		(net
-			(code "159")
+			(code "154")
 			(name "U8_ILIM")
 			(class "Default")
 			(node
@@ -26804,7 +28234,7 @@
 			)
 		)
 		(net
-			(code "160")
+			(code "155")
 			(name "U8_OV")
 			(class "Default")
 			(node
@@ -26827,7 +28257,7 @@
 			)
 		)
 		(net
-			(code "161")
+			(code "156")
 			(name "U8_SS")
 			(class "Default")
 			(node
@@ -26844,7 +28274,7 @@
 			)
 		)
 		(net
-			(code "162")
+			(code "157")
 			(name "U8_UV")
 			(class "Default")
 			(node
@@ -26867,7 +28297,7 @@
 			)
 		)
 		(net
-			(code "163")
+			(code "158")
 			(name "U11_ILM")
 			(class "Default")
 			(node
@@ -26884,7 +28314,7 @@
 			)
 		)
 		(net
-			(code "164")
+			(code "159")
 			(name "U11_OV")
 			(class "Default")
 			(node
@@ -26907,7 +28337,7 @@
 			)
 		)
 		(net
-			(code "165")
+			(code "160")
 			(name "U11_SLEW")
 			(class "Default")
 			(node
@@ -26924,7 +28354,7 @@
 			)
 		)
 		(net
-			(code "166")
+			(code "161")
 			(name "U11_UV")
 			(class "Default")
 			(node
@@ -26947,7 +28377,7 @@
 			)
 		)
 		(net
-			(code "167")
+			(code "162")
 			(name "U12_ILM")
 			(class "Default")
 			(node
@@ -26964,7 +28394,7 @@
 			)
 		)
 		(net
-			(code "168")
+			(code "163")
 			(name "U12_OV")
 			(class "Default")
 			(node
@@ -26987,7 +28417,7 @@
 			)
 		)
 		(net
-			(code "169")
+			(code "164")
 			(name "U12_SLEW")
 			(class "Default")
 			(node
@@ -27004,7 +28434,7 @@
 			)
 		)
 		(net
-			(code "170")
+			(code "165")
 			(name "U12_UV")
 			(class "Default")
 			(node
@@ -27027,7 +28457,7 @@
 			)
 		)
 		(net
-			(code "171")
+			(code "166")
 			(name "U13_BOOT")
 			(class "Default")
 			(node
@@ -27038,13 +28468,13 @@
 			)
 			(node
 				(ref "U13")
-				(pin "7")
-				(pinfunction "BOOT_7")
+				(pin "6")
+				(pinfunction "CB_6")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "172")
+			(code "167")
 			(name "U13_EN")
 			(class "Default")
 			(node
@@ -27061,8 +28491,8 @@
 			)
 			(node
 				(ref "U13")
-				(pin "3")
-				(pinfunction "EN_3")
+				(pin "5")
+				(pinfunction "EN_5")
 				(pintype "passive")
 			)
 			(node
@@ -27073,7 +28503,7 @@
 			)
 		)
 		(net
-			(code "173")
+			(code "168")
 			(name "U13_FB")
 			(class "Default")
 			(node
@@ -27090,13 +28520,13 @@
 			)
 			(node
 				(ref "U13")
-				(pin "5")
-				(pinfunction "FB_5")
+				(pin "4")
+				(pinfunction "FB_4")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "174")
+			(code "169")
 			(name "U13_SW")
 			(class "Power")
 			(node
@@ -27113,30 +28543,13 @@
 			)
 			(node
 				(ref "U13")
-				(pin "8")
-				(pinfunction "SW_8")
+				(pin "2")
+				(pinfunction "SW_2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "175")
-			(name "U13_VCC")
-			(class "Default")
-			(node
-				(ref "C152")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U13")
-				(pin "6")
-				(pinfunction "VCC_6")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "176")
+			(code "170")
 			(name "V_ZERO")
 			(class "Default")
 			(node
@@ -27149,6 +28562,12 @@
 				(ref "R235")
 				(pin "2")
 				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP24")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -27213,7 +28632,7 @@
 			)
 		)
 		(net
-			(code "177")
+			(code "171")
 			(name "ZERO_DIV")
 			(class "Default")
 			(node
@@ -27236,7 +28655,7 @@
 			)
 		)
 		(net
-			(code "178")
+			(code "172")
 			(name "unconnected-(SW1-ON-Pad1)")
 			(class "Default")
 			(node
@@ -27247,84 +28666,73 @@
 			)
 		)
 		(net
-			(code "179")
-			(name "unconnected-(U1-PG-Pad4)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "4")
-				(pinfunction "PG_4")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "180")
-			(name "unconnected-(U2-PG-Pad4)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "4")
-				(pinfunction "PG_4")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "181")
-			(name "unconnected-(U3-PG-Pad4)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "4")
-				(pinfunction "PG_4")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "182")
-			(name "unconnected-(U4-PG-Pad4)")
+			(code "173")
+			(name "unconnected-(U4-PGOOD-Pad16)")
 			(class "Default")
 			(node
 				(ref "U4")
-				(pin "4")
-				(pinfunction "PG_4")
+				(pin "16")
+				(pinfunction "PGOOD_16")
 				(pintype "passive+no_connect")
 			)
 		)
 		(net
-			(code "183")
-			(name "unconnected-(U5-PG-Pad4)")
+			(code "174")
+			(name "unconnected-(U4-RT-Pad10)")
 			(class "Default")
 			(node
-				(ref "U5")
-				(pin "4")
-				(pinfunction "PG_4")
+				(ref "U4")
+				(pin "10")
+				(pinfunction "RT_10")
 				(pintype "passive+no_connect")
 			)
 		)
 		(net
-			(code "184")
-			(name "unconnected-(U6-PG-Pad4)")
+			(code "175")
+			(name "unconnected-(U4-SS{slash}TRK-Pad11)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "11")
+				(pinfunction "SS/TRK_11")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "176")
+			(name "unconnected-(U6-PGOOD-Pad16)")
 			(class "Default")
 			(node
 				(ref "U6")
-				(pin "4")
-				(pinfunction "PG_4")
+				(pin "16")
+				(pinfunction "PGOOD_16")
 				(pintype "passive+no_connect")
 			)
 		)
 		(net
-			(code "185")
-			(name "unconnected-(U7-PG-Pad4)")
+			(code "177")
+			(name "unconnected-(U6-RT-Pad10)")
 			(class "Default")
 			(node
-				(ref "U7")
-				(pin "4")
-				(pinfunction "PG_4")
+				(ref "U6")
+				(pin "10")
+				(pinfunction "RT_10")
 				(pintype "passive+no_connect")
 			)
 		)
 		(net
-			(code "186")
+			(code "178")
+			(name "unconnected-(U6-SS{slash}TRK-Pad11)")
+			(class "Default")
+			(node
+				(ref "U6")
+				(pin "11")
+				(pinfunction "SS/TRK_11")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "179")
 			(name "unconnected-(U11-AUXOFF-Pad3)")
 			(class "Default")
 			(node
@@ -27335,7 +28743,7 @@
 			)
 		)
 		(net
-			(code "187")
+			(code "180")
 			(name "unconnected-(U11-FLT-Pad4)")
 			(class "Default")
 			(node
@@ -27346,7 +28754,7 @@
 			)
 		)
 		(net
-			(code "188")
+			(code "181")
 			(name "unconnected-(U11-ITIMER-Pad10)")
 			(class "Default")
 			(node
@@ -27357,7 +28765,7 @@
 			)
 		)
 		(net
-			(code "189")
+			(code "182")
 			(name "unconnected-(U12-FLT-Pad14)")
 			(class "Default")
 			(node
@@ -27368,7 +28776,7 @@
 			)
 		)
 		(net
-			(code "190")
+			(code "183")
 			(name "unconnected-(U12-IMON-Pad13)")
 			(class "Default")
 			(node
@@ -27379,7 +28787,7 @@
 			)
 		)
 		(net
-			(code "191")
+			(code "184")
 			(name "unconnected-(U12-MODE-Pad11)")
 			(class "Default")
 			(node
@@ -27390,7 +28798,7 @@
 			)
 		)
 		(net
-			(code "192")
+			(code "185")
 			(name "unconnected-(U12-NC-Pad19)")
 			(class "Default")
 			(node
@@ -27401,7 +28809,7 @@
 			)
 		)
 		(net
-			(code "193")
+			(code "186")
 			(name "unconnected-(U12-NC-Pad20)")
 			(class "Default")
 			(node
@@ -27412,7 +28820,7 @@
 			)
 		)
 		(net
-			(code "194")
+			(code "187")
 			(name "unconnected-(U12-NC-Pad21)")
 			(class "Default")
 			(node
@@ -27423,7 +28831,7 @@
 			)
 		)
 		(net
-			(code "195")
+			(code "188")
 			(name "unconnected-(U12-NC-Pad22)")
 			(class "Default")
 			(node
@@ -27434,7 +28842,7 @@
 			)
 		)
 		(net
-			(code "196")
+			(code "189")
 			(name "unconnected-(U12-NC-Pad23)")
 			(class "Default")
 			(node
@@ -27445,7 +28853,7 @@
 			)
 		)
 		(net
-			(code "197")
+			(code "190")
 			(name "unconnected-(U12-NC-Pad24)")
 			(class "Default")
 			(node
@@ -27456,7 +28864,7 @@
 			)
 		)
 		(net
-			(code "198")
+			(code "191")
 			(name "unconnected-(U12-PGOOD-Pad16)")
 			(class "Default")
 			(node
@@ -27467,18 +28875,7 @@
 			)
 		)
 		(net
-			(code "199")
-			(name "unconnected-(U13-PG-Pad4)")
-			(class "Default")
-			(node
-				(ref "U13")
-				(pin "4")
-				(pinfunction "PG_4")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "200")
+			(code "192")
 			(name "unconnected-(U30-NQ1-Pad6)")
 			(class "Default")
 			(node
@@ -27489,7 +28886,7 @@
 			)
 		)
 		(net
-			(code "201")
+			(code "193")
 			(name "unconnected-(U30-NQ2-Pad8)")
 			(class "Default")
 			(node
@@ -27500,7 +28897,7 @@
 			)
 		)
 		(net
-			(code "202")
+			(code "194")
 			(name "unconnected-(U31-NQ1-Pad6)")
 			(class "Default")
 			(node
@@ -27511,7 +28908,7 @@
 			)
 		)
 		(net
-			(code "203")
+			(code "195")
 			(name "unconnected-(U31-NQ2-Pad8)")
 			(class "Default")
 			(node
@@ -27522,7 +28919,7 @@
 			)
 		)
 		(net
-			(code "204")
+			(code "196")
 			(name "unconnected-(U32-NQ1-Pad6)")
 			(class "Default")
 			(node
@@ -27533,7 +28930,7 @@
 			)
 		)
 		(net
-			(code "205")
+			(code "197")
 			(name "unconnected-(U32-NQ2-Pad8)")
 			(class "Default")
 			(node
@@ -27544,7 +28941,7 @@
 			)
 		)
 		(net
-			(code "206")
+			(code "198")
 			(name "unconnected-(U33-NQ1-Pad6)")
 			(class "Default")
 			(node
@@ -27555,7 +28952,7 @@
 			)
 		)
 		(net
-			(code "207")
+			(code "199")
 			(name "unconnected-(U33-NQ2-Pad8)")
 			(class "Default")
 			(node

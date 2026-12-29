@@ -1,11 +1,11 @@
 Scope,Quantity,Item,Supplier sourcing and installation
-Required,1,Insulated guard,Ventilated flame-resistant polycarbonate with openings for controls and connectors. Supply final drawing and machine to the actual component heights.
-Required,4,Lower supports,Insulating M3 standoffs with at least 20 mm free space below the board and maximum 7 mm bearing diameter. Fit at all four mounting holes.
-Required,4,Upper spacers,Insulated M3 guard standoffs sized for at least 5 mm clearance above tallest fixed component. Verify access and actuator extension.
-Required,1 kit,Fasteners,"Supply all matching M3 screws, nuts, insulating washers and retainers for the guard and board. Select lengths to avoid bottoming and inspect torque."
-Required,4,Feet,Fit non-slip insulating feet to supports. Verify stability and clearance under insertion force.
-Required,1 kit,Controls and labels,"Provide insulating actuator extensions if needed for SW2 and SW3, permanent rating labels and pin map. Ensure full travel."
-Required,1 set,Power source,Region-approved isolated regulated 19 V 3.42 A adapter with 5.5 x 2.5 mm center-positive plug and matching US mains cord or integral US plug. Qualify exact model and cable.
-Required,1 set,Output leads,Nine insulated color-coded preterminated leads for J2 and breadboard. Specify approved mating pins. Qualify ground lead and socket for 2 A imbalance. Supply return distribution if necessary.
-Required,1 lot,Test and delivery,"Supplier provides fixtures, calibrated equipment, installation, test reports, user manual and protective packaging. Fixtures remain with supplier."
+Classroom only,1,Insulated guard,Ventilated flame-resistant polycarbonate with openings for controls and connectors. Supply final drawing and machine to the actual component heights.
+Classroom only,4,Lower supports,Insulating M3 standoffs with at least 20 mm free space below the board and maximum 7 mm bearing diameter. Fit at all four mounting holes.
+Classroom only,4,Upper spacers,Insulated M3 guard standoffs sized for at least 5 mm clearance above tallest fixed component. Verify access and actuator extension.
+Classroom only,1 kit,Fasteners,"Supply all matching M3 screws, nuts, insulating washers and retainers for the guard and board. Select lengths to avoid bottoming and inspect torque."
+Classroom only,4,Feet,Fit non-slip insulating feet to supports. Verify stability and clearance under insertion force.
+Classroom only,1 kit,Controls and labels,"Provide insulating actuator extensions if needed for SW2 and SW3, permanent rating labels and pin map. Ensure full travel."
+Classroom only,1 set,Power source,Region-approved isolated regulated 19 V 3.42 A adapter with 5.5 x 2.5 mm center-positive plug and matching US mains cord or integral US plug. Qualify exact model and cable.
+Classroom only,1 set,Output leads,Nine insulated color-coded preterminated leads for J2 and breadboard. Specify approved mating pins. Supply at least 1 A rated leads per rail. Qualify the complete ground path including socket and mating contacts for 2 A continuous imbalance. Verify temperature rise and voltage drop at both ends. Supply return distribution if necessary.
+Board quote,1 lot,Inspection and delivery,"Factory inspection, brief powered check, readings and packaging. Owner performs remaining bench tests."
 Optional,1 set,Rev B tester accessory,"Separate price for assembled and tested Rev B tester with installed guard, feet, all hardware and verified keyed or labeled mapping cable including insulated -3.3 V breakout. No direct mating."

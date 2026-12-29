@@ -1,10 +1,10 @@
-# Rev 7 supplier qualification
+# Rev 7 factory and bench checks
 
-Engineering hold. No measurements are recorded. Only the supplier's qualified test engineer may conduct the following tests under an approved test plan.
+Engineering hold. No measurements are recorded. The assembler uses pages 1 and 2 only. The owner conducts subsequent bench qualification under a separate test plan.
 
 ## Before applying power
 
-Use the [Rev 7 manual](../manual/Theory-of-Operation.pdf) and [assembly requirements](../jlcpcb/README.md). Keep protective earth intact. Use isolated DC equipment, appropriately rated differential probes, a guarded test fixture and a current limit independent of the board.
+Use the [Rev 7 manual](../manual/Theory-of-Operation.pdf) and [assembly requirements](../jlcpcb/README.md). Keep protective earth intact. Use isolated DC equipment, appropriately rated differential probes, a guarded bench setup and a current limit independent of the board.
 
 **Before touching wiring or moving SW2**, turn SW1 and the loads off, deenergize the source, unplug J1 and remove USB and every external source. Verify TP1, C61, C70, AUX5 and the switched input relative to TP2. Check TP3, C64 and every output relative to TP4. Wait for all magnitudes below 0.5 V and a cool load bank. Never discharge by shorting.
 
@@ -20,7 +20,45 @@ Stop on sustained current limiting, unexpected output, oscillation, wrong sign, 
 | Approved limits and uncertainty | |
 | Net test, inspection and photos | |
 
-Confirm all polarities, the contact matrix, ground isolation, mounting clearances and shunt sense pickup at both resistor pads. Verify the nine U12 pad vias, U23 pin 2 via and SW2 positions. Confirm U24 through U27 pin 2 connects only to its respective local return. Confirm that SW3 returns freely. Start with SW1 off and the isolated source at 0 V, limited to 0.10 A. Raise it slowly to 19 V and verify AUX5. Stop for sustained limiting or heating. Use a reviewed current budget before enabling the bus.
+Confirm all polarities, the contact matrix, ground isolation, mounting clearances and shunt sense pickup at both resistor pads. Verify via fill at U12 (nine), U4 and U6 (six each), U23 pin 2 and TP2. Check SW2 positions. Confirm U24 through U27 pin 2 connects only to its respective local return. Confirm that SW3 returns freely. Start with SW1 off and the isolated source at 0 V, limited to 0.10 A. Raise it slowly to 19 V and verify AUX5. Stop for sustained limiting or heating. Use a reviewed current budget before enabling the bus.
+
+## Factory spot check on each board
+
+Follow the stop and discharge rules on page 1. With all power removed, attach insulated high-impedance meter leads or a mating breakout to J2. Use J2.5 as common. Leave external loads disconnected. Set SW2 to 25 mA. Use a regulated 19 V center-positive input and an independent current limit approved for startup. After the SW1-off check on page 1, turn SW1 on. Keep all protections active.
+
+| J2 pin | Nominal voltage relative to J2.5 | Actual V |
+|---|---|---|
+| 9 | +15 | |
+| 8 | +12 | |
+| 7 | +5 | |
+| 6 | +3.3 | |
+| 4 | -3.3 | |
+| 3 | -5 | |
+| 2 | -12 | |
+| 1 | -15 | |
+
+Record input voltage, steady input current, green indicators and red fault indicators. Flag any missing rail, wrong polarity, steady reading outside ±5% of nominal, unexpected fault light or repeated restart. The ±5% band is a provisional no-load screen. Report any failure for review and do not bypass protection. This check cannot establish the rated current or temperature rise.
+
+Turn SW1 off, remove power and verify discharge. Identify the unit, date, operator and disposition. Attach the inspection report and flag any omitted measurement. The factory check ends here.
+
+## Owner bench checks and probe access
+
+Follow the isolation, stop and discharge rules on page 1. Use a guarded test setup with power removed. Use the [top view](../renders/probe-map.pdf) and [pad coordinates](probe-pads.csv) measured from the lower left. Verify all 29 bare pads against the netlist. Check for mask encroachment, paste, open connections and shorts. Record the pad numbers and results. No customer probing or rework is required.
+
+| Pads | Return | Record |
+|---|---|---|
+| TP1 | TP2 | Fused inlet voltage |
+| TP3, TP5, TP6 | TP4 | Bus and both sides of U8 |
+| TP7 through TP14 | TP4 | Eight reservoir voltages |
+| TP15 through TP22 | TP4 | Corresponding shunt outputs and drop to J2 |
+| TP23 through TP28 | TP29 | Bias, reference, threshold, reset, inhibit and enable |
+| TP29 | TP2 | Input return continuity with power off |
+
+Use high-impedance differential inputs. Verify the fixture does not load the selector or shift trip timing. Log the controls during startup, a controlled overload and reset. Capture both ends of each output path before shutdown. Keep pads unloaded during final thermal qualification.
+
+### Bench leads
+
+Confirm the mating pin size, conductor material, voltage rating, termination and continuous current ratings. Use preterminated leads rated for at least 1 A for each rail. Test each at 500 mA. Verify the complete J2.5 return at 2 A in each direction with four like-polarity loads. Record lead drop, connector drop, contact temperature rise, dwell, ambient and applicable limits. Stop on excessive heating or unstable contact. Repeat thermal checks in the final supplier-installed classroom configuration before student use.
 
 ## Trip qualification by rail and setting
 
@@ -49,7 +87,7 @@ With the fixture intact, verify fault retention after removing electronic load d
 
 Apply the isolation, stop and discharge rules on page 1. Check each unpowered board against the [pin table](thermal-switches.csv). Confirm U14, U15 and U16 pins 1 and 2 connect to GND_IN, pin 3 to ENABLE, and pins 4, 5 and 6 to THERM_BIAS. Verify the signal path to U12 and the absence of bridges between these nets.
 
-Verify switching temperatures on a separate, guarded, temperature-controlled fixture with the actual sensors before assembly. Keep the power board below its 60 °C stop limit. Track each part to its installation site. Record calibrated temperatures, local bias, ramp rate, dwell, measurement uncertainty and observed hysteresis. Use the [TMP302A data sheet](https://www.ti.com/lit/ds/symlink/tmp302.pdf) for limits. The nominal thresholds are 60 °C rising and 50 °C falling.
+Check the sensor settings against the [TMP302A data sheet](https://www.ti.com/lit/ds/symlink/tmp302.pdf). The nominal thresholds are 60 °C rising and 50 °C falling. Record calibrated temperatures, local bias, uncertainty and hysteresis if a separate temperature-controlled setup is available. Keep the loaded board below its stop limit. Do not desolder sensors or overheat the board to force a trip. Leave any unverified thresholds open for separate qualification.
 
 | Sensor | Trip °C | Release °C | Bias V | Hyst. °C | Record | Result |
 |---|---|---|---|---|---|---|

@@ -1,15 +1,18 @@
 Rev 7 | 19 V | KiCad 10.0.9 | Engineering review only
 ERC and DRC reports accompany this file. KiCad checks schematic parity with zones refilled.
-959 schematic node assignments match PCB pad nets, including J2 pins 1 through 9.
-347 fitted references match the BOM, KiCad positions and assembly placements.
-66 BOM groups. Values and catalog codes match the schematic and PCB.
-343 surface mount parts have front paste. J1, J2, SW1 and SW2 require through-hole assembly.
+996 schematic node assignments match PCB pad nets, including J2 pins 1 through 9.
+341 fitted references match the BOM, KiCad positions and assembly placements.
+70 BOM groups. Values and catalog codes match the schematic and PCB.
+337 surface mount parts have front paste. J1, J2, SW1 and SW2 require through-hole assembly.
 13 ZIP members match the exported Gerbers, drills and job file byte for byte.
 Open checks include jack fit, placement preview, thermal qualification, input protection and supplier acceptance.
 Copper areas in u12-copper.csv estimate the union of filled GND_IN zone polygons on a 0.01 mm grid. The 12.9 x 21 mm window extends from X 44.5 to 57.4 and Y 35 to 56 mm in KiCad sheet coordinates. It excludes separate trace and pad contributions. Reference geometry is commit c439514.
 Nine 0.20 mm drilled GND_IN vias connect U12 pad 25. Five nearby 0.25 mm drilled GND_IN vias connect the planes. U23 pin 2 uses a 0.20 mm via in its land. Require filled, planarized and copper-capped lands.
 All eight shunts, monitor polarities, local returns, bypass nets, reference, comparator inputs, latch presets, red LEDs and isolated enable connections match shutdown-paths.csv.
-All 66 public catalog titles match the fitted MPNs and cover one unit before attrition. Confirm allocation and assembly acceptance separately.
+All 70 public catalog titles match the fitted MPNs and listed counts cover 50 boards with estimated attrition. Confirm allocation and assembly acceptance separately.
 The 23 LTspice decks include a comparison circuit. All 32 trip cases pass the modeled latch and reset sequence. The passive grid uses conductance stepping in 35 cases and agrees within 0.005 C with an independent solution of the same grid.
 U14, U15 and U16 use GND_IN on pins 1 and 2, ENABLE on pin 3 and THERM_BIAS on pins 4 through 6. See thermal-switches.csv. All 12 thermal.cir cases pass the modeled shutdown and automatic restart checks, including overlapping faults. Nominal switch points are 60 C and 50 C.
-Engineering hold. At 4.439 W modeled loss, the U14 cell reaches 56.58 C and U12 reaches 59.51 C. Treat 60 C as an independent board test stop. Verify actual loads, local ground behavior, clamp limits, trip accuracy and stability on the supplier's protected fixture.
+Engineering hold. At 4.111 W modeled loss, the U14 cell reaches 54.57 C and U12 reaches 57.27 C. Treat 60 C as an independent board test stop. Verify actual loads, local ground behavior, clamp limits, trip accuracy and stability during owner bench qualification. The factory performs only inspection and a brief no-load check.
+The 29 front test pads match the schematic and IPC-D-356 net list. No pad takes paste or a placement. Verify TP2 via fill, probe access and fixture loading before acceptance.
+The eight converter divider ratios, bootstrap and local returns match converter-checks.csv. U4 and U6 each have six 0.20 mm drilled vias under pad 31. RNP30.step represents the package envelope only.
+At 9 W/(m^2 K) the higher-loss estimate reaches 61.81 C. At 30 percent effective copper and 11 W/(m^2 K) it reaches 62.48 C. The thermal grid excludes junction gradients and the effects of a specific guard.

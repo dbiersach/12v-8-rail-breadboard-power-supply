@@ -1,8 +1,8 @@
 * Rev 7 | No plate | 185 x 115 mm | Approximate 5 mm square thermal cells
-.step param loss list .85275 1.25334 1.32739 1.42683 2.97665 4.43899 6
+.step param loss list 1.01003 1.37174 1.40709 1.51306 2.8022 4.11067 6
 .step param corner list 1 2 3 4 5
 .param area=25u coeff={table(corner,1,15,2,11,3,9,4,11,5,11)} coverage={table(corner,1,.55,2,.55,3,.55,4,.30,5,.22)}
-.param bias={if(loss>4,.003125,.002725)} vin={if(loss>4,17.5,18.6)} sense={if(loss>2,.1,if(loss<1,0,.025))}
+.param bias={if(loss>4,.003125,.002725)} vin={if(loss>4,17.5,18.6)} sense={if(loss>2,.1,if(loss<1.1,0,.025))}
 IU4 0 n17y5 {(loss-bias*vin-sense)*16/100}
 IU6 0 n8y5 {(loss-bias*vin-sense)*12/100}
 IU7 0 n17y9 {(loss-bias*vin-sense)*9/100}
