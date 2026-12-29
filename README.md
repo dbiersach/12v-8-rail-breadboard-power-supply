@@ -5,7 +5,7 @@ Rev 5 takes 12 V and supplies seven voltages plus ground. **Keep the 19 V adapte
 | Supply | Theory of operation | Design status |
 |---|---|---|
 | Rev 5 | [Markdown](rev5/manual/Theory-of-Operation.md) · [Rev 5 PDF](rev5/manual/Theory-of-Operation.pdf) | See the [inrush assessment](rev5/manual/Theory-of-Operation.md#p76) and [D1 cooling options](rev5/manual/Theory-of-Operation.md#p77). |
-| Rev 6 | [Markdown](rev6/manual/Theory-of-Operation.md) · [Rev 6 PDF](rev6/manual/Theory-of-Operation.pdf) | [Unbuilt prototype](rev6/README.md) with eight 500 mA design targets. Cooling and reconnection surge tests block release. |
+| Rev 6 | [Markdown](rev6/manual/Theory-of-Operation.md) · [Rev 6 PDF](rev6/manual/Theory-of-Operation.pdf) | [Unbuilt prototype](rev6/README.md) with eight 500 mA design targets. A damped input filter limits the modeled reconnection surge. Adapter and open-air thermal tests remain open. |
 
 ![Rev 5 power supply, component side](rev5/renders/board-top.png)
 
@@ -31,7 +31,7 @@ With J1 on the left and the components facing you, the right-hand socket reads f
 |---|---|---|---|---|---|---|---|---|---|
 | Output V | +15 | +12 | +5 | +3.3 | GND | -3.3 | -5 | -12 | -15 |
 
-The design calls for an isolated, regulated 19 V, 3.42 A adapter with a 5.5 × 2.5 mm center-positive plug. A load of 500 mA on all eight outputs would draw 35.3 W at nominal voltage. One polarity alone can put 2 A on J2.5. The [guide](rev6/manual/Theory-of-Operation.md) explains why the closed case and live insertion are outside the proposed operating conditions.
+The design calls for an isolated, regulated 19 V, 3.42 A adapter with a 5.5 × 2.5 mm center-positive plug. A load of 500 mA on all eight outputs would draw 35.3 W at nominal voltage. One polarity alone can put 2 A on J2.5. The [guide](rev6/manual/Theory-of-Operation.md) covers input protection, return current and open-air temperature estimates. Disconnect all power before mating the plug.
 
 ![19 V Rev 6 supply](rev6/renders/rev6-3d-top.png)
 
@@ -64,7 +64,7 @@ In a 25 °C room with still air, the [Rev 5 thermal model](rev5/manual/Theory-of
 | [Rev 6](rev6/README.md) | [KiCad project](rev6/kicad/) · [Schematic](rev6/19v-8rail-rev6-schematic.pdf) · [Assembly locator](rev6/renders/assembly-locator.pdf) | [Supplier requirements](rev6/README.md) · [Fabrication and assembly data](rev6/jlcpcb/) · [Checks](rev6/verification/release-checks.txt) |
 | Rev B | [KiCad project](rev5_tester_revB/kicad/) · [Schematic](rev5_tester_revB/kicad/rev5-load-tester-revB-schematic.pdf) · [Probe map](rev5_tester_revB/renders/tester-B-probe-points.png) | [Fabrication and assembly data](rev5_tester_revB/jlcpcb/) · [Mechanical drawings](rev5_tester_revB/mechanical/) · [Load sets](rev5_tester_revB/verification/load-sets.csv) |
 
-Open each project in KiCad 10 with the standard libraries and its local library tables. The [hardware requirements](rev5/manual/Theory-of-Operation.md#p44) cover work beyond the board order. The supplier must fill and cap the thermal vias, solder the headers and all other parts, verify resistor clearances and install the feet, supports, fittings, guard and correct masks. The quote must include electrical and mechanical tests, the adapter and leads, plus any required enclosure machining, installation and testing.
+Open each project in KiCad 10 with the standard libraries and its local library tables. For Rev 5, the [hardware requirements](rev5/manual/Theory-of-Operation.md#p44) cover work beyond the board order. The supplier must fill and cap the thermal vias, solder the headers and all other parts, verify resistor clearances and install the feet, supports, fittings, guard and correct masks. The quote must include electrical and mechanical tests, the adapter and leads, plus any required enclosure machining, installation and testing.
 
 The [assembly drawing](rev5_tester_revB/Rev%20B%20assembly%20drawing.pdf) specifies how the supplier mounts the resistors and connectors. The [clip template](rev5_tester_revB/Rev%20B%20clip%20fit%20template.pdf) shows the spacing between posts, and the [meter guide](rev5_tester_revB/Rev%20B%20DMM%20clip%20guide.pdf) identifies the connections for each switch.
 

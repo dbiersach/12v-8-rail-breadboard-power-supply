@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "kicad/19v-8rail-rev6.kicad_sch")
-		(date "2026-12-28T23:27:09")
+		(date "2026-12-28T23:52:03")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -3136,12 +3136,12 @@
 		)
 		(comp
 			(ref "C61")
-			(value "1uF 50V")
+			(value "220nF 50V")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(description "U12 local input bypass")
 			(fields
 				(field
-					(name "LCSC") "C15849")
+					(name "LCSC") "C64705")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
@@ -3157,7 +3157,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C15849")
+				(value "C64705")
 			)
 			(property
 				(name "Sheetname")
@@ -3606,7 +3606,7 @@
 			(ref "C70")
 			(value "10uF 50V")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
-			(description "Precharged input reservoir")
+			(description "Damped input capacitor")
 			(fields
 				(field
 					(name "LCSC") "C13585")
@@ -3616,7 +3616,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Precharged input reservoir")
+					(name "Description") "Damped input capacitor")
 			)
 			(libsource
 				(lib "rail8")
@@ -3744,58 +3744,6 @@
 				(tstamps "/")
 			)
 			(tstamps "ba40822f-0cf3-51e0-86f6-ac733c8b5ce3")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C73")
-			(value "100nF 50V")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Bootstrap, bypass, soft-start, compensation")
-			(fields
-				(field
-					(name "LCSC") "C14663")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Bootstrap, bypass, soft-start, compensation")
-			)
-			(libsource
-				(lib "rail8")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C14663")
-			)
-			(property
-				(name "Sheetname")
-				(value "19v-8rail-rev6")
-			)
-			(property
-				(name "Sheetfile")
-				(value "19v-8rail-rev6.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "08b6d241-2b9d-5636-9ecf-c85b73af16a6")
 			(units
 				(unit
 					(name "A")
@@ -4108,58 +4056,6 @@
 				(tstamps "/")
 			)
 			(tstamps "a23f4e69-52e2-5842-a376-e2147f8991cf")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C80")
-			(value "100nF 50V")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "Bootstrap, bypass, soft-start, compensation")
-			(fields
-				(field
-					(name "LCSC") "C14663")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Bootstrap, bypass, soft-start, compensation")
-			)
-			(libsource
-				(lib "rail8")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C14663")
-			)
-			(property
-				(name "Sheetname")
-				(value "19v-8rail-rev6")
-			)
-			(property
-				(name "Sheetfile")
-				(value "19v-8rail-rev6.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "9822d444-887b-514f-9d6c-7af5ddc7e0d3")
 			(units
 				(unit
 					(name "A")
@@ -5163,58 +5059,6 @@
 			)
 		)
 		(comp
-			(ref "D16")
-			(value "BZT52C12")
-			(footprint "Diode_SMD:D_SOD-123")
-			(description "Q1 gate clamp")
-			(fields
-				(field
-					(name "LCSC") "C216721")
-				(field
-					(name "Footprint") "Diode_SMD:D_SOD-123")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Q1 gate clamp")
-			)
-			(libsource
-				(lib "rail8")
-				(part "ZENER")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C216721")
-			)
-			(property
-				(name "Sheetname")
-				(value "19v-8rail-rev6")
-			)
-			(property
-				(name "Sheetfile")
-				(value "19v-8rail-rev6.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "58a18a9a-402a-57b1-8747-f59d2d7e533f")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "F1")
 			(value "3A 33V PTC")
 			(footprint "Fuse:Fuse_2920_7451Metric")
@@ -6025,6 +5869,58 @@
 			)
 		)
 		(comp
+			(ref "L7")
+			(value "10uH 4.5A")
+			(footprint "Inductor_SMD:L_Sunlord_MWSA0603S")
+			(description "Series input choke")
+			(fields
+				(field
+					(name "LCSC") "C132141")
+				(field
+					(name "Footprint") "Inductor_SMD:L_Sunlord_MWSA0603S")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Series input choke")
+			)
+			(libsource
+				(lib "rail8")
+				(part "L")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C132141")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-8rail-rev6")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-8rail-rev6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "62e63d8d-bbc4-5aa8-9db6-994c9603cd17")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "LED1")
 			(value "Green LED")
 			(footprint "LED_SMD:LED_0603_1608Metric")
@@ -6487,76 +6383,6 @@
 						)
 						(pin
 							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "Q1")
-			(value "AO4421")
-			(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
-			(description "P-channel precharge bypass")
-			(fields
-				(field
-					(name "LCSC") "C33484")
-				(field
-					(name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "P-channel precharge bypass")
-			)
-			(libsource
-				(lib "rail8")
-				(part "AO4421")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C33484")
-			)
-			(property
-				(name "Sheetname")
-				(value "19v-8rail-rev6")
-			)
-			(property
-				(name "Sheetfile")
-				(value "19v-8rail-rev6.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "b191451c-85f2-58bd-993d-7a0a666bd452")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
 						)
 					)
 				)
@@ -9096,7 +8922,7 @@
 			(value "10R 5%")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(datasheet "https://yageogroup.com/content/Resource%20Library/Datasheet/PYU-SR_20105_ROHS_L.pdf")
-			(description "Yageo pulse precharge")
+			(description "Pulse damping")
 			(fields
 				(field
 					(name "LCSC") "C874067")
@@ -9105,7 +8931,7 @@
 				(field
 					(name "Datasheet") "https://yageogroup.com/content/Resource%20Library/Datasheet/PYU-SR_20105_ROHS_L.pdf")
 				(field
-					(name "Description") "Yageo pulse precharge")
+					(name "Description") "Pulse damping")
 			)
 			(libsource
 				(lib "rail8")
@@ -9145,19 +8971,19 @@
 		)
 		(comp
 			(ref "R57")
-			(value "47k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
+			(value "10R 5%")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(datasheet "https://yageogroup.com/content/Resource%20Library/Datasheet/PYU-SR_20105_ROHS_L.pdf")
+			(description "Pulse damping")
 			(fields
 				(field
-					(name "LCSC") "C25819")
+					(name "LCSC") "C874067")
 				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://yageogroup.com/content/Resource%20Library/Datasheet/PYU-SR_20105_ROHS_L.pdf")
 				(field
-					(name "Description") "Resistor")
+					(name "Description") "Pulse damping")
 			)
 			(libsource
 				(lib "rail8")
@@ -9166,7 +8992,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25819")
+				(value "C874067")
 			)
 			(property
 				(name "Sheetname")
@@ -9180,59 +9006,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8ff97cab-dd04-5067-9c7d-6b21ce5daa59")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R58")
-			(value "47k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "LCSC") "C25819")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "rail8")
-				(part "R")
-				(description "")
-			)
-			(property
-				(name "LCSC")
-				(value "C25819")
-			)
-			(property
-				(name "Sheetname")
-				(value "19v-8rail-rev6")
-			)
-			(property
-				(name "Sheetfile")
-				(value "19v-8rail-rev6.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "65898b44-060f-5e50-8083-354964ec68db")
+			(tstamps "b2938ee2-7a74-536e-b6ed-d6c8fc25e285")
 			(units
 				(unit
 					(name "A")
@@ -11420,67 +11194,6 @@
 		)
 		(libpart
 			(lib "rail8")
-			(part "AO4421")
-			(fields
-				(field
-					(name "Reference") "Q")
-				(field
-					(name "Value") "AO4421")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "S")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "S")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "S")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "G")
-					(type "input")
-				)
-				(pin
-					(num "5")
-					(name "D")
-					(type "passive")
-				)
-				(pin
-					(num "6")
-					(name "D")
-					(type "passive")
-				)
-				(pin
-					(num "7")
-					(name "D")
-					(type "passive")
-				)
-				(pin
-					(num "8")
-					(name "D")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "rail8")
 			(part "C")
 			(fields
 				(field
@@ -12733,37 +12446,6 @@
 				)
 			)
 		)
-		(libpart
-			(lib "rail8")
-			(part "ZENER")
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "ZENER")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "K")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "A")
-					(type "passive")
-				)
-			)
-		)
 	)
 	(libraries
 		(library
@@ -13350,24 +13032,6 @@
 			(name "+19V_FUSED")
 			(class "Power")
 			(node
-				(ref "C73")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C80")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D16")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
 				(ref "D2")
 				(pin "1")
 				(pinfunction "1_1")
@@ -13380,31 +13044,13 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "Q1")
-				(pin "1")
-				(pinfunction "S_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q1")
-				(pin "2")
-				(pinfunction "S_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q1")
-				(pin "3")
-				(pinfunction "S_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R56")
+				(ref "L7")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
-				(ref "R57")
+				(ref "R56")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
@@ -14024,47 +13670,6 @@
 		)
 		(net
 			(code "23")
-			(name "BYP_GATE")
-			(class "Default")
-			(node
-				(ref "C73")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C80")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D16")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q1")
-				(pin "4")
-				(pinfunction "G_4")
-				(pintype "input")
-			)
-			(node
-				(ref "R57")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R58")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "24")
 			(name "C57_A")
 			(class "Default")
 			(node
@@ -14081,7 +13686,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "24")
 			(name "C58_A")
 			(class "Default")
 			(node
@@ -14098,7 +13703,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "25")
 			(name "C59_A")
 			(class "Default")
 			(node
@@ -14115,7 +13720,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "26")
 			(name "C60_A")
 			(class "Default")
 			(node
@@ -14126,6 +13731,23 @@
 			)
 			(node
 				(ref "R25")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "DAMP_IN")
+			(class "Default")
+			(node
+				(ref "C70")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R57")
 				(pin "2")
 				(pinfunction "2_2")
 				(pintype "passive")
@@ -14955,12 +14577,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R58")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "SW1")
 				(pin "3")
 				(pinfunction "OFF_3")
@@ -15233,7 +14849,24 @@
 		)
 		(net
 			(code "44")
-			(name "PCH_IN")
+			(name "SW_CTL")
+			(class "Default")
+			(node
+				(ref "R59")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "2")
+				(pinfunction "COM_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "SYS_IN")
 			(class "Default")
 			(node
 				(ref "C61")
@@ -15242,33 +14875,9 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C70")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q1")
-				(pin "5")
-				(pinfunction "D_5")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q1")
-				(pin "6")
-				(pinfunction "D_6")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q1")
-				(pin "7")
-				(pinfunction "D_7")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q1")
-				(pin "8")
-				(pinfunction "D_8")
+				(ref "L7")
+				(pin "2")
+				(pinfunction "2_2")
 				(pintype "passive")
 			)
 			(node
@@ -15308,26 +14917,15 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U12")
-				(pin "5")
-				(pinfunction "IN_SYS_5")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "45")
-			(name "SW_CTL")
-			(class "Default")
-			(node
-				(ref "R59")
+				(ref "R57")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
-				(ref "SW1")
-				(pin "2")
-				(pinfunction "COM_2")
+				(ref "U12")
+				(pin "5")
+				(pinfunction "IN_SYS_5")
 				(pintype "passive")
 			)
 		)

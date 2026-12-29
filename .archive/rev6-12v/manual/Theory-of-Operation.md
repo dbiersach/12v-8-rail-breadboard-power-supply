@@ -4,7 +4,7 @@ Theory of operation • Rev 6 supply and Rev B load tester
 
 Dave Biersach
 
-Prototype for engineering review. The supplier must complete the [bench tests](#p45) before release. No continuous rating or enclosure fit has been established.
+Prototype for engineering review. The supplier must complete the [bench tests](#p45) before release. No continuous rating has been established.
 
 ## Contents
 
@@ -51,8 +51,8 @@ Prototype for engineering review. The supplier must complete the [bench tests](#
 ### 4   Heat and model limits
 
 - [How much heat does the input switch save?](#p34)
-- [Heat inside the Hammond case](#p35)
-- [Cooling and enclosure decisions](#p36)
+- [Open-air board temperatures](#p35)
+- [Cooling and board supports](#p36)
 - [Checking the controller models](#p37)
 - [The −5 V rail in the TI model](#p38)
 - [What can still go wrong](#p39)
@@ -570,9 +570,9 @@ D5, D6 and D8 connect their cathodes to ground and their anodes to −15V_PRE, �
 
 The input circuit occupies the strip between J1 and the converter stages. U12 feeds L6 near the upper left mounting hole. The [assembly locator](#p62) identifies every component from the same viewing direction.
 
-![Front copper viewed from the component side. The four holes clear the case posts. The thin gaps separate copper areas at different voltages.](../renders/board-top.png)
+![Front copper viewed from the component side. The four holes accept insulated supports. The thin gaps separate copper areas at different voltages.](../renders/board-top.png)
 
-_Front copper viewed from the component side. The four holes clear the case posts. The thin gaps separate copper areas at different voltages._
+_Front copper viewed from the component side. The four holes accept insulated supports. The thin gaps separate copper areas at different voltages._
 
 #### Heat and return paths
 
@@ -744,7 +744,7 @@ During the Digital steps, the return drop reaches 15.83 mV before opposite loads
 
 ### Power delivered to the tester
 
-The simulated Digital load draws 17.71 W at J1 and receives 15.60 W at the socket. The remaining 2.11 W includes the losses modeled on the supply. The tester and adapter release their own heat outside the enclosure.
+The simulated Digital load draws 17.71 W at J1 and receives 15.60 W at the socket. The remaining 2.11 W includes the losses modeled on the supply. The tester and adapter dissipate heat separately.
 
 ![The last millisecond of base.cir, analog.cir and digital.cir. Each bar ends at the modeled jack power. Independent rounding can shift a total by 0.01 W.](figures/power-balance.png)
 
@@ -858,49 +858,44 @@ With less loss at the jack, check the inverters, rectifiers and linear regulator
 
 <a id="p35"></a>
 
-### Heat inside the Hammond case
+### Open-air board temperatures
 
-The Hammond 1591XXSSBK has a plastic lid and base. Heat can travel through the board to the air below it and then to the underside of the case. A lid measurement alone may miss a warmer surface.
+The board releases heat through the copper and the surrounding air. Keep the tester far enough away that its resistors do not warm the supply.
 
 #### A first estimate at 25 °C
 
-The [Rev 5 thermal calculation](../../rev5/manual/Theory-of-Operation.md#p74) suggests average board rises near 6.5 °C/W in open air and 11 °C/W inside the closed case. A lid rise near 2.5 °C/W and an underside rise near 8 °C/W approximate that calculation. Applying those ratios to Rev 6 gives an initial estimate for the supplier’s instrumentation.
+The reference calculation uses an estimated 6.5 °C/W board rise in still air. At 25 °C ambient, 2.11 W of modeled loss gives 25 °C + 2.11 W × 6.5 °C/W = 38.7 °C for the Digital load. Local temperatures can be higher.
 
 | Estimate in still air | Base | Analog | Digital |
 | --- | --- | --- | --- |
 | Assumed loss | 1.92 W | 1.78 W | 2.11 W |
 | Open board average | 38 °C | 37 °C | 39 °C |
-| Enclosed board average | 46 °C | 45 °C | 48 °C |
-| Lid exterior | 30 °C | 29 °C | 30 °C |
-| Warm part of underside | 40 °C | 39 °C | 42 °C |
-
-For Digital, 25 °C + 11 °C/W × 2.112 W ≈ 48 °C. This scaling assumes the same mounting, air gaps and external airflow. The loss distribution changes when D1 disappears. Estimating peak board or junction temperature needs a new spatial calculation or measurements.
 
 #### Sensitivity to missing loss
 
-One extra watt raises the Digital estimate to 59 °C for the enclosed board average and about 50 °C underneath. If the 3.62 W difference in the short TI run persisted as heat, the underside estimate would reach 54 °C. The [TI study](#p37) explains why this is a sensitivity check.
+One extra watt raises the average temperature estimate by 6.5 °C. The [TI study](#p37) describes the limits of the loss estimate.
 
-> Require [open and closed tests](#p56). Stop for accelerating heat, 80 °C at a supply component or 50 °C at a connector or accessible surface. Apply any lower limits first.
+> Require [open-air tests](#p56). Stop for accelerating heat, 80 °C at a supply component or 50 °C at a connector or accessible surface. Apply any lower limits first.
 
 <a id="p36"></a>
 
-### Cooling and enclosure decisions
+### Cooling and board supports
 
-The enclosure supplier needs the assembled board, the selected plugs and the test cable dimensions. The [Hammond drawing](https://www.hammfg.com/files/parts/pdf/1591XXSSBK.pdf) defines the unmodified case. Component models in the [STEP assembly](../12v-3a-to-8rail-rev6-board.step) illustrate placement. Some use generic bodies.
+The supplier must check clearances with the actual plugs, supports, leads and test fixture.
 
-#### Check the fit before machining
+#### Mechanical fit
 
-The supplier must check the four mounting holes, underside and lid clearances, J1 plug depth, the full SW1 stroke and cable strain relief. Leave enough room at J2 for a nine position plug to seat fully.
+The supplier must check the four mounting holes, clearance above and below the board, J1 plug depth, the full SW1 stroke and cable strain relief. Leave enough room at J2 for a nine position plug to seat fully.
 
 The supplier supports the tester separately and connects it through the [test cable](#p41). A broken return can leave the idle voltages looking correct. The engineer checks every contact with power disconnected before testing under load.
 
-#### When to add ventilation
+#### Keeping the board cool
 
-Start with the closed case on insulating feet, with the lid fastened and the tester heat outside. If the underside or a component approaches its stop threshold, the enclosure supplier should evaluate low inlet and high outlet openings. The supplier must guard openings against fingers and loose wires, then retest with the same load and orientation.
+Mount the board on insulating feet with space for air to circulate underneath. The supplier must verify temperatures on both faces during the open-air tests.
 
-A finned heat sink changes how heat reaches the air. It also needs a path for heat to leave the case. U5 and U6 have different tab potentials. The supplier must check isolation, fasteners, component stress and spacing before installing any heat spreader.
+U5 and U6 have different tab potentials. If cooling requires a heat sink, the supplier must verify electrical isolation and temperature at each regulator.
 
-> The case, machining, feet, screws, insulating spacers, guard and mechanical tests require a separate quote. No enclosure cutout drawing has been approved. The PCB fabrication archive contains no case machining instructions.
+> The supplier must include feet, fasteners, insulating spacers, guard, assembly and verification in the quote.
 
 <a id="p37"></a>
 
@@ -1080,7 +1075,7 @@ The power resistors can get hot enough to burn skin. The supports leave room for
 
 Eleven switches allow 2,048 combinations. A mask physically blocks the switches outside the chosen profile. The drawings cover both possible ON directions, so the supplier must check every contact electrically and confirm that the fitted mask blocks each prohibited switch. The mask provides no electronic protection.
 
-> PCB orders exclude the separate mechanical parts. The supplier must source, assemble and verify both boards and install the supports and protective hardware. The quote must also cover the adapter and cables. An enclosure requires separate machining, fitting and testing with the case closed.
+> PCB orders exclude the separate mechanical parts. The supplier must source, assemble and verify both boards and install the supports and protective hardware. The quote must also cover the adapter and cables.
 
 ## Chapter 6 • Supplier test procedure
 
@@ -1396,15 +1391,15 @@ Start each row with all switches off. Close only the switch listed under Already
 
 ### 11   Thermal tests and acceptance criteria
 
-Once the bench tests pass, the supplier repeats idle and load checks with the intended isolated, regulated 12 V, 3 A adapter. The test engineer verifies polarity, ground continuity and DC input monitoring. Test in open air first. Once the board passes, repeat all three profiles with the lid fastened.
+Once the bench tests pass, the supplier repeats idle and load checks with the intended isolated, regulated 12 V, 3 A adapter. The test engineer verifies polarity, ground continuity and DC input monitoring. Test all three profiles in open air.
 
 #### Temperature records for each supervised run
 
-Begin with cool boards in still air. Record all temperatures in °C and keep heat from the tester away from the supply. Log the ambient temperature and every output voltage and current. Use insulated sensors on the jack, contacts, U12, R56, D2, D15 and other rectifiers, inductors, PTCs, capacitors, beads, ICs, support bars, switches and guard. Include the [case underside](#p35), lid and walls. Repeat the ripple measurements while warm.
+Begin with cool boards in still air. Record all temperatures in °C and keep heat from the tester away from the supply. Log the ambient temperature and every output voltage and current. Use insulated sensors on the jack, contacts, U12, R56, D2, D15 and other rectifiers, inductors, PTCs, capacitors, beads, ICs, support bars, switches and guard. Include both sides of the board. Repeat the ripple measurements while warm.
 
-Set ________   Case __________   Adapter and cable ______________   Board ________
+Set ________   Room __________   Adapter and cable ______________   Board ________
 
-| Minutes | Air | U12 | U2 | U5 | U6 | U8 | U11 | J1 | Lid | Underside | Hottest |
+| Minutes | Air | U12 | U2 | U5 | U6 | U8 | U11 | J1 | D2 | R56 | Hottest |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 |  |  |  |  |  |  |  |  |  |  |  |
 | 5 |  |  |  |  |  |  |  |  |  |  |  |
@@ -1418,13 +1413,13 @@ Set ________   Case __________   Adapter and cable ______________   Board ______
 
 Subtract ambient temperature from the hottest reading. Monitor for at least an hour and until that difference changes by less than 1 °C in 15 minutes. Extend the log as needed and let the boards cool between profiles.
 
-Stop if heating accelerates, a supply component reaches 80 °C or a connector or accessible enclosure surface reaches 50 °C. Any lower applicable limit takes precedence. Apply separate limits for the resistors, adapter and guard. These thresholds cannot establish safe touch or junction temperatures.
+Stop if heating accelerates, a supply component reaches 80 °C or a connector or accessible surface reaches 50 °C. Any lower applicable limit takes precedence. Apply separate limits for the resistors, adapter and guard. These thresholds cannot establish safe touch or junction temperatures.
 
 #### Recording the outcome
 
 Record the revision, environment, source, load, instruments and findings. Mark only completed tests within limits as PASS. Use HOLD for uncertainty, missing checks or unresolved problems. Shut down and investigate any failed check.
 
-At nominal values the tester draws up to about 436 mA on each 15 V output, 421 mA on each 5 V output, 80 mA on each 12 V output and 150 mA at 3.3 V. The supplier needs separate tests to verify the full current limits, operation in a closed case, timed supply interruptions, emissions and survival under fault conditions.
+At nominal values the tester draws up to about 436 mA on each 15 V output, 421 mA on each 5 V output, 80 mA on each 12 V output and 150 mA at 3.3 V. The supplier needs separate tests to verify the full current limits, timed supply interruptions, emissions and survival under fault conditions.
 
 Result __________   Tests outstanding ________________________________
 

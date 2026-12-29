@@ -15,18 +15,12 @@ D2 fused tvmid TV22
 D2b gin tvmid TV22
 .model TV22 D(Ron=.22 Roff=100Meg Vfwd=.6 Vrev=23.8)
 Ctv fused gin 1n Rser=.15
+* L7 carries DC. R56 damps L7 and R57 isolates C70 from fast edges.
+L7 fused pch {inputL} Rser={inputDCR}
 R56 fused pch {pulseR}
-R57 fused gate 47k
-R58 gate gin 47k
-C73 fused gate 100n
-C80 fused gate 100n
-D16 gate fused Z12
-.model Z12 D(Ron=3 Roff=1G Vfwd=.7 Vrev=12)
-SQ1 fused pch fused gate BYPASS
-.model BYPASS SW(Ron=.018 Roff=1G Vt=3 Vh=-.5)
-Dbody pch fused SCH
-C61 pch gin {1u*capfactor} Rser=8m
-C70 pch gin {10u*capfactor} Rser=5m
+R57 pch damp {damping}
+C70 damp gin {10u*capfactor} Rser=5m
+C61 pch gin {localC} Rser=8m
 * Q2 and Q3 gate action collapses into one forward-only switch.
 Bq2 pch hv I=limit(V(pch,hv)/.018,0,8)
 Rhv hv gin 100Meg
@@ -45,7 +39,13 @@ R59 enable ctl 1k
 Vcmd cmd gin PULSE(1 0 {swdelay} 1u 1u 1 2)
 Ssw1 ctl gin cmd gin SWIN
 .model SWIN SW(Ron=50m Roff=1G Vt=.5 Vh=.01)
-Bok12 ok12 gin V=if((V(uv12,gin)>1.2)&(V(ov12,gin)<1.2)&(V(enable,gin)>1),1,0)
+Vlogic logic gin 1
+Suv logic uvok uv12 gin UVH
+Ruv uvok gin 10k
+Sov logic over ov12 gin UVH
+Rov over gin 10k
+.model UVH SW(Ron=1 Roff=1G Vt=1.161 Vh=.039)
+Bok12 ok12 gin V=if((V(uvok,gin)>.5)&(V(over,gin)<.5)&(V(enable,gin)>1),1,0)
 Bss12 gin slew12 I=if(V(ok12,gin)>.5,limit((1.3-V(slew12,gin))*.001,0,{iramp}),-V(slew12,gin)*.001)
 Blim hv qout I=limit((min(V(hv,gin),25*V(slew12,gin))-V(qout,gin))/.031,0,if(V(ok12,gin)>.5,{ilim},0))
 Bimon gin ilm12 I=I(Blim)*.000333

@@ -6,11 +6,11 @@ Rev 6 targets 500 mA on each of eight outputs at the same time. The four positiv
 
 ![Component side of the Rev 6 prototype](../renders/rev6-3d-angle.png)
 
-**Hold for engineering review.** The 19 V source has enough nominal power. The two unresolved limits are heat at sustained load and the current surge when power returns quickly. No continuous current rating or hardware measurements exist for this prototype.
+**Hold for engineering review.** The 19 V source has enough nominal power. A damped input filter limits reconnection current in the model. The supplier must measure the actual current and verify temperatures in open air before release. No continuous current rating or hardware measurements exist for this prototype.
 
-At nominal voltage each polarity delivers 0.5 A × (15 + 12 + 5 + 3.3) V = 17.65 W. Together the loads draw 35.30 W. The [full-load model](../simulation/ltspice/full.cir) estimates 42.85 W at the jack. About 7.70 W heats the board.
+At nominal voltage each polarity delivers 0.5 A × (15 + 12 + 5 + 3.3) V = 17.65 W. Together the loads draw 35.30 W. The [full-load model](../simulation/ltspice/full.cir) estimates 43.11 W at the jack. About 7.96 W heats the board.
 
-Use the [schematic](../19v-8rail-rev6-schematic.pdf) for electrical connections and the [copper drawings](../renders/copper-layers.pdf) for physical paths. The KiCad view uses some approximate component bodies. The supplier must check the actual parts against the enclosure.
+Use the [schematic](../19v-8rail-rev6-schematic.pdf) for electrical connections and the [copper drawings](../renders/copper-layers.pdf) for physical paths. The KiCad view uses some approximate component bodies. The supplier must check the actual parts against the plug and insulated supports.
 
 ## The output socket and its return
 
@@ -38,21 +38,21 @@ The supplier must verify the socket, mating contact, wire size, breadboard conta
 
 ## Input protection and startup
 
-The adapter center contact feeds J1.1 and F1. J1.2 and J1.3 return to GND_IN. D2 clamps brief excursions across the fused input. R56 limits current into C61 and C70 until Q1 conducts. Q2 and U12 control the path to the main filter. Q3 helps discharge the gate of Q2.
+The adapter center contact feeds J1.1 and F1. J1.2 and J1.3 return to GND_IN. D2 clamps brief voltage excursions across the fused input. L7 and R56 connect that node to SYS_IN. Q2 and U12 control the path to the main filter. Q3 helps discharge the gate of Q2.
 
-![Discharged input current from full.cir](figures/first.png)
+![Current into the discharged input in full.cir](figures/first.png)
 
-### Two different charging events
+### Two paths for the first few microseconds
 
-With the input discharged, R56 sees about 19 V across 10 Ω. The first estimate is 1.9 A. With 11 µF nominal, the RC time constant is 110 µs. The stored energy is 0.5 × 11 µF × (19 V)² = 1.99 mJ. The model gives a 1.86 A peak and 1.95 mJ in R56 over the first millisecond. The J1 and R56 traces nearly coincide.
+Current in L7 cannot change instantly. A 19 V difference across 10 µH initially changes inductor current at about 1.9 A/µs. The parallel 10 Ω resistor R56 damps ringing and conducts while L7 current builds. The small dip below zero in R56 current means the voltage across L7 briefly reverses.
 
-R57 and R58 divide the input voltage. C73 and C80 slow the change in Q1 gate voltage. Their nominal time constant is (47 kΩ in parallel with 47 kΩ) × 200 nF = 4.7 ms. D16 limits gate stress. As Q1 turns on, it bypasses R56. The full operating current cannot flow continuously through a 10 Ω precharge resistor.
+C61 provides a short, local path from U12 IN_SYS to GND_IN. R57 stays in series with the larger C70, even if the adapter disconnects and returns immediately. For a 19 V step, 19 V / 10 Ω gives a first estimate of 1.9 A into an empty C70. The nominal time constant is 10 Ω × 10 µF = 100 µs. The jack also supplies C61 and the other input paths.
 
-The [AO4421](https://www.aosmd.com/sites/default/files/res/datasheets/AO4421.pdf) channel replaces a continuously conducting series input diode. A 0.4 V diode at 2.3 A would dissipate about 0.92 W. At 40 mΩ Q1 dissipates about 0.21 W. Q2, F1 and U12 add separate losses. The board has no series D1 to heat-sink.
+In [full.cir](../simulation/ltspice/full.cir), the jack current peaks at 2.54 A in the first millisecond. R56 absorbs 0.024 mJ and R57 absorbs 1.78 mJ. Once C70 charges, its branch carries no steady DC load. L7 carries nearly all the operating current. No gate timer has to reset before the next connection.
 
 ## U12 and the filtered bus
 
-SW1 in OFF pulls SHDN low through R59. In ON, the internal pull-up charges C74. U12 can enable only when the voltage divider also permits it. **SW1 leaves J1, F1, D2, TP1 and the precharge circuit live.** Disconnect all sources before changing any wiring.
+SW1 in OFF pulls SHDN low through R59. In ON, the internal pull-up charges C74. U12 can enable only when the voltage divider also permits it. **SW1 leaves J1, F1, D2, TP1 and the input filter live.** Disconnect all sources before changing any wiring.
 
 ![Modeled current during startup and load application](figures/charge.png)
 
@@ -62,25 +62,23 @@ R55 sets a nominal limit of 18 / 6.04 = 2.98 A. With MODE open the [TPS26630](ht
 
 At 2 µA into C69 (100 nF), the internal ramp rises at 20 V/s. A gain of 25 gives 0.5 V/ms at the output. Charging the main bus to 19 V takes about 38 ms after enable. L6, C52 through C54 and L5 filter switching current. L5 carries both supply and return. Measure TP1 relative to TP2 and TP3 relative to TP4. The winding between TP2 and TP4 has finite resistance.
 
-## Why a brief interruption matters
+## Current when power returns
 
-A fully discharged input gives R56 time to work. If the adapter drops out under load, C70 can lose charge while Q1 remains on. Current can then bypass R56 when power returns. SW1 operates downstream. It cannot interrupt this path.
+A gate-controlled bypass can remain on while the input capacitor discharges. When the source returns, the capacitor can draw a large pulse through the still-conducting switch. Rev 6 uses L7, R56 and R57 to keep the charging path damped throughout the interruption.
 
-| LTspice input study | Cases | Peak at J1 | Peak at fused node |
+![Matched LTspice comparison at the jack](figures/reconnect.png)
+
+The [comparison](../simulation/ltspice/comparison/reconnect.csv) uses a 19.95 V adapter, a 0.3 µH cable, a 2.3 A running load with undervoltage cutoff and a 50 ms interruption. With the same 50 ns maximum time step, the peak falls from 18.97 A to 2.79 A. That is an 85% reduction. The negative portion of the reference trace represents current back toward the source in the cable model.
+
+| LTspice study | Cases | Peak at J1 | Peak at SYS_IN |
 |---|---|---|---|
-| [Cold insertion](../simulation/ltspice/cold.csv) | 32 | 2.35 A | 22.19 V |
-| [Interrupted supply](../simulation/ltspice/interruption.csv) | 14 | 19.06 A | 22.51 V |
-| [Forced residual gate voltage](../simulation/ltspice/residual.csv) | 32 | 80.86 A | 29.44 V |
+| [Interrupted supply](../simulation/ltspice/interruption.csv) | 14 | 2.79 A | 19.79 V |
+| [Cold insertion](../simulation/ltspice/cold.csv) | 64 | 3.32 A | 23.95 V |
+| [9 V residual charge](../simulation/ltspice/residual.csv) | 64 | 1.82 A | 22.15 V |
+| [Repeated contact bounce](../simulation/ltspice/bounce.csv) | 24 | 3.45 A | 20.03 V |
+| [Fast return at 2.98 A load](../simulation/ltspice/fast.csv) | 12 | 3.56 A | 20.03 V |
 
-The interrupted supply model opens the adapter path at 20 ms with a 2.3 A load that falls away near undervoltage cutoff. A 50 ms gap and 0.3 µH lead produced the largest return current. The last row deliberately imposes 9 V on the gate capacitors with an empty reservoir on the board. That artificial state tests sensitivity. Whether the circuit can reach it remains unknown. The maxima in each column need not occur together.
-
-### What each part can protect
-
-The [XKB jack](https://jlcpcb.com/partdetail/XkbConnectivity-DC_005_5A_25/C381115) has a 5 A catalog rating. That gives no contact-bounce or hot-plug guarantee. D2 is an SMBJ22CA with 22 V standoff. Its specified 35.5 V clamp at 16.9 A applies to a defined surge waveform. D2 limits voltage and does not carry the capacitor charging current in series. The forced case drew up to 11.46 A in the approximate TVS model.
-
-U12 limits the downstream load. It cannot limit a pulse into C61 and C70 ahead of it. F1 is a resettable thermal fuse with a 3 A hold current at its reference conditions. Neither a fast pulse nor a sustained overload from a current-limited adapter guarantees a trip.
-
-**Release condition.** Require an upstream current limiter that resets on supply loss or a revised bypass circuit with verified restart control. The supplier must qualify interrupted power, plug bounce, precharge failure, reverse input and adapter foldback. Keep the plug captive and deenergized during mating. A captive plug alone cannot prevent brownouts.
+The last two tests stress the input while the load and supply change quickly. The adapter reservoir can briefly deliver more than the 3.42 A continuous rating. These peaks depend on cable impedance, the adapter and the contacts. They do not establish a hardware maximum or permission for live mating.
 
 ## Positive rails and the two buck converters
 
@@ -128,33 +126,35 @@ The [full.cir trace samples](../simulation/ltspice/full-traces.csv) show the rai
 
 ### What the model exercises
 
-Eight current loads rise from zero to 500 mA each between 65 and 66 ms. The source falls from 19 V to 18.05 V at 80 ms and recovers at 85 ms. The bus reaches a minimum of 17.39 V during the dip. The full-load case estimates 2.293 A at the jack over the final millisecond. The initial rise peaks near 2.91 A after the first millisecond.
+Eight current loads rise from zero to 500 mA each between 65 and 66 ms. The source falls from 19 V to 18.05 V at 80 ms and recovers at 85 ms. The bus reaches a minimum of 17.27 V during the dip. The full-load case estimates 2.307 A at the jack over the final millisecond. The initial rise peaks near 2.91 A after the first millisecond.
 
-The largest modeled inductor currents during 65 to 95 ms are 1.48 A in L1, 1.37 A in L2, 2.84 A in L3 and 1.78 A in L4. The input and output currents of an inverter differ. L3 must supply the negative load and replenish stored energy while current flows through the switching stage.
+The largest modeled inductor currents during 65 to 95 ms are 1.48 A in L1, 1.36 A in L2, 2.85 A in L3 and 1.79 A in L4. The input and output currents of an inverter differ. L3 must supply the negative load and replenish stored energy while current flows through the switching stage.
 
 The [study notes](../simulation/ltspice/README.md) describe the assumptions. These estimates omit important switching, thermal and layout effects. A flat simulated linear-regulator trace does not establish a noise floor or stability margin.
 
-## Power and temperature estimates
+## Power and temperature in open air
 
-The supplier needs to remove about 7.7 W at the simultaneous target, with more heat likely under adverse conditions. The four linear regulators alone account for roughly 4.7 W. Larger copper areas spread heat across the board. A closed plastic case restricts how quickly that heat can escape.
+The [full-load study](../simulation/ltspice/results.csv) gives about 7.96 W of board loss. The four linear regulators account for roughly 4.7 W. L7 adds about 0.35 W at 2.3 A with 67 mΩ winding resistance. The temperature of the winding can exceed the board average.
 
-| Case | Jack W | Load W | Loss W | Open °C | Closed °C | Lid °C | Base °C |
-|---|---|---|---|---|---|---|---|
-| Base | 15.38 | 13.68 | 1.70 | 36 | 44 | 29 | 39 |
-| Analog | 16.43 | 14.98 | 1.46 | 34 | 41 | 29 | 37 |
-| Digital | 17.44 | 15.58 | 1.86 | 37 | 46 | 30 | 40 |
-| Positive only | 20.99 | 17.62 | 3.37 | 47 | 62 | 33 | 52 |
-| Negative only | 21.96 | 17.53 | 4.43 | 54 | 74 | 36 | 60 |
-| All eight | 42.85 | 35.15 | 7.70 | 75 | 110 | 44 | 87 |
-| Higher losses | 43.83 | 35.13 | 8.71 | 82 | 121 | 47 | 95 |
+| Load | Jack W | Socket W | Loss W | Open air °C |
+|---|---|---|---|---|
+| Base | 15.41 | 13.68 | 1.73 | 36.3 |
+| Analog | 16.47 | 14.98 | 1.49 | 34.7 |
+| Digital | 17.48 | 15.58 | 1.90 | 37.4 |
+| Positive only | 21.05 | 17.62 | 3.43 | 47.3 |
+| Negative only | 22.02 | 17.53 | 4.49 | 54.2 |
+| All eight | 43.11 | 35.15 | 7.96 | 76.8 |
+| Higher losses | 44.13 | 35.13 | 9.01 | 83.5 |
 
-Load power is the power at J2. Open and closed temperatures are estimated board averages. Lid and base refer to the exterior of the [Hammond 1591XXSSBK](https://www.hammfg.com/files/parts/pdf/1591XXSSBK.pdf) at 25 °C ambient. The Base, Analog and Digital profiles leave -3.3 V without an external load.
+The Base, Analog and Digital profiles leave -3.3 V without an external load. Each voltage in the single-polarity and eight-output tests carries 500 mA when selected. Power columns round independently.
 
-### How to read the temperature table
+### Why the full-load target needs a thermal test
 
-The [reference thermal calculation](../../rev5/manual/Theory-of-Operation.md#p74) suggests temperature rises of 6.5, 11, 2.5 and 8 °C/W for the open board, enclosed board, lid and underside respectively. Applying those slopes to Rev 6 gives 25 °C + 7.70 W × 11 °C/W = 110 °C inside. This extrapolation is a warning. Regulators may shut down or parts may fail before equilibrium. The lid alone can miss a much hotter underside.
+The [reference thermal calculation](../../rev5/manual/Theory-of-Operation.md#p74) suggests an average rise of 6.5 °C/W for a board in still air. At 25 °C ambient, 25 °C + 7.96 W × 6.5 °C/W gives about 77 °C. The estimate assumes similar mounting and airflow. It cannot predict a junction, connector or winding temperature.
 
-**Exclude the sealed case at full load.** For an illustrative 60 °C board average at 25 °C ambient and 8.71 W loss, the cooling system needs about 4 °C/W or less. Require a supplier-designed ventilated enclosure with guarded airflow and shutdown on cooling failure. Compare a metal enclosure with insulated thermal interfaces. Qualify junctions, connector temperatures and accessible surfaces separately.
+**Hold sustained full-load operation.** The higher-loss estimate already exceeds the provisional 80 °C component stop. The supplier must check hot spots and the temperature dependence of F1 and F4 before increasing load. Keep both faces clear on insulated supports. For a 60 °C board average at 25 °C ambient and 9.01 W loss, the cooling path needs about 3.9 °C/W or less. Evaluate guarded airflow and shutdown on airflow loss if natural convection is insufficient.
+
+A 0.4 V series diode at 2.3 A would dissipate 0.92 W. The input path avoids that series D1 loss. Check Q2, U12 and L7 separately because each conducts the full input current.
 
 ## Rev B tester and the eighth output
 
@@ -179,15 +179,15 @@ The full test requires eight independent load channels with verified polarity an
 
 ## Supplier tests
 
-The integrator owns assembly, inspection, commissioning and test. Full-load operation must wait for an approved surge remedy, cooling design and staged test plan. Use isolated, current-limited low-voltage equipment. No live mains work, blind shorts or powered rewiring.
+The integrator owns assembly, inspection, commissioning and test. Full-load operation must wait for the supplier verifies the input filter and approves a staged thermal test plan. Use isolated, current-limited low-voltage equipment. No live mains work, blind shorts or powered rewiring.
 
 ### Before every connection change
 
-Turn SW1 and the tester switches off, deenergize the source, unplug J1 and disconnect USB and all other supplies. With a DC meter, verify TP1, C70 and the switched input relative to TP2. Verify TP3, C64 and every rail relative to TP4. Wait until every magnitude falls below 0.5 V and the load bank cools. Never discharge a capacitor by shorting it.
+Turn SW1 and the tester switches off, deenergize the source, unplug J1 and disconnect USB and all other supplies. With a DC meter, verify TP1, C61, C70 and the switched input relative to TP2. Verify TP3, C64 and every rail relative to TP4. Wait until every magnitude falls below 0.5 V and the load bank cools. Never discharge a capacitor by shorting it.
 
 ### Inspection and first power
 
-1. Compare the [BOM](../jlcpcb/19v-8rail-rev6-jlcpcb-bom.csv), [assembly drawing](../renders/assembly-locator.pdf) and bare-board net test. Inspect J1 slots, polarity, all pad 1 marks, exposed pads and solder voids. Confirm isolation of the negative tabs and the enclosure.
+1. Compare the [BOM](../jlcpcb/19v-8rail-rev6-jlcpcb-bom.csv), [assembly drawing](../renders/assembly-locator.pdf) and bare-board net test. Inspect J1 slots, polarity, all pad 1 marks, exposed pads and solder voids. Confirm isolation of the negative thermal pads from the supports.
 
 2. Verify both switch states and all return paths with power disconnected. With SW1 off and no loads, connect an isolated bench source at zero volts and a 0.10 A limit. Raise it gradually toward 19 V. Stop for sustained limiting, unexpected output or heating. Discharge before changing the fixture.
 
@@ -195,20 +195,22 @@ Turn SW1 and the tester switches off, deenergize the source, unplug J1 and disco
 
 4. Test one load at a time, then shared pairs and the two 2 A return cases. Check each linear regulator's headroom at the ripple valley. Use protected electronic overloads. Record short-duration and sustained results separately. Repeat at specified line and ambient extremes only after lower stresses pass.
 
-**Stop** for incorrect polarity, unstable output, unexpected latch, odor, rising temperature without stabilization, any supply component reaching 80 °C or any connector or accessible enclosure surface reaching 50 °C. Apply lower manufacturer limits first. These provisional stops do not establish safe touch or junction temperatures. Use the [supplier record](../verification/supplier-test-record.md).
+**Stop** for incorrect polarity, unstable output, unexpected latch, odor, rising temperature without stabilization, any supply component reaching 80 °C or any connector or accessible surface reaching 50 °C. Apply lower manufacturer limits first. These provisional stops do not establish safe touch or junction temperatures. Use the [supplier record](../verification/supplier-test-record.md).
 
 ## Parts, models and release conditions
 
 ### Input components
 
-The [XKB DC-005-5A-2.5](https://jlcpcb.com/partdetail/C381115) drawing calls for three 1.0 × 3.5 mm slots. It shows a 2.5 mm pin, a 5.5 mm mating barrel, a 2.6 mm plug bore and 9 mm insertion. Check a sample of the specified nominal 5.5 × 2.5 mm adapter for contact pressure and engagement through the finished panel. Require written confirmation of the DC and surge ratings.
+The [XKB DC-005-5A-2.5](https://jlcpcb.com/partdetail/C381115) drawing calls for three 1.0 × 3.5 mm slots. It shows a 2.5 mm pin, a 5.5 mm mating barrel, a 2.6 mm plug bore and 9 mm insertion. Check a sample of the specified nominal 5.5 × 2.5 mm adapter for contact pressure and engagement at the installed jack. Require written confirmation of the DC and surge ratings.
 
-R56 is [Yageo SR1206JR-7W10RL](https://jlcpcb.com/partdetail/C874067), 10 Ω ±5%. The discharged sweep gives maxima of 48.44 W and 2.61 mJ. Compare the complete pulse with the SR series data sheet, figure 7-2 for J tolerance, and the repetitive limits. The equivalent rectangular duration of a 2.61 mJ pulse at 48.44 W is about 54 µs. That ratio alone cannot qualify the pulse shape, rapid retries or an open Q1.
+[L7](https://jlcpcb.com/partdetail/C132141) is a Sunlord MWSA0603S-100MT. Check inductance under bias, winding temperature and saturation at the measured peak. [C61](https://jlcpcb.com/partdetail/C64705) is 220 nF nominal. Confirm at least 100 nF effective at the operating voltage and temperature, as required by the U12 data sheet. The cold sweep reaches 23.95 V on SYS_IN, above the nominal 22.92 V cutoff. Verify startup recovery after this brief excursion.
 
-Check the [D2 waveform rating](https://jlcpcb.com/partdetail/C8833), Q1 safe operating area and [Q2 pinout](https://datasheet.lcsc.com/datasheet/pdf/ad1bd68b3f8048f268e5414db3c76d0e.pdf). Q2 pads 1 through 3 are source, 4 is gate and 5 through 8 are drain. Verify gate timing, body-diode current, reverse feed and fault energy. Confirm F1 and F4 hold-current derating at measured temperatures.
+R56 and R57 are [Yageo SR1206JR-7W10RL](https://jlcpcb.com/partdetail/C874067), 10 Ω ±5%. The cold sweep peaks at 44.91 W in R56 and 53.60 W in R57. R57 absorbs up to 2.38 mJ. Compare each waveform against the SR data sheet, figure 7-2 for J tolerance, and its repetitive pulse limits. Review an open L7 or shorted C70 separately. Either fault can force sustained power into a pulse resistor.
+
+[D2](https://jlcpcb.com/partdetail/C8833) limits voltage. F1 reacts to heating. Neither one imposes a fast current ceiling at J1. Verify the [Q2 pinout](https://datasheet.lcsc.com/datasheet/pdf/ad1bd68b3f8048f268e5414db3c76d0e.pdf), reverse feed, adapter foldback and turnoff ringing. U12 controls only the downstream path.
 
 ### What the fabrication package covers
 
 The [design checks](../verification/release-checks.txt) cover the board, parts, placements and archive. Some schematic symbols use passive pins. Electrical rules cannot verify their function, thermal performance or safe operation. The supplier must inspect solder mask, paste apertures, via fill, copper thickness, feedback routing, switching loops and the narrowest current paths. Confirm effective ceramic capacitance at bias and inductor saturation at temperature.
 
-The [supplier scope](../README.md#supplier-scope) includes a finished enclosure, hardware, adapter, leads and test results. The [board model](../19v-8rail-rev6-board.step) excludes those items. No quote, stock reservation, production approval or physical qualification accompanies this review package.
+The [supplier scope](../README.md#supplier-scope) includes insulated supports, a guard, hardware, adapter, leads and test results. The [board model](../19v-8rail-rev6-board.step) excludes those items. No quote, stock reservation, production approval or physical qualification accompanies this review package.
