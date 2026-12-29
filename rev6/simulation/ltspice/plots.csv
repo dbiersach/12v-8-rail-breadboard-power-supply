@@ -1,0 +1,4 @@
+figure,deck,x_min_s,x_max_s,y_min,y_max,units,signals
+first,full.cir,0,0.0006,0,2,A,"I(Lcable) I(R56)"
+charge,full.cir,0,0.09,0,4,A,"I(Lcable) I(Blim)"
+rise,full.cir,0,0.09,-20,20,V,"V(bus) V(p15v_out) V(p12v_out) V(p5v_out) V(p3v3_out) V(n3v3_out) V(n5v_out) V(n12v_out) V(n15v_out)"

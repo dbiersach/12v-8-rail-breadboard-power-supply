@@ -1,0 +1,48 @@
+* Rev 6 19 V / full / behavioral switching study
+.param contact=20m swres=30m capfactor=1
+.param cramp=100n iramp=2u swdelay=1m pulseR=10
+.param vs=19 vline=18.05 cable_l=1.5u cable_r=100m ilim=2.98 cen=22n ibias=1.2u
+.include supply.inc
+Rreturn loadgnd 0 35m
+Ip15 p15v_out loadgnd PWL(0 0 65m 0 66m .5)
+Ip12 p12v_out loadgnd PWL(0 0 65m 0 66m .5)
+Ip5 p5v_out loadgnd PWL(0 0 65m 0 66m .5)
+Ip3v3 p3v3_out loadgnd PWL(0 0 65m 0 66m .5)
+In3v3 loadgnd n3v3_out PWL(0 0 65m 0 66m .5)
+In5 loadgnd n5v_out PWL(0 0 65m 0 66m .5)
+In12 loadgnd n12v_out PWL(0 0 65m 0 66m .5)
+In15 loadgnd n15v_out PWL(0 0 65m 0 66m .5)
+.options plotwinsize=0 method=gear threads=2
+.temp 27
+.save V(jack) V(gin) I(Lcable) V(fused) V(pch) V(bus) V(tp5) V(tp6) V(n15) V(p5) V(n5) I(L1) I(L2) I(L3) I(L4) I(Blim) I(R56) V(p15v_out) V(p12v_out) V(p5v_out) V(p3v3_out) V(n3v3_out) V(n5v_out) V(n12v_out) V(n15v_out)
+.tran 0 95m 0 40n uic
+.meas tran Pjack AVG (V(jack,gin)*I(Lcable)) FROM 94m TO 95m
+.meas tran Ijack AVG I(Lcable) FROM 94m TO 95m
+.meas tran busmin MIN V(bus) FROM 94m TO 95m
+.meas tran hp MIN V(tp6) FROM 94m TO 95m
+.meas tran hn MAX V(n15) FROM 94m TO 95m
+.meas tran p15 AVG V(p15v_out) FROM 94m TO 95m
+.meas tran p12 AVG V(p12v_out) FROM 94m TO 95m
+.meas tran p5 AVG V(p5v_out) FROM 94m TO 95m
+.meas tran p3v3 AVG V(p3v3_out) FROM 94m TO 95m
+.meas tran n3v3 AVG V(n3v3_out) FROM 94m TO 95m
+.meas tran n5 AVG V(n5v_out) FROM 94m TO 95m
+.meas tran n12 AVG V(n12v_out) FROM 94m TO 95m
+.meas tran n15 AVG V(n15v_out) FROM 94m TO 95m
+.meas tran p15pp PP V(p15v_out) FROM 94m TO 95m
+.meas tran p12pp PP V(p12v_out) FROM 94m TO 95m
+.meas tran p5pp PP V(p5v_out) FROM 94m TO 95m
+.meas tran p3v3pp PP V(p3v3_out) FROM 94m TO 95m
+.meas tran n3v3pp PP V(n3v3_out) FROM 94m TO 95m
+.meas tran n5pp PP V(n5v_out) FROM 94m TO 95m
+.meas tran n12pp PP V(n12v_out) FROM 94m TO 95m
+.meas tran n15pp PP V(n15v_out) FROM 94m TO 95m
+.meas tran plug MAX I(Lcable) FROM 0 TO 1m
+.meas tran running MAX I(Lcable) FROM 1m TO 95m
+.meas tran pulse INTEG (I(R56)*I(R56)*10) FROM 0 TO 1m
+.meas tran lowbus MIN V(bus) FROM 80m TO 85m
+.meas tran pk1 MAX I(L1) FROM 65m TO 95m
+.meas tran pk2 MAX I(L2) FROM 65m TO 95m
+.meas tran pk3 MAX I(L3) FROM 65m TO 95m
+.meas tran pk4 MAX I(L4) FROM 65m TO 95m
+.end

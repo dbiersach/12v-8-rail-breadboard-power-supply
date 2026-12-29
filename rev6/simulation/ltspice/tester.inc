@@ -9,9 +9,9 @@ R_P2_5 p3v3_out tst5 {2*contact+lead}
 R_P2_6 p5v_out tst4 {2*contact+lead}
 R_P2_8 p12v_out tst2 {2*contact+lead}
 R_P2_9 p15v_out tst1 {2*contact+lead}
-* J2.7 senses output ground. P2.4 senses the cable side of J2.4
-R_P2_7 0 tst3 {2*contact+lead}
-R_J2_4 0 tap4 {contact}
+* Rev 6 adapter maps both sense leads to the cable side of J2.5
+R_P2_7 tap4 tst3 {contact+lead}
+R_J2_5 0 tap4 {contact}
 R_P2_4 tap4 tst6 {contact+lead}
 * The return lead feeds all four P3 positions at a common splice
 R_lead tap4 splice {lead}

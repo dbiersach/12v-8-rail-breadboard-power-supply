@@ -7,3 +7,5 @@ These folders contain earlier versions of the supply and tester. The [Rev 5 supp
 - The [original Rev 5 tester](rev5_tester/) uses different supports and probe locations from Rev B.
 
 For current hardware, use the Rev 5 and Rev B pin maps, test procedure and provisional limits. Keep each revision’s fabrication files together.
+
+- [Rev 6, 12 V input](rev6-12v/) uses a different jack, socket assignment and power circuit. Keep these historical files separate from the [19 V design](../rev6/).

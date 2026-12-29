@@ -1,63 +1,31 @@
-# Rev 6 supplier inspection and test record
+# Supplier test record for the 19 V Rev 6 prototype
 
-**Status at issue is NOT RUN.** The supplier’s test engineer completes a separate record for each board. Attach the actual readings and trace files. Record PASS, FAIL or NOT RUN for each item. An open item requires engineering review.
+**Blank record. No hardware results.** Use the [test prerequisites and stop conditions](../manual/Theory-of-Operation.md#supplier-tests) before any powered work. The integrator must document the approved input protection and thermal design before full-load tests.
 
-Board ID ________   Assembly lot ________   Date ________   Engineer ________
+Record the serial number, board revision, parts and lot substitutions, enclosure and cooling configuration, adapter and cable identification, ambient temperature, calibrated instruments, test fixture, operator and date. Attach the signed inspection and trace files.
 
-Design commit ________   Tester ID ________   Adapter and cable ________
+| Check | Required evidence | Result |
+|---|---|---|
+| Assembly | Slot dimensions, plug reach, contact polarity, solder inspection, filled vias, isolation, hardware and mechanical fit | Pending |
+| Input | J1 polarity, F1 derating, SW1 states, initial charge, TP1/TP2, TP3/TP4, shutdown and discharge | Pending |
+| Surge and faults | Upstream limiting, interrupted power, TVS voltage, bypass failure, controlled overload, reverse feed and latch recovery | Pending |
+| Cable | Thirteen contact continuity map, separate sense leads, P3 continuity, guards and masks | Pending |
+| Dynamic tests | Line steps, asymmetric startup, load steps, prebias, ripple, phase margin and adapter behavior | Pending |
+| Thermal | Open and enclosed soak, temperatures at both sides, lid, base, connectors, regulators, inductors, fuses and cooling failure | Pending |
+| Delivery | Supplier signs the operating limits, installs hardware and returns full records with the assembled instrument | Pending |
 
-Instruments, calibration dates and uncertainty ___________________________________
+Repeat the following table for no external load, each rail, each pair, each permitted Rev B profile, both polarities separately and the simultaneous target. Record signed rail voltage relative to TP4 and at the fixture, DC current, bandwidth, ripple, transient excursion, dwell time and component temperatures. Record jack power, socket power and J2.5 return drop separately.
 
-## Before the supplier applies power
+| Pin | Nominal | Board V | Load V | Current A | Ripple mV | °C |
+|---|---|---|---|---|---|---|
+| 9 | +15 | | | | | |
+| 8 | +12 | | | | | |
+| 7 | +5 | | | | | |
+| 6 | +3.3 | | | | | |
+| 5 | GND | | | | | |
+| 4 | -3.3 | | | | | |
+| 3 | -5 | | | | | |
+| 2 | -12 | | | | | |
+| 1 | -15 | | | | | |
 
-Use the [assembly requirements](../README.md) and [bench procedure](../manual/Theory-of-Operation.md#p45). Keep the adapter deenergized and unplugged for wiring. Disconnect all other sources including USB. Verify less than 0.5 V in magnitude across TP1 and TP2, C64, TP3 and TP4, and each output relative to TP4 before moving wiring, clips or masks. Wait for the load bank to cool. Never short a capacitor or defeat protective earth.
-
-| Inspection | Result and evidence |
-| --- | --- |
-| R56 SR1206JR-7T1R5L, [pulse curve](../simulation/ltspice/README.md#r56-pulse-rating), energy, bounce, repetition and temperature margin | |
-| J1 contact limits, D2 clamp and U12 transient limits | |
-| Fitted part numbers, any approved substitutions and assembly preview rotations | |
-| Stack, filled and capped thermal vias, plated slots, open mounting holes and bare board test | |
-| Solder inspection, X-ray of hidden joints, no paste on unpopulated sites | |
-| U11 and U12 pin 1, D2 bidirectional type, D15 cathode, electrolytic and LED polarity | |
-| Mechanical support, insulated standoffs, case clearance, plug depth and SW1 travel | |
-| J1 polarity, L5 winding continuity and no bypass across the two returns | |
-| [Test cable](../README.md#rev-b-test-cable) disconnected, all nine J2 pins mapped to thirteen tester contacts, no unintended shorts, guide and strain relief fitted | |
-| J2.4 to all four P3 contacts, P2.4 sense tap, separate J2.7 reference and all eleven branch resistances | |
-| J2 ground leads and contacts under asymmetric load, voltage drop and temperature rise | |
-| Guard and mask fit, ON direction and blocked switches for every profile | |
-
-## Startup and shutdown
-
-Use the [first start sequence](../manual/Theory-of-Operation.md#p48). Use isolated differential probes for floating nodes. Stop on any incorrect polarity, missing return, unexpected limiting, oscillation, retries, abnormal heat, odor or smoke. No live plug insertion, live mains work, powered rewiring or forced shorts.
-
-| Reading | Cold | Warm | Trace or observation |
-| --- | --- | --- | --- |
-| SW1 off, TP1 relative to TP2 and residual C64 voltage | | | |
-| J1 current peak, duration and TP1 maximum | | | |
-| C64 rise time, TP3 minimum as U4 starts, U12 limit duration | | | |
-| U4 and U7 pin 3 relative to each local return | | | |
-| All seven signed rail startup times, excursions and shutdown order | | | |
-| Reverse feed, protection and recovery under separately approved fixture procedure | | | |
-| Discharge time to below 0.5 V in magnitude at every specified point | | | |
-
-## Loads, ripple and temperatures
-
-Attach the [individual branch readings](../manual/Theory-of-Operation.md#p50), [profile data](../manual/Theory-of-Operation.md#p51), [scope traces](../manual/Theory-of-Operation.md#p53) and [temperature log](../manual/Theory-of-Operation.md#p56). Use a verified mask and never apply all eleven loads. Keep DC input below 30 W and output below 20 W with measurement margin. Observe every [individual and shared current limit](../manual/Theory-of-Operation.md#p5).
-
-| Setup | J1 W | J2 W | TP6 minimum V | C38.2 maximum V | TST10 minus TST3 mV | Hottest part and °C | Result |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Open, idle | | | | | | | |
-| Open, Base | | | | | | | |
-| Open, Analog | | | | | | | |
-| Open, Digital | | | | | | | |
-| Enclosed, idle | | | | | | | |
-| Enclosed, Base | | | | | | | |
-| Enclosed, Analog | | | | | | | |
-| Enclosed, Digital | | | | | | | |
-
-Stop if heating accelerates, a supply component reaches 80 °C or a connector or accessible surface reaches 50 °C. Apply lower limits first. Include the underside, lid, feet, guard, contacts, adapter and ambient temperature. Record the case orientation and location of each sensor.
-
-Open issues, failed tests and exclusions ___________________________________
-
-Supplier disposition and authorized signature _______________________________
+The supplier must identify any exclusions, lower operating limits and corrective actions. An untested condition stays unapproved.

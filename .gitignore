@@ -66,3 +66,8 @@ _autosave-*
 /.archive/*/*.md
 /.archive/local/
 
+
+/.archive/rev6-12v/simulation/ltspice/**/*.db
+/.archive/rev6-12v/simulation/ltspice/manufacturer/private/
+!/.archive/rev6-12v/README.md
+!/.archive/rev6-12v/12v-3a-to-8rail-rev6-kicad-netlist.net

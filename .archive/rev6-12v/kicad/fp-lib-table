@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Rail6")(type "KiCad")(uri "${KIPRJMOD}/Rail6.pretty")(options "")(descr "Rev6 local footprints"))
+)

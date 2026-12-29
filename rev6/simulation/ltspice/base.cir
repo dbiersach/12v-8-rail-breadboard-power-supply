@@ -1,28 +1,41 @@
-* Rev 6 + cable + Rev B / BASE / schematic-based behavioral switching study
-* S numbers in closing order: 6, 4, 7, 3, 9, 1, 10
-.param t1=50m t2=1000m t3=48m t4=46m t5=1000m t6=45m t7=47m t8=1000m t9=49m t10=51m t11=1000m
+* Rev 6 19 V / base / behavioral switching study
 .param contact=20m swres=30m capfactor=1
-.param cramp=2.2n iramp=2u swdelay=0
-.param vs=12 vline=12 cable_l=1.5u cable_r=100m ilim=2.565 cen=22n ibias=1.2u
+.param cramp=100n iramp=2u swdelay=1m pulseR=10
+.param vs=19 vline=18.05 cable_l=1.5u cable_r=100m ilim=2.98 cen=22n ibias=1.2u
 .include supply.inc
+.param t1=70m t2=1020m t3=68m t4=66m t5=1020m t6=65m t7=67m t8=1020m t9=69m t10=71m t11=1020m
 .include tester.inc
 .options plotwinsize=0 method=gear threads=2
 .temp 27
-.save V(jack) V(gin) I(Lcable) V(fused) V(qout) V(uv12) V(slew12) I(Blim) V(u4_en) V(u7_en) V(bus) V(tp5) V(tp6) V(n15) V(p5) V(n5) I(L1) I(L2) I(L3) I(L4)
-.save V(tst1) V(tst2) V(tst3) V(tst4) V(tst5) V(tst6) V(tst7) V(tst8) V(tst9) V(tst10) V(tst11) V(tst12) V(tst13) V(tst14) V(tst15) V(tst16) V(tst17) V(tst18) V(tst19) V(tst20) V(tst21)
-.save V(p15v_out) V(p12v_out) V(p5v_out) V(p3v3_out) V(n5v_out) V(n12v_out) V(n15v_out)
-.tran 0 60m 0 25n uic
-.meas tran Pjack AVG (V(jack,gin)*I(Lcable)) FROM 59m TO 60m
-.meas tran VheadP MIN V(tp6) FROM 59m TO 60m
-.meas tran VheadN MAX V(n15) FROM 59m TO 60m
-.meas tran Vpost1 AVG V(tst1,tst3) FROM 59m TO 60m
-.meas tran Vpost2 AVG V(tst2,tst3) FROM 59m TO 60m
-.meas tran Vpost4 AVG V(tst4,tst3) FROM 59m TO 60m
-.meas tran Vpost5 AVG V(tst5,tst3) FROM 59m TO 60m
-.meas tran Vpost7 AVG V(tst7,tst3) FROM 59m TO 60m
-.meas tran Vpost8 AVG V(tst8,tst3) FROM 59m TO 60m
-.meas tran Vpost9 AVG V(tst9,tst3) FROM 59m TO 60m
-.meas tran Plug MAX I(Lcable) FROM 0 TO 500u
-.meas tran Later MAX I(Lcable) FROM 500u TO 45m
-.meas tran PeakL4 MAX I(L4) FROM 0 TO 45m
+.save V(jack) V(gin) I(Lcable) V(fused) V(pch) V(bus) V(tp5) V(tp6) V(n15) V(p5) V(n5) I(L1) I(L2) I(L3) I(L4) I(Blim) I(R56) V(p15v_out) V(p12v_out) V(p5v_out) V(p3v3_out) V(n3v3_out) V(n5v_out) V(n12v_out) V(n15v_out)
+.tran 0 95m 0 40n uic
+.meas tran Pjack AVG (V(jack,gin)*I(Lcable)) FROM 94m TO 95m
+.meas tran Ijack AVG I(Lcable) FROM 94m TO 95m
+.meas tran busmin MIN V(bus) FROM 94m TO 95m
+.meas tran hp MIN V(tp6) FROM 94m TO 95m
+.meas tran hn MAX V(n15) FROM 94m TO 95m
+.meas tran p15 AVG V(p15v_out) FROM 94m TO 95m
+.meas tran p12 AVG V(p12v_out) FROM 94m TO 95m
+.meas tran p5 AVG V(p5v_out) FROM 94m TO 95m
+.meas tran p3v3 AVG V(p3v3_out) FROM 94m TO 95m
+.meas tran n3v3 AVG V(n3v3_out) FROM 94m TO 95m
+.meas tran n5 AVG V(n5v_out) FROM 94m TO 95m
+.meas tran n12 AVG V(n12v_out) FROM 94m TO 95m
+.meas tran n15 AVG V(n15v_out) FROM 94m TO 95m
+.meas tran p15pp PP V(p15v_out) FROM 94m TO 95m
+.meas tran p12pp PP V(p12v_out) FROM 94m TO 95m
+.meas tran p5pp PP V(p5v_out) FROM 94m TO 95m
+.meas tran p3v3pp PP V(p3v3_out) FROM 94m TO 95m
+.meas tran n3v3pp PP V(n3v3_out) FROM 94m TO 95m
+.meas tran n5pp PP V(n5v_out) FROM 94m TO 95m
+.meas tran n12pp PP V(n12v_out) FROM 94m TO 95m
+.meas tran n15pp PP V(n15v_out) FROM 94m TO 95m
+.meas tran plug MAX I(Lcable) FROM 0 TO 1m
+.meas tran running MAX I(Lcable) FROM 1m TO 95m
+.meas tran pulse INTEG (I(R56)*I(R56)*10) FROM 0 TO 1m
+.meas tran lowbus MIN V(bus) FROM 80m TO 85m
+.meas tran pk1 MAX I(L1) FROM 65m TO 95m
+.meas tran pk2 MAX I(L2) FROM 65m TO 95m
+.meas tran pk3 MAX I(L3) FROM 65m TO 95m
+.meas tran pk4 MAX I(L4) FROM 65m TO 95m
 .end

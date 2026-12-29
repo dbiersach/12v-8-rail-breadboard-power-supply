@@ -1,0 +1,44 @@
+* Rev 6 input only. Hot insertion sensitivity with U12 off.
+Vground gin 0 0
+.param vs=19.95 vline=19.95
+.step param cable_r list 30m 150m
+.step param cable_l list .3u 3u
+.step param capfactor list .4 1.2
+.step param pulseR list 9.5 10.5
+.step param junction list .3n 2n
+.param residual=9
+Vadapter src gin PWL(0 {vs} 80m {vs} 80.1m {vline} 85m {vline} 85.1m {vs})
+Bsource src reservoir I=limit(V(src,reservoir)/.035,0,3.42)
+Csource reservoir gin 680u Rser=40m IC={vs}
+Lcable reservoir jack {cable_l} Rser={cable_r}
+RF1 jack fused 25m
+* Simplified TVS knee and estimated junction capacitance
+D2 fused tvmid TV22
+D2b gin tvmid TV22
+.model TV22 D(Ron=.22 Roff=100Meg Vfwd=.6 Vrev=23.8)
+Ctv fused gin {junction} Rser=.15
+R56 fused pch {pulseR}
+R57 fused gate 47k
+R58 gate gin 47k
+C73 fused gate 100n IC={residual}
+C80 fused gate 100n IC={residual}
+D16 gate fused Z12
+.model Z12 D(Ron=3 Roff=1G Vfwd=.7 Vrev=12)
+SQ1 fused pch fused gate BYPASS
+.model BYPASS SW(Ron=.018 Roff=1G Vt=3 Vh=-.5)
+Dbody pch fused SCH
+C61 pch gin {1u*capfactor} Rser=8m
+C70 pch gin {10u*capfactor} Rser=5m
+
+.model SCH D(Ron=40m Roff=10Meg Vfwd=.38)
+Rctrl pch gin 420.2k
+.options plotwinsize=0 method=gear threads=1
+.temp 27
+.tran 0 1m 0 10n uic
+.save I(Lcable) V(fused) I(D2b) I(R56) V(pch)
+.meas tran plug MAX I(Lcable)
+.meas tran vpeak MAX V(fused)
+.meas tran tvs MAX abs(I(D2b))
+.meas tran ppeak MAX (I(R56)*I(R56)*{pulseR})
+.meas tran energy INTEG (I(R56)*I(R56)*{pulseR})
+.end

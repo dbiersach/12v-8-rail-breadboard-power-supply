@@ -1,11 +1,11 @@
-# 12 V breadboard power supply with eight rails
+# Breadboard power supplies
 
-The Rev 5 and Rev 6 boards each convert one isolated, regulated 12 V DC input into seven fixed voltages. All seven share a common ground, which counts as the eighth rail. The Rev B tester plugs directly into Rev 5. Rev 6 uses a [reusable test cable](rev6/README.md#rev-b-test-cable). Never plug the tester directly into Rev 6 because the load resistors would have no ground return.
+Rev 5 takes 12 V and supplies seven voltages plus ground. **Keep the 19 V adapter away from Rev 5.** The Rev 6 prototype takes 19 V and supplies eight voltages plus one ground. The Rev B tester plugs directly into Rev 5. Its ground contacts land on live outputs on Rev 6. Use only a supplier-verified [adapter cable](rev6/README.md#rev-b-test-cable) for Rev 6.
 
 | Supply | Theory of operation | Design status |
 |---|---|---|
 | Rev 5 | [Markdown](rev5/manual/Theory-of-Operation.md) · [Rev 5 PDF](rev5/manual/Theory-of-Operation.pdf) | See the [inrush assessment](rev5/manual/Theory-of-Operation.md#p76) and [D1 cooling options](rev5/manual/Theory-of-Operation.md#p77). |
-| Rev 6 | [Markdown](rev6/manual/Theory-of-Operation.md) · [Rev 6 PDF](rev6/manual/Theory-of-Operation.pdf) | [Unbuilt prototype](rev6/README.md) with an input eFuse and delayed inverter startup. Supplier review and qualification remain open. |
+| Rev 6 | [Markdown](rev6/manual/Theory-of-Operation.md) · [Rev 6 PDF](rev6/manual/Theory-of-Operation.pdf) | [Unbuilt prototype](rev6/README.md) with eight 500 mA design targets. Cooling and reconnection surge tests block release. |
 
 ![Rev 5 power supply, component side](rev5/renders/board-top.png)
 
@@ -23,9 +23,21 @@ The Rev 5 and Rev 6 boards each convert one isolated, regulated 12 V DC input in
 | Circuits with single and split supplies | [Three operational amplifier examples](rev5/manual/Theory-of-Operation.md#p57) |
 | Datasheets and tutorials | [Reading list](rev5/manual/Theory-of-Operation.md#p63) |
 
-## Pin assignments and test limits
+## Rev 6 connector and power budget
 
-Both boards are prototypes. The limits below apply to initial tests in open air. The supplier must verify continuous loads, protection and temperatures in the intended enclosure. For commissioning, the engineer uses an isolated bench supply with current limiting and monitoring. The intended adapter supplies isolated, regulated 12 V DC at 3 A through a 5.5 × 2.1 mm plug with a positive center contact.
+With J1 on the left and the components facing you, the right-hand socket reads from top to bottom as follows.
+
+| J2 pin | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
+|---|---|---|---|---|---|---|---|---|---|
+| Output V | +15 | +12 | +5 | +3.3 | GND | -3.3 | -5 | -12 | -15 |
+
+The design calls for an isolated, regulated 19 V, 3.42 A adapter with a 5.5 × 2.5 mm center-positive plug. A load of 500 mA on all eight outputs would draw 35.3 W at nominal voltage. One polarity alone can put 2 A on J2.5. The [guide](rev6/manual/Theory-of-Operation.md) explains why the closed case and live insertion are outside the proposed operating conditions.
+
+![19 V Rev 6 supply](rev6/renders/rev6-3d-top.png)
+
+## Rev 5 pin assignments and test limits
+
+Rev 5 is a prototype. The limits below apply to initial tests in open air. The supplier must verify continuous loads, protection and temperatures in the intended enclosure. For commissioning, the engineer uses an isolated bench supply with current limiting and monitoring. The intended adapter supplies isolated, regulated 12 V DC at 3 A through a 5.5 × 2.1 mm plug with a positive center contact.
 
 With the components facing you and J1 on the left, pin 1 is at the bottom of J2. The table follows the socket from bottom to top.
 
@@ -34,9 +46,9 @@ With the components facing you and J1 on the left, pin 1 is at the bottom of J2.
 | Output V | −15 | −12 | −5 | GND | +3.3 | +5 | GND | +12 | +15 |
 | Individual test limit (A) | 0.50 | 0.10 | 0.50 | N/A | 0.25 | 0.50 | N/A | 0.10 | 0.50 |
 
-Both boards provide ground at J2.4 and J2.7. Only Rev 5 has four more ground contacts at J3. During testing, the engineer must keep measured output below 20 W and DC input below 30 W. The individual limits add up to more power than the board allows. The sum of the current magnitudes must also stay below 1 A for each pair of outputs that shares a converter (+5 V and +3.3 V, +15 V and +12 V, −15 V and −12 V).
+Rev 5 provides ground at J2.4 and J2.7 and has four more ground contacts at J3. During testing, the engineer must keep measured output below 20 W and DC input below 30 W. The individual limits add up to more power than the board allows. The sum of the current magnitudes must also stay below 1 A for each pair of outputs that shares a converter (+5 V and +3.3 V, +15 V and +12 V, −15 V and −12 V).
 
-SW1 leaves the input circuit live. Before changing connections, the engineer must disconnect J1 and all other sources, including USB VBUS, and verify discharge as described in the [Rev 5](rev5/manual/Theory-of-Operation.md#p45) or [Rev 6](rev6/manual/Theory-of-Operation.md#p45) test procedure.
+SW1 leaves the input circuit live. Before changing connections, the engineer must disconnect J1 and all other sources, including USB VBUS, and verify discharge as described in the [Rev 5](rev5/manual/Theory-of-Operation.md#p45) or [Rev 6](rev6/manual/Theory-of-Operation.md#supplier-tests) test procedure.
 
 ## Rev 5 board temperatures under the Digital load
 
@@ -49,7 +61,7 @@ In a 25 °C room with still air, the [Rev 5 thermal model](rev5/manual/Theory-of
 | Board | Design | Hardware references |
 |---|---|---|
 | [Rev 5](rev5/README.md) | [KiCad project](rev5/kicad/) · [Schematic](rev5/12v-3a-to-8rail-rev5-schematic.pdf) · [Assembly map](rev5/renders/assembly-top.svg) | [Fabrication and assembly data](rev5/jlcpcb/) · [Initial test record](rev5/verification/supplier-test-record.md) |
-| [Rev 6](rev6/README.md) | [KiCad project](rev6/kicad/) · [Schematic](rev6/12v-3a-to-8rail-rev6-schematic.pdf) · [Assembly locator](rev6/renders/assembly-locator.pdf) | [Supplier requirements](rev6/README.md) · [Fabrication and assembly data](rev6/jlcpcb/) · [Checks](rev6/verification/release-checks.txt) |
+| [Rev 6](rev6/README.md) | [KiCad project](rev6/kicad/) · [Schematic](rev6/19v-8rail-rev6-schematic.pdf) · [Assembly locator](rev6/renders/assembly-locator.pdf) | [Supplier requirements](rev6/README.md) · [Fabrication and assembly data](rev6/jlcpcb/) · [Checks](rev6/verification/release-checks.txt) |
 | Rev B | [KiCad project](rev5_tester_revB/kicad/) · [Schematic](rev5_tester_revB/kicad/rev5-load-tester-revB-schematic.pdf) · [Probe map](rev5_tester_revB/renders/tester-B-probe-points.png) | [Fabrication and assembly data](rev5_tester_revB/jlcpcb/) · [Mechanical drawings](rev5_tester_revB/mechanical/) · [Load sets](rev5_tester_revB/verification/load-sets.csv) |
 
 Open each project in KiCad 10 with the standard libraries and its local library tables. The [hardware requirements](rev5/manual/Theory-of-Operation.md#p44) cover work beyond the board order. The supplier must fill and cap the thermal vias, solder the headers and all other parts, verify resistor clearances and install the feet, supports, fittings, guard and correct masks. The quote must include electrical and mechanical tests, the adapter and leads, plus any required enclosure machining, installation and testing.
@@ -58,13 +70,13 @@ The [assembly drawing](rev5_tester_revB/Rev%20B%20assembly%20drawing.pdf) specif
 
 ![Rev B switched loads and measurement posts](rev5_tester_revB/renders/tester-B-probe-points.png)
 
-The tester and supply need independent supports with the supply outside its case. With power disconnected, the engineer checks the P3 return to J3 on Rev 5 or through the cable to J2.4 on Rev 6 before each run. Every selected switch must belong to one [permitted profile](rev5/manual/Theory-of-Operation.md#p51). Never close all eleven switches. The resistors can get hot enough to burn skin.
+The tester and supply need independent supports with the supply outside its case. With power disconnected, the engineer checks the P3 return to J3 on Rev 5 or through the cable to J2.5 on Rev 6 before each run. Every selected switch must belong to one [permitted profile](rev5/manual/Theory-of-Operation.md#p51). Never close all eleven switches. The resistors can get hot enough to burn skin.
 
 ## Simulation records
 
 ### Rev 6 input and load studies
 
-The [Rev 6 decks and data](rev6/simulation/ltspice/) cover the three profiles, delayed turn-on, a line disturbance, timing variation and a [729-case R56 pulse study](rev6/simulation/ltspice/README.md#r56-pulse-rating). The [TI comparison](rev6/simulation/ltspice/manufacturer/) starts with charged rails. Read the [model limits](rev6/manual/Theory-of-Operation.md#p37) before interpreting the input and output power difference as heat.
+The [Rev 6 LTspice studies](rev6/simulation/ltspice/) cover startup, the three tester profiles, single-polarity loads, all eight outputs together, line variation, higher resistance and input interruptions. The [results](rev6/simulation/ltspice/results.csv) separate jack power from socket power.
 
 ### Rev 5 manufacturer model comparison
 
