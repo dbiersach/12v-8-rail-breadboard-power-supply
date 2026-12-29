@@ -166,7 +166,7 @@ The 6 W row tests the loss budget. Weak cooling fails the 60 °C requirement the
 
 The 150 × 100 mm board specifies four copper layers, 2 oz outer and 1 oz inner. Filled, capped vias carry heat from the regulator pads into copper on the back. Eleven electrically insulating thermal pads couple those regions to a 3 mm aluminum base with twelve 20 mm fins.
 
-The [mechanical drawing](../mechanical/passive-cooling.pdf) and [pad centers](../mechanical/pad-centers.csv) locate the parts. The integrator must supply and fit the cooler, insulating hardware, guard and feet. Keep at least 15 mm of air below the fins. Verify contact pressure, board bow and electrical isolation. Anodizing alone cannot provide the insulation.
+The [mechanical drawing](../mechanical/passive-cooling.pdf) and [one-piece model](../mechanical/rev6-heat-sink.step) define the cooler. Read the [pad centers](../mechanical/pad-centers.csv) from the component side, with the origin at the lower left. U8 lies at (124, 84) mm and U11 at (122.7, 69.3) mm. Use all eleven sites. The integrator must supply and fit the cooler, insulating hardware, guard and feet. Keep at least 15 mm of air below the fins. Verify contact pressure, board bow and electrical isolation. Anodizing alone cannot provide the insulation.
 
 ### Automatic restart
 
@@ -231,4 +231,4 @@ R56 and R57 are [Yageo SR1206JR-7W10RL](https://jlcpcb.com/partdetail/C874067), 
 
 The [design checks](../verification/release-checks.txt) cover the board, parts, placements and archive. Some schematic symbols use passive pins. Electrical rules cannot verify their function, thermal performance or safe operation. The supplier must inspect solder mask, paste apertures, via fill, copper thickness, feedback routing, switching loops and the narrowest current paths. Confirm effective ceramic capacitance at bias and inductor saturation at temperature.
 
-The [supplier scope](../README.md#supplier-scope) includes insulated supports, a guard, hardware, adapter, leads and test results. The [board model](../19v-8rail-rev6-board.step) includes the cooler and pads. The integrator must complete the supports, hardware and guard. No quote, stock reservation, production approval or physical qualification accompanies this review package.
+The [quotation request](../quotation/Rev6-turnkey-RFQ.pdf) includes insulated supports, a guard, hardware, adapter, leads and test results. The [board model](../19v-8rail-rev6-board.step) includes the cooler and pads. The integrator must complete the supports, hardware and guard. No quote, stock reservation, production approval or physical qualification accompanies this review package.

@@ -2,6 +2,8 @@
 
 **Engineering prototype. Hold for review.** The board has eight voltage outputs with a simultaneous design target of 500 mA each. Eight LMR36520FADDAR stages feed the outputs from the protected bus. The 150 × 100 mm board uses a passive aluminum heat sink. In 30 °C still air, the higher-loss model estimates a 48.3 °C hot spot with the middle cooling assumptions and 56.5 °C with weak cooling. A 6 W stress case reaches 67.5 °C with weak cooling. No continuous rating applies until a supplier qualifies the hardware. **The supply can restart automatically after cooling.**
 
+[Turnkey quotation package](quotation/Rev6-turnkey-RFQ.zip) · [Scope and acceptance criteria](quotation/Rev6-turnkey-RFQ.pdf) · [Price schedule](quotation/price-schedule.csv)
+
 ![Component side of the 19 V prototype](renders/rev6-3d-angle.png)
 
 Use an isolated, regulated 19 V, 3.42 A (65 W) source with a 5.5 × 2.5 mm center-positive plug. Never connect 19 V to the 12 V supply. With the components up and J1 on the left, J2 runs from +15 V at the top to -15 V at the bottom. Only pin 5 is ground. The [theory guide](manual/Theory-of-Operation.md) and [PDF](manual/Theory-of-Operation.pdf) cover current paths, limits and supplier tests.
@@ -14,7 +16,7 @@ Use an isolated, regulated 19 V, 3.42 A (65 W) source with a 5.5 × 2.5 mm cente
 | [STEP model](19v-8rail-rev6-board.step), [top](renders/rev6-3d-top.png) and [bottom](renders/rev6-3d-bottom.png) | Component bodies include generic proxies. Verify clearances and plug reach on actual supplier samples. |
 | [Assembly drawing](renders/assembly-locator.pdf), [SVG](renders/assembly-top.svg) and [copper](renders/copper-layers.pdf) | Compare component orientation and paths on all four layers. |
 | [Fabrication ZIP](jlcpcb/19v-8rail-rev6-gerbers.zip), [BOM](jlcpcb/19v-8rail-rev6-jlcpcb-bom.csv) and [placements](jlcpcb/19v-8rail-rev6-jlcpcb-cpl.csv) | For quotation and engineering review only. The supplier must confirm parts and rotations. |
-| [Heat sink](renders/rev6-3d-sink.png), [drawing](mechanical/passive-cooling.pdf), [machining profile](mechanical/sink-profile.dxf), [thermal pads](mechanical/pad-centers.csv) and [parts](mechanical/integration-bom.csv) | The STEP model shows the plate, twelve fins and eleven insulating pads. The integrator supplies and installs all hardware. |
+| [Heat sink](renders/rev6-3d-sink.png), [drawing](mechanical/passive-cooling.pdf), [one-piece STEP](mechanical/rev6-heat-sink.step), [machining profile](mechanical/sink-profile.dxf), [thermal pads](mechanical/pad-centers.csv) and [parts](mechanical/integration-bom.csv) | The STEP model shows the plate, twelve fins and eleven insulating pads. The integrator supplies and installs all hardware. |
 | [PCB assembly requirements](jlcpcb/README.md) | Fabrication options, placement checks and supply status |
 | [Checks](verification/release-checks.txt), [ERC](verification/erc.rpt), [DRC](verification/drc.rpt) and [test record](verification/supplier-test-record.md) | Design checks and blank supplier acceptance record |
 | [LTspice](simulation/ltspice/) | Behavioral models, trace samples and calculated heat estimates |

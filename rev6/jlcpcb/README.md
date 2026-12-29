@@ -2,6 +2,12 @@
 
 **Engineering hold.** The [fabrication ZIP](19v-8rail-rev6-gerbers.zip), [BOM](19v-8rail-rev6-jlcpcb-bom.csv) and [placements](19v-8rail-rev6-jlcpcb-cpl.csv) describe a prototype for review. The [acceptance record](../verification/supplier-test-record.md) has no hardware measurements.
 
+## Turnkey quotation
+
+The [complete quotation package](../quotation/Rev6-turnkey-RFQ.zip) includes the board files, mechanical drawings, test requirements and price schedule. The outer ZIP is for engineering review. Only the inner Gerber ZIP contains board fabrication data. The BOM and CPL cover the populated board. The integrator also supplies and installs the entire cooling assembly and guard.
+
+Request written acceptance of the [mechanical work](https://jlcpcb.com/help/article/introduction-smt-mechanical-assembly-components) and [functional tests](https://jlcpcb.com/help/article/functional-test-service). For JLCPCB review, use the assembly sequence in the [quotation request](../quotation/Rev6-turnkey-RFQ.pdf) as the detailed PCBA remark. Confirm a named supplier for machining, integration and full-load tests. Catalog matching alone leaves those services unconfirmed.
+
 ## PCB supplier
 
 Quote four copper layers on 1.6 mm FR-4. The finished outline measures 150 × 100 mm. Use the KiCad stack as a thickness target with 70 µm outer copper and 35 µm inner copper. Confirm the available [four-layer process](https://jlcpcb.com/features/4-layer-pcb), stack, finished hole sizes, clearances, mask dams and via treatment in writing. Do not silently substitute lighter copper.
