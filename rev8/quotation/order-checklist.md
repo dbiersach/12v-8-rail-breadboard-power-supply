@@ -16,6 +16,7 @@ Only the inner ZIP belongs in the PCB upload field. The placement file in verifi
 
 ## Before authorizing manufacture
 
+- [ ] Match the supplier's rear view to the [bonding drawing](../mechanical/REV8-bonding.pdf), [center coordinates](../mechanical/heatsink-positions.csv) and [inspection form on page 25](../output/pdf/Rev8-Bench-Test-Guide.pdf#page=25). With J1 on the right, measure from the rear lower left. HS1 stays behind U12, HS2 behind U5, HS3 near U18 and HS4 near U17. The [placement trials](../simulation/thermal/four_heatsinks/placement.md) use front-view coordinates and are for analysis only.
 - [ ] JLCPCB confirms the [underside process and PCBA remark](../mechanical/heatsink-bonding.md) in writing. Require eight installed C286230 heatsinks for the pair, insulating 3M 8810 tape, fixture support, inspection and a signed page 25 for each unit. Hold the job if the proposed bond or sourcing is unavailable.
 
 - [ ] JLCPCB confirms two complete, assembled units and identifies any minimum lot or surplus board charges. Obtain a firm total for the [quoted scope](Rev8-turnkey-RFQ.md) including tooling, labor, test fixtures, shipping, tax and duties. The [estimate](../verification/cost-review.md) excludes some of these charges.

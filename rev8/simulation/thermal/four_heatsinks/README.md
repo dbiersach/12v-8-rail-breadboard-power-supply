@@ -6,6 +6,8 @@ At 25 °C ambient and 500 mA on each of the ten outputs, the steady-state model 
 
 ![REV8 front and underside at 25 °C with ten simultaneous 500 mA loads](../../../verification/thermal/bonded-plugtyp-25C.png)
 
+The [placement study](placement.md) compares 11 alternative layouts. The coolest trial lowers the peak to 48.02 °C but raises the underside peak from 41.95 °C to 44.60 °C. Moving the same four heatsinks cannot reach 45 °C under the model assumptions.
+
 ## Assumed heat path
 
 The [electrical terms](../measurements.csv) from [plugtyp.cir](../plugtyp.cir) give 3.739 W at 19 V at J1. The [four-layer calculation](../board_model.py) uses the actual copper and plated holes, a 0.5 mm grid and linear heat transfer to still air. The guarded front and rear coefficients are 5 and 6 W/(m²·K). The [assembly file](../../../mechanical/heatsink-positions.csv) gives four 14 mm square bases. HS3 and HS4 sit 6 mm toward the top edge from U18 and U17 so neither bond crosses printed text.

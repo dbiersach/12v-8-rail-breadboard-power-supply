@@ -14,13 +14,19 @@ For a single 9 V battery circuit, J4.3 supplies +9 V and J4.2 carries the return
 
 Disconnect every source and verify discharge before wiring or moving SW2. A forward overload requests shutdown of all ten rails. SW3 releases the fault memory on reset. A thermal trip can clear automatically. The 25, 50, 100 and 500 mA settings are nominal per-rail targets. R55 is 5.36 kΩ, 1% (C25973). The [low-line study](verification/input-margin.md) predicts regulation at 500 mA on all ten rails. A continuous rating requires bench verification of protection, voltage and temperature with the supplied adapter and installed guard.
 
-The supplier bonds four [XSD1690-058 heatsinks](mechanical/heatsink-bonding.md) beneath the board with 3M 8810 insulating thermal tape. HS1 and HS2 sit behind U12 and U5. HS3 and HS4 sit near U18 and U17, shifted to clear the back legend. JLCPCB must confirm this secondary operation and tape supply. The 413 soldered parts and protection settings stay the same.
+## Fanless cooling for REV8
+
+The [bonding drawing](mechanical/REV8-bonding.pdf) defines the final positions of all four [XSD1690-058 heatsinks](mechanical/heatsink-bonding.md). HS1 and HS2 sit behind U12 and U5. HS3 and HS4 sit 6 mm toward the top edge from U18 and U17 to clear the back legend. JLCPCB must confirm that it can supply the 3M 8810 insulating tape and bond and inspect all four heatsinks after soldering. The [installation list](mechanical/integration-bom.csv) covers this work separately from the 413 soldered parts.
 
 ![REV8 underside with four bonded heatsinks](renders/rev8-underside-angle-heatsinks.png)
 
-At 25 °C ambient with 19 V at J1, the [four-heatsink model](simulation/thermal/four_heatsinks/README.md) predicts a 48.5 °C peak near U18 at 500 mA on all ten rails and 38.8 °C near R123 at 50 mA on ±15 V and ±3.3 V. At 30 °C ambient full load reaches 53.5 °C. None of these estimates establishes a continuous rating. Keep 20 mm clear below every fin. Inspect the bonds before powered tests.
+At 25 °C ambient with 19 V at J1, the [four-heatsink model](simulation/thermal/four_heatsinks/README.md) predicts a 48.5 °C peak near U18 at 500 mA on all ten rails and 38.8 °C near R123 at 50 mA on ±15 V and ±3.3 V. At 30 °C ambient full load reaches 53.5 °C. The [placement study](simulation/thermal/four_heatsinks/placement.md) shows why the design keeps HS1 behind U12. The coolest alternative lowers the front peak by only 0.47 °C while raising the underside peak by 2.65 °C. Neither layout meets the 45 °C target at full load in a 25 °C room.
+
+Keep at least 20 mm clear below every fin. The supplier must inspect the bonds and record the results on page 25 of the test guide before applying power.
 
 Keep the board and underside behind ventilated insulating barriers. The 60 °C trip does not protect against skin burns. Apply the separate access and contact-temperature checks on page 24 of the [test guide](output/pdf/Rev8-Bench-Test-Guide.pdf) before classroom use.
+
+## Electrical studies and project files
 
 The [J6.1 study](simulation/ltspice/asymmetry/README.md) covers the -3.3 V rail when only one polarity carries a load. R122 (39 Ω) and R123 (180 Ω) also draw 15.4 mA at idle. Both are 0.1% parts rated at ±25 ppm/°C. R122 uses Vishay TNPW060339R0BEEA (C4311743) and R123 uses Yageo RT0603BRD07180RL (C705730). The [marking at J1](renders/j1-adapter.png) gives the required adapter rating of 19 V DC, 4.74 A.
 
