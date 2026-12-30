@@ -1,0 +1,19 @@
+# Optional cooling for the REV8 prototype
+
+This comparison covers hypothetical 12 mm patches and an unused fan proposal. The [quoted assembly](../../mechanical/heatsink-bonding.md) uses four bonded 14 mm heatsinks without a fan. Use the [installed configuration estimates](../../simulation/thermal/four_heatsinks/README.md) for that design.
+
+## Fan placement
+
+From the component side with J1 at left, start 54 mm from the left and 41 mm from the top. This puts the hub above the space between L9 and L12. Bring air in through the guard, blow down across both converter columns and provide protected outlets near the edges. Keep the input, temperature probes, sockets and controls accessible. Use a guard that maintains airflow when the fan stops. Check for unexpected cooling of U14 and U19 relative to nearby hot components.
+
+The [CG2510H12-IP67 drawing, page 2](https://cdn.shopify.com/s/files/1/0447/3693/files/CG2510H12-IP67_840556070306_-_Shopify.pdf?v=1662100468) gives 20.0 ± 0.3 mm pitch on both axes, 2.8 ± 0.3 mm holes and a 25.5 ± 0.5 mm square frame, 10.5 ± 0.5 mm thick. The four fan centers project to X = 44 and 64 mm and Y = 31 and 51 mm in the same top-left coordinate system. The two right centers hit the C141 and C305 lands. The left centers lie about 0.4 mm from C137 and C301 lands. Do not drill the PCB. Its [four 3.5 mm holes](../../gerbers/19v-10rail-rev8-NPTH.drl) have a 173 × 103 mm pitch.
+
+The supplier would need to provide the machined insulating guard, supports, finger protection, matching fasteners with retention and insulation, strain relief, a keyed prewired mating lead and a dedicated regulated 12 V supply with protection and startup margin. Confirm connector polarity and pinout. The two-wire fan provides no speed feedback through the third position. Keep the 19 V input and all experiment outputs separate from fan power. Verify installed flow, noise, ripple, contact temperatures and loss of cooling before relying on the fan. The drawing is a placement study, not a machining template.
+
+## How to interpret the [comparison table](optional-cooling.csv)
+
+The Python calculation uses the [REV8 four-layer model](../../simulation/thermal/README.md) with a 0.5 mm grid, guarded heat transfer of 5 and 6 W/(m²·K) on the front and rear, and the saved LTspice heat sources for [plugtyp.cir](../../simulation/thermal/plugtyp.cir) and [loss.cir](../../simulation/thermal/loss.cir). Each case loads all ten outputs at 500 mA. The extra-loss case omits shutdown and is for sensitivity only. All table coordinates start at the upper left, including rear positions projected onto the component side.
+
+The airflow comparison moves the same assumed cooling pattern to 12 positions. For radial distance r in mm, add 26 × exp(−0.5 × (r/19)^2) × (1 − 0.65 × exp(−0.5 × (r/5)^2)) W/(m²·K) to the front. The weaker center represents the motor hub. This pattern does not come from either fan's flow curve. It omits obstructions, air heating, back pressure, motor losses and recirculation. The best two nominal locations differ by 0.14 °C. Treat them as one region. The table cannot predict an installed temperature or establish a 45 °C limit.
+
+The separate passive study assumes electrically insulated 12 × 12 mm rear contacts. Each replaces the local air film with a uniform net path to room air through the bond and sink. The nominal assumption is 60 K/W per site. The 30 and 100 K/W cases test sensitivity. Centers in mm from the left and top are U12 (19, 24.5), U5 (42, 13.5), U18 (87, 48.5), U17 (42, 53), U2 (42, 33) and U7 (87, 72.5). The U18 patch sits 4.5 mm toward the top edge to clear the back legend. Confirm insulation, bond retention, airflow, graphics, access and underside clearance before specifying a part. [JLCPCB requires manual review of heatsink installation](https://jlcpcb.com/help/article/introduction-smt-mechanical-assembly-components).

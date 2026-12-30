@@ -1,0 +1,36 @@
+* Rev 8 INA214 19 V / positive / fitted / behavioral averaged stage study
+.param contact=20m swres=30m capfactor=1
+.param cramp=100n iramp=2u swdelay=1m pulseR=10 damping=10 inputL=10u inputDCR=22m localC=220n
+.param vs=19 vline=18.05 cable_l=1.5u cable_r=.100 cen=22n ibias=1.2u
+.param rset=5.36k rscale=1 efactor=1 ron12=31m extrap=0
+.param rb=39 rt=180 ref13=0.6 coupling=1 reverse13=0 storage=1
+.include divider.inc
+
+Ip15 p15v_out ret15 PWL(0 0 251m 0 252m .5)
+Ip12 p12v_out ret12 PWL(0 0 251m 0 252m .5)
+Ip5 p5v_out ret5 PWL(0 0 251m 0 252m .5)
+Ip3v3 p3v3_out ret3v3 PWL(0 0 251m 0 252m .5)
+In3v3 ret3v3 n3v3_out PWL(0 0 251m 0 252m 0)
+In5 ret5 n5v_out PWL(0 0 251m 0 252m 0)
+In12 ret12 n12v_out PWL(0 0 251m 0 252m 0)
+In15 ret15 n15v_out PWL(0 0 251m 0 252m 0)
+Ip9 p9v_out ret9 PWL(0 0 251m 0 252m .5)
+In9 ret9 n9v_out PWL(0 0 251m 0 252m 0)
+.options plotwinsize=0 method=gear threads=2
+.temp 27
+.save V(hv) V(qout) V(enable) I(Bsource) V(ret15) V(ret12) V(ret9) V(ret5) V(ret3v3) V(p9v_out) V(n9v_out) V(n9v_local) V(rawp9) V(rawn9) V(n3v3_local) V(n5v_local) V(n12v_local) V(n15v_local) I(R250) I(B35) V(aux5) V(ldoin) V(resetn) I(R200) I(R207) V(jack) V(gin) I(Lcable) V(fused) V(pch) V(bus) V(tp5) V(tp6) V(rawn15) V(ctrl3) V(ctrl5) V(ctrl1) V(ctrl2) V(ctrl13) V(ctrl7) V(ctrl6) V(ctrl4) I(Blim) I(R56) I(R57) I(L7) V(p15v_out) V(p12v_out) V(p5v_out) V(p3v3_out) V(n3v3_out) V(n5v_out) V(n12v_out) V(n15v_out)
+.tran 0 275m 0 1u uic
+Rreturn15 ret15 0 35m
+Rreturn12 ret12 0 35m
+Rreturn9 ret9 0 35m
+Rreturn5 ret5 0 35m
+Rreturn3v3 ret3v3 0 35m
+.meas tran pre AVG V(n3v3_out) FROM 259m TO 259.99m
+.meas tran dipmin MIN V(n3v3_out) FROM 260m TO 265m
+.meas tran swing PARAM 1000*(pre-dipmin)
+.meas tran pinmin MIN V(n3v3_out) FROM 250m TO 275m
+.meas tran pinmax MAX V(n3v3_out) FROM 250m TO 275m
+.meas tran endmin MIN V(n3v3_out,ret3v3) FROM 250m TO 275m
+.meas tran endmax MAX V(n3v3_out,ret3v3) FROM 250m TO 275m
+.meas tran pjack AVG (V(jack,gin)*I(Lcable)) FROM 274m TO 275m
+.end
