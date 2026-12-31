@@ -187,17 +187,17 @@ Biq6 0 n15 I=.004*limit(-V(n15)/10,0,1)
 Biq2 p5 0 I=.0005*limit(V(p5)/3,0,1)
 * TI TPS54302
 .subckt tiTPS54302 boot en sw vin fb refpin
-.include ../../../../rev5/simulation/ltspice/manufacturer/private/SLVMBL9.lib
+.include ../../../../../rev5/simulation/ltspice/manufacturer/private/SLVMBL9.lib
 Xcore boot en refpin sw vin fb TPS54302_TRANS STEADY_STATE=1
 .ends tiTPS54302
 * TI TPS55340
 .subckt tiTPS55340 sw vin soft freq fb comp refpin
-.include ../../../../rev5/simulation/ltspice/manufacturer/private/SLVMD92.lib
+.include ../../../../../rev5/simulation/ltspice/manufacturer/private/SLVMD92.lib
 Xcore sw sw refpin sw vin vin soft refpin refpin refpin refpin refpin refpin refpin freq fb comp TPS55340_TRANS SS=1
 .ends tiTPS55340
 * TI TPS54560
 .subckt tiTPS54560 boot comp en fb rt sw vin refpin
-.include ../../../../rev5/simulation/ltspice/manufacturer/private/limited.lib
+.include ../../../../../rev5/simulation/ltspice/manufacturer/private/limited.lib
 E0 u0 0 boot refpin 1
 V0 u0 m0 0
 F0 boot refpin V0 1
@@ -223,7 +223,7 @@ Xcore m0 m1 m2 m3 0 m4 m5 m6 0 TPS54560_TRANS FAST=1
 .ends tiTPS54560
 * TI TPS25921A
 .subckt tiTPS25921A en flt ilim out ovp ss vin refpin
-.include ../../../../rev5/simulation/ltspice/manufacturer/private/SLVMAE6.lib
+.include ../../../../../rev5/simulation/ltspice/manufacturer/private/SLVMAE6.lib
 Xcore en flt refpin ilim out ovp ss vin TPS25921A_TRANS
 .ends tiTPS25921A
 * DC paths for otherwise isolated nodes
