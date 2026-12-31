@@ -12,7 +12,7 @@ Send the [quotation ZIP](Rev10-turnkey-RFQ.zip) for engineering review. The [one
 | Assembly BOM | [72 manufacturer part numbers](../../rev10/jlcpcb/19v-10rail-rev10-jlcpcb-bom.csv) |
 | Component placement | [413 placements](../../rev10/jlcpcb/19v-10rail-rev10-jlcpcb-cpl.csv) |
 
-Only the inner ZIP belongs in the PCB upload field. The placement file in verification uses KiCad origins. Use the JLCPCB CPL above for assembly. The [checksums](review-checksums.sha256) use paths relative to the REV10 directory.
+Only the inner ZIP belongs in the PCB upload field. The placement file in verification uses KiCad origins. Use the JLCPCB CPL above for assembly. The [checksums](review-checksums.sha256) use paths relative to the rev10_review directory.
 
 Require Review Before Payment. Disable automatic confirmation of both production artwork and parts placement. Select six layers with epoxy-filled and copper-capped vias. Attach the RFQ ZIP under Other requirements and Function test. Ask for separate prices for depaneling and the basic factory test. Request a hold on unsupported operations and all substitutions.
 
