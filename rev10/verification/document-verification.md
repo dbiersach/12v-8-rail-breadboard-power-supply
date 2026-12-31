@@ -1,20 +1,20 @@
-# Rev 10 document verification and proposed updates
+# Rev 10 document verification
 
 I checked the [theory guide](../manual/Theory-of-Operation.pdf), the [bench test guide](../output/pdf/Rev10-Bench-Test-Guide.pdf), the [simulations](../simulation/ltspice/README.md) and the [thermal maps](thermal) against the netlist, the PCB file and the manufacturers' data sheets. The circuit stays as designed.
 
-**I found no wiring errors. The documents do have one major problem: they probably understate the temperature at U4 and U6, even at light load.** The documents also leave out three conditions a classroom is likely to meet: capacitors on the outputs, a second supply on an output and startup into a heavy load.
+**I found no wiring errors. The main concern is heat at U4 and U6, even at light load. The saved thermal maps probably understate it.** The guides also needed three conditions a classroom is likely to meet: capacitors on the outputs, a second supply on an output and startup into a heavy load. Both guides include them. A section near the end lists the files that still need work.
 
-Everything here is calculation or simulation. No Rev 10 board has been built or measured. This file proposes changes to the two guides. The guides themselves are unedited.
+Everything here is calculation or simulation. No Rev 10 board has been built or measured.
 
 ## Findings in order of importance
 
-| # | Finding | What to do |
+| # | Finding | Action |
 |---|---|---|
-| 1 | U4 (-15 V) and U6 (-12 V) probably run hotter than the maps show | Correct the loss model, redraw the maps and measure both parts first |
-| 2 | Capacitors on the outputs can trip the supply at turn-on | Explain the limit and add a test |
-| 3 | A second supply on an output could overvoltage the 19 V bus | Strengthen the warning and simulate the case |
-| 4 | The board may stall if it starts with all ten rails at full load | Add a test and limit the load at startup |
-| 5 | Three small errors in the documents | Correct the text |
+| 1 | U4 (-15 V) and U6 (-12 V) probably run hotter than the maps show | Measure both parts first. Both guides carry the higher estimate |
+| 2 | Capacitors on the outputs can trip the supply at turn-on | Theory page 13 explains the limit. Test page 26 measures it |
+| 3 | A second supply on an output could overvoltage the 19 V bus | Both guides warn against it. Simulate the case |
+| 4 | The board may stall if it starts with all ten rails at full load | Theory page 13 gives a provisional 400 mA limit. Test page 27 measures it |
+| 5 | An outdated temperature in the input margin report | Correct the text |
 
 ## What checks out
 
@@ -39,7 +39,7 @@ I confirmed only pins 1 and 2 of U34, the MAX811L reset chip. Its data sheet wou
 ### Results
 
 - The numbers in both guides match the saved simulation tables, including the page 9 table, the trip thresholds and the 40 overload cases.
-- The page 11 temperatures match [surface-temperatures.csv](thermal/surface-temperatures.csv) and [surface-50mA.csv](thermal/surface-50mA.csv).
+- The saved maps match [surface-temperatures.csv](thermal/surface-temperatures.csv) and [surface-50mA.csv](thermal/surface-50mA.csv). Theory page 11 uses the [U4 and U6 loss estimate](../simulation/thermal/converter_loss/README.md).
 - The numbers in each guide's PDF match its Markdown source.
 - The [design review](design-review.md) lists the earlier reruns in ngspice. LTspice was not available.
 
@@ -60,7 +60,7 @@ Interpolating between the two inputs gives about 0.56 W at U4 and 0.50 W at U6 w
 
 The BIAS pin may add more. Pin 9 of each part connects to its own negative ground, so the internal 7 mA bias current comes from the full input span. That adds about 0.15 W at U4 and 0.13 W at U6.
 
-I reran the project's thermal model on its 0.5 mm grid with those losses and left its cooling assumptions unchanged. The first row of each group reproduces the saved result.
+I ran the project's thermal model on its 0.5 mm grid with those losses and left every other heat source and cooling assumption unchanged. The [study](../simulation/thermal/converter_loss/README.md) holds the script and results. The first row of each group reproduces the saved result.
 
 | Case at 25 °C, open air | Board heat | Peak | Hottest part |
 |---|---:|---:|---|
@@ -70,16 +70,16 @@ I reran the project's thermal model on its 0.5 mm grid with those losses and lef
 | TI curve plus BIAS | 2.46 W | 49.5 °C | U4 |
 | **All ten rails at 500 mA** | | | |
 | Saved model | 3.74 W | 46.2 °C | U5 |
-| TI curve | 4.57 W | 52.0 °C | U6 |
-| TI curve plus BIAS | 4.84 W | 56.3 °C | U4 |
+| TI curve | 4.42 W | 51.5 °C | U6 |
+| TI curve plus BIAS | 4.69 W | 55.8 °C | U4 |
 
 With no external load, the TI curve gives 44.9 °C at U4. The board could be too warm to hold when it is only switched on.
 
 **Effect on the test limits**
 
 - Page 24 stops at 43 °C for surfaces a student can hold. The TI curve exceeds that at 25 °C with no load.
-- Page 21 tests at 30 °C and stops at 60 °C. The full-load estimates become 57.0 and 61.3 °C, so the board may fail its own test.
-- The 60 °C switches would not catch this. With the TI curve plus BIAS at full load and 30 °C, the warmest switch pad reaches about 49 °C while U4 reaches 61.3 °C.
+- Page 21 tests at 30 °C and stops at 60 °C. The full-load estimates become 56.5 and 60.8 °C, so the board may fail its own test.
+- The 60 °C switches would not catch this. With the TI curve plus BIAS at full load and 30 °C, the warmest switch pad reaches about 49 °C while U4 reaches 60.8 °C.
 
 **How sure this is.** I read the curves by eye and interpolated between two input voltages. TI's figures include some inductor loss. If the real light-load loss is half my reading, the 50 mA peak is 37.8 °C and the hottest part is R123 again. A measurement at U4 and U6 will settle it.
 
@@ -97,7 +97,7 @@ Breadboards carry decoupling capacitors. A capacitor draws current while its rai
 
 The negative rails draw more in the model, about 7 to 8 mA per microfarad. That result depends on simplified startup equations, so treat it as a reason to test and not as a limit.
 
-Neither guide mentions this. Every load test starts unloaded.
+The load tests on pages 9 to 18 start unloaded, so they do not check this.
 
 ## Finding 3. A second supply on an output
 
@@ -132,181 +132,39 @@ In the two stalled runs the bus hovered between about 13 and 15.5 V and did not 
 
 The cause is that the converters draw constant power. At 17 V the full load needs about 2.7 A. At 13.6 V it needs about 3.4 A, which is more than the weak limit, so the bus cannot climb. Resistive loads start easily because they draw less while each rail is rising.
 
-Constant-current behavior is typical of an electronic load and of circuits with their own regulators. The margin is thin even at the nominal limit, and the extra heat in finding 1 adds about 65 mA of demand that these runs leave out. The existing stress case misses this because its loads arrive after the bus is already up.
+Constant-current behavior is typical of an electronic load and of circuits with their own regulators. The margin is thin even at the nominal limit, and the extra heat in finding 1 adds up to 56 mA of demand that these runs leave out. The existing stress case misses this because its loads arrive after the bus is already up.
+
+To repeat a constant-current run, copy plugtyp.cir or stress.cir, replace each load step with a behavioral source of 0.5 × tanh(V / 0.5 V) amperes and extend the run to 300 ms. I used ngspice.
 
 These runs use an averaged model and typical enable thresholds. They show a risk to test, not a measured failure.
 
-# Proposed changes to the theory guide
+## What each guide covers
 
-Page numbers refer to the current PDF. Temperatures below use the estimates in finding 1. Replace them with measurements when a board exists.
+| Topic | Theory guide | Test guide |
+|---|---|---|
+| Heat at U4 and U6 | Pages 1, 5, 6, 8, 11 and 12 | Pages 3, 20, 21 and 24 |
+| Input current and margin with those losses | Pages 4 and 9 | Page 22 |
+| Capacitors at turn-on | Pages 7 and 13 | Pages 15 to 18 and 26 |
+| Starting with loads connected | Pages 4 and 13 | Pages 6, 23 and 27 |
+| Second supply on an output | Pages 4 and 7 | Pages 1 and 4 |
+| Where to measure THERM_BIAS | | Page 20 |
 
-### Page 1. Orientation
+Page 24 of the test guide sets a 43 °C contact stop, and page 21 applies it to the soak test. The estimate puts U4 above 43 °C with no load. If a measurement confirms that, the responsible engineer must decide whether to guard the area, change U4 and U6 or restrict access before the soak can finish.
 
-- Add to the burn warning: "U4 and U6 may be too warm to hold even with nothing connected to the sockets."
-
-### Page 4. Input
-
-- After "U12 can latch off," explain how to recover: "Turn SW1 off, remove the cause, then turn SW1 on. Cycling the shutdown pin clears the latch."
-- Raise the full-load input current from 2.51 A to about 2.55 A once the loss model is corrected.
-- Add a short section, "Starting with loads connected," with the results of finding 4. Tell the reader to keep each rail at or below 400 mA when all ten start together, until a bench test supports more.
-- Explain that a stalled start or an automatic thermal restart under heavy load can end with U12 latched off.
-- Add that nothing clamps the 19 V bus against energy pushed back from an output, and point to page 7.
-
-### Page 5. Power paths
-
-- Add a sentence under the converter table: "U4 and U6 switch at 500 kHz at every load, so they stay warm at idle."
-
-### Page 6. Inverting stages
-
-- Explain why U4 and U6 lose more power than the other converters: each works across the bus plus its own output.
-- State the BIAS connection and its estimated cost, about 0.15 W at U4 and 0.13 W at U6.
-
-### Page 7. Current sensing
-
-- Add a section, "Why a capacitor can trip the supply at turn-on," with the table and per-range limits from finding 2. Tell the reader to use a higher range or less capacitance.
-- State that all ten rails shut down together when this happens.
-- Expand "Do not connect a second supply to a rail" into a warning box. Name the common sources: a bench supply, a battery, a USB cable or a powered microcontroller board. Give the reason, that U5 and similar converters can pump the bus past 36 V.
-- Say that only +5 V has reverse blocking.
-
-### Page 8. Faults
-
-- Change "Check the U17 and U18 areas as well as the input and U5" to "Check U4 and U6 first, then U5, U12, U17 and U18."
-- Update the board loss from about 3.74 W to the corrected value, estimated at 4.6 to 4.8 W.
-- Add that the switches sit about 10 mm from U4 and U6 and are estimated to read 9 to 14 °C below them at full load.
-
-### Page 9. Model limits
-
-- Update the input current, input power and minimum bus columns after rerunning the decks with the corrected losses. The socket voltages should barely change.
-- Update the U12 margins. An extra 1.1 W at about 17 V takes roughly 65 mA, which would lower the 222 mA stress margin to about 157 mA.
-- Add the startup cases from finding 4, including the two that stall.
-- State plainly that the averaged models cannot show back-feeding, switching ripple or trip behavior during startup.
-
-### Page 11. Thermal model
-
-- Redraw the 25 °C map with the corrected losses and mark U4 and U6.
-- Replace the temperature table. These are the estimated front peaks at full load:
-
-| Air | Now | TI curve | TI curve plus BIAS |
-|---:|---:|---:|---:|
-| 20 °C | 41.2 °C | 47.0 °C | 51.3 °C |
-| 25 °C | 46.2 °C | 52.0 °C | 56.3 °C |
-| 30 °C | 51.2 °C | 57.0 °C | 61.3 °C |
-
-- Change the column title "Front peak near U5" to "Front peak near U4 or U6."
-- Change the reduced-cooling peak at 25 °C from 51.7 °C to 58.6 °C, or 63.0 °C with BIAS.
-- Change the 50 mA result from 36.3 °C near R123 to about 45 to 50 °C near U4.
-- Rerun the extra-loss case of 65.2 °C, which rests on the same loss model.
-- Use one contact target. This page says 45 °C and page 24 of the test guide says 43 °C. I suggest 43 °C, the stricter of the two.
-
-### Page 12. Open board
-
-- Add that U4 and U6 need the same clear air above and below as the input area.
-
-# Proposed changes to the bench test guide
-
-Add the new tests as pages 26 and 27. The existing page references then stay correct.
-
-### Page 1. Stop conditions
-
-- Add: "Never connect a second powered device to an output. It can overvoltage the 19 V bus and damage every converter."
-
-### Page 3. Power-up
-
-- Add temperature readings at U4 and U6 after 15 minutes at idle. Move this check ahead of all load tests, because it costs little and tests the largest doubt in the design.
-- Tell the supplier to stop at 60 °C and report any reading above 43 °C.
-
-### Page 4. Equipment
-
-- Require loads that cannot source current into an output. Some electronic loads and instruments can.
-
-### Page 6. Bias and startup
-
-- Point to page 27 for startup with loads connected.
-
-### Pages 15 to 18. Trip ranges
-
-- Record the capacitance of the fixture and leads. It counts toward the turn-on limit.
-- Point to page 26 for the capacitor test on the same range.
-
-### Page 20. Temperature switches
-
-- Name a place to measure THERM_BIAS, which has no test pad. C90 pad 1 is on that net, with TP2 as the reference. Fit the probe with power removed.
-- Record U4 and U6 temperatures beside the readings for U15 and U16, the nearest switches.
-
-### Page 21. Thermal soak
-
-- Add separate rows for U4 and U6 above "U5, U3, U7."
-- Change "Check U5, U12, U17, U18" to "Check U4, U6, U5, U12, U17, U18."
-- Add an idle run and a run with 50 mA on ±15 V and ±3.3 V before the full-load run.
-- Warn that full load at 30 °C is estimated at 57 to 61 °C, close to the 60 °C stop. Start at 25 °C and raise the room temperature only if the margin allows.
-
-### Page 23. Disposition
-
-- Add evidence rows for page 26, page 27 and the idle temperatures at U4 and U6.
-- Add lines for the largest approved capacitance on each range and the largest load approved at startup.
-
-### Page 24. Contact temperatures
-
-- Add separate rows for U4 and U6.
-- State that the 43 °C stop may be exceeded at idle. If the measurement confirms that, the board needs a guard, a change to U4 and U6 or restricted access before students use it.
-
-### New page 26. Starting with capacitors on the outputs
-
-**Purpose.** Find how much capacitance each range accepts at turn-on.
-
-1. With power removed and discharge verified, select 25 mA and leave all outputs unloaded.
-2. Fit one capacitor rated for at least twice the rail voltage at the socket. Check its polarity. On a negative rail, the positive lead goes to pin 2.
-3. Turn on SW1 and record whether a red light latches. Capture the peak shunt current and the rail's rise time.
-4. Turn off, disconnect every source and verify discharge, including the added capacitor.
-5. Repeat for each value, rail and range below.
-
-| Range | Values to test | Estimated limit on +12 V |
-|---|---|---:|
-| 25 mA | 1, 4.7 and 10 µF | 9 µF |
-| 50 mA | 4.7, 10 and 22 µF | 18 µF |
-| 100 mA | 10, 22 and 47 µF | 36 µF |
-| 500 mA | 47, 100 and 220 µF | 180 µF |
-
-These limits assume no other load.
-
-| Rail | Range | Capacitor µF | Peak mA | Rise ms | Red light | Result |
-|---|---|---:|---:|---:|---|---|
-| | | | | | | |
-
-A trip in this test is a result to record. It is not a failed board. Publish the largest value that never tripped as the student limit.
-
-### New page 27. Starting with loads connected
-
-**Purpose.** Find the largest load into which the board starts and restarts reliably. The model predicts trouble with ten constant 500 mA loads if U12's limit is at the low end.
-
-1. Complete pages 9 to 13 first. Use only loads that passed there.
-2. With power removed and discharge verified, connect resistive loads at 25% of the approved current on all ten rails and select 500 mA.
-3. Turn on SW1. Record the J1 current, TP3, the ten rails and any red light. Repeat at 50%, 75% and 100%.
-4. Repeat at 18.24 V with the bench source.
-5. Repeat with constant-current loads, which draw full current as soon as each rail rises. Use 60%, 80%, 90% and 100%.
-6. Use the isolated sink from page 20 to pull ENABLE low, then release it. This imitates an automatic thermal restart under load.
-
-| Load % | Type | J1 V | Peak J1 A | Time near limit ms | Min TP3 V | All rails up? |
-|---:|---|---:|---:|---:|---:|---|
-| | | | | | | |
-
-Stop if the current stays near the U12 limit for more than 50 ms, a rail stalls or the board cycles. Publish the largest load that starts every time as the startup limit.
-
-# Proposed changes to other files
+## Files that still need work
 
 | File | Change |
 |---|---|
-| [input-margin.md](input-margin.md) | It gives 77.6 °C for the extra-loss case. The current open-board result is 65.2 °C |
+| [README](../README.md) | It gives 46.2 °C and 51.7 °C at full load. The higher estimates are 55.8 °C and 62.3 °C |
+| [input-margin.md](input-margin.md) | It gives 77.6 °C for the extra-loss case. The saved open-board map shows 65.2 °C, and the U4 and U6 estimate gives 68.7 °C |
 | [supply.inc](../simulation/ltspice/supply.inc) | Give U4 and U6 their own fixed loss in place of the shared 97.5 mW, then rerun every deck |
-| [Thermal model](../simulation/thermal/README.md) and [50 mA study](../simulation/thermal/light_load/README.md) | Rerun with the new losses and update the tables and text |
-| [Temperature maps](thermal/REV10-temperature-maps.pdf) and [50 mA maps](thermal/REV10-50mA-maps.pdf) | Redraw. The note under each full-load map should name U4 and U6 |
-| [README](../README.md) | Replace the 46.2 °C and 51.7 °C figures |
+| [Temperature maps](thermal/REV10-temperature-maps.pdf) and [50 mA maps](thermal/REV10-50mA-maps.pdf) | Redraw after the decks run |
+| [Turnkey RFQ package](../quotation/Rev10-turnkey-RFQ.zip) | It holds a 25-page test guide without the idle temperature check on page 3. Rebuild it before sending |
 | [design-review.md](design-review.md) | Section 3 says the U8 data sheet was unavailable. Finding 3 above answers that question |
 
-# Order of work
+## Order of work
 
-1. Correct the two guides' text and add pages 26 and 27. This needs no new simulation.
-2. Correct the U4 and U6 losses, rerun the decks and redraw the maps.
-3. Simulate back-feeding with a model that lets the converters carry reverse current. Repeat the startup cases with the corrected losses.
-4. Build one board and measure U4 and U6 at idle and at 50 mA before anything else.
-5. If they run hot, consider connecting BIAS to GND at both parts. TI recommends supplying BIAS from the output for outputs of 3.3 V to 18 V, and GND is the positive output from the chip's side. Check the BIAS voltage limits during startup first. This changes the PCB.
+1. Build one board and measure U4 and U6 at idle and at 50 mA before anything else.
+2. If they run hot, consider connecting BIAS to GND at both parts. TI recommends supplying BIAS from the output for outputs of 3.3 V to 18 V, and GND is the positive output from the chip's side. Check the BIAS voltage limits during startup first. This changes the PCB.
+3. Update the loss model from those measurements, rerun the decks and redraw the maps.
+4. Simulate back-feeding with a model that lets the converters carry reverse current. Repeat the startup cases with the corrected losses.
