@@ -111,8 +111,8 @@ Both boards are prototypes. [Chapter 5](#p45) gives the test engineer the limits
 
 ### Appendix E   Rev 5 thermal estimates
 
-- [Board and enclosure temperatures](#p74)
-- [The effect of an extra watt of heat](#p75)
+- [Rev 5 temperatures in open air](#p74)
+- [How much heat the board releases](#p75)
 
 ### Appendix F   Input protection
 
@@ -674,7 +674,7 @@ A regulator can hold its output voltage while it overheats. To estimate the temp
 
 #### Heat flow through the board
 
-On Rev 5, heat from U2 flows through its soldered tab into the +3.3 V copper on the board. The copper spreads the heat over a larger area. A finned heat sink inside the case would also warm the air inside. The heat must still escape through the enclosure or its openings. [Appendix E](#p74) compares the open board with the closed case under all three loads.
+On Rev 5, heat from U2 flows through its soldered tab into the +3.3 V copper on the board. The copper spreads the heat over a larger area. A finned heat sink inside the case would also warm the air inside. The heat must still escape through the enclosure or its openings. [Appendix E](#p74) gives open-board temperatures under all three loads.
 
 [ST’s LDL1117 data sheet](https://www.st.com/resource/en/datasheet/ldl1117.pdf) lists 120 °C/W from junction to ambient in Table 3. At the [calculated loss of 0.44 W](#p14), that gives a rise of about 53 °C under ST’s conditions. The copper layout and airflow affect the result. The supplier must [test the finished enclosure](#p56) and use the [appropriate thermal parameter](#p64) to estimate junction temperature from a package reading.
 
@@ -989,7 +989,7 @@ Dropping an extra 2 V at 0.4 A adds 0.8 W per rail, or 1.6 W inside the enclosur
 
 #### Cooling the Rev 5 supply
 
-A controller and MOSFET acting as an ideal diode could reduce the loss in D1. At 2 A a 25 mΩ path dissipates 0.10 W, compared with 0.80 W for a diode dropping 0.4 V. The replacement must tolerate cable surges, reversed polarity and startup. The [temperature maps](#p74) place the hottest board area near D1, so [compare the input path options](#p77).
+A controller and MOSFET acting as an ideal diode could reduce the loss in D1. At 2 A a 25 mΩ path dissipates 0.10 W, compared with 0.80 W for a diode dropping 0.4 V. The replacement must tolerate cable surges, reversed polarity and startup. The [temperature map](#p74) places the hottest board area near D1, so [compare the input path options](#p77).
 
 For a vented prototype, the enclosure supplier should machine inlet vents low on the case and outlet vents near the lid. The vents must prevent fingers and loose wires from reaching live parts. The supplier should compare both designs under Base, Analog and Digital loads with the same feet and orientation.
 
@@ -1434,7 +1434,7 @@ Once the bench tests pass, the supplier repeats idle and load checks with the in
 
 #### Temperature records for each supervised run
 
-Begin with cool boards in still air. Record all temperatures in °C and keep heat from the tester away from the supply. Log the ambient temperature and every output voltage and current. Use insulated sensors on the jack, contacts, Q1, D1 and other rectifiers, inductors, PTCs, capacitors, beads, ICs, support bars, switches and guard. Include the [case underside](#p74), lid and walls. Repeat the ripple measurements while warm.
+Begin with cool boards in still air. Record all temperatures in °C and keep heat from the tester away from the supply. Log the ambient temperature and every output voltage and current. Use insulated sensors on the jack, contacts, Q1, D1 and other rectifiers, inductors, PTCs, capacitors, beads, ICs, support bars, switches and guard. Include the case underside, lid and walls. Repeat the ripple measurements while warm.
 
 Set ________   Case __________   Adapter and cable ______________   Board ________
 
@@ -1824,57 +1824,49 @@ Across all three profiles, the models agree on socket power to within 0.028 W us
 
 <a id="p74"></a>
 
-### Board and enclosure temperatures
+### Rev 5 temperatures in open air
 
-Under the Digital load, the estimated peak board temperature is about 62 °C in open air and 76 °C inside the closed Hammond 1591XXSSBK. Both estimates assume a 25 °C room, still air and a steady load. The adapter and Rev B tester sit far enough away to keep their heat off the supply.
+Under the Digital load, the model puts the hottest area near input diode D1. The board averages about 43 °C and peaks near 62 °C in still air at 25 °C. The adapter and Rev B tester sit far enough away to keep their heat off the supply.
 
-![The colors show calculated PCB temperatures under the Digital load, viewed from the component side. The circles mark the area near input diode D1. Both maps use the same scale.](figures/thermal-digital.png)
+![The map shows calculated board temperatures from the component side. The circle marks the hottest area near D1.](figures/thermal-digital.png)
 
-_The colors show calculated PCB temperatures under the Digital load, viewed from the component side. The circles mark the area near input diode D1. Both maps use the same scale._
+_The map shows calculated board temperatures from the component side. The circle marks the hottest area near D1._
 
 #### Estimates after temperatures stabilize
 
 | Quantity | Base | Analog | Digital |
-| --- | --- | --- | --- |
+| --- | ---: | ---: | ---: |
 | Power lost on the supply | 2.53 W | 2.44 W | 2.81 W |
-| Open board, average | 41 °C | 41 °C | 43 °C |
-| Open board, hottest area | 57 °C | 60 °C | 62 °C |
-| Enclosed board, average | 53 °C | 52 °C | 56 °C |
-| Enclosed board, hottest area | 69 °C | 72 °C | 76 °C |
-| Air above the enclosed board | 38 °C | 38 °C | 40 °C |
-| Outside of the lid | 31 °C | 31 °C | 32 °C |
-| Outside of the sidewalls | 30 °C | 30 °C | 31 °C |
-| Hottest spot on the underside | 44 °C | 45 °C | 47 °C |
+| Average board temperature | 41 °C | 41 °C | 43 °C |
+| Hottest area on the board | 57 °C | 60 °C | 62 °C |
 
-With the Digital load, the model puts the warmest spot on the underside about 15 °C above the lid temperature. The narrow gap under the board lets heat pass directly through the air to the base. A reading on the lid alone would miss the hottest surface.
+The Base and Analog loads give the same rounded average temperature. The peak under the Analog load is 3 °C higher. A single reading near the center of the board can miss a hotter component.
 
-> These [model estimates](#p75) cannot establish a continuous rating. The maps show board temperatures. The silicon inside a component can run hotter.
+> These [estimates](#p75) cannot establish a continuous rating. The silicon inside a component can run hotter than the board beneath it.
 
 <a id="p75"></a>
 
-### The effect of an extra watt of heat
+### How much heat the board releases
 
-An extra watt of loss inside the closed case raises the estimated Digital hot spot on the board from 76 °C to 88 °C. The outside of the base reaches about 54 °C, above the 50 °C stop threshold for an accessible surface.
+Some of the power entering J1 heats the supply. The rest leaves through J2 and heats the leads and the tester. Subtract the output power from the input power to estimate the heat that the supply must release.
 
-#### Estimating how much heat the board releases
+#### Power under the three test loads
 
-The Rev 5 LTspice runs base.cir, analog.cir and digital.cir use a circuit temperature of 27 °C. The thermal calculation uses their [power averages](../simulation/ltspice/profiles.csv) from 49 to 50 ms and assumes that the difference between input and output power persists as heat. For Digital, 18.432 W at J1 minus 15.619 W at J2 gives about 2.81 W. The tester releases its heat outside the case.
+The Rev 5 LTspice runs base.cir, analog.cir and digital.cir use a circuit temperature of 27 °C. The thermal calculation uses [average power](../simulation/ltspice/profiles.csv) from 49 to 50 ms and assumes the losses persist under a steady load.
+
+| Power | Base | Analog | Digital |
+| --- | ---: | ---: | ---: |
+| Input at J1 | 16.245 W | 17.467 W | 18.432 W |
+| Output at J2 | 13.713 W | 15.027 W | 15.619 W |
+| Loss on the supply | 2.532 W | 2.441 W | 2.812 W |
+
+For the Digital load, 18.4319 W at J1 minus 15.6194 W at J2 gives about 2.81 W. The table rounds each value separately. Use the unrounded values when you check the subtraction.
 
 #### How the heat reaches the room
 
-A separate calculation divides the [four-layer board](#p22) into cells about 1.5 mm across. It places estimated losses at the component locations and assigns the remaining power to the converters and inductors. Heat spreads through the board and leaves by [convection and radiation](https://www.electronics-cooling.com/2001/02/dont-underestimate-radiation-in-electronic-cooling/).
+The thermal model divides the [four-layer board](#p22) into cells about 1.5 mm across. It places estimated losses at component locations and assigns the remaining power to the converters and inductors. Heat spreads through the board and leaves by [convection and radiation](https://www.electronics-cooling.com/2001/02/dont-underestimate-radiation-in-electronic-cooling/).
 
-The calculation uses [Hammond’s drawing](https://www.hammfg.com/files/parts/pdf/1591XXSSBK.pdf) for the 2 mm plastic walls. It assumes a 4.5 mm gap under the board, no added vents and thermal conductivities of 12 W/(m·K) along the board, 0.30 W/(m·K) through it and 0.18 W/(m·K) through the plastic. Airflow, copper coverage and clearance under the case affect the result.
-
-#### Closed case with 1 W added to each profile
-
-| Quantity | Base | Analog | Digital |
-| --- | --- | --- | --- |
-| Assumed supply loss | 3.53 W | 3.44 W | 3.81 W |
-| Hottest PCB area | 81 °C | 86 °C | 88 °C |
-| Hottest spot on the underside | 52 °C | 53 °C | 54 °C |
-
-The calculation assigns 0.70 W to the switching ICs and 0.30 W to the inductors to explore the effect of losses the electrical model may miss. The actual error could be smaller or larger. With the Analog load, the calculated hot spot shifts from D1 toward U4.
+The model assumes thermal conductivities of 12 W/(m·K) along the board and 0.30 W/(m·K) through it. Airflow, copper coverage and clearance beneath the board affect the result. The model does not predict the temperature inside a semiconductor.
 
 > During the [thermal test](#p56), the supplier must stop if heating accelerates, a supply component reaches 80 °C or a connector or accessible surface reaches 50 °C. Any lower limit takes precedence. Review the [cooling options](#p39) before repeating a failed test.
 
@@ -1928,6 +1920,6 @@ This example covers the two capacitors alone. The average current does not give 
 
 #### What to check before choosing a heat sink
 
-The supplier should compare open and closed cases under all three loads, measure D1 and both inverters, and inspect the underside of the Hammond case. If the temperatures approach the [stop conditions](#p56), evaluate guarded low and high vents and repeat the measurements before adding fins. A heat sink needs electrical isolation wherever its mounting surface can carry a rail voltage.
+The supplier should measure D1 and both inverters under all three loads and check the airflow above and below the board. If the temperatures approach the [stop conditions](#p56), evaluate guarded low and high vents and repeat the measurements before adding fins. A heat sink needs electrical isolation wherever its mounting surface can carry a rail voltage.
 
 > Keep the assembled Rev 5 circuit intact. Never bridge D1. The supplier must verify startup and temperatures before assigning a continuous rating.

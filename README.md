@@ -9,15 +9,55 @@
 | Rev 10, 19 V | [Markdown](rev10/manual/Theory-of-Operation.md) · [PDF](rev10/manual/Theory-of-Operation.pdf) | [Rev 10 bench tests](rev10/output/pdf/Rev10-Bench-Test-Guide.pdf) |
 | Rev 5, 12 V and Rev B tester | [Markdown](rev5/manual/Theory-of-Operation.md) · [PDF](rev5/manual/Theory-of-Operation.pdf) | [Rev 5 and Rev B bench tests](rev5/output/pdf/Rev5-RevB-Bench-Test-Guide.pdf) |
 
-## Rev 10 output sockets and thermal limits
+## Rev 10 supply for a 19 V adapter
 
-With J1 on the left and the components facing you, [sockets J2 through J6](rev10/renders/socket-guide.pdf) provide ±15 V, ±12 V, ±9 V, ±5 V and ±3.3 V from top to bottom. Each socket has the positive output above the ground contact and the negative output below it.
+**Fabrication and student use are on hold.** The supplier must qualify the exposed board, guard, leads and adapter together. The [order checklist](rev10/quotation/order-checklist.md) covers two complete units. The [release checks](rev10/verification/release-checks.txt) identify the design and manufacturing questions that remain open.
 
-**Fabrication and student use are on hold.** The six-layer board uses natural convection without heatsinks. At 25 °C ambient, the [U4 and U6 study](rev10/simulation/lm76003/README.md) estimates a peak board temperature of 45.7 or 50.1 °C at idle and 53.2 or 57.6 °C with ten 500 mA loads. The two estimates use different assumptions about bias losses.
-
-The supplier must measure accessible surfaces at idle before testing under load. Page 24 of the [test guide](rev10/output/pdf/Rev10-Bench-Test-Guide.pdf#page=24) gives the contact limits. The 500 mA setting is a target for each rail. The [release checks](rev10/verification/release-checks.txt) and [order checklist](rev10/quotation/order-checklist.md) cover the measurements and supplier approvals required for two complete units.
+The design specifies a Mean Well GST90A19-P1M adapter (19 V DC, 4.74 A) with a 5.5 × 2.5 mm center-positive plug and a grounded US power cord. The adapter rating describes the source. The board has its own input and output limits.
 
 ![Rev 10 power supply, component side](rev10/renders/rev10-3d-top.png)
+
+### Rev 10 sockets and returns
+
+With the components facing you and J1 on the left, [J2 through J6](rev10/renders/socket-guide.pdf) run down the right edge. Each socket has a positive output at the top and a negative output at the bottom. All five center contacts share ground at TP4.
+
+| Socket | Top, pin 3 | Center, pin 2 | Bottom, pin 1 | Voltage between outer pins |
+|---|---:|---|---:|---:|
+| J2 | +15 V | GND | -15 V | 30 V |
+| J3 | +12 V | GND | -12 V | 24 V |
+| J4 | +9 V | GND | -9 V | 18 V |
+| J5 | +5 V | GND | -5 V | 10 V |
+| J6 | +3.3 V | GND | -3.3 V | 6.6 V |
+
+For example, a circuit designed for one 9 V battery takes +9 V from J4.3 and returns current through J4.2. J4.1 stays unused. Connecting the same circuit across J4.3 and J4.1 would apply 18 V. The [single and split supply examples](rev10/manual/Theory-of-Operation.md#one-9-v-battery-or-a-split-supply) show both connections.
+
+### Rev 10 protection and test limits
+
+SW2 selects 25, 50, 100 or 500 mA as the intended load per rail. A 500 mA setting does not establish a continuous rating. The green ON light draws current before the sensing resistor, so it can stay lit when a lead breaks. A red TRIP light records a forward overload, which requests shutdown of all ten rails. The board can restart automatically after a thermal trip.
+
+The supplier must disconnect all sources and verify discharge before changing connections or moving SW2. Start without external demand. Never parallel outputs or feed a socket from another source. The [startup study](rev10/simulation/ltspice/startup/README.md) covers capacitor charging, reverse current and failure to start under load.
+
+| Topic | Rev 10 guide |
+|---|---|
+| Indicator lights, test points and returns | [Pin and LED table](rev10/manual/Theory-of-Operation.md#how-to-read-the-two-lights-beside-each-pin) · [Probe map](rev10/renders/probe-map.pdf) |
+| Input protection and the converter bus | [From J1 to the bus](rev10/manual/Theory-of-Operation.md#from-the-19-v-jack-to-the-converter-bus) · [Low-line margin](rev10/verification/input-margin.md) |
+| Feedback and negative rail references | [Regulation](rev10/manual/Theory-of-Operation.md#what-each-converter-regulates) · [Local grounds](rev10/manual/Theory-of-Operation.md#why-the-negative-stages-need-local-grounds) |
+| Current sensing and shutdown | [SW2 thresholds](rev10/manual/Theory-of-Operation.md#how-sw2-sets-the-overload-threshold) · [Reset and automatic restart](rev10/manual/Theory-of-Operation.md#shutdown-reset-and-automatic-restart) |
+| Supplier inspection and qualification | [Bench test guide](rev10/output/pdf/Rev10-Bench-Test-Guide.pdf) · [Contact temperature limits](rev10/output/pdf/Rev10-Bench-Test-Guide.pdf#page=24) |
+
+### Rev 10 board temperatures in open air
+
+The six-layer board uses natural convection without heatsinks. In a 25 °C room, the [U4 and U6 study](rev10/simulation/lm76003/README.md) estimates peak board temperatures of 45.7 or 50.1 °C at idle and 53.2 or 57.6 °C with ten 500 mA loads. The estimates differ because the model uses two assumptions about the power drawn by the regulators’ internal circuits.
+
+![Calculated Rev 10 front and rear temperatures with ten 500 mA loads in 25 °C air](rev10/verification/thermal/lm76003-full.png)
+
+The supplier must measure both faces and the accessible surfaces at idle before applying loads. A thermal sensor can remain cooler than the hottest part of the board. The [surface maps](rev10/verification/thermal/Rev10-LM76003-surfaces.pdf) show where to check.
+
+### Rev 10 mounting and inspection
+
+The supplier mounts each board on four 35 mm M3 standoffs with insulating washers and nuts, then fits the insulating base, nonslip feet and ventilated guard. The [mounting instructions](rev10/mechanical/open-board.md) specify the clearances. The supplier checks the lowest soldered lead against the base and verifies that the guard leaves all five sockets accessible.
+
+The [installation list](rev10/mechanical/integration-bom.csv) covers the hardware, adapter, grounded cord and output leads. The supplier records the underside inspection on [page 25 of the test guide](rev10/output/pdf/Rev10-Bench-Test-Guide.pdf#page=25) before applying power.
 
 ## Rev 5 supply and Rev B load tester
 
@@ -25,7 +65,7 @@ The supplier uses a separate copy of the [bench test guide](rev5/output/pdf/Rev5
 
 ![Rev 5 power supply, component side](rev5/renders/board-top.png)
 
-## Rev 5 guide to the circuit and tests
+### Rev 5 guide to the circuit and tests
 
 | Topic | Guide |
 |---|---|
@@ -39,9 +79,9 @@ The supplier uses a separate copy of the [bench test guide](rev5/output/pdf/Rev5
 | Circuits with single and split supplies | [Three operational amplifier examples](rev5/manual/Theory-of-Operation.md#p57) |
 | Datasheets and tutorials | [Reading list](rev5/manual/Theory-of-Operation.md#p63) |
 
-## Rev 5 pin assignments and test limits
+### Rev 5 pin assignments and test limits
 
-Rev 5 is a prototype. The limits below apply to initial tests in open air. The supplier must verify continuous loads, protection and temperatures in the intended enclosure. For commissioning, the engineer uses an isolated bench supply with current limiting and monitoring. The intended adapter supplies isolated, regulated 12 V DC at 3 A through a 5.5 × 2.1 mm plug with a positive center contact.
+Rev 5 is a prototype. The limits below apply to initial tests in open air. The supplier must verify continuous loads, protection and temperatures with the final mounting hardware. For commissioning, the engineer uses an isolated bench supply with current limiting and monitoring. The intended adapter supplies isolated, regulated 12 V DC at 3 A through a 5.5 × 2.1 mm plug with a positive center contact.
 
 With the components facing you and J1 on the left, pin 1 is at the bottom of J2. The table follows the socket from bottom to top.
 
@@ -54,11 +94,21 @@ Rev 5 provides ground at J2.4 and J2.7 and has four more ground contacts at J3. 
 
 SW1 leaves the input circuit live. Before changing connections, the engineer must disconnect J1 and all other sources, including USB VBUS, and verify discharge as described in the [Rev 5 test procedure](rev5/manual/Theory-of-Operation.md#p45).
 
-## Rev 5 board temperatures under the Digital load
+### Rev 5 board temperatures under the Digital load
 
-![Rev 5 board temperatures in open air and inside the closed Hammond 1591XXSSBK case. Circles mark the area near input diode D1. Both maps use the same temperature scale.](rev5/manual/figures/thermal-digital.png)
+In a 25 °C room with still air, the [Rev 5 thermal model](rev5/manual/Theory-of-Operation.md#p74) places the hottest area near input diode D1. Under the Digital load, the board averages about 43 °C and peaks near 62 °C. The silicon inside D1 can run hotter.
 
-In a 25 °C room with still air, the [Rev 5 thermal model](rev5/manual/Theory-of-Operation.md#p74) puts the hottest part of the board near D1. Under a steady Digital load, that area reaches an estimated 62 °C in open air and 76 °C in the closed case. The maps show calculated board temperatures. The silicon inside D1 can run hotter.
+![Calculated Rev 5 temperatures in open air under the Digital load, with the hottest area near D1](rev5/manual/figures/thermal-digital.png)
+
+### Rev 5 and Rev B assembly
+
+The [hardware requirements](rev5/manual/Theory-of-Operation.md#p44) cover work beyond the board order. The supplier must fill and cap the thermal vias, solder the headers and all other parts, verify resistor clearances and install the feet, supports, fittings, guard and correct masks. The quote must include electrical and mechanical tests, the adapter and leads, plus machining, installation and testing for any required guard or support.
+
+The [assembly drawing](rev5_tester_revB/Rev%20B%20assembly%20drawing.pdf) specifies how the supplier mounts the resistors and connectors. The [clip template](rev5_tester_revB/Rev%20B%20clip%20fit%20template.pdf) shows the spacing between posts, and the [meter guide](rev5_tester_revB/Rev%20B%20DMM%20clip%20guide.pdf) identifies the connections for each switch.
+
+![Rev B switched loads and measurement posts](rev5_tester_revB/renders/tester-B-probe-points.png)
+
+The supplier supports the tester and supply independently and tests Rev 5 in open air. With power disconnected, the engineer checks the P3 return to J3 on Rev 5 before each run. Every selected switch must belong to one [permitted profile](rev5/manual/Theory-of-Operation.md#p51). Never close all eleven switches. The resistors can get hot enough to burn skin.
 
 ## Board files
 
@@ -68,19 +118,25 @@ In a 25 °C room with still air, the [Rev 5 thermal model](rev5/manual/Theory-of
 | [Rev 5](rev5/README.md) | [KiCad project](rev5/kicad/) · [Schematic](rev5/12v-3a-to-8rail-rev5-schematic.pdf) · [Assembly map](rev5/renders/assembly-top.svg) | [Fabrication and assembly data](rev5/jlcpcb/) · [Initial test record](rev5/verification/supplier-test-record.md) |
 | Rev B | [KiCad project](rev5_tester_revB/kicad/) · [Schematic](rev5_tester_revB/kicad/rev5-load-tester-revB-schematic.pdf) · [Probe map](rev5_tester_revB/renders/tester-B-probe-points.png) | [Fabrication and assembly data](rev5_tester_revB/jlcpcb/) · [Mechanical drawings](rev5_tester_revB/mechanical/) · [Load sets](rev5_tester_revB/verification/load-sets.csv) |
 
-Open each project in KiCad 10 with the standard libraries and its local library tables. For Rev 5, the [hardware requirements](rev5/manual/Theory-of-Operation.md#p44) cover work beyond the board order. The supplier must fill and cap the thermal vias, solder the headers and all other parts, verify resistor clearances and install the feet, supports, fittings, guard and correct masks. The quote must include electrical and mechanical tests, the adapter and leads, plus any required enclosure machining, installation and testing.
-
-The [assembly drawing](rev5_tester_revB/Rev%20B%20assembly%20drawing.pdf) specifies how the supplier mounts the resistors and connectors. The [clip template](rev5_tester_revB/Rev%20B%20clip%20fit%20template.pdf) shows the spacing between posts, and the [meter guide](rev5_tester_revB/Rev%20B%20DMM%20clip%20guide.pdf) identifies the connections for each switch.
-
-![Rev B switched loads and measurement posts](rev5_tester_revB/renders/tester-B-probe-points.png)
-
-The supplier supports the tester and supply independently and tests Rev 5 outside its case. With power disconnected, the engineer checks the P3 return to J3 on Rev 5 before each run. Every selected switch must belong to one [permitted profile](rev5/manual/Theory-of-Operation.md#p51). Never close all eleven switches. The resistors can get hot enough to burn skin.
+Open each project in KiCad 10 with the standard libraries and its local library tables.
 
 ## Simulation records
 
-### Rev 10 regulation and startup
+### Rev 10 voltage and current during load changes
 
-The [Rev 10 LTspice studies](rev10/simulation/ltspice/README.md) cover the ten rails and overload protection. The [J6 study](rev10/simulation/ltspice/switching/resistance/README.md) separates voltage drops in the board and leads. The [startup study](rev10/simulation/ltspice/startup/README.md) explains why the supplier must start the board without external demand.
+The [ten-rail LTspice study](rev10/simulation/ltspice/rail_steps/README.md) compares the voltage at the load with the current through each sensing resistor. When demand rises quickly, the outgoing lead and the return lead both contribute to the voltage drop. The table shows how three sets of assumptions affect the same +3.3 V output at J6.3, measured relative to the load end of the J6.2 return.
+
+| Load transition time and deck | Inductance per lead | Capacitor at load | Lowest voltage | Highest voltage |
+|---|---:|---:|---:|---:|
+| 10 µs (base.cir) | 100 nH | 1 µF | 3.212 V | 3.331 V |
+| 1 µs (long_dense.cir) | 500 nH | 1 µF | 2.950 V | 3.617 V |
+| 1 µs (bulk.cir) | 500 nH | 10 µF | 3.178 V | 3.364 V |
+
+![Rev 10 simulated voltage at the load and current through R203 during a 1 µs change](rev10/simulation/ltspice/rail_steps/j6_step.png)
+
+The [averaged model](rev10/simulation/ltspice/rail_steps/rails.csv) changes the resistive loads from 25 to 500 mA at nominal voltage. The larger capacitor reduces the voltage swing in the 500 nH case, but the [protection simulation](rev10/simulation/ltspice/rail_steps/protection.csv) predicts more possible trips. The supplier must verify the actual leads and loads together.
+
+The [switching model](rev10/simulation/ltspice/rail_steps/switching.csv) checks each J6 rail separately. See the [output resistance study](rev10/simulation/ltspice/switching/resistance/README.md) for steady voltage drops and the [mixed-load study](rev10/simulation/ltspice/mixed_load/README.md) for the ±9 V pair while other loads change.
 
 ### Rev 5 manufacturer model comparison
 

@@ -21,7 +21,6 @@ __pycache__/
 /.private/
 *.url
 /Codex Windows sandbox recovery.md
-/hammond-1591xxssbk-mechanical-guide.md
 
 # KiCad local state. Keep project libraries, symbols, STEP, Gerber and drill files.
 *.kicad_prl
