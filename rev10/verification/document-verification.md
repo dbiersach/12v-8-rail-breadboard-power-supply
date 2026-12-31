@@ -14,7 +14,6 @@ Everything here is calculation or simulation. No Rev 10 board has been built or 
 | 2 | Capacitors on the outputs can trip the supply at turn-on | Theory page 13 explains the limit. Test page 26 measures it |
 | 3 | A second supply on an output could overvoltage the 19 V bus | Both guides warn against it. Simulate the case |
 | 4 | The board may stall if it starts with all ten rails at full load | Theory page 13 gives a provisional 400 mA limit. Test page 27 measures it |
-| 5 | An outdated temperature in the input margin report | Correct the text |
 
 ## What checks out
 
@@ -155,11 +154,8 @@ Page 24 of the test guide sets a 43 °C contact stop, and page 21 applies it to 
 
 | File | Change |
 |---|---|
-| [README](../README.md) | It gives 46.2 °C and 51.7 °C at full load. The higher estimates are 55.8 °C and 62.3 °C |
-| [input-margin.md](input-margin.md) | It gives 77.6 °C for the extra-loss case. The saved open-board map shows 65.2 °C, and the U4 and U6 estimate gives 68.7 °C |
 | [supply.inc](../simulation/ltspice/supply.inc) | Give U4 and U6 their own fixed loss in place of the shared 97.5 mW, then rerun every deck |
 | [Temperature maps](thermal/REV10-temperature-maps.pdf) and [50 mA maps](thermal/REV10-50mA-maps.pdf) | Redraw after the decks run |
-| [Turnkey RFQ package](../quotation/Rev10-turnkey-RFQ.zip) | It holds a 25-page test guide without the idle temperature check on page 3. Rebuild it before sending |
 | [design-review.md](design-review.md) | Section 3 says the U8 data sheet was unavailable. Finding 3 above answers that question |
 
 ## Order of work
