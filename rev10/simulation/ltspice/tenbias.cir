@@ -1,4 +1,4 @@
-* Rev 8 ten simultaneous 500 mA shunt currents, SW2 at 500 mA, adverse sensitivity
+* Rev 10 ten simultaneous 500 mA shunt currents, SW2 at 500 mA, adverse sensitivity
 .param sel=4
 .param rated={table(sel,1,.025,2,.05,3,.1,4,.5)}
 .param vcc=4.85 gain=100.5 shunt=.0505 offset=60u

@@ -1,4 +1,5 @@
-* Rev 8 19 V supply. Board return is 0, adapter return is gin.
+* J6 includes 40m estimated PCB resistance plus 10m connection per outgoing path
+* Rev 10 19 V supply. Board return is 0, adapter return is gin.
 * Mean Well GST90A19-P1M sensitivity model. Precharged source and lumped two-wire lead
 * Rated current bounds reservoir recharge here. No hiccup, mains or vendor transient model
 Vadapter src gin PWL(0 {vs} 260m {vs} 260.1m {vline} 265m {vline} 265.1m {vs})
@@ -151,7 +152,7 @@ Cbank5 rawp12 0 {88u*capfactor} Rser=3m
 Rbead5 rawp12 f12 25m
 Cfilter5 f12 0 {22u*capfactor} Rser=5m
 Dclamp5 0 rawp12 SCH
-RF5x f12 p12v_local 153m
+RF5x f12 p12v_local 78m
 Cload5 p12v_local 0 {22u*capfactor} Rser=5m
 
 * U1 p5  L1
@@ -179,10 +180,10 @@ D13 0 p5v_local TV5
 Cin2 bus 0 {10u*capfactor} Rser=5m
 Cloc2 bus 0 {10.22u*capfactor} Rser=5m
 Ren2 bus 0 50.2k
-Rfb2 rawp3v3 0 28.8k
+Rfb2 rawp3v3 0 28.3k
 Bstart2 0 ramp2 I=if(V(bus,0)>6.15954,limit((1-V(ramp2))*1,0,250u),-V(ramp2)*.05)
 Cramp2 ramp2 0 1u Rpar=1G
-Bref2 set2 0 V=min(3.3882353*V(ramp2),max(V(bus)-.25,0)*1+0)
+Bref2 set2 0 V=min(3.329411765*V(ramp2),max(V(bus)-.25,0)*1+0)
 Bctl2 cmd2 0 V=limit((V(set2)-V(rawp3v3,0))*40,0,1.95)
 Rctl2 cmd2 ctrl2 1k
 Cctl2 ctrl2 0 5n
@@ -191,8 +192,9 @@ Bdraw2 bus 0 I=(max(V(rawp3v3,0),0)*V(ctrl2)+0.1092828*(V(ctrl2))**2+V(ramp2)*(0
 Cbank2 rawp3v3 0 {66u*capfactor} Rser=3m
 Rbead2 rawp3v3 f33 25m
 Cfilter2 f33 0 {22u*capfactor} Rser=5m
+Cextra2 f33 0 {22u*capfactor} Rser=5m
 Dclamp2 0 rawp3v3 SCH
-RF2x f33 p3v3_local 153m
+RF2x f33 p3v3_local 78m
 Cload2 p3v3_local 0 {22u*capfactor} Rser=5m
 
 * U13 n3v3  L10
@@ -211,8 +213,9 @@ Bdraw13 bus 0 I=(max(V(0,rawn3v3),0)*V(ctrl13)+0.1078293*(V(ctrl13)*(1+max(V(0,r
 Cbank13 0 rawn3v3 {88u*capfactor*storage} Rser=3m
 Rbead13 rawn3v3 nf33 25m
 Cfilter13 nf33 0 {22u*capfactor*storage} Rser=5m
+Cextra13 nf33 0 {22u*capfactor*storage} Rser=5m
 Dclamp13 rawn3v3 0 SCH
-RF13x nf33 n3v3_local 153m
+RF13x nf33 n3v3_local 78m
 Cload13 n3v3_local 0 {22u*capfactor*storage} Rser=5m
 
 * U7 n5  L4
@@ -232,7 +235,7 @@ Cbank7 0 rawn5 {88u*capfactor} Rser=3m
 Rbead7 rawn5 nf5 25m
 Cfilter7 nf5 0 {22u*capfactor} Rser=5m
 Dclamp7 rawn5 0 SCH
-RF7x nf5 n5v_local 153m
+RF7x nf5 n5v_local 78m
 Cload7 n5v_local 0 {22u*capfactor} Rser=5m
 
 * U6 n12  L11
@@ -252,7 +255,7 @@ Cbank6 0 rawn12 {110u*capfactor} Rser=3m
 Rbead6 rawn12 nf12 25m
 Cfilter6 nf12 0 {22u*capfactor} Rser=5m
 Dclamp6 rawn12 0 SCH
-RF6x nf12 n12v_local 153m
+RF6x nf12 n12v_local 78m
 Cload6 n12v_local 0 {22u*capfactor} Rser=5m
 
 * U4 n15  L3
@@ -272,7 +275,7 @@ Cbank4 0 rawn15 {110u*capfactor} Rser=3m
 Rbead4 rawn15 nf15 25m
 Cfilter4 nf15 0 {22u*capfactor} Rser=5m
 Dclamp4 rawn15 0 SCH
-RF4x nf15 n15v_local 153m
+RF4x nf15 n15v_local 78m
 Cload4 n15v_local 0 {22u*capfactor} Rser=5m
 
 R200 p15v_local p15v_tap 50m
@@ -285,10 +288,10 @@ R202 p5v_local p5v_tap 50m
 Rw2 p5v_tap p5v_out 20m
 
 R203 p3v3_local p3v3_tap 50m
-Rw3 p3v3_tap p3v3_out 20m
+Rw3 p3v3_tap p3v3_out 50m
 
 R204 n3v3_local n3v3_tap 50m
-Rw4 n3v3_tap n3v3_out 20m
+Rw4 n3v3_tap n3v3_out 50m
 
 R205 n5v_local n5v_tap 50m
 Rw5 n5v_tap n5v_out 20m
@@ -300,7 +303,7 @@ R207 n15v_local n15v_tap 50m
 Rw7 n15v_tap n15v_out 20m
 
 .param logicload=2.6m sensorIq=65u
-* Rev 8 separate protection supply, simplified LDO pass path and monitor load
+* Rev 10 separate protection supply, simplified LDO pass path and monitor load
 D46 pch auxraw SCH
 R250 auxraw drop 47
 R251 drop ldoin 47
@@ -349,7 +352,7 @@ Cbank17 rawp9 0 {88u*capfactor} Rser=3m
 Rbead17 rawp9 f9 25m
 Cfilter17 f9 0 {22u*capfactor} Rser=5m
 Dclamp17 0 rawp9 SCH
-RF17x f9 p9v_local 153m
+RF17x f9 p9v_local 78m
 Cload17 p9v_local 0 {22u*capfactor} Rser=5m
 
 * U18 n9  L13
@@ -369,7 +372,7 @@ Cbank18 0 rawn9 {88u*capfactor} Rser=3m
 Rbead18 rawn9 nf9 25m
 Cfilter18 nf9 0 {22u*capfactor} Rser=5m
 Dclamp18 rawn9 0 SCH
-RF18x nf9 n9v_local 153m
+RF18x nf9 n9v_local 78m
 Cload18 n9v_local 0 {22u*capfactor} Rser=5m
 
 R64 p9v_local led20_a 10k

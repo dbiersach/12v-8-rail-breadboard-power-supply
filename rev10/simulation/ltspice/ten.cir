@@ -1,4 +1,4 @@
-* Rev 8 ten simultaneous 500 mA shunt currents, SW2 at 500 mA, nominal
+* Rev 10 ten simultaneous 500 mA shunt currents, SW2 at 500 mA, nominal
 .param sel=4
 .param rated={table(sel,1,.025,2,.05,3,.1,4,.5)}
 .param vcc=5 gain=100 shunt=.05 offset=0

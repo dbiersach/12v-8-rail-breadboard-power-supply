@@ -1,8 +1,10 @@
 # Rev 10 LTspice studies
 
+The [Rev 10 switching study](switching/README.md) covers all ten rails individually. U4 and U6 use TI's LM76003 transient model. The other eight use an approximate switching controller. The [mixed-load study](mixed_load/README.md) uses averaged converters to examine simultaneous loads.
+
 For cooling decisions, use the [Rev 10 U4 and U6 loss study](../lm76003/README.md). The reference results here use 97.5 mW of fixed loss for each converter. The separate study uses TI efficiency curves for the two LM76003RNPR stages.
 
-The REV10 circuit uses the same parts and protection settings as REV8. The electrical results here come from REV8. The saved decks do not include six-layer board parasitics.
+The Rev 10 [startup study](startup/README.md) tests demand during turn-on, added capacitance and a reverse-current scenario. The averaged decks use 78 mΩ for discrete output fuses and include both J6 filter capacitors. Refer to [J6 sensitivity](switching/resistance/README.md) for the alternative 153 mΩ case. The wiring model uses 50 mΩ outgoing and 10 mΩ return on J6. Other returns use 35 mΩ.
 
 The [supply runs](results.csv) and [overload runs](trip.csv) use LTspice 26.2.1 for Windows. These are project behavioral models adapted from copies of the Rev 7 studies. They require no external semiconductor model, symbol or licensed library. Keep the project terms with the decks. No third-party device model is included for redistribution.
 
@@ -14,7 +16,7 @@ The supply and asymmetry models use 400 nF for C90 through C93 and a combined 32
 
 ## The Mean Well GST90A19-P1M at J1
 
-Rev 8 uses the [Mean Well GST90A19-P1M](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF), 19 V DC, 4.74 A, 90 W. The ±4% tolerance at the output plug gives 18.24 to 19.76 V. The three plug cases set the internal source to compensate for the model’s 35 mΩ source and 100 mΩ cable at the final load. The targets apply only to the settled plug voltage. The model can exceed the rated plug range before loading. Use the bench source for controlled endpoint tests. Never adjust the sealed adapter.
+Rev 10 uses the [Mean Well GST90A19-P1M](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF), 19 V DC, 4.74 A, 90 W. The ±4% tolerance at the output plug gives 18.24 to 19.76 V. The three plug cases set the internal source to compensate for the model’s 35 mΩ source and 100 mΩ cable at the final load. The targets apply only to the settled plug voltage. The model can exceed the rated plug range before loading. Use the bench source for controlled endpoint tests. Never adjust the sealed adapter.
 
 Bsource uses 4.74 A as a modeling assumption for reservoir recharge. The real adapter specifies overload protection at 110% to 150% of rated output power with automatic retry. The study omits the overload cycle, AC input, temperature derating, actual source impedance and closed-loop dynamics of the adapter. Its assumed capacitor and lead are independent of the manufacturer specifications. The source peak can differ from the cable current because the reservoir stores charge.
 
@@ -48,15 +50,15 @@ Gear integration, 27 °C, initial conditions without a DC solution, no waveform 
 
 The output columns give signed means relative to TP4 from 274 to 275 ms. Each center return has a separate 35 mΩ lead. Subtract the corresponding return voltage from the signed reading for the remote load. At J4 the positive-only case gives 0.500 A × 0.035 Ω = +17.5 mV on ret9. The negative-only case gives -17.5 mV.
 
-In line-checks.csv, jack_final_V gives the final mean voltage directly for the plug cases. For the other cases it gives mean jack power divided by mean current over the same settled interval. Ijack and Pjack use cable current and jack voltage relative to gin over the final millisecond. The busmin column covers that millisecond. Busload and peak12 cover 250 to 275 ms. Plug and running are peak cable currents before and after 1 ms. Auxmin covers 245 to 275 ms. Span4 measures AUX5 relative to the negative 9 V monitor return over the entire run. Drop9 is the final mean return voltage.
+The final means in line-checks.csv and results.csv cover 274 to 275 ms. Jack voltage uses gin and jack current uses Lcable. Busmin covers the final millisecond. Busload and peak12 cover 250 to 275 ms. Plug and running are peak cable currents before and after 1 ms. Auxmin covers 245 to 275 ms. Span4 measures AUX5 relative to the negative 9 V monitor return. Drop9 is the final mean return voltage.
 
-With both signs loaded, subtract the negative voltage from the positive and multiply by the load current for each pair. In plugtyp.cir the jack supplies 47.604 W at 2.505 A. The ten sockets deliver 43.864 W. In full.cir the 19 V source lies upstream of the lead, so J1 settles at 18.655 V with 2.553 A and the socket sum is 43.864 W. The jack supplies 47.636 W. The difference is about 3.772 W, subject to loss assumptions. In control.cir only, the bus falls to 11.28 V and ideal load currents persist beyond compliance. Discard the implied loss at that point. The assumed input limits do not establish production tolerances.
+Multiply the signed socket voltage by the corresponding signed load current and sum all ten products. In plugtyp.cir the reference estimate gives 47.557 W at J1 minus 43.955 W delivered, leaving 3.602 W. The BIAS study estimates 4.731 W. Do not use control.cir for heat because its ideal loads draw current beyond compliance.
 
 ## Current and voltage checks
 
 The [input study](../../verification/input-margin.md) describes the limit equation and tolerances. The [line measurements](line-checks.csv) include U12 startup peak from 181 to 250 ms, input and bus minima and U12 load peak from 250 to 275 ms. Mean values use 274 to 275 ms. Bus, source and U18 span peaks cover the full run. Startup energy sums the time step times U12 voltage drop times current up to 250 ms. The near-limit columns sum sample intervals ending at or above 99.9% of the assumed clamp before and after 250 ms. The timing resolution depends on the adaptive time step.
 
-The [rail measurements](rail-checks.csv) compare signed extremes from 250 to 275 ms against each nominal voltage relative to TP4. The ±5% criterion is a provisional simulation screen. The largest deviation among the main fitted cases is 2.9124% on -5 V in negative.cir. The [U13 comparison](asymmetry/README.md) isolates the effect of divider current on the idle -3.3 V output, including separate reverse-current and tolerance cases. With ten 500 mA loads the maximum is 2.91% on -5 V in full.cir. In loss and dip, an additional constant-power bus sink rises from zero to 1.5 W over the same millisecond as the loads. The electronic fuse model has no latch timer or thermal model. The upper case does not simulate a short.
+The [rail measurements](rail-checks.csv) compare signed extremes from 250 to 275 ms relative to TP4. The largest departure in the 14 applicable decks is 2.569% on +3.3 V. The 2.68 A control loses +15, +12 and +9 V regulation. The ±5% screen excludes tolerances and switching peaks. See the [U13 comparison](asymmetry/README.md). Loss and dip add a 1.5 W bus sink. The model omits the U12 latch timer and thermal shutdown.
 
 ## Overload model
 
@@ -68,4 +70,4 @@ Read the first rising 2.5 V TRIP crossing. Check lamp currents and inhibit from 
 
 The adverse study uses 4.85 V AUX5, gain 100.5 V/V, 60 µV positive input offset, 50.5 mΩ shunts and a 5 mV reduction in comparator threshold. R230 through R233, R235 and R252 are 1% low. R234 and R253 are 1% high. These sensitivities do not bound every source of error. See the [TPS7B69-Q1](https://www.ti.com/lit/ds/symlink/tps7b69-q1.pdf), [INA214C](https://www.ti.com/lit/ds/symlink/ina210.pdf) and [TLV1704](https://www.ti.com/lit/ds/symlink/tlv1704.pdf) data sheets for individual test conditions.
 
-No study models the complete supply with active fault logic. The calculations omit actual switching ripple, high-frequency loop behavior, reverse fault energy, distribution of component tolerances and airflow beneath the board. The [thermal study](../thermal/README.md) maps the plugtyp and loss cases to both PCB surfaces using assumed cooling rates. No run qualifies a load rating.
+No study models the complete supply with active fault logic. The averaged supply omits switching ripple, high-frequency loop behavior, reverse fault energy, distributions of component tolerances and airflow beneath the board. The [thermal study](../thermal/README.md) maps the plugtyp and loss cases to both PCB surfaces using assumed cooling rates. No run qualifies a load rating.

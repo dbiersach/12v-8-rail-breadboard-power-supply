@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "kicad/19v-10rail-rev10.kicad_sch")
-		(date "2026-12-30T22:00:22")
+		(date "2026-12-31T09:16:11")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -7387,6 +7387,110 @@
 			)
 		)
 		(comp
+			(ref "C324")
+			(value "22uF 25V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Power stage or sensor capacitor")
+			(fields
+				(field
+					(name "LCSC") "C12891")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Power stage or sensor capacitor")
+			)
+			(libsource
+				(lib "rail8")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C12891")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-10rail-rev10")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-10rail-rev10.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d3e10777-2c17-5b34-87fa-d2c6ab1b8139")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C325")
+			(value "22uF 25V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "Power stage or sensor capacitor")
+			(fields
+				(field
+					(name "LCSC") "C12891")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Power stage or sensor capacitor")
+			)
+			(libsource
+				(lib "rail8")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C12891")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-10rail-rev10")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-10rail-rev10.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "83ecc847-520d-55b5-af7d-6a22ab98be23")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "D2")
 			(value "SMBJ22CA")
 			(footprint "Diode_SMD:D_SMB")
@@ -14682,12 +14786,12 @@
 		)
 		(comp
 			(ref "R118")
-			(value "23.7k 1%")
+			(value "23.2k 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(description "Divider")
 			(fields
 				(field
-					(name "LCSC") "C22912")
+					(name "LCSC") "C861244")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
@@ -14703,7 +14807,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C22912")
+				(value "C861244")
 			)
 			(property
 				(name "Sheetname")
@@ -14890,12 +14994,12 @@
 		)
 		(comp
 			(ref "R123")
-			(value "180R 0.1%")
+			(value "178R 0.1%")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(description "Divider")
 			(fields
 				(field
-					(name "LCSC") "C705730")
+					(name "LCSC") "C861166")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
@@ -14911,7 +15015,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C705730")
+				(value "C861166")
 			)
 			(property
 				(name "Sheetname")
@@ -26081,6 +26185,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C324")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "F13")
 				(pin "1")
 				(pinfunction "1_1")
@@ -27340,6 +27450,12 @@
 			(class "Power")
 			(node
 				(ref "C157")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C325")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
@@ -29961,6 +30077,18 @@
 				(ref "C323")
 				(pin "1")
 				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C324")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C325")
+				(pin "2")
+				(pinfunction "2_2")
 				(pintype "passive")
 			)
 			(node

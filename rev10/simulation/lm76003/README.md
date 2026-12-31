@@ -1,6 +1,8 @@
 # Rev 10 cooling decision for U4 and U6
 
-**Hold the build and student use.** Rev 10 needs lower converter losses or more cooling to meet the 45 °C board target with ten 500 mA loads in 25 °C air. None of the passive heatsink arrangements below meets that target in either TI curve case. The [test guide](../../output/pdf/Rev10-Bench-Test-Guide.pdf#page=24) also applies a provisional 43 °C stop including uncertainty to surfaces students can hold. The PCB peak, accessible surface temperature and silicon junction temperature are different quantities.
+**Hold the build pending supplier qualification.** Rev 10 uses fanless operation without heatsinks. The 45 °C PCB goal is optional. The [test guide](../../output/pdf/Rev10-Bench-Test-Guide.pdf#page=24) applies a separate provisional 43 °C stop including uncertainty for surfaces students can hold. Qualify the guard and assembly at idle before sustained load. PCB peaks, accessible surfaces and junction temperatures differ.
+
+The [BIAS, mode and frequency study](modes/README.md) compares automatic operation, lower switching frequencies and improved airflow with all ten outputs retained. A direct connection from board GND to BIAS exceeds the modeled negative pin limit during startup.
 
 ## Open board in 25 °C air
 
@@ -9,26 +11,26 @@ The [electrical results](electrical.csv) come from Rev 10 LTspice copies. The [t
 | Load and deck | Reference peak | TI curve peak | Curve with BIAS adjustment | Rear peak with adjustment |
 |---|---:|---:|---:|---:|
 | No external load, idle.cir | 36.1 °C | 45.7 °C | 50.1 °C | 42.0 °C |
-| 50 mA each on ±15 V and ±3.3 V, paired50.cir | 36.3 °C | 45.2 °C | 49.3 °C | 41.9 °C |
-| 500 mA each on all ten rails, plugtyp.cir | 46.2 °C | 53.8 °C | 58.2 °C | 49.8 °C |
+| 50 mA each on ±15 V and ±3.3 V, paired50.cir | 36.2 °C | 45.2 °C | 49.3 °C | 41.9 °C |
+| 500 mA each on all ten rails, plugtyp.cir | 45.8 °C | 53.2 °C | 57.6 °C | 49.3 °C |
 
-At full load the calculated hot spot moves from U5 to U4. In the BIAS case the warmest sensor pad averages 44.5 °C. At 30 °C ambient, fixed losses and heat transfer give a 63.2 °C front peak and 49.5 °C at the warmest sensor pad. The model omits shutdown and die temperatures. Do not rely on a 60 °C thermal switch to protect exposed surfaces.
+At full load the calculated hot spot moves from U5 to U4. In the BIAS case the warmest sensor pad averages 44.0 °C. At 30 °C ambient, fixed losses and heat transfer give a 62.6 °C front peak and 49.0 °C at the warmest sensor pad. The model omits shutdown and die temperatures. Do not rely on a 60 °C thermal switch to protect exposed surfaces.
 
-Reducing heat transfer from 8/8 to 5/6 W/(m²·K) on the front/rear raises the BIAS peak to 64.9 °C at 25 °C ambient. The deliberately optimistic half-loss case gives 37.8 °C idle and 46.7 °C at full load. Idle temperature is especially uncertain. The small difference between idle and the four 50 mA loads reflects the shape of the efficiency curves near their first point.
+Reducing heat transfer from 8/8 to 5/6 W/(m²·K) on the front/rear raises the BIAS peak to 64.2 °C at 25 °C ambient. The deliberately optimistic half-loss case gives 37.7 °C idle and 46.2 °C at full load. Idle temperature is especially uncertain. The small difference between idle and the four 50 mA loads reflects the shape of the efficiency curves near their first point.
 
 ## Effects of underside heatsinks
 
-The [cooling comparisons](cooling.csv) apply hypothetical 14 × 14 mm rear contacts to the Rev 10 geometry. The contact replaces the rear air film under its base. Each assumed resistance includes the bond and the heat path to ambient. The [Rev 9 study](../../../rev9/simulation/thermal/four_heatsinks/README.md) explains the 60 K/W assumption. The 30 K/W case tests twice the conductance. No supplier has confirmed these values or mechanical fit on Rev 10.
+The [cooling comparisons](cooling.csv) apply hypothetical 14 × 14 mm rear contacts to the Rev 10 geometry. The contact replaces the rear air film under its base. Each assumed resistance includes the bond and the heat path to ambient. The [Rev 9 study](../../../.archive/rev9/simulation/thermal/four_heatsinks/README.md) explains the 60 K/W assumption. The 30 K/W case tests twice the conductance. No supplier has confirmed these values or mechanical fit on Rev 10.
 
 | Full load at 25 °C | TI curve peak | Curve with BIAS adjustment |
 |---|---:|---:|
-| Open board | 53.8 °C | 58.2 °C |
-| Four [Rev 9 locations](../../../rev9/mechanical/heatsink-positions.csv), 60 K/W each | 52.0 °C | 56.3 °C |
-| Two under U4 and U6, 60 K/W each | 51.2 °C | 55.4 °C |
-| All six, 60 K/W each | 49.8 °C | 53.9 °C |
-| All six, 30 K/W each | 47.4 °C | 51.3 °C |
+| Open board | 53.2 °C | 57.6 °C |
+| Four [Rev 9 locations](../../../.archive/rev9/mechanical/heatsink-positions.csv), 60 K/W each | 51.5 °C | 55.8 °C |
+| Two under U4 and U6, 60 K/W each | 50.8 °C | 54.9 °C |
+| All six, 60 K/W each | 49.4 °C | 53.5 °C |
+| All six, 30 K/W each | 47.1 °C | 51.0 °C |
 
-With reference losses and the four Rev 9 locations, the same solver gives 43.6 °C. Using that result to select heatsinks would miss the heat at U4 and U6. The supplier needs to evaluate lower-loss operation or a different thermal path, verify clearances and insulation, and provide measured results with the final mounting and guard. No heatsink, change to BIAS wiring or fan is specified by this study.
+With reference losses and the four Rev 9 locations, the same solver gives 43.1 °C. Using that result to select heatsinks would miss the heat at U4 and U6. The supplier needs to evaluate lower-loss operation or a different thermal path, verify clearances and insulation, and provide measured results with the final mounting and guard. No heatsink, change to BIAS wiring or fan is specified by this study.
 
 ## Circuit and loss calculation
 
@@ -50,15 +52,15 @@ The negative local return increases the voltage across each device. The inductor
 | U4, BIAS | 33.75 V | 0.908 A | 0.037 W | 0.796 W |
 | U6, BIAS | 30.71 V | 0.826 A | 0.031 W | 0.696 W |
 
-For U4 the BIAS case gives 18.653 V minus -15.098 V = 33.751 V. At 0.908 A, the interpolated loss is about 0.686 W. Add 0.147 W for bias and subtract 0.037 W for L3 to get 0.796 W at U4. The board balance is 48.7329 W at J1 minus 43.8642 W at the sockets = 4.8687 W. The front releases 2.4601 W and the rear 2.4085 W. The [allocator](../thermal/heat_sources.py) assigns the residual below 0.5 mW to U12.
+For U4 the BIAS case gives 18.654 V minus -15.098 V = 33.752 V. At 0.908 A, the interpolated loss is about 0.686 W. Add 0.147 W for bias and subtract 0.037 W for L3 to get 0.796 W at U4. The board balance is 48.6860 W at J1 minus 43.9548 W at the sockets = 4.7312 W. The front releases 2.3904 W and the rear 2.3409 W. The [allocator](../thermal/heat_sources.py) assigns the residual below 0.5 mW to U12.
 
-The [separate review calculation](../../../rev10_review/simulation/thermal/converter_loss/README.md) gives 51.5 and 55.8 °C. All 24 rows reproduce within rounding in its [balance table](../../../rev10_review/simulation/thermal/converter_loss/balance.csv). The 52.0 and 56.3 °C values in the [design review](../../../rev10_review/verification/design-review.md) do not match its open-board full-load rows. The review script extrapolates from 0.5 A with an assumed 70 mΩ correction and holds the other heat sources fixed. Here the digitized curves extend through the operating winding currents and LTspice recomputes the input path. The [original maps](../thermal/README.md) use the reference losses.
+The [Rev 10 maps](../../verification/thermal/Rev10-LM76003-surfaces.pdf) use the two TI cases. The [reference maps](../thermal/README.md) isolate the effect of the simpler fixed losses. The [loaded startup study](../ltspice/startup/README.md) uses the BIAS case.
 
 ## Model conditions and limits
 
-LTspice 26.2.1 for Windows uses the normal solver, Gear integration at 27 °C, a 1 µs maximum step, a precharged adapter reservoir, discharged board and no initial operating point. Each [source deck](../ltspice/README.md) defines the cable, source resistance, capacitor scaling and U12 limit. The [thermal deck](../thermal/plugtyp.cir) supplies the probes. Signed outputs use TP4, J1 uses the adapter return and each socket pair has a 35 mΩ remote return. Loads rise at 251 to 252 ms. Means cover 274 to 275 ms. Bus minima and peak rail errors cover 250 to 275 ms. The sweep does not test starting into a preconnected load.
+LTspice 26.2.1 for Windows uses the normal solver, Gear integration at 27 °C, a 1 µs maximum step, a precharged adapter reservoir, discharged board and no initial operating point. Each [source deck](../ltspice/README.md) defines the cable, source resistance, capacitor scaling and U12 limit. The [thermal deck](../thermal/plugtyp.cir) supplies the probes. Signed outputs use TP4, J1 uses the adapter return and J6 uses a 10 mΩ remote return while the others use 35 mΩ. Loads rise at 251 to 252 ms. Means cover 274 to 275 ms. Bus minima and peak rail errors cover 250 to 275 ms. The sweep does not test starting into a preconnected load.
 
-The models keep the same source settings across comparisons. Loaded J1 falls from 19.000 V to 18.992 V for plugtyp.cir. The BIAS plugmin and plugmax runs reach 18.231 and 19.752 V. The adverse U12 margin is 159 mA in stress.cir and 54 mA in loss.cir. The latter adds 1.5 W across ten stages and assumes 53 mΩ at U12. The 2.68 A control loses regulation and fails steady power balance, so its heat fields are blank. Never reproduce extra-loss or restricted cooling stress on hardware.
+The models keep the same source settings across comparisons. Loaded J1 falls from 19.000 V to 18.992 V for plugtyp.cir. The BIAS plugmin and plugmax runs reach 18.231 and 19.752 V. The adverse U12 margin is 162 mA in stress.cir and 57 mA in loss.cir. The latter adds 1.5 W across ten stages and assumes 53 mΩ at U12. The 2.68 A control loses regulation and fails steady power balance, so its heat fields are blank. Never reproduce extra-loss or restricted cooling stress on hardware.
 
 The [six-layer solver](../thermal/board_model.py) uses a 0.5 mm grid. Temperatures assume fixed losses, open air and no heat through supports. The averaged electrical model omits switching transients and layout parasitics. This study establishes neither startup reliability nor continuous ratings. Before student use, the supplier must document guarded idle, light-load and approved load tests on both assemblies, including uncertainty, airflow, both faces and the U4 and U6 areas. Follow the [test guide](../../output/pdf/Rev10-Bench-Test-Guide.pdf) isolation and stop rules. Resolve excessive idle temperature before load tests.
 
@@ -69,6 +71,7 @@ Use Windows, LTspice and the [thermal dependencies](../thermal/README.md#reprodu
 ```powershell
 python run_cases.py "<path to LTspice.exe>"
 python summarize.py
+python surface_maps.py
 python compare_cooling.py
 python verify_results.py
 ```

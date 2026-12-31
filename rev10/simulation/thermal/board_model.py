@@ -100,7 +100,7 @@ def vias() -> list[tuple[float, float, float]]:
             diameter = tools[text]
         elif (match := re.fullmatch(r"X([\d.]+)Y-([\d.]+)", text)) and diameter <= 0.30:
             result.append((float(match[1]) - 30, 133 - float(match[2]), diameter))
-    assert len(result) == 736
+    assert len(result) == 738
     return result
 
 
@@ -205,6 +205,7 @@ def solve(
     bridge: bool = True,
     output_dir: Path = HERE,
     rear_trials: dict[str, tuple[float, list[tuple[float, float]]]] | None = None,
+    air_trials: dict[str, tuple[float, float]] | None = None,
 ) -> tuple:
     """Solve the symmetric heat balance for several independent loading patterns."""
     index, active, left, right, values, diag = connections(mask, pitch, blended)
@@ -212,7 +213,7 @@ def solve(
     main = pitch == 0.5 and not blended and bridge
     refs = list(next(iter(loads.values())))
     assert all(set(row) == set(refs) for row in loads.values())
-    probe_sites = main and output_dir == HERE and not rear_trials
+    probe_sites = main and output_dir == HERE and not rear_trials and not air_trials
     sites = {name: contact(lands[name], pitch, name) for name in refs}
     # Eliminate the common package node for the eight SOT-23 regulators
     # The conductance scale represents an assumed parallel bundle of leads
@@ -230,6 +231,9 @@ def solve(
         scenarios += [("reduced", 5, 6), ("restricted", 3, 4)]
     if rear_trials:
         scenarios = [(name, 8, 8) for name in rear_trials]
+    if air_trials:
+        assert not rear_trials
+        scenarios = [(name, hf, hb) for name, (hf, hb) in air_trials.items()]
     summary = []
     fields = {}
     response = []

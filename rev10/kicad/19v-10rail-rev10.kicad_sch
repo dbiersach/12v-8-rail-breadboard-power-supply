@@ -13142,6 +13142,67 @@
 	(wire (pts (xy 601.98 328.93) (xy 604.52 328.93)) (stroke (width 0) (type default)) (uuid "385ec212-fd37-5e5a-af68-273002f191a5"))
 	(global_label "GND" (shape passive) (at 604.52 328.93 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "e472218d-03df-55ed-b06a-9b73c762d00b"))
 	(symbol
+		(lib_id "rail8:C")
+		(at 596.9 359.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d3e10777-2c17-5b34-87fa-d2c6ab1b8139")
+		(property "Reference" "C324"
+			(at 596.9 355.91 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "22uF 25V"
+			(at 596.9 362.91 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+			(at 596.9 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 596.9 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power stage or sensor capacitor"
+			(at 596.9 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C12891"
+			(at 596.9 359.41 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "8af7b105-e164-5d7c-b3ba-1cad03bab39f"))
+		(pin "2" (uuid "14a4dd8f-21d4-5481-9ae3-7a724564589b"))
+		(instances
+			(project "19v-10rail-rev10"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "C324") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 591.82 359.41) (xy 589.28 359.41)) (stroke (width 0) (type default)) (uuid "a2d9a956-af10-5f07-9a79-30ece14df785"))
+	(global_label "+3V3_FLT" (shape passive) (at 589.28 359.41 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "9443ad77-5cb3-5724-9270-0aaf2acd1548"))
+	(wire (pts (xy 601.98 359.41) (xy 604.52 359.41)) (stroke (width 0) (type default)) (uuid "6b09d542-9546-5f3e-a757-6b4703d8512c"))
+	(global_label "GND" (shape passive) (at 604.52 359.41 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "ee107a08-71cf-587d-bec0-4a753173f6f9"))
+	(symbol
 		(lib_id "rail8:PTC")
 		(at 661.67 328.93 0)
 		(unit 1)
@@ -13461,7 +13522,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "23.7k 1%"
+		(property "Value" "23.2k 0.1%"
 			(at 661.67 347.67 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -13488,7 +13549,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22912"
+		(property "LCSC" "C861244"
 			(at 661.67 344.17 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -14317,6 +14378,67 @@
 	(wire (pts (xy 256.54 419.1) (xy 259.08 419.1)) (stroke (width 0) (type default)) (uuid "cef87241-34d5-569c-9e30-351d8b8baf78"))
 	(global_label "GND" (shape passive) (at 259.08 419.1 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "d60db375-4769-5c79-abef-a9c5a5cab186"))
 	(symbol
+		(lib_id "rail8:C")
+		(at 186.69 449.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "83ecc847-520d-55b5-af7d-6a22ab98be23")
+		(property "Reference" "C325"
+			(at 186.69 446.08 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Value" "22uF 25V"
+			(at 186.69 453.08 0)
+			(effects
+				(font (size 1.1 1.1))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+			(at 186.69 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 186.69 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power stage or sensor capacitor"
+			(at 186.69 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C12891"
+			(at 186.69 449.58 0)
+			(effects
+				(font (size 1.1 1.1))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "a2aaecd8-b753-55be-82e1-8276450d49bb"))
+		(pin "2" (uuid "5257ac30-37cd-506e-848e-e0d1211939eb"))
+		(instances
+			(project "19v-10rail-rev10"
+				(path "/f1fffb01-9725-515a-858f-c96b6a29bf89" (reference "C325") (unit 1))
+			)
+		)
+	)
+	(wire (pts (xy 181.61 449.58) (xy 179.07 449.58)) (stroke (width 0) (type default)) (uuid "118b749e-753f-5e2f-a84c-4ec4afc73029"))
+	(global_label "-3V3_FLT" (shape passive) (at 179.07 449.58 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "c2592715-a4a4-5266-8638-90321c376494"))
+	(wire (pts (xy 191.77 449.58) (xy 194.31 449.58)) (stroke (width 0) (type default)) (uuid "16e14a6b-d745-528a-b0e4-fab8ea83861f"))
+	(global_label "GND" (shape passive) (at 194.31 449.58 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "cbd772c1-1f02-5e43-9aed-47b67bd5fd22"))
+	(symbol
 		(lib_id "rail8:PTC")
 		(at 316.23 419.1 0)
 		(unit 1)
@@ -14636,7 +14758,7 @@
 				(font (size 1.1 1.1))
 			)
 		)
-		(property "Value" "180R 0.1%"
+		(property "Value" "178R 0.1%"
 			(at 316.23 437.84 0)
 			(effects
 				(font (size 1.1 1.1))
@@ -14663,7 +14785,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C705730"
+		(property "LCSC" "C861166"
 			(at 316.23 434.34 0)
 			(effects
 				(font (size 1.1 1.1))

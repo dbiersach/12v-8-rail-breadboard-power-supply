@@ -1924,7 +1924,7 @@ Rev 6 uses a [TPS259470ARPWR electronic fuse](https://www.ti.com/lit/ds/symlink/
 
 SW1 controls U12 through a divider. C52 and C64 sit on the switched side. Charging those two capacitors alone through 12 V in 10 ms would average 110 µF × 12 V / 10 ms = 132 mA. U12 also supplies the input filter and the converters. The actual demand changes as each regulator starts.
 
-The Rev 6 input retains a small bypass capacitor and a separate damping branch ahead of U12. They draw a shorter pulse directly from the source. The [Rev 6 manual](../../rev6/manual/Theory-of-Operation.md) compares that pulse with the later startup current and explains the delays on U4 and U7.
+The Rev 6 input retains a small bypass capacitor and a separate damping branch ahead of U12. They draw a shorter pulse directly from the source. The [Rev 6 manual](../../.archive/rev6/manual/Theory-of-Operation.md) compares that pulse with the later startup current and explains the delays on U4 and U7.
 
 #### What to check before choosing a heat sink
 

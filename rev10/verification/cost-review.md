@@ -1,14 +1,7 @@
-# REV10 estimate for two populated boards
+# Component cost for two Rev 10 units
 
-No supplier quote exists for REV10. The [REV9 estimate](../../rev9/verification/cost-review.md) provides a planning figure of $685.34 USD including five six-layer blanks, two assemblies, shipping and estimated duties. The 413 placements, protection components, 185 × 115 mm outline, copper weights, drill pattern and via treatment match. The [part worksheet](../../rev9/verification/quoted-parts.csv) gives quantities and line costs for the identical 72 electrical codes. The [stock review](stock-review.md) describes its limits.
+The [December 31 JLCPCB quantity prices](two-board-cost.csv) total $136.3164 for 1,223 parts including estimated assembly losses, or $68.16 per board before assembly. The [selection table](selection.csv) records the package and qualification reason for each line. The [stock snapshot](stock-coverage.csv) provides exact listing links. No allocation or price is guaranteed.
 
-| Reference charge | USD |
-|---|---:|
-| Five boards with filled and capped vias | 166.96 |
-| Assembly of two boards with all electrical parts | 291.38 |
-| Shipping and estimated duties and fees | 227.00 |
-| Planning total | 685.34 |
+R118 and R123 cost $0.4130 and $0.2272 per lot including losses. The two additional C12891 placements per board add four pieces at $0.0615, or $0.2460 per lot, without another capacitor feeder. TD03G1780BT has no confirmed stock for this build. Keep the precise negative divider for its preload and drift limits. A lower resistance fuse or shunt requires a new fault and surge qualification. See the [loss comparison](../simulation/ltspice/switching/resistance/README.md).
 
-The reference price excludes the separate heatsink and bonding operation. REV10 requires neither. The saving depends on what the supplier charges for that operation on REV9. Do not subtract it from the planning total.
-
-Before release request a current quote for the [specified work](../quotation/Rev10-turnkey-RFQ.md). Confirm stock and exact part numbers, minimums, losses, manual approval fees, depaneling, X-rays, basic testing and any fixture charges. Separate setup, stencil and feeder fees from labor and materials. Verify freight, duties and taxes. The quote excludes standoffs, adapter, cord, jumpers and advanced tests.
+Obtain one-time quotes for fixture design, tooling, guard engineering and qualification. Request separate recurring prices for feeder setup, minimum lots, fabrication, via fill and capping, assembly, inspection, tests, guard fabrication, mounting hardware, leads, power adapters, cords, packing, freight, taxes and duties. Confirm any preorder minimums. No finished-unit price or lowest-cost qualified sourcing decision is available until suppliers confirm those charges and the alternatives pass electrical and mechanical review.

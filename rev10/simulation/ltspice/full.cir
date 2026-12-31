@@ -1,4 +1,4 @@
-* Rev 8 INA214 19 V / full / behavioral averaged stage study
+* Rev 10 INA214 19 V / full / behavioral averaged stage study
 .param contact=20m swres=30m capfactor=1
 .param cramp=100n iramp=2u swdelay=1m pulseR=10 damping=10 inputL=10u inputDCR=22m localC=220n
 .param vs=19 vline=18.05 cable_l=1.5u cable_r=.100 cen=22n ibias=1.2u
@@ -68,7 +68,7 @@ Rreturn9 ret9 0 35m
 .meas tran drop9 AVG V(ret9) FROM 274m TO 275m
 Rreturn5 ret5 0 35m
 .meas tran drop5 AVG V(ret5) FROM 274m TO 275m
-Rreturn3v3 ret3v3 0 35m
+Rreturn3v3 ret3v3 0 10m
 .meas tran drop3v3 AVG V(ret3v3) FROM 274m TO 275m
 .meas tran p9 AVG V(p9v_out) FROM 274m TO 275m
 .meas tran n9 AVG V(n9v_out) FROM 274m TO 275m

@@ -1,6 +1,8 @@
 # Rev 10 ten-rail breadboard supply
 
-**Hold the build and supplier request.** The [U4 and U6 study](simulation/lm76003/README.md) predicts excessive surface temperatures. The [two-unit RFQ package](quotation/Rev10-turnkey-RFQ.zip) covers board assembly and a limited factory test. It excludes required hardware and qualification. Resolve cooling and the [supplier scope](quotation/order-checklist.md) before requesting a complete quote.
+**Hold fabrication and student use.** The [quotation package](quotation/Rev10-turnkey-RFQ.zip) specifies two supplier-assembled and tested units. Supplier acceptance, component allocation, contact temperatures and operating limits remain open. See the [order checklist](quotation/order-checklist.md).
+
+Rev 10 targets silent, fanless operation with low noise, low ripple and stable voltage under changing loads. All ten converters use nominal 500 kHz forced pulse-width modulation. The [mixed-load study](simulation/ltspice/mixed_load/README.md) estimates settled voltage changes and lists the measurements needed to qualify the outputs. Each 500 mA target applies to one rail. Simultaneous full load is a stress case.
 
 **Engineering prototype. Keep it out of student use pending qualification.** Use one [Mean Well GST90A19-P1M](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF) per board, rated 19 V DC, 4.74 A, 90 W. Connect the native 5.5 × 2.5 mm center-positive plug to J1. Use a separate grounded US NEMA 5-15P to IEC C13 cord. Keep this adapter away from the 12 V Rev 5 supply. The Rev 5 supply’s Rev B tester has a different connector layout.
 
@@ -16,19 +18,23 @@ Disconnect every source and verify discharge before wiring or moving SW2. A forw
 
 ## Fanless cooling for REV10
 
-The open board uses the six copper layers and natural convection. Leave the underside clear of added hardware except at the four mounting holes.
+The open board uses the six copper layers and natural convection. Leave the underside clear of added hardware except at the four mounting holes. The 45 °C board temperature is a design goal. The contact and component temperature limits in the test guide apply independently.
 
 ![REV10 underside with J1 on the right](renders/rev10-3d-bottom.png)
 
-At 25 °C ambient and ten simultaneous 500 mA loads, the [LM76003 study](simulation/lm76003/README.md) predicts 53.8 °C near U4 using the efficiency curves and 58.2 °C with the BIAS adjustment. Corresponding idle estimates are 45.7 and 50.1 °C. The [guide and reference maps](simulation/thermal/README.md) use the shared 97.5 mW fixed loss and give 46.2 °C at full load. Use the separate loss study for cooling decisions. None of the modeled heatsink arrangements meets the 45 °C full-load target in either curve case.
+At 25 °C ambient the [LM76003 study](simulation/lm76003/README.md) estimates 45.7 or 50.1 °C at idle and 53.2 or 57.6 °C under ten 500 mA loads, depending on the BIAS allowance. The [surface maps](verification/thermal/Rev10-LM76003-surfaces.pdf) locate the peaks. Rev 10 keeps forced PWM and uses no heatsinks. The 45 °C goal is separate from the provisional 43 °C contact stop.
 
 The supplier must install the [35 mm M3 standoffs](mechanical/open-board.md), verify clearance and qualify the final cooling arrangement on a nonconductive surface.
 
 Both faces are exposed. Keep hands, loose metal and unused leads away from both faces during operation. The 60 °C trip cannot prevent a contact burn. Apply page 24 of the [test guide](output/pdf/Rev10-Bench-Test-Guide.pdf) before classroom use.
 
+See the [release checks](verification/release-checks.txt) for input bypass distances, passive symbol limits and supplier qualification requirements.
+
 ## Electrical studies and project files
 
-The electrical studies use the REV8 circuit and saved LTspice results. They exclude the parasitics of the six-layer board. The [J6.1 study](simulation/ltspice/asymmetry/README.md) covers the -3.3 V rail when only one polarity carries a load. R122 (39 Ω) and R123 (180 Ω) also draw 15.4 mA at idle. Both are 0.1% parts rated at ±25 ppm/°C. R122 uses Vishay TNPW060339R0BEEA (C4311743) and R123 uses Yageo RT0603BRD07180RL (C705730). The [marking at J1](renders/j1-adapter.png) gives the required adapter rating of 19 V DC, 4.74 A.
+U2 and U13 target +3.329 and -3.338 V before the output filters. R118 is 23.2 kΩ and R123 is 178 Ω. C324 and C325 add 22 µF per rail before F13 and F14. The [J6 study](simulation/ltspice/switching/resistance/README.md) estimates 101 mV of change from 25 to 500 mA with specified leads. The [asymmetry study](simulation/ltspice/asymmetry/README.md) covers the shared return and divider limits. See the [ten-rail switching study](simulation/ltspice/switching/README.md) for model limitations.
+
+Start without external demand. Never parallel outputs or drive a socket from another source. A preconnected load can stall the bus or trip a low range while charging. See [startup and reverse current](simulation/ltspice/startup/README.md).
 
 The six 15 µH positions use [Sunlord MWSA1004S-150MT](verification/inductor-review.md), JLCPCB C151872. L1, L4, L9 and L10 use 10 µH MWSA1004S-100MT (C408487). L7 uses a separate 10 µH MWSA1205S-100MT input choke (C408516). Check all three reel IDs against the placement list.
 
@@ -44,4 +50,4 @@ The six 15 µH positions use [Sunlord MWSA1004S-150MT](verification/inductor-rev
 | Complete assembly | [JLCPCB requirements](jlcpcb/README.md), [installation list](mechanical/integration-bom.csv) and [cost for two](verification/cost-review.md) and [JLCPCB stock coverage](verification/stock-review.md) |
 | Pricing only | [Quotation request](quotation/Rev10-turnkey-RFQ.md) and [supplier package](quotation/Rev10-turnkey-RFQ.zip) |
 
-Keep the local symbol library, Rail6 footprints, models and library tables with the project. Install the KiCad 10 standard footprints and 3D packages. Use a separate test record for each unit. JLCPCB must check the underside and return pages 1, 2, 25 and one bench-source page 3 per board. The order excludes enclosures, mounting hardware, adapters, cords and jumpers. A supplier must quote and deliver the missing items, install the hardware and complete the advanced tests, including the separate adapter checks on page 22. Any owner assignments in the board-only package or test forms require reassignment before release.
+Keep local symbols, Rail6 footprints, models and library tables with the project. Install KiCad 10 standard footprints and 3D packages. The supplier must install all hardware, supply the adapter, grounded cord and leads, and return a [test record](output/pdf/Rev10-Bench-Test-Guide.pdf) for each board. Complete pages 1, 2 and 25 before page 3. Apply page 24 contact limits throughout.

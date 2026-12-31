@@ -1,5 +1,5 @@
 #!/usr/bin/env -S uv run python
-"""Allocate saved REV8 LTspice losses to the six-layer REV10 board."""
+"""Allocate Rev 10 LTspice losses to the six-layer REV10 board."""
 
 import csv
 from collections import defaultdict

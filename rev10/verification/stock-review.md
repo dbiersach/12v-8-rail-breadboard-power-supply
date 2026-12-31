@@ -1,24 +1,8 @@
 # Rev 10 component availability for two assembled supplies
 
-The [REV9 quote lines](../../rev9/verification/quoted-parts.csv) include 543 extra pieces across the same 72 codes. The [cost estimate](cost-review.md) uses those quantities as a reference. Check stock and assembly losses when requesting a new quote.
+The December 31, 2026 [JLCPCB snapshot](stock-coverage.csv) lists all 72 exact part numbers for two boards. Each board uses 407 surface-mount and eight through-hole parts. The lot needs 830 placements plus 393 estimated extras. Confirm real assembly loss, minimums and allocation before release. The table controls where quantities differ from earlier candidate comparisons below.
 
-The REV8 JLCPCB stock snapshot for the identical parts lists enough stock for all 72 [BOM lines](../jlcpcb/19v-10rail-rev10-jlcpcb-bom.csv) on December 30, 2026. The INA214CIDCKR has the lowest coverage at 132 complete lots. The 15 µH Sunlord C151872 has 10,128 pieces available for 844 complete lots of twelve. The [quotation request](../quotation/Rev10-turnkey-RFQ.md) calls for confirmation of the exact parts. The stock table does not establish a reservation. Confirm allocation before purchase.
-
-The [ranked worksheet](stock-coverage.csv) lists every reference, JLCPCB part number, placement method, price and stock count. Each board takes 405 surface-mount and eight wave-soldered parts. For each line, add the listed loss once to twice the fitted quantity, then divide stock by that total and round down. This yields 826 fitted parts and 397 estimated extras. It assumes separate two-board orders. A larger order can have different loss allowances and prices. [Preorder minimums](two-board-cost.csv) apply separately if sourcing requires them.
-
-## Parts with the least coverage
-
-This table includes parts with fewer than 250 two-board lots available or fewer than 2,000 pieces. These cutoffs help rank the review. They do not predict a shortage. Quantities include estimated losses. Costs are US dollars for both boards.
-
-| Fitted part and JLCPCB listing | Stock | Needed | Complete lots | Material USD |
-|---|---:|---:|---:|---:|
-| [INA214CIDCKR](https://jlcpcb.com/partdetail/C2058326) | 2,656 | 20 | 132 | 17.5060 |
-| [LM76003RNPR](https://jlcpcb.com/partdetail/C470958) | 539 | 4 | 134 | 12.7548 |
-| [TNPW060339R0BEEA](https://jlcpcb.com/partdetail/C4311743) | 640 | 4 | 160 | 0.3948 |
-| [LMR51420XFDDCR](https://jlcpcb.com/partdetail/C5752071) | 3,428 | 16 | 214 | 16.5968 |
-| [TLV1704AIPWR](https://jlcpcb.com/partdetail/C181596) | 1,732 | 6 | 288 | 9.7674 |
-| [TPS26630RGER](https://jlcpcb.com/partdetail/C1850276) | 1,022 | 2 | 511 | 23.7882 |
-| [MWSA1205S-100MT](https://jlcpcb.com/partdetail/C408516) | 1,617 | 2 | 808 | 1.1224 |
+R118 has the least coverage. [Yageo 23.2 kΩ](https://www.lcsc.com/product-detail/C861244.html) has 45 listed for ten required. [Yageo 178 Ω](https://www.lcsc.com/product-detail/C861166.html) at R123 has 767 for eight. Both are 0603 thin film, 0.1%, 100 mW and ±25 ppm/°C. At 0.600 V across 39 Ω, R123 dissipates about 42 mW. Verify hot derating and divider accuracy at the highest local temperature. Keep R122 at 39 Ω, C4311743. C324 and C325 use the same 25 V 22 µF Samsung CL31A226KAHNNNE as C145 and C157. Verify bias, temperature, aging and effective capacitance before release.
 
 ## Four temperature switches
 
@@ -78,5 +62,3 @@ L7 carries the combined input current. Use [MWSA1205S-100MT](https://jlcpcb.com/
 - The [INA214AIDCKR](https://jlcpcb.com/partdetail/C105240) has 23,380 listed but doubles the [gain error allowance](https://www.ti.com/lit/ds/symlink/ina210.pdf) from 0.5% to 1%. Keep INA214CIDCKR at the ten shunts. [INA214CQDCKRQ1](https://jlcpcb.com/partdetail/C2060540) lists only two. [INA214CIRSWR](https://jlcpcb.com/partdetail/C2867164) uses a different package.
 - The [LM76003RNPT](https://www.ti.com/product/LM76003/part-details/LM76003RNPT) reel option shares the RNP package. [JLCPCB](https://jlcpcb.com/partdetail/C2071132) lists two at $6.4739 each. U4 and U6 need four for the pair. Keep LM76003RNPR.
 - The [LMR51430XFDDCR](https://jlcpcb.com/partdetail/C5219260) lists 3,778 and changes the current class. Keep the 2 A forced-PWM parts until fault current, inverting startup and thermal performance are qualified. The [TLV1704AQPWRQ1](https://jlcpcb.com/partdetail/C702103) lists only 78. Keep the fitted quad comparators and U12’s TPS26630RGER latch and current limit.
-- R122 retains [Vishay TNPW060339R0BEEA](https://jlcpcb.com/partdetail/C4311743). The [asymmetric-load study](../simulation/ltspice/asymmetry/README.md) includes the 25 ppm/°C temperature coefficient. Its 640 listed pieces cover 160 lots.
-- R123 uses [Yageo RT0603BRD07180RL](https://jlcpcb.com/partdetail/C705730), 180 Ω, 0.1%, ±25 ppm/°C. JLCPCB lists 10,667 pieces for SMT assembly. Each two-board order requires two placements and an estimated eight extras, so the listed stock covers 1,066 orders. See the [price comparison](cost-review.md).

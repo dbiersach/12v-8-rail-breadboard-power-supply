@@ -1,4 +1,4 @@
-* Rev 8 INA214 30 kHz single pole at nominal gain. One selected channel ramped, nine at 5 mA. Each channel has separate fault memory.
+* Rev 10 INA214 30 kHz single pole at nominal gain. One selected channel ramped, nine at 5 mA. Each channel has separate fault memory.
 * The reset command compresses the MAX811 delay. Time is relative to power-good.
 .step param sel list 1 2 3 4
 .step param chan 1 10 1
