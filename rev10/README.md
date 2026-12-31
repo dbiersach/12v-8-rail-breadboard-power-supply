@@ -32,6 +32,8 @@ See the [release checks](verification/release-checks.txt) for input bypass dista
 
 ## Electrical studies and project files
 
+The [ten-rail load steps](simulation/ltspice/rail_steps/README.md) show how the leads affect voltage at the load. A 1 µs change with 500 nH in each lead drives the modeled ±3.3 V and ±5 V outputs outside the provisional ±5% window. The supplier must qualify the actual leads, load capacitance and protection response together.
+
 U2 and U13 target +3.329 and -3.338 V before the output filters. R118 is 23.2 kΩ and R123 is 178 Ω. C324 and C325 add 22 µF per rail before F13 and F14. The [J6 study](simulation/ltspice/switching/resistance/README.md) estimates 101 mV of change from 25 to 500 mA with specified leads. The [asymmetry study](simulation/ltspice/asymmetry/README.md) covers the shared return and divider limits. See the [ten-rail switching study](simulation/ltspice/switching/README.md) for model limitations.
 
 Start without external demand. Never parallel outputs or drive a socket from another source. A preconnected load can stall the bus or trip a low range while charging. See [startup and reverse current](simulation/ltspice/startup/README.md).
