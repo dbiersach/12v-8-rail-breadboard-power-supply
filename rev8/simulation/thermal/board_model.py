@@ -208,6 +208,7 @@ def solve(
     input_sink: bool = False,
     output_dir: Path = HERE,
     rear_contacts: dict[str, tuple[float, float]] | None = None,
+    open_board: bool = False,
 ) -> tuple:
     """Solve the symmetric heat balance for several independent loading patterns."""
     index, active, left, right, values, diag = connections(mask, pitch, blended)
@@ -254,6 +255,14 @@ def solve(
             ("restricted", 3, 4),
             ("no_credit", 5, 6),
         ]
+        if open_board:
+            scenarios = [
+                ("open", 8, 8),
+                ("lower_R", 8, 8),
+                ("higher_R", 8, 8),
+                ("lower_airflow", 5, 6),
+                ("no_credit", 8, 8),
+            ]
     summary = []
     fields = {}
     response = []
@@ -367,7 +376,7 @@ def solve(
                 np.round([row["front_peak_K"], row["back_peak_K"]], 3),
                 flush=True,
             )
-            if main and environment == "guard":
+            if main and environment == ("open" if open_board else "guard"):
                 fields[case] = field[[0, 3]]
                 save_csv(
                     output_dir / f"{case}_pads.csv",

@@ -1,6 +1,6 @@
 # Rev 8 manufacturing requirements for quotation
 
-Quote two complete units. JLCPCB must source, install and solder all [413 parts per board](19v-10rail-rev8-jlcpcb-bom.csv) in the [placement file](19v-10rail-rev8-jlcpcb-cpl.csv). No customer-supplied parts, omitted placements, loose board hardware or substitutions. Identify any unsupported operation before accepting the job. This package authorizes no build.
+Quote two open, fully populated REV8 boards. JLCPCB must source, install and solder all [413 parts per board](19v-10rail-rev8-jlcpcb-bom.csv) in the [placement file](19v-10rail-rev8-jlcpcb-cpl.csv). No customer-supplied parts, omitted placements, loose board hardware or substitutions. Identify any unsupported operation before accepting the job. This package authorizes no build.
 
 ## Mandatory underside assembly
 
@@ -28,18 +28,16 @@ With J1 left and components up, face all five [HCTL sockets](https://datasheet.l
 
 Use Vishay [TNPW060339R0BEEA](https://jlcpcb.com/partdetail/C4311743) at R122 (39 Ω, 44.150 × 37.850 mm) and Yageo [RT0603BRD07180RL](https://jlcpcb.com/partdetail/C705730) at R123 (180 Ω, 47.350 × 37.850 mm). Both are 0603, 0.1%, ±25 ppm/°C, top side, 180°. Coordinates give X and Y in the placement file. For two boards allow four C4311743 and ten C705730, including estimated losses of two and eight respectively. Check both land patterns on the supplier overlay. Verify both reel IDs and positions before placement. The positive divider at R117 and R118 has different values.
 
-Verify the [J1 legend](../renders/j1-adapter.png) on the finished assembly. The 19 V DC and 4.74 A markings specify the adapter. Keep the 5.5 × 2.5 mm size and center-positive marking visible through the guard. Check the back legend for the same voltage, current and polarity.
+Verify the [J1 legend](../renders/j1-adapter.png) on the finished assembly. The 19 V DC and 4.74 A markings specify the adapter. Keep the 5.5 × 2.5 mm size and center-positive marking visible. Check the back legend for the same voltage, current and polarity.
 
 Verify R55 against the reel label before loading. Use [UNI-ROYAL 0603WAF5361T5E](https://jlcpcb.com/partdetail/C25973), 5.36 kΩ, 1%, 0603 at (18.650, 86.950) mm. Include reel traceability and the fitted value in each inspection record. Pin 1 connects to U12 pin 10. Pin 2 returns to GND_IN. Preserve the 3.36 A nominal U12 setting, 4 A F1, L5, SW2 ranges, shunts and thermal shutdown. The external adapter rating does not set the board current limit.
 
 Check every pin 1, cathode, clamp, shunt pickup and thermal pad. Verify U20 through U27 and U51 through U52 use INA214CIDCKR. Confirm U14, U15, U16 and U19 use TMP302ADRLR with pins 1 and 2 on GND_IN, pin 3 on ENABLE and pins 4 through 6 on THERM_BIAS. Fit C90 through C93 as 100 nF bypass capacitors. Confirm U19 pin 1 and C93 polarity-independent placement next to U5. Check Q2 and Q3 polarity, U36, the optocoupler pairs and the interlock with SW1 off.
 
-## Adapter and factory records
+## Board delivery and factory records
 
-Supply one [Mean Well GST90A19-P1M](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF) per unit, rated 19 V DC, 4.74 A, 90 W. Supply a listed, grounded US NEMA 5-15P to IEC C13 cord for its C14 inlet. Use the integral 5.5 × 2.5 mm center-positive DC plug. Do not substitute another adapter, add a tip converter or modify the DC lead. Quote the adapter and cord as required external items. Keep them out of the board placement file.
+Use Standard PCBA and quote the [functional test service](https://jlcpcb.com/help/article/functional-test-service) and [mechanical assembly](https://jlcpcb.com/help/article/introduction-smt-mechanical-assembly-components). Include every required item in the [installation list](../mechanical/integration-bom.csv). Quote production and test fixtures separately. No enclosure, standoffs, mounting hardware, fan, power adapters, AC cords or jumper leads are in this order.
 
-Match each board to its adapter ID. With all power removed, verify fit, retention and guard clearance. Follow the [unit record](../output/pdf/Rev8-Bench-Test-Guide.pdf) in order. Complete page 3 with the current-limited bench source first. After a pass, isolate and verify discharge. Check polarity and voltage at a guarded DC fixture before connection. Repeat page 3 on a fresh copy using the paired adapter. Preserve protective earth. Do not force overload. Report any inability to supply or test the complete set before accepting the job.
+Use a temporary insulated fixture with at least 20 mm free below the fins. Follow the [test guide](../output/pdf/Rev8-Bench-Test-Guide.pdf). Return pages 1, 2 and 25 plus one page 3 per board, with photographs, optical inspection and applicable X-rays. Obtain startup limits and fixture approval before power. Use only the isolated, current-limited bench source at J1 with a 5.5 × 2.5 mm center-positive plug. Hold any failed board. Adapter tests and advanced tests are outside the quote.
 
-## Complete delivery
-
-Use Standard PCBA and quote the [functional test service](https://jlcpcb.com/help/article/functional-test-service). Confirm [mechanical assembly](https://jlcpcb.com/help/article/introduction-smt-mechanical-assembly-components) separately. Include supplier installation of the [mechanical parts](../mechanical/integration-bom.csv), a dimensioned guard drawing, fitted hardware, adapters and terminated leads. Quote separately any custom test fixture. Return pages 1, 2 and 25 plus both copies of page 3 per unit with optical inspection, applicable X-rays, alignment photographs and actual readings. The owner handles the advanced electrical and thermal tests. The factory needs an approved startup plan before powered testing. No student release or continuous current rating follows from this screen.
+Protect all fins, sockets and switches in transit. Deliver each board with all 413 parts soldered and all four heatsinks bonded and inspected. Leave the corner holes clear.

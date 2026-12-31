@@ -2,7 +2,7 @@
 
 **Ready for a supplier quotation only.** Send the [two-unit RFQ package](quotation/Rev8-turnkey-RFQ.zip) for engineering review. The outer archive includes the assembly files and supporting drawings. Only the inner [Gerber ZIP](jlcpcb/19v-10rail-rev8-gerbers.zip) goes in the PCB fabrication upload. See the [order checklist](quotation/order-checklist.md) before authorizing production.
 
-**Engineering prototype. Keep it out of student use pending qualification.** Use one [Mean Well GST90A19-P1M](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF) per board, rated 19 V DC, 4.74 A, 90 W. Connect the native 5.5 × 2.5 mm center-positive plug to J1. Use the supplied grounded US NEMA 5-15P to IEC C13 cord. Keep this adapter away from the 12 V Rev 5 supply. Never mate the Rev B tester directly.
+**Engineering prototype. Keep it out of student use pending qualification.** Use one [Mean Well GST90A19-P1M](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF) per board, rated 19 V DC, 4.74 A, 90 W. Connect the native 5.5 × 2.5 mm center-positive plug to J1. Use a separate grounded US NEMA 5-15P to IEC C13 cord. Keep this adapter away from the 12 V Rev 5 supply. Never mate the Rev B tester directly.
 
 The 185 × 115 mm board limits the main path to about 3.36 A through U12. The adapter rating gives source capacity. It does not change the board limits. The adapter can retry after overload, and the board can restart after cooling. Preserve protective earth.
 
@@ -12,7 +12,7 @@ Read the [socket guide](renders/socket-guide.pdf) with J1 on the left. J2 throug
 
 For a single 9 V battery circuit, J4.3 supplies +9 V and J4.2 carries the return. Leave J4.1 unused. The outer contacts span 18 V. Check the amplifier's total supply limit and input and output ranges.
 
-Disconnect every source and verify discharge before wiring or moving SW2. A forward overload requests shutdown of all ten rails. SW3 releases the fault memory on reset. A thermal trip can clear automatically. The 25, 50, 100 and 500 mA settings are nominal per-rail targets. R55 is 5.36 kΩ, 1% (C25973). The [low-line study](verification/input-margin.md) predicts regulation at 500 mA on all ten rails. A continuous rating requires bench verification of protection, voltage and temperature with the supplied adapter and installed guard.
+Disconnect every source and verify discharge before wiring or moving SW2. A forward overload requests shutdown of all ten rails. SW3 releases the fault memory on reset. A thermal trip can clear automatically. The 25, 50, 100 and 500 mA settings are nominal per-rail targets. R55 is 5.36 kΩ, 1% (C25973). The [low-line study](verification/input-margin.md) predicts regulation at 500 mA on all ten rails. A continuous rating requires bench verification of protection, voltage and temperature with the specified adapter and actual standoffs.
 
 ## Fanless cooling for REV8
 
@@ -20,11 +20,11 @@ The [bonding drawing](mechanical/REV8-bonding.pdf) defines the final positions o
 
 ![REV8 underside with four bonded heatsinks](renders/rev8-underside-angle-heatsinks.png)
 
-At 25 °C ambient with 19 V at J1, the [four-heatsink model](simulation/thermal/four_heatsinks/README.md) predicts a 48.5 °C peak near U18 at 500 mA on all ten rails and 38.8 °C near R123 at 50 mA on ±15 V and ±3.3 V. At 30 °C ambient full load reaches 53.5 °C. The [placement study](simulation/thermal/four_heatsinks/placement.md) shows why the design keeps HS1 behind U12. The coolest alternative lowers the front peak by only 0.47 °C while raising the underside peak by 2.65 °C. Neither layout meets the 45 °C target at full load in a 25 °C room.
+At 25 °C ambient with 19 V at J1, the [open-board model](simulation/thermal/four_heatsinks/README.md) predicts 45.3 °C near U18 at 500 mA on all ten rails and 37.5 °C near R123 at 50 mA on ±15 V and ±3.3 V. At 30 °C ambient full load reaches 50.3 °C. With weaker heat transfer the 25 °C full-load estimate rises to 48.5 °C. The [placement comparison](simulation/thermal/four_heatsinks/placement.md) uses that weaker cooling assumption. The model does not establish a 45 °C limit.
 
-Keep at least 20 mm clear below every fin. The supplier must inspect the bonds and record the results on page 25 of the test guide before applying power.
+Use four [35 mm M3 standoffs](mechanical/open-board.md) in the 3.5 mm corner holes on each board. The 10.25 mm heatsink stack leaves 24.75 mm nominal clearance. Verify at least 20 mm below all fins. The supplier inspects the bonds and records results on page 25 before applying power.
 
-Keep the board and underside behind ventilated insulating barriers. The 60 °C trip does not protect against skin burns. Apply the separate access and contact-temperature checks on page 24 of the [test guide](output/pdf/Rev8-Bench-Test-Guide.pdf) before classroom use.
+Both faces are exposed. Keep hands, loose metal and leads clear of the PCB and fins during operation. The 60 °C trip cannot prevent a contact burn. Apply page 24 of the [test guide](output/pdf/Rev8-Bench-Test-Guide.pdf) before classroom use.
 
 ## Electrical studies and project files
 
@@ -44,4 +44,4 @@ The six 15 µH positions use [Sunlord MWSA1004S-150MT](verification/inductor-rev
 | Complete assembly | [JLCPCB requirements](jlcpcb/README.md), [installation list](mechanical/integration-bom.csv) and [cost for two](verification/cost-review.md) and [JLCPCB stock coverage](verification/stock-review.md) |
 | Pricing only | [Quotation request](quotation/Rev8-turnkey-RFQ.md) and [supplier package](quotation/Rev8-turnkey-RFQ.zip) |
 
-Keep the local symbol library, Rail6 footprints, models and library tables with the project. Install the KiCad 10 standard footprints and 3D packages. Use a separate test record for each unit. JLCPCB must confirm complete installation and delivery of the specified adapter and cord. The supplier completes pages 1, 2 and 25 before the two page 3 screens. Factory checks include separate no-load records for the bench source and the paired adapter. The owner performs the advanced tests on pages 4 through 24. Page 22 records the paired adapter results.
+Keep the local symbol library, Rail6 footprints, models and library tables with the project. Install the KiCad 10 standard footprints and 3D packages. Use a separate test record for each unit. JLCPCB must confirm all four bonds and return pages 1, 2, 25 and one bench-source page 3 per board. The order excludes enclosures, mounting hardware, adapters, cords and jumpers. The owner installs the standoffs and performs advanced tests, including the separate adapter checks on page 22.

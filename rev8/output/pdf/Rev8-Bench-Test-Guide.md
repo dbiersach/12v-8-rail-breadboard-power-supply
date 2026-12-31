@@ -2,9 +2,9 @@
 
 ## Unit record and stop conditions
 
-Keep one record per board. The supplier completes pages 1, 2 and 25 before page 3, installs all hardware and returns the inspection and test records. The owner performs advanced tests on pages 4 to 24. Explain skipped tests. A blank never means pass.
+Use one record per board. The supplier completes pages 1, 2 and 25 before page 3 on a bench supply. The owner installs the standoffs and performs advanced tests on pages 4 to 24. Explain skipped tests. A blank never means pass.
 
-Pair each Rev 8 with its own Mean Well GST90A19-P1M (19 V DC, 4.74 A, 90 W) and grounded US cord. Record the adapter serial or lot number. The adapter can restart without warning after a fault clears.
+For advanced tests, use a separate Mean Well GST90A19-P1M (19 V DC, 4.74 A, 90 W) and grounded US cord. Record the ID. The adapter can restart automatically.
 
 | Record | Reading or evidence |
 |---|---|
@@ -14,7 +14,7 @@ Pair each Rev 8 with its own Mean Well GST90A19-P1M (19 V DC, 4.74 A, 90 W) and 
 | Meters, scope and load IDs |   |
 | Calibration and uncertainty |   |
 | Approved limits and plan ID |   |
-| Guard, supports and ambient |   |
+| Support height, gap and ambient |   |
 
 ### Isolation and discharge before every change
 
@@ -34,9 +34,9 @@ Capture any red lights before power removal only if safe. Record the cause and q
 
 Apply page 1. Use the netlist and verified fixture, J1 at left. Check 413 parts, polarity and solder. Verify R55 (5.36 kΩ, 1%, C25973). R122 (39 Ω, C4311743) and R123 (180 Ω, C705730) require 0.1%, ±25 ppm/°C. Check 10 µH C408487 at L1, L4, L9 and L10. Check 10 µH C408516 at L7. Verify 15 µH C151872 at L2, L3, L8, L11, L12, L13. Check the 19 V DC, 4.74 A legend. Confirm J1 center to pin 1, sleeve to GND_IN, F1 continuity, SW1 travel, all four SW2 tap connections and free SW3 return.
 
-Check the GST90A19-P1M nameplate, 5.5 × 2.5 mm center-positive plug and mating depth. Verify an intact grounded NEMA 5-15P to IEC C13 cord, label and strain relief. Reject substitutes or damaged parts.
+Check J1 with a 5.5 × 2.5 mm center-positive fixture plug. Secure the board on insulating supports. Avoid loads on the fins. Verify clearance and stability.
 
-Measure from each pin 3 and pin 1 to its listed pad. Record resistance to TP4 separately for every pin 2. Compensate for lead resistance. Check for unintended bridges between adjacent contacts, between sockets and to the guard. Allow capacitors to settle. Investigate ambiguous readings before power.
+Measure from each pin 3 and pin 1 to its listed pad. Record resistance to TP4 separately for every pin 2. Compensate for lead resistance. Check for unintended bridges between adjacent contacts, between sockets and to mounting hardware. Allow capacitors to settle. Investigate ambiguous readings before power.
 
 | Socket | 3 to pad | Ω | 2 to TP4 Ω | 1 to pad | Ω | Bridges? |
 |---|---|---|---|---|---|---|
@@ -46,7 +46,7 @@ Measure from each pin 3 and pin 1 to its listed pad. Record resistance to TP4 se
 | J5 | TP17 |   |   | TP20 |   |   |
 | J6 | TP18 |   |   | TP19 |   |   |
 
-Verify the 185 × 115 mm outline, four 3.5 mm holes, 20 mm socket spacing, lead insertion and guarded access. Complete page 25 before power. Reject loose sinks or blocked vents.
+Verify 185 × 115 mm, four 3.5 mm holes and 20 mm socket spacing. Complete page 25 before power. Reject loose sinks or blocked airflow.
 
 | Record | Reading or evidence |
 |---|---|
@@ -55,7 +55,7 @@ Verify the 185 × 115 mm outline, four 3.5 mm holes, 20 mm socket spacing, lead 
 | AOI and X-ray evidence |   |
 | Filled and capped via inspection |   |
 | Shunt and local ground checks |   |
-| Adapter, cord, insulation and fit |   |
+| J1 fit and fixture isolation |   |
 | Disposition and initials |   |
 
 Inspect U12 pad 25 and U4 and U6 pad 31. Verify isolation of all five negative local returns from hardware. L5 gives a DC path between TP2 and TP4. Check for a separate unintended bypass around the winding.
@@ -64,7 +64,7 @@ Inspect U12 pad 25 and U4 and U6 pad 31. Verify isolation of all five negative l
 
 Apply page 1. With power removed, connect the insulated fixture. Leave loads off, SW2 at 25 mA and SW1 off. Start with an isolated DC bench source at 0 V and 0.10 A. Raise it slowly to 19 V. Stop for sustained limiting, output, wrong sign or heat.
 
-Verify TP23 relative to TP29 and bus inhibition. Set the approved startup limit before SW1 on. Record startup and each pin relative to its center return. Use a separate page for each source.
+Verify TP23 relative to TP29 and bus inhibition. Set the approved startup limit before SW1 on. Record startup and each pin relative to its center return. The supplier uses the bench source only.
 
 | Pin and target | Return pin | Actual V | Green ID / state | Red ID / state | Result |
 |---|---|---|---|---|---|
@@ -79,7 +79,7 @@ Verify TP23 relative to TP29 and bus inhibition. Set the approved startup limit 
 | J6.3   +3.3 V | J6.2 |   |   |   |   |
 | J6.1   -3.3 V | J6.2 |   |   |   |   |
 
-Expect green on and red dark. Check LED8 separately. Hold for a wrong sign, fault, unexpected restart or output beyond ±5%. After a bench pass, isolate per page 1. Verify the paired adapter at an insulated DC fixture before connection. Require center positive and 18.24 to 19.76 V. Isolate again before repeating the screen with that adapter.
+Expect green on and red dark. Check LED8 separately. Hold for a wrong sign, fault, unexpected restart or output beyond ±5%. Isolate per page 1. For advanced testing, repeat this record separately with the adapter only after the polarity and voltage checks on page 22.
 
 | Record | Reading or evidence |
 |---|---|
@@ -89,11 +89,11 @@ Expect green on and red dark. Check LED8 separately. Hold for a wrong sign, faul
 | LED8, switches and final fit |   |
 | Discharge and sign-off |   |
 
-**Isolate and discharge per page 1. Return both screens and photos. Hold failed units.**
+**Isolate and discharge per page 1. Return the bench record and photos. Hold failed units.**
 
 ## Equipment and load plan
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Use a guarded load bank with independent current and energy limits. Each channel must float as required and accept the intended polarity. Verify common-mode ratings and check isolation from chassis, USB, the source and other channels. Use insulated differential probes. Keep protective earth intact.
 
@@ -119,9 +119,9 @@ Enter the experiment’s allowed voltage error, ripple bandwidth and ceiling, tr
 
 ## Return paths, contacts and test pads
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
-Repeat the continuity matrix on page 2 after transport. Verify the supplier’s lead ratings, mating size and termination. Require at least 1 A continuous per individual terminated lead. Check the breadboard rating separately. Use one center lead per active cluster. Do not concentrate a possible 2.5 A imbalance on one jumper.
+Repeat the continuity matrix on page 2 after transport. Verify the external lead ratings, mating size and termination. Require at least 1 A continuous per individual terminated lead. Check the breadboard rating separately. Use one center lead per active cluster. Do not concentrate a possible 2.5 A imbalance on one jumper.
 
 Apply each polarity separately using the guarded load plan, increasing only to the approved magnitude. Record V(load common) minus V(TP4) and the hottest contact rise above ambient. Positive-only current should raise the remote return. Negative-only current should lower it.
 
@@ -149,7 +149,7 @@ Compare each of the 33 probe pads with the map and continuity record. Confirm TP
 
 ## Bias, startup and line variation
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Repeat page 3 before loading. In a fixed, guarded fixture capture SW1 off, turn-on, settled idle, turn-off and loss of input. Use TP2 for inlet signals, TP29 for logic and TP4 for the converter bus. Record actual delay, ringing, peak and valley values. Keep the scope grounds isolated.
 
@@ -178,7 +178,7 @@ Use separate captures for paired entries. Near 5.00 V AUX5, expect TP24 near 0.9
 
 ## Controlled dips and recovery
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Use a programmable isolated DC source or a qualified interruption fixture. Use approved voltage and timing bounds only. Never make contact bounce by hand. Begin unloaded. Repeat with an approved load only after reviewing peak and pulse energy. Stop immediately for collapse or thermal cycling.
 
@@ -207,7 +207,7 @@ R55 sets U12 near 3.36 A. Its latch and the adapter’s automatic retry can beha
 
 ## Reservoirs, shunts and measurement errors
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Record one approved load condition. Use TP4 as reference for raw and output pads. Measure directly across each shunt with the positive probe on pin 1 for positive rails and pin 2 for negative rails. Compare with the differential reading across INA214C pins 4 and 5.
 
@@ -237,7 +237,7 @@ Measure each monitor’s pin 3 and pin 1 relative to its own pin 2 during startu
 
 ## Unloaded output baseline
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Keep electronic demand at zero. Check all ten readings and the five returns. Repeat on each range and attach the four traces.
 
@@ -267,7 +267,7 @@ Use a short differential probe connection. Record bandwidth, coupling, probe att
 
 ## The 9 V socket under load
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Load J4.3 and J4.1 independently, then together. Use J4.2 for the return. Leave the other sockets unloaded. Compare the two signs and log the 18 V outer span at idle.
 
@@ -297,7 +297,7 @@ Use a short differential probe connection. Record bandwidth, coupling, probe att
 
 ## Five positive loads
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Load each pin 3 through its own pin 2. Leave pin 1 open. Log all return drops. During the approved page 7 dip, capture J6.1 relative to J6.2 and TP11 relative to TP4. Record the pre-dip mean, minimum and difference. The model predicts -3.369 V minimum at J6.1. Report any swing below the noise floor as unresolved.
 
@@ -327,7 +327,7 @@ Use a short differential probe connection. Record bandwidth, coupling, probe att
 
 ## Five negative loads
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Use the polarity and isolated connections on page 4. Load each pin 1 through its own pin 2. Monitor the unloaded positive outputs. Log J6.1 relative to J6.2 and the remote return. Check the least negative voltage and the drop from TP11 to TP19. At 500 mA, negative.cir predicts about -3.232 V at J6.1 in steady state.
 
@@ -357,7 +357,7 @@ Use a short differential probe connection. Record bandwidth, coupling, probe att
 
 ## Ten simultaneous loads
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 With power removed, select 500 mA. Test 19 V at J1 first. Record 400 and 500 mA per rail separately. Use the bench source for approved 18.24 and 19.76 V plug tests. The 18.05 V model before cable loss is a separate stress case. See page 22 for the paired adapter.
 
@@ -387,7 +387,7 @@ Use a short differential probe connection. Record bandwidth, coupling, probe att
 
 ## Load steps and cross-regulation
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 With connections fixed, step one electronic demand between approved values. Capture both signs of that pair and all idle outputs. Repeat one rail at a time. Attach before and after waveforms.
 
@@ -417,7 +417,7 @@ Use a short differential probe connection. Record bandwidth, coupling, probe att
 
 ## 25 mA overload and reset checks
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Select 25 mA with all sources removed. Verify the selected tap. At 5.00 V AUX5 the nominal THRESH is 1.131 V relative to TP29. Check the safe operating load first. Use an independently limited ramp on one rail at a time. Keep the other demands at zero.
 
@@ -447,7 +447,7 @@ Verify all ten outputs decay and the correct red light remains on with AUX5 pres
 
 ## 50 mA overload and reset checks
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Select 50 mA with all sources removed. Verify the selected tap. At 5.00 V AUX5 the nominal THRESH is 1.266 V relative to TP29. Check the safe operating load first. Use an independently limited ramp on one rail at a time. Keep the other demands at zero.
 
@@ -477,7 +477,7 @@ Verify all ten outputs decay and the correct red light remains on with AUX5 pres
 
 ## 100 mA overload and reset checks
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Select 100 mA with all sources removed. Verify the selected tap. At 5.00 V AUX5 the nominal THRESH is 1.531 V relative to TP29. Check the safe operating load first. Use an independently limited ramp on one rail at a time. Keep the other demands at zero.
 
@@ -507,7 +507,7 @@ Verify all ten outputs decay and the correct red light remains on with AUX5 pres
 
 ## 500 mA overload and reset checks
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Select 500 mA with all sources removed. Verify the selected tap. At 5.00 V AUX5 the nominal THRESH is 3.699 V relative to TP29. Check the safe operating load first. Use an independently limited ramp on one rail at a time. Keep the other demands at zero.
 
@@ -537,7 +537,7 @@ Verify all ten outputs decay and the correct red light remains on with AUX5 pres
 
 ## Fault retention and restart behavior
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 Use the prewired electronic load and independent limits from the completed trip test. Record all ten outputs, red indicators, TP23 through TP28 and U12. Test the following states separately. Use the supervised control fixture only. Do not change any connections with AUX5 present.
 
@@ -564,7 +564,7 @@ Use a second limited event only under a reviewed energy budget. Record pulse cur
 
 ## Temperature switches and automatic restart
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
 With power removed check U14, U15, U16 and U19. Pins 1 and 2 connect to GND_IN, pin 3 to ENABLE, pins 4 through 6 to THERM_BIAS. Check for bridges. The nominal rising threshold is 60 °C and release is near 50 °C. Measure actual thresholds separately on a calibrated temperature fixture.
 
@@ -596,9 +596,9 @@ After final release, expect automatic restart only with SW1 on, valid input and 
 
 ## Temperature rise under sustained load
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
-Use the paired GST90A19-P1M, four verified heatsinks, supports, guard and insulated sensors in still air at 30 °C. Log uncertainty, airflow, emissivity and equilibrium. Pass individual electrical tests before ten 500 mA loads.
+Use the GST90A19-P1M, four verified sinks, M3 standoffs and insulated sensors in still air at 30 °C. Record height, gap, airflow, emissivity and stability. Pass individual tests before ten 500 mA loads.
 
 **Stop at 60 °C on the board including uncertainty, any lower limit, a page 24 contact limit, thermal cycling, loss of regulation or unsafe rise. A trip under normal load fails the test.**
 
@@ -624,7 +624,7 @@ Use the paired GST90A19-P1M, four verified heatsinks, supports, guard and insula
 | Other ICs and coils |   |   |   |   |   |
 | Shunts and fuses |   |   |   |   |   |
 | Sockets and leads |   |   |   |   |   |
-| Guard, supports, adapter case |   |   |   |   |   |
+| Standoffs and adapter case |   |   |   |   |   |
 
 Map both faces and all four sink bases. Attach separate data for HS1 to HS4, U17, U18 and adjacent PCB. Compare switches. Check junctions and coil margin below 125 °C. After isolation and cooling inspect solder, bonds, sockets, supports and labels.
 
@@ -637,11 +637,11 @@ Map both faces and all four sink bases. Attach separate data for HS1 to HS4, U17
 
 ## The paired Mean Well adapter
 
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep the guard in place during powered checks. Stop at the first unsafe condition.**
+**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
-Check both factory screens and the ID on page 1. Keep the adapter closed and grounded. Measure only on the isolated DC side.
+Verify the factory bench record and adapter ID. Check the grounded US cord, 5.5 × 2.5 mm plug and strain relief. Keep the adapter closed. Measure only on the DC side.
 
-With power off and discharge verified, fit the guarded DC fixture. Verify plug polarity with the board disconnected. Isolate and discharge before connecting J1. Select SW2 at 500 mA before power-up. Begin with no external load.
+Isolate per page 1. At an insulated fixture verify center positive and 18.24 to 19.76 V. Isolate again. Repeat page 3 on the adapter without a voltage ramp. Isolate before selecting 500 mA. Start at idle.
 
 ### Compare the adapter and bench source
 
@@ -700,18 +700,18 @@ Do not assign a continuous load without stable regulation and temperature at the
 
 ## Student access and contact temperatures
 
-**A board below its 60 °C test stop can burn skin. Do not use touch to check temperature. Keep the board out of student use until the guard and accessible surfaces pass review.**
+**Both faces are exposed. Never check temperature by touch. Withhold student use until contact, short-circuit and stability risks pass review.**
 
-The supplier must prevent finger access to hot parts, fins, exposed copper, leads and the underside, including through vents, edge gaps and control openings. Check reach with power removed and discharge verified per page 1. Keep airflow paths open. Record drawings, clearances and probe results.
+Isolate per page 1. Check all four standoffs and verify at least 20 mm below each fin. Check for sliding, tipping, detached metal, loose leads, accidental bridges and access to hot parts. Record what a student could touch, including from below. Hold the unit if risks remain.
 
-During the approved page 21 load sequence, use calibrated insulated sensors fitted before power-up. Keep the guard installed. Include the room temperature, the highest approved ambient and the period after shutdown. Never move probes or connect loads under power.
+Fit insulated sensors before power. During the approved page 21 sequence, record ambient, the highest approved room temperature and cooldown. Keep hands and tools clear. Never move probes or leads under power.
 
-**Use 43 °C including uncertainty as a provisional project stop for surfaces students can hold. Apply any lower applicable limit. Stop and isolate if a limit is reached, a barrier fails or heating continues unsafely. Record peak temperatures for each accessible material and likely contact time.**
+**Use 43 °C including uncertainty as a provisional project stop for surfaces students can hold. Apply any lower applicable limit. Stop and isolate if a limit is reached, a sink moves or heating continues unsafely. Record peak temperatures for each accessible material and likely contact time.**
 
 | Location | Material | Peak °C | Error ±°C | Limit °C | Evidence |
 |---|---|---|---|---|---|
-| Upper guard and vents |   |   |   |   |   |
-| Sides and underside barrier |   |   |   |   |   |
+| Top components and PCB |   |   |   |   |   |
+| Underside and heatsinks |   |   |   |   |   |
 | Jack and plug body |   |   |   |   |   |
 | J2 through J6 and leads |   |   |   |   |   |
 | Controls and fasteners |   |   |   |   |   |
@@ -721,7 +721,7 @@ For uncoated metal, EN ISO 13732-1 gives burn thresholds of 51 °C at one minute
 
 | Record | Reading or evidence |
 |---|---|
-| Guard drawing and reach check |   |
+| Mounting and reach check |   |
 | Load, ambient and cooldown |   |
 | Restrictions and sign-off |   |
 
@@ -750,11 +750,11 @@ Check XSD1690-058 bases on a single layer of 3M 8810. Measure centers from the r
 
 Verify complete adhesion, intact mask and isolation of each sink from conductors and other sinks with the approved low-energy fixture. Do not pierce the mask or apply high voltage to the assembled electronics. Reject gaps, tilt, movement or exposed adhesive.
 
-Check at least 20 mm clear below every fin, finger protection, supports and containment. Document the transport and temperature-cycle retention evidence. Resolve any exception before page 3.
+Use temporary insulating supports with 20 mm minimum below fins. Check isolation and stability. Record transport and thermal cycle evidence. Resolve exceptions before page 3.
 
 | Record | Reading or evidence |
 |---|---|
-| Minimum gap and guard ID |   |
+| Minimum gap and fixture ID |   |
 | Attachment file references |   |
 | Exceptions and resolution |   |
 | Disposition, signature and date |   |

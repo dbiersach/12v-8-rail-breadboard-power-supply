@@ -53,7 +53,7 @@ The [Rev 8 LTspice model](../simulation/ltspice/README.md) uses the same 47 Ω a
 | [loss.cir](../simulation/ltspice/loss.cir) | 194.1 mA | 1.77 W | 0.606 mJ | 16.58 V |
 | [upper.cir](../simulation/ltspice/upper.cir) | 215.7 mA | 2.19 W | 0.645 mJ | 18.84 V |
 
-For the first millisecond, integrate 47 Ω times the square of I(R250) with trapezoids over saved samples. Both resistors carry the same current. At the highest modeled peak, 0.2157 A × 47 Ω gives 10.14 V across each. The settled 3.355 mA at 274 to 275 ms gives 0.53 mW per part. The brief peak exceeds 1 W. Confirm pulse duty, startup and fault heating with the guard installed before continuous use. Follow the [bench guide](../output/pdf/Rev8-Bench-Test-Guide.pdf), including the isolation and stop rules on page 1 and tests on pages 7, 19 and 21.
+For the first millisecond, integrate 47 Ω times the square of I(R250) with trapezoids over saved samples. Both resistors carry the same current. At the highest modeled peak, 0.2157 A × 47 Ω gives 10.14 V across each. The settled 3.355 mA at 274 to 275 ms gives 0.53 mW per part. The brief peak exceeds 1 W. Confirm pulse duty, startup and fault heating on the open board before continuous use. Follow the [bench guide](../output/pdf/Rev8-Bench-Test-Guide.pdf), including the isolation and stop rules on page 1 and tests on pages 7, 19 and 21.
 
 ## Six 15 µH converter inductors
 

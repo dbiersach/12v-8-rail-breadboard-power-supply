@@ -29,7 +29,7 @@ U12 carries about 2.501 A. With 31 mΩ in the electrical model, the internal swi
 
 In the linear model, multiply each [site loss](sources.csv) by the U12 response to 0.1 W in [local_response.csv](local_response.csv) and divide by 0.1 W. U12 itself accounts for 7.0 °C of its 27.4 °C pad rise. L5 contributes 2.6 °C, Q2 contributes 2.0 °C, L6 contributes 1.5 °C, L7 contributes 1.7 °C and F1 contributes 1.0 °C. Heat from the remaining circuitry accounts for the balance. U14 dissipates about 0.019 mW. It senses heat arriving from nearby copper.
 
-The modeled U12 pad reaches 57.4 °C, compared with 52.9 °C at U14. Neither value represents the temperature of a surface students can reach. Guard both faces, edges and vents. The 60 °C electrical trip cannot prevent contact burns. [DGUV Table 5](https://publikationen.dguv.de/widgets/pdf/download/article/3866#page=69) gives a one-minute burn threshold of 51 °C for uncoated metal. Apply the separate provisional 43 °C screen on page 24 to surfaces students can hold. Verify the material, duration, measurement uncertainty and applicable limits.
+The modeled U12 pad reaches 57.4 °C, compared with 52.9 °C at U14. Neither value represents the temperature of a surface students can reach. Avoid contact with both exposed faces. The 60 °C electrical trip cannot prevent contact burns. [DGUV Table 5](https://publikationen.dguv.de/widgets/pdf/download/article/3866#page=69) gives a one-minute burn threshold of 51 °C for uncoated metal. Apply the separate provisional 43 °C screen on page 24 to surfaces students can hold. Verify the material, duration, measurement uncertainty and applicable limits.
 
 ## What the four switches cover
 
@@ -105,7 +105,7 @@ Nominal nameplate demand is 2 × (15 + 12 + 9 + 5 + 3.3) V × 0.500 A = 44.3 W. 
 
 Heat enters the front copper through pad overlap, using pad 25 for U12 and pad 31 for U4 and U6. For eight SOT-23 converters a common node links the pads. Its assumed conductance scale uses the reciprocal of the 23.3 K/W junction-to-board figure in the [LMR51420 data sheet](https://www.ti.com/lit/ds/symlink/lmr51420.pdf). This is an approximate way to share lead heat. The model does not calculate junction temperatures or direct cooling of package bodies.
 
-The [installation specification](../../mechanical/integration-bom.csv) calls for a ventilated guard and at least 20 mm clear beneath the fins. The model assumes still air and linear heat loss from each face, combining natural convection and radiation. The coefficients below are sensitivity assumptions in W/(m²·K), pending measured performance of the final assembly. See [TI AN-2020](https://www.ti.com/lit/an/snva419c/snva419c.pdf) for background on board cooling.
+The [installation specification](../../mechanical/integration-bom.csv) excludes an enclosure. Allow at least 20 mm below the fins on the open board. The model assumes still air and linear heat loss from each face, combining natural convection and radiation. The coefficients below are sensitivity assumptions in W/(m²·K), pending measured performance of the final assembly. See [TI AN-2020](https://www.ti.com/lit/an/snva419c/snva419c.pdf) for background on board cooling.
 
 | At 30 °C with 3.739 W | Front / back coefficient | Front peak | Rear peak | U14 pads |
 |---|---|---:|---:|---:|
@@ -115,7 +115,7 @@ The [installation specification](../../mechanical/integration-bom.csv) calls for
 
 At the reference cooling rates, 1.717 W leaves the front and 2.022 W leaves the back. The solver checks the heat balance to 0.0000001 W. The mean rise agrees with the simple estimate of 3.739 W divided by 0.185 m × 0.115 m × 11 W/(m²·K), about 16 °C.
 
-The local maximum does not converge across the tested grids. With the same cooling, the 1 mm grid gives 61.7 °C near U12 and the 1.25 mm grid gives 59.1 °C near U5. At 0.5 mm, allowing copper to spread heat by area fraction across gaps gives 54.2 °C, while removing the SOT-23 lead coupling gives 65.6 °C. These cases test modeling choices. They provide no statistical bounds. Actual air movement, guard openings, material properties, dissipation and thermal lag require measurements.
+The local maximum does not converge across the tested grids. With the same cooling, the 1 mm grid gives 61.7 °C near U12 and the 1.25 mm grid gives 59.1 °C near U5. At 0.5 mm, allowing copper to spread heat by area fraction across gaps gives 54.2 °C, while removing the SOT-23 lead coupling gives 65.6 °C. These cases test modeling choices. They provide no statistical bounds. Actual air movement, bench clearance, material properties, dissipation and thermal lag require measurements.
 
 ## Reproduce the maps
 

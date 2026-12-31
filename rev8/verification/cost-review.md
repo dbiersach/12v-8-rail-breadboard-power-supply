@@ -1,28 +1,28 @@
-# Cost of two complete Rev 8 supplies
+# Two populated REV8 boards with four bonded heatsinks each
 
-The planning subtotal is **$683 to $983 for two boards and accessories**, including a $1.95 heatsink allowance. The full price remains open. Add the required 3M 8810, die cutting, bonding, inspection, extra support height, qualification, any extra via treatment, freight, duties, taxes and custom fixtures. The assembled electronics account for about $431 to $541. JLCPCB has yet to confirm the assembled price, test coverage, delivery of accessories or installation of protective hardware. These figures use US dollars and the December 30, 2026 public parts listings. No stock is reserved.
+Allow **about $582 to $942 for two open boards** before freight, taxes and duties. The budget includes $150 to $400 for tape, cutting, process setup, tooling, bonding, qualification and inspection. This is an unquoted allowance. Require separate one-time and recurring prices before any build. Confirm custom test fixtures, via treatment and minimum lots separately.
 
 ## JLCPCB Standard assembly for two boards
 
 | Cost for the pair | Basis | USD |
 |---|---|---:|
-| Material | 826 fitted components plus 397 estimated extras | 137.48 |
+| Material | 826 fitted components plus 397 estimated extras | 137.35 |
 | Lot setup | Setup 25.56, stencil 8.21, through-hole labor setup 3.58, placement review 0.45 | 37.80 |
 | Feeder loading | 72 groups at 1.53 | 110.16 |
 | Production supports | Two fixtures at 8.21 | 16.42 |
 | Basic test engineering | One setup | 16.00 |
 | Assembly, inspection and packing | Two boards, details below | 18.65 |
-| Basic functional test time | 15 minutes each at 8 per hour, both screens combined | 4.00 |
+| Basic functional test time | 15 minutes each at 8 per hour, bench source only | 4.00 |
 | Bare PCB lot | Four layers, 185 × 115 mm, ENIG, 2 oz outer copper, filled and capped vias | 90 to 200 |
-| **Two populated boards with a factory screen** | **About $215 to $270 each before rounding the lot** | **431 to 541** |
+| **Two populated boards with a factory screen** | **About $215 to $270 each before rounding the lot** | **430 to 540** |
 
 U19 and C93 use two existing feeder groups. At current quantity prices, the four additional placements for a pair cost 2 × ($0.1098 + $0.0042) = $0.2280 in material. Sixteen additional surface-mount joints cost about $0.026 for the pair. These charges cover the electrical assembly.
 
 ### Four required heatsinks per unit
 
-[JLCPCB C286230](https://jlcpcb.com/partdetail/C286230) lists XSD1690-058 at $0.1947 each. Eight fitted parts cost $1.5576. With two listed extras, ten cost $1.9470. Confirm the manual assembly allowance and any minimum purchase. The $431 to $541 electronics subtotal excludes this mechanical item. The $250 to $440 accessory allowance excludes the four bonds and any extra support height.
+[JLCPCB C286230](https://jlcpcb.com/partdetail/C286230) lists XSD1690-058 at $0.1947 each. Eight fitted parts cost $1.5576. With two listed extras, ten cost $1.9470. Confirm the manual assembly allowance and any minimum purchase. The $430 to $540 electronics subtotal excludes this mechanical item.
 
-Request separate one-time prices for the support fixture, cutting tooling, process development and coupon qualification. Recurring prices must cover sinks, tape, installed labor, inspection, retention, taller supports and packing. A preorder minimum of 47, if required, would cost $9.15 in sink material instead of $1.95 at the listed unit price. Catalog support for wave soldering does not confirm the adhesive process. The [mechanical requirements](../mechanical/heatsink-bonding.md) control. No supplier has confirmed the installed price.
+Request separate one-time prices for the support fixture, cutting tooling, process development and coupon qualification. Recurring prices must cover sinks, tape, installed labor, inspection, retention, and packing. A preorder minimum of 47, if required, would cost $9.15 in sink material instead of $1.95 at the listed unit price. Catalog support for wave soldering does not confirm the adhesive process. The [mechanical requirements](../mechanical/heatsink-bonding.md) control. No supplier has confirmed the installed price.
 
 The [parts worksheet](two-board-cost.csv) includes the quantity break, stock, assembly method, loss count and catalog link for each part. The calculation adds the listed loss once per group to twice the fitted quantity. A separate preorder minimum can apply when parts need advance purchase. The 72 listings cover the modeled quantities. See the [stock comparison](stock-review.md) and [coverage by part](stock-coverage.csv). The FOJAN pair at R250 and R251 costs $0.21 for the two boards including three extras. Check allocation, packaging multiples and attrition again at quotation.
 
@@ -30,23 +30,13 @@ The [Standard rate table](https://jlcpcb.com/help/article/pcb-assembly-price) gi
 
 - Allow 1,136 numbered surface-mount lands at $0.0016 per joint per board. Use the $0.0164 manual joint rate as a placeholder for 27 numbered through-hole joints. Confirm wave pricing, SW2 anchors, panel requirements and any handling fee.
 - Allow four X-ray sites per board at $1.64 each for U4, U6, U11 and U12. Allow $0.50 plus $0.00003 per square centimeter for each 212.75 cm² board.
-- The [functional test service](https://jlcpcb.com/help/article/functional-test-service) needs a separate quote. Budget for pages 1 through 3 of the [unit record](../output/pdf/Rev8-Bench-Test-Guide.pdf) with existing equipment, including two copies of page 3 per board. The time estimate assumes both screens fit into 15 minutes total per board. An extra 15 minutes per board adds $4 to the pair at this rate. Production supports do not provide electrical test connections.
+- The [functional test service](https://jlcpcb.com/help/article/functional-test-service) needs a separate quote. Budget for pages 1 through 3 of the [unit record](../output/pdf/Rev8-Bench-Test-Guide.pdf) with existing equipment, including one bench-source page 3 per board and the separate unpowered bond inspection record on page 25. The time estimate assumes the electrical screen fits into 15 minutes total per board. An extra 15 minutes per board adds $4 to the pair at this rate. Production supports do not provide electrical test connections.
 
-The guard allowance assumes ventilated protection on both faces, including underside and edge access. Confirm the cost of barriers and access checks with the supplier. Additional tooling or testing is unpriced. The $90 to $200 fabrication range carries the same allowance as Rev 7, including unused bare boards. A supplier panel quote, extra test tooling, an assembly minimum above two or a change in copper, mask or via process can change the total. The [Rev 7 estimate](../../rev7/verification/cost-review.md) for a pair was $406 to $516 including a shorter test. The estimates use different catalog snapshots.
+The $90 to $200 fabrication range carries the same allowance as Rev 7, including unused bare boards. A supplier panel quote, extra test tooling, an assembly minimum above two or a change in copper, mask or via process can change the total. The [Rev 7 estimate](../../rev7/verification/cost-review.md) for a pair was $406 to $516 including a shorter test. The estimates use different catalog snapshots.
 
-## Required for two finished units
+## Order boundary
 
-| Additional cost for both units | USD allowance |
-|---|---:|
-| Two Mean Well GST90A19-P1M adapters and two grounded US NEMA 5-15P to IEC C13 cords | 80 to 140 |
-| Thirty terminated, insulated and color-coded leads including ten returns | 20 to 40 |
-| Two machined guards with installed spacers, fasteners, labels, feet and fit inspection | 100 to 180 |
-| One-time drawing, machining setup and integration planning | 50 to 80 |
-| **Additional budget** | **250 to 440** |
-
-The [Mean Well GST90A19-P1M](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF) is the required external 19 V, 4.74 A, 90 W adapter. [Newark](https://www.newark.com/mean-well/gst90a19-p1m/adaptor-ac-dc-19v-4-74a/dp/44AC5185) lists $35.75 each. A [Same Sky AC-C13 NA cord](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/AC-C13-NA/3479176) at $5.89 each brings the retail comparison to $83.28 for two complete adapter sets. These references fall within the $80 to $140 allowance. Do not add them to the total a second time. JLCPCB must quote sourcing, plug inspection and both factory voltage screens. The price comparison does not authorize a separate purchase.
-
-These are planning allowances. The [installation list](../mechanical/integration-bom.csv) defines the scope. JLCPCB must identify the exact parts it can source and install, confirm [mechanical assembly](https://jlcpcb.com/help/article/introduction-smt-mechanical-assembly-components) and quote both finished units. Hold the design if any required item would ship loose for customer installation. The owner performs the advanced tests. The estimate excludes an optional load tester, qualification labor, redesign and custom test equipment.
+The [board order](../mechanical/integration-bom.csv) excludes enclosures, mounting hardware, power adapters, AC cords, jumpers, load fixtures and advanced qualification tests. The [mounting instructions](../mechanical/open-board.md) list the separate hardware. The [parts worksheet](two-board-cost.csv) is a pricing snapshot. A repeat check at the same quantities gives $137.35 for 1,223 electrical parts. Adding $203.03 in assembly and basic testing charges, $90 to $200 in boards and $1.95 in sinks gives about $432 to $542 before bonding.
 
 ## R122 and R123 at U13
 

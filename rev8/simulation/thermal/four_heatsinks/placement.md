@@ -1,6 +1,6 @@
 # REV8 heatsink placement at full load
 
-Keep the specified bond locations. At 25 °C ambient, moving the four heatsinks cannot meet 45 °C in this model. The [comparison](../../../verification/thermal/heatsink-placement-study.png) shows the same 19 V input, ten 500 mA loads, 3.739 W of heat and 60 K/W per bond and sink in both cases. The white squares project the bases onto the front face.
+This comparison uses weaker cooling at 5 and 6 W/(m²·K). For the specified open board at 8 W/(m²·K) per face, see the [open-board calculation](README.md). Keep the specified bond locations. At 25 °C ambient, moving the four heatsinks cannot meet 45 °C in this model. The [comparison](../../../verification/thermal/heatsink-placement-study.png) shows the same 19 V input, ten 500 mA loads, 3.739 W of heat and 60 K/W per bond and sink in both cases. The white squares project the bases onto the front face.
 
 ![Current and alternative heatsink locations on front surface temperature maps](../../../verification/thermal/heatsink-placement-study.png)
 
@@ -12,13 +12,13 @@ Keep the specified bond locations. At 25 °C ambient, moving the four heatsinks 
 
 Trial 11 lowers the front peak by 0.47 °C but raises the rear peak by 2.65 °C. It moves a sink away from U12 toward U5 and groups two bases near U18. The input area warms up. The hottest cells near U5, R123 and U18 differ by less than 0.01 °C in the calculation. The model cannot distinguish physical temperatures that closely. The [assembly drawing](../../../mechanical/REV8-bonding.pdf) retains the specified locations.
 
-The [four-heatsink model](README.md) assumes still air and a ventilated guard. The calculation uses the saved electrical losses from [REV8 plugtyp.cir](../plugtyp.cir). It excludes junction and fin temperatures. The assumed heat transfer through the bond and fins needs bench verification.
+The [reference grid](balance.csv) uses the still-air case labeled `guard` for each trial. The delivered PCB has no enclosure. The calculation uses the saved electrical losses from [REV8 plugtyp.cir](../plugtyp.cir). It excludes junction and fin temperatures. The assumed heat transfer through the bond and fins needs bench verification.
 
 ## Search and clearance checks
 
 Run `python heatsink_search.py` from `rev8/simulation/thermal/` with the same dependencies as the maps. The [search script](../heatsink_search.py) checks the current layout against both archived surface grids within 0.000006 °C. It uses the same copper, via, package and loss calculations as [board_model.py](../board_model.py). Each full solve checks heat balance within 0.0000001 W and finds the peak over both faces. The [trial table](../../../verification/thermal/heatsink-trials.csv) uses millimeters from the front lower left with J1 at left. The trial coordinates are for analysis only.
 
-The 0.5 mm grid gives 69,629 possible centers for a 14 mm square. The search keeps 46,951 after screening the [bottom legend](../../../gerbers/19v-10rail-rev8-B_Silkscreen.gbr), [mask openings](../../../gerbers/19v-10rail-rev8-B_Mask.gbr), mounting holes and edges. It reserves an 8 mm half-width around each center for placement and rotation error, 4 mm around mounting centers and 2.1 mm around other mask openings. It requires at least 16.5 mm between centers along one axis. These are screening assumptions. A supplier would need to confirm via sealing, flatness, hardware and guard clearances for any new layout.
+The 0.5 mm grid gives 69,629 possible centers for a 14 mm square. The search keeps 46,951 after screening the [bottom legend](../../../gerbers/19v-10rail-rev8-B_Silkscreen.gbr), [mask openings](../../../gerbers/19v-10rail-rev8-B_Mask.gbr), mounting holes and edges. It reserves an 8 mm half-width around each center for placement and rotation error, 4 mm around mounting centers and 2.1 mm around other mask openings. It requires at least 16.5 mm between centers along one axis. These are screening assumptions. A supplier would need to confirm via sealing, flatness, hardware and bench clearances for any new layout.
 
 The script estimates the effect of each center on ten hot cells. It searches combinations using SciPy differential evolution and then moves one sink at a time. Each new full solve adds another set of estimates to the search. The lowest peak tested is an upper bound on the best attainable value. The search does not exhaust every four-position combination.
 

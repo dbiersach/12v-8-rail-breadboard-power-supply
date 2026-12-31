@@ -16,7 +16,7 @@ Read the component side with the power jack on the left. Each three-position soc
 
 **Engineering hold. The 500 mA positions are design targets. The board can restart after cooling. Keep the prototype out of student use until qualification is complete.**
 
-**Burn risk. Guard both faces and pass test guide page 24 before student use.**
+**Burn risk. Keep hands off both faces. Apply page 24 before student use.**
 
 ## How to read the two lights beside each pin
 
@@ -157,7 +157,7 @@ For L13 at 500 kHz and 15 µH, the ideal ripple is 19 V × 0.321 / (15 µH × 50
 
 L1, L4, L9 and L10 use Sunlord MWSA1004S-100MT (10 µH, C408487, 30 mΩ maximum). L2, L3, L8, L11, L12 and L13 use MWSA1004S-150MT (15 µH, C151872, 45 mΩ maximum). Both values use the same pads. L7 is a separate MWSA1205S-100MT input choke (10 µH, C408516, 22 mΩ maximum).
 
-L3 carries the most current. At 18.67 V on the bus and 502 mA including local loads, the -15 V converter needs 0.96 A RMS and 1.47 A peak by calculation. Winding loss is about 42 mW. The manufacturer’s DC heating curve excludes switching losses. L4 carries the most current among the 10 µH converter parts, about 0.68 A RMS. Check all ten temperatures with the guard in place.
+L3 carries the most current. At 18.67 V on the bus and 502 mA including local loads, the -15 V converter needs 0.96 A RMS and 1.47 A peak by calculation. Winding loss is about 42 mW. The manufacturer’s DC heating curve excludes switching losses. L4 carries the most current among the 10 µH converter parts, about 0.68 A RMS. Check all ten temperatures on the open board.
 
 [Sunlord • MWSA-S series, pages 130, 136 and 155](https://www.sunlordinc.com/uploads/files/20230303/MWSA-S%C2%A0series%C2%A0of%C2%A0SMD%C2%A0Power%C2%A0Inductor.pdf)
 
@@ -222,7 +222,7 @@ U19 sits 3.3 mm from U5. Each switch senses its own die. Rear heatsinks change h
 
 U12 carries about 2.50 A at full load. Its internal switch dissipates roughly 2.50² × 0.031 = 0.194 W. Nine vias under pad 25 conduct heat toward HS1. U14 monitors nearby copper. Its temperature can differ from the hottest point.
 
-**A 60 °C shutdown cannot prevent a contact burn. Keep the guard in place, isolate the supply and let it cool before handling. Treat the underside as a hot surface.**
+**A 60 °C shutdown cannot prevent a contact burn. Isolate the supply and let it cool before handling. Treat the underside as a hot surface.**
 
 [TI • TLV1704 comparator](https://www.ti.com/lit/ds/symlink/tlv1704.pdf)
 
@@ -293,17 +293,17 @@ The design record includes the KiCad schematic, PCB, channel table, pad coordina
 
 ![Estimated PCB temperatures at 30 °C ambient with all ten rails at 500 mA. The rear view has J1 at right. Squares locate the bonds.](../verification/thermal/bonded-plugtyp-30C.png)
 
-The crosses mark surface peaks. Switch columns give pad averages. All entries are in °C. The four-layer model uses 0.5 mm cells, 19 V at J1 and the 3.739 W board loss from plugtyp.cir. Each 14 mm square has an assumed 60 K/W path to air including the adhesive.
+The crosses mark PCB peaks. Switch columns give pad averages in °C. The open-board model uses 0.5 mm cells, 19 V at J1 and 3.739 W of loss from plugtyp.cir. It assumes 8 W/(m²·K) per face and 60 K/W per sink including tape. Airflow and standoff height are not solved.
 
-| Air | Front peak near U18 | Rear peak near U6 | U14 | U15 | U16 | U19 |
+| Air | Front peak near U18 | Rear peak near U12 | U14 | U15 | U16 | U19 |
 |---|---|---|---|---|---|---|
-| 20 | 43.5 | 36.9 | 35.7 | 35.5 | 34.4 | 34.9 |
-| 25 | 48.5 | 41.9 | 40.7 | 40.5 | 39.4 | 39.9 |
-| 30 | 53.5 | 46.9 | 45.7 | 45.5 | 44.4 | 44.9 |
+| 20 | 40.3 | 33.7 | 32.6 | 31.8 | 30.9 | 31.9 |
+| 25 | 45.3 | 38.7 | 37.6 | 36.8 | 35.9 | 36.9 |
+| 30 | 50.3 | 43.7 | 42.6 | 41.8 | 40.9 | 41.9 |
 
-At 25 °C the modeled peak falls from 54.0 °C without sinks to 48.5 °C. With 50 mA on each of ±15 V and ±3.3 V, the estimated peak is 38.8 °C near R123. The board model excludes junction and fin temperatures.
+At 25 °C ambient the model predicts 48.3 °C without sinks and 45.3 °C with four. At 50 mA on each of ±15 V and ±3.3 V the peak is 37.5 °C near R123. Measure fins and cases separately.
 
-**At 30 °C ambient, restricted ventilation raises the full-load estimate to 58.4 °C. The extra-loss case reaches 68.1 °C with shutdown omitted. Never reproduce that case on hardware.**
+**At 30 °C ambient, weaker cooling raises the estimate to 53.5 °C. The open-board extra-loss case reaches 63.2 °C with shutdown omitted. Never reproduce it on hardware.**
 
 [Four-heatsink maps](../verification/thermal/REV8-four-heatsinks.pdf) and [model assumptions](../simulation/thermal/four_heatsinks/README.md).
 
@@ -313,9 +313,9 @@ At 25 °C the modeled peak falls from 54.0 °C without sinks to 48.5 °C. With 5
 
 The supplier bonds four XSD1690-058 pin-fin heatsinks to intact rear solder mask with 3M 8810 insulating thermal tape. HS1 sits behind U12 and HS2 behind U5. HS3 and HS4 sit 6 mm toward the top edge from U18 and U17 to clear the printed legend.
 
-The nominal stack projects 10.25 mm below the board. The lower supports must leave at least 20 mm between all fins and the ventilated insulating barrier. Protect both faces and keep loose metal away from the board.
+Use four 35 mm M3 standoffs in the 3.5 mm corner holes on a stable insulating bench. Allow 10.25 mm for fins and tape. The nominal gap is 24.75 mm. Verify at least 20 mm under every fin. Keep metal objects clear.
 
-The heat path depends on bond quality and natural airflow. At 25 °C ambient, changing the assumed resistance per sink from 30 to 100 K/W moves the predicted peak from 46.2 to 50.0 °C. No measured result establishes a 45 °C limit.
+The model predicts 43.7 to 46.1 °C at 25 °C ambient as the assumed resistance varies from 30 to 100 K/W per sink. The open PCB exposes hot parts and live conductors. No measurement establishes a 45 °C limit.
 
 **Reject a loose, shifted or electrically connected heatsink. Check the factory record on test guide page 25 before power. Follow pages 21 and 24 before approving any student access.**
 

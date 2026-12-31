@@ -10,7 +10,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
 from temperature_maps import INK, OUT, SLATE, TEAL, H, W, colors, label, panel, rule
 
-DATA = HERE / "four_heatsinks"
+DATA = HERE / "four_heatsinks/open_board"
 TITLES = {
     "plugtyp": "Ten outputs at 500 mA each",
     "paired50": "±15 V and ±3.3 V at 50 mA each",
@@ -28,13 +28,13 @@ def page(c: Canvas, case: str, ambient: int) -> list[dict]:
     row = next(
         r
         for r in read_csv(DATA / "balance.csv")
-        if r["case"] == case and r["environment"] == "guard"
+        if r["case"] == case and r["environment"] == "open"
     )
     label(
         c,
         38,
         587,
-        "REV8     /     FOUR BONDED HEATSINKS     /     STEADY-STATE MODEL",
+        "REV8     /     OPEN BOARD ON STANDOFFS     /     FOUR BONDED HEATSINKS",
         13,
         TEAL,
         True,
@@ -43,7 +43,7 @@ def page(c: Canvas, case: str, ambient: int) -> list[dict]:
         c,
         W - 38,
         587,
-        "60 K/W PER SINK INCLUDING BOND     /     STILL AIR",
+        "MODEL     /     60 K/W PER SINK     /     BOTH FACES 8 W/(m²·K)",
         13,
         SLATE,
         True,

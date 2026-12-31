@@ -14,7 +14,7 @@ At 25 °C ambient, the model predicts a 40.2 °C peak on the component side and 
 | 25 °C | 30.7 °C | 40.2 °C | 33.4 °C | 30.7 °C |
 | 30 °C | 35.7 °C | 45.2 °C | 38.4 °C | 35.7 °C |
 
-The table uses the four loaded outputs. At 30 °C ambient the peak reaches the 45 °C target within model uncertainty. Keep the [ventilated guard and at least 20 mm clear below the fins](../../../mechanical/integration-bom.csv). The supplier needs to verify both faces, component cases and accessible surfaces in the assembled unit before assigning a continuous rating. The board model cannot establish touch safety. See the [bench guide](../../../output/pdf/Rev8-Bench-Test-Guide.pdf), especially pages 1, 20, 21 and 24.
+The table uses the four loaded outputs. At 30 °C ambient the peak reaches the 45 °C target within model uncertainty. Keep the [gap under the fins at 20 mm or more](../../../mechanical/open-board.md). The supplier needs to verify both faces, component cases and accessible surfaces in the assembled unit before assigning a continuous rating. The board model cannot establish touch safety. See the [bench guide](../../../output/pdf/Rev8-Bench-Test-Guide.pdf), especially pages 1, 20, 21 and 24.
 
 ## Why the idle case runs almost as warm
 
