@@ -20,17 +20,17 @@ Reducing heat transfer from 8/8 to 5/6 W/(m²·K) on the front/rear raises the B
 
 ## Effects of underside heatsinks
 
-The [cooling comparisons](cooling.csv) apply hypothetical 14 × 14 mm rear contacts to the Rev 10 geometry. The contact replaces the rear air film under its base. Each assumed resistance includes the bond and the heat path to ambient. The [Rev 9 study](../../../.archive/rev9/simulation/thermal/four_heatsinks/README.md) explains the 60 K/W assumption. The 30 K/W case tests twice the conductance. No supplier has confirmed these values or mechanical fit on Rev 10.
+The [cooling comparisons](cooling.csv) apply hypothetical 14 × 14 mm rear contacts to the Rev 10 geometry. The contact replaces the rear air film under its base. Each assumed resistance includes the bond and the heat path to ambient. The model assumes 60 K/W per contact. The 30 K/W case doubles the conductance. The [comparison script](compare_cooling.py) gives the center coordinates in millimeters as viewed from the component side. No supplier has confirmed these values or mechanical fit on Rev 10.
 
 | Full load at 25 °C | TI curve peak | Curve with BIAS adjustment |
 |---|---:|---:|
 | Open board | 53.2 °C | 57.6 °C |
-| Four [Rev 9 locations](../../../.archive/rev9/mechanical/heatsink-positions.csv), 60 K/W each | 51.5 °C | 55.8 °C |
+| Four near U12, U5, U18 and U17, 60 K/W each | 51.5 °C | 55.8 °C |
 | Two under U4 and U6, 60 K/W each | 50.8 °C | 54.9 °C |
 | All six, 60 K/W each | 49.4 °C | 53.5 °C |
 | All six, 30 K/W each | 47.1 °C | 51.0 °C |
 
-With reference losses and the four Rev 9 locations, the same solver gives 43.1 °C. Using that result to select heatsinks would miss the heat at U4 and U6. The supplier needs to evaluate lower-loss operation or a different thermal path, verify clearances and insulation, and provide measured results with the final mounting and guard. No heatsink, change to BIAS wiring or fan is specified by this study.
+With reference losses and the four contacts near U12, U5, U18 and U17, the same solver gives 43.1 °C. Using that result to select heatsinks would miss the heat at U4 and U6. The supplier needs to evaluate lower-loss operation or a different thermal path, verify clearances and insulation, and provide measured results with the final mounting and guard. No heatsink, change to BIAS wiring or fan is specified by this study.
 
 ## Circuit and loss calculation
 

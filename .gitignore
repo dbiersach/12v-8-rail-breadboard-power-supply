@@ -11,6 +11,7 @@ desktop.ini
 .vscode/
 .idea/
 .cache/
+.archive/
 __pycache__/
 *.pyc
 /tmp/
@@ -42,8 +43,6 @@ _autosave-*
 /rev5/simulation/ltspice/*.db
 /rev5/simulation/ltspice/manufacturer/*.db
 /rev5/simulation/ltspice/manufacturer/private/
-/.archive/rev6/simulation/ltspice/**/*.db
-/.archive/rev6/simulation/ltspice/manufacturer/private/
 
 # Supplier correspondence, alternate partial builds and internal planning
 /rev5_tester_revB/Y10 assembly reference/
@@ -62,12 +61,3 @@ _autosave-*
 /rev5_tester_revB/mechanical/Build.md
 /rev5_tester_revB/verification/Results.md
 **/verification/SHA256SUMS.txt
-/.archive/*/*kicad-netlist.net
-/.archive/*/*.md
-/.archive/local/
-
-
-/.archive/rev6-12v/simulation/ltspice/**/*.db
-/.archive/rev6-12v/simulation/ltspice/manufacturer/private/
-!/.archive/rev6-12v/README.md
-!/.archive/rev6-12v/12v-3a-to-8rail-rev6-kicad-netlist.net

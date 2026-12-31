@@ -1,5 +1,0 @@
-ID,near,side,front_X_from_left_mm,Y_from_bottom_mm,rear_X_from_left_mm,Y_from_top_mm,base_mm,height_mm,rotation_deg,MPN,JLCPCB,bond
-HS1,U12,Bottom,19.0,90.5,166.0,24.5,14,10,0,XSD1690-058,C286230,3M 8810
-HS2,U5,Bottom,42.0,101.5,143.0,13.5,14,10,0,XSD1690-058,C286230,3M 8810
-HS3,U18,Bottom,87.0,68.0,98.0,47.0,14,10,0,XSD1690-058,C286230,3M 8810
-HS4,U17,Bottom,42.0,68.0,143.0,47.0,14,10,0,XSD1690-058,C286230,3M 8810

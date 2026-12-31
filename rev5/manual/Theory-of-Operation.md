@@ -838,7 +838,7 @@ The adapter’s 680 µF capacitor starts at 12 V. As it charges C52 and C64 thro
 
 After Q1 begins conducting, L3 and L4 reach separate peaks of 6.47 A and 7.43 A. These values come from individual simulation samples. Averaging the waveform hides the peaks. The L4 peak approaches the 7.5 A setting in the controller model, and its size and timing depend strongly on the initial conditions.
 
-> Keep SW1 off and the adapter deenergized when connecting J1. C52 and C64 charge even with SW1 off. See [the two startup events](#p76) for the supplier’s checks and the [Rev 6 design choices](#p77) for ways to reduce stress.
+> Keep SW1 off and the adapter deenergized when connecting J1. C52 and C64 charge even with SW1 off. See [the two startup events](#p76) for the supplier’s checks and the [input path options](#p77) for ways to reduce stress.
 
 <a id="p33"></a>
 
@@ -989,7 +989,7 @@ Dropping an extra 2 V at 0.4 A adds 0.8 W per rail, or 1.6 W inside the enclosur
 
 #### Cooling the Rev 5 supply
 
-A controller and MOSFET acting as an ideal diode could reduce the loss in D1. At 2 A a 25 mΩ path dissipates 0.10 W, compared with 0.80 W for a diode dropping 0.4 V. The replacement must tolerate cable surges, reversed polarity and startup. The [temperature maps](#p74) place the hottest board area near D1, so [Rev 6 addresses the input loss first](#p77).
+A controller and MOSFET acting as an ideal diode could reduce the loss in D1. At 2 A a 25 mΩ path dissipates 0.10 W, compared with 0.80 W for a diode dropping 0.4 V. The replacement must tolerate cable surges, reversed polarity and startup. The [temperature maps](#p74) place the hottest board area near D1, so [compare the input path options](#p77).
 
 For a vented prototype, the enclosure supplier should machine inlet vents low on the case and outlet vents near the lid. The vents must prevent fingers and loose wires from reaching live parts. The supplier should compare both designs under Base, Analog and Digital loads with the same feet and orientation.
 
@@ -1918,16 +1918,16 @@ A Schottky diode with a lower forward drop could reduce dissipation without a co
 
 An ideal diode controller and a MOSFET could reduce the example loss to 0.10 W with a 25 mΩ path. Reverse blocking alone leaves startup current to the cable and capacitors. A resistor left in series would add heat continuously. A thermistor that remains warm can offer little protection on a quick restart.
 
-#### The Rev 6 circuit
+#### How charging time affects input current
 
-Rev 6 uses a [TPS259470ARPWR electronic fuse](https://www.ti.com/lit/ds/symlink/tps25947.pdf) at U12. It combines reverse blocking with a controlled output rise and a current limit. With the model’s 28.3 mΩ, 2 A produces about 0.11 W of conduction loss. The estimate excludes control current, startup loss and the increase in resistance as the part heats.
+On Rev 5, C52 and C64 charge when the adapter supplies voltage to J1, even with SW1 off. The charging current passes through D1. A lower forward drop reduces heat during normal use, but the capacitors must take on the same charge to reach the same voltage.
 
-SW1 controls U12 through a divider. C52 and C64 sit on the switched side. Charging those two capacitors alone through 12 V in 10 ms would average 110 µF × 12 V / 10 ms = 132 mA. U12 also supplies the input filter and the converters. The actual demand changes as each regulator starts.
+Consider a controlled rise from 0 to 12 V in 10 ms. With the nominal capacitance of C52 and C64, the average charging current would be 110 µF × 12 V / 10 ms = 132 mA. Halving the rise time would double the average current to 264 mA.
 
-The Rev 6 input retains a small bypass capacitor and a separate damping branch ahead of U12. They draw a shorter pulse directly from the source. The [Rev 6 manual](../../.archive/rev6/manual/Theory-of-Operation.md) compares that pulse with the later startup current and explains the delays on U4 and U7.
+This example covers the two capacitors alone. The average current does not give the peak through J1 or D1. For the simulated pulse and the separate surge when the converters start, see page 76.
 
 #### What to check before choosing a heat sink
 
-The supplier should compare open and closed cases under all three loads, measure U12 and both inverters, and inspect the underside of the Hammond case. If the temperatures approach the [stop conditions](#p56), evaluate guarded low and high vents and repeat the measurements before adding fins. A heat sink needs electrical isolation wherever its mounting surface can carry a rail voltage.
+The supplier should compare open and closed cases under all three loads, measure D1 and both inverters, and inspect the underside of the Hammond case. If the temperatures approach the [stop conditions](#p56), evaluate guarded low and high vents and repeat the measurements before adding fins. A heat sink needs electrical isolation wherever its mounting surface can carry a rail voltage.
 
-> Keep the assembled Rev 5 circuit intact. Never bridge D1. A supplier must build and test the separate Rev 6 design before anyone relies on its protection or assigns a continuous rating.
+> Keep the assembled Rev 5 circuit intact. Never bridge D1. The supplier must verify startup and temperatures before assigning a continuous rating.

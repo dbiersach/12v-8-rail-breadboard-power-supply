@@ -6,7 +6,7 @@ For cooling decisions, use the [Rev 10 U4 and U6 loss study](../lm76003/README.m
 
 The Rev 10 [startup study](startup/README.md) tests demand during turn-on, added capacitance and a reverse-current scenario. The averaged decks use 78 mΩ for discrete output fuses and include both J6 filter capacitors. Refer to [J6 sensitivity](switching/resistance/README.md) for the alternative 153 mΩ case. The wiring model uses 50 mΩ outgoing and 10 mΩ return on J6. Other returns use 35 mΩ.
 
-The [supply runs](results.csv) and [overload runs](trip.csv) use LTspice 26.2.1 for Windows. These are project behavioral models adapted from copies of the Rev 7 studies. They require no external semiconductor model, symbol or licensed library. Keep the project terms with the decks. No third-party device model is included for redistribution.
+The [supply runs](results.csv) and [overload runs](trip.csv) use LTspice 26.2.1 for Windows. The Rev 10 behavioral models require no external semiconductor model, symbol or licensed library. Keep the project terms with the decks. No third-party device model is included for redistribution.
 
 Run a copy of a .cir file with its matching .plt and [supply.inc](supply.inc) in the same directory. LTspice batch mode uses the -b option with the deck filename. Use the measurement log for numbers. The plot definitions are viewing aids and have no interactive validation. The reported decks completed in batch mode.
 
