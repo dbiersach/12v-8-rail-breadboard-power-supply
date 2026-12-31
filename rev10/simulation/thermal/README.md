@@ -1,5 +1,7 @@
 # REV10 open-board thermal model
 
+For cooling decisions, use the [Rev 10 U4 and U6 loss study](../lm76003/README.md). The reference results here use 97.5 mW of fixed loss for each converter. The separate study uses TI efficiency curves for the two LM76003RNPR stages.
+
 At 19 V at J1 and 25 °C ambient, ten simultaneous 500 mA loads give an estimated 46.2 °C peak near U5 and 42.1 °C on the rear near U12. The [full-load maps](../../verification/thermal/REV10-temperature-maps.pdf) show PCB surfaces, with the rear mirrored. The [switch readings](../../verification/thermal/surface-temperatures.csv) are average pad temperatures. A thermal switch senses its die and cannot measure the hottest cell. The board exceeds the 45 °C target in the nominal calculation.
 
 ## Six copper layers

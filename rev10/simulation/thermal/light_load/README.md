@@ -1,5 +1,7 @@
 # REV10 classroom load calculations
 
+For cooling decisions, use the [Rev 10 U4 and U6 loss study](../../lm76003/README.md). The reference results here use 97.5 mW of fixed loss for each converter. The separate study uses TI efficiency curves for the two LM76003RNPR stages.
+
 At 25 °C ambient and 50 mA on each of ±15 V and ±3.3 V, the open board reaches an estimated 36.3 °C near R123. The six other rails stay enabled without external loads. See the [two-sided map](../../../verification/thermal/paired50-25C.png).
 
 The [bare-board plots](../../../verification/thermal/REV10-50mA-maps.pdf) use the nominal 8 W/(m²·K) per face. Compare the [balance rows](balance.csv) for different assumptions. The saved REV8 electrical losses feed the six-layer REV10 thermal model.

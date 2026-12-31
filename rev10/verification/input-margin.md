@@ -1,5 +1,7 @@
 # Rev 10 input current at ten simultaneous 500 mA loads
 
+The [Rev 10 LM76003 loss sweep](../simulation/lm76003/README.md) gives 159 mA of steady U12 margin in stress.cir and 54 mA in loss.cir with the BIAS adjustment. The figures below use the reference losses. Hold the build pending thermal qualification.
+
 The REV10 circuit uses the same parts and protection settings as REV8. The electrical results here come from REV8. The saved decks do not include six-layer board parasitics.
 
 Use the [Mean Well GST90A19-P1M](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF) with its native center-positive plug and a grounded US cord. At 19 V DC the adapter rating is 4.74 A, 90 W. The board’s main current limit remains 3.36 A nominal. U12 and the individual rail protections set their own limits.
@@ -62,4 +64,4 @@ The control retains the 6.04 kΩ reference and forces the original 2.680 A clamp
 
 ## Bench confirmation
 
-Use the [unit record](../output/pdf/Rev10-Bench-Test-Guide.pdf) and its isolation, discharge and stop rules. The factory verifies R55 and completes pages 1, 2 and 25 before page 3, using a bench source only. The owner checks startup and recovery on pages 6 and 7, records simultaneous loads on page 13, verifies the 500 mA protection setting on page 18 and evaluates thermal stability on page 21. Use page 22 for the paired adapter and page 23 for the final decision. Run the lower steps first. The simulation applies load after startup. Starting with a preconnected load remains a separate qualification condition. No continuous rating applies until both supplies pass the approved limits.
+Use the [unit record](../output/pdf/Rev10-Bench-Test-Guide.pdf) and its isolation, discharge and stop rules. The factory verifies R55 and completes pages 1, 2 and 25 before page 3, using a bench source only. The supplier's test engineer checks startup and recovery on pages 6 and 7, records simultaneous loads on page 13, verifies the 500 mA protection setting on page 18 and evaluates thermal stability on page 21. Use page 22 for the paired adapter and page 23 for the final decision. Run the lower steps first. The simulation applies load after startup. Starting with a preconnected load remains a separate qualification condition. No continuous rating applies until both supplies pass the approved limits.

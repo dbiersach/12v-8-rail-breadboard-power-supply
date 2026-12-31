@@ -1,10 +1,10 @@
 # REV10 order checklist for two fanless prototypes
 
-**Ready for quotation. Hold the build until the supplier confirms the complete scope and the engineering review closes.** Keep both units out of student use until qualification. No order or approval accompanies the files.
+**Hold the request and the build.** The [U4 and U6 study](../simulation/lm76003/README.md) predicts temperatures above the design target. Resolve cooling, assembly and supplier qualification before submitting a revised package. Keep both units out of student use.
 
-## What to send
+## Board-only package for scope review
 
-Send the [quotation ZIP](Rev10-turnkey-RFQ.zip) for engineering review. The [one-page request](Rev10-turnkey-RFQ.pdf) summarizes the job. The archive includes the [manufacturing requirements](../jlcpcb/README.md), drawings, factory records and [installation list](../mechanical/integration-bom.csv). It excludes internal estimates, private test logs and development files.
+Review the [quotation ZIP](Rev10-turnkey-RFQ.zip) for excluded work. The [one-page request](Rev10-turnkey-RFQ.pdf) summarizes the job. The archive includes the [manufacturing requirements](../jlcpcb/README.md), drawings, factory records and [installation list](../mechanical/integration-bom.csv). It excludes internal estimates, private test logs and development files.
 
 | JLCPCB field | File inside the jlcpcb folder |
 |---|---|
@@ -26,12 +26,12 @@ Require Review Before Payment. Disable automatic confirmation of both production
 - [ ] JLCPCB reserves the exact [72 lines](../verification/stock-coverage.csv), including assembly losses, and confirms 405 top-side surface-mount and eight through-hole placements per unit. Recheck allocation and prices when ordering. No substitutions or hand completion by the owner.
 - [ ] The fabricator approves the six-layer stack, 70 µm outer and 35 µm inner copper, slots, tooling, drilled holes and [48 via-in-pad locations](../verification/via-in-pad-screen.csv). Confirm epoxy resin fill, planarization and copper caps. Check the 63 mask gaps at 0.20 mm, U11 paste and corner lands, and fine 0.12 mm footprint markings against the [process limits](https://jlcpcb.com/capabilities/pcb-capabilities). The board text uses at least 1 mm height and 0.15 mm strokes.
 - [ ] Check the supplier overlay against the [top view](../renders/rev10-3d-top.png), [layers](../renders/layers.pdf) and [socket guide](../renders/socket-guide.pdf). Verify the origin, J1, SW1, SW2, green LED cathodes and J2 through J6. Each socket faces right with positive above ground and negative below it. Confirm reel assignments, exposed pads, wave clearance and inspection coverage.
-- [ ] Confirm all four 3.5 mm holes remain clear. The [STEP model](../19v-10rail-rev10-board.step) shows the assembly. Exclude enclosure, supports, mounting hardware, fans, power adapters, cords and jumper leads from delivery. Protect the leads and sockets in transit.
+- [ ] Confirm the mounting holes and underside clearances against the [STEP model](../19v-10rail-rev10-board.step). Require a supplier to source and fit the supports, insulating washers, fasteners, feet, guard and approved cooling hardware. Include adapters, grounded cords and output leads. Price enclosure options separately. Resolve exclusions in the ZIP and installation list before release.
 - [ ] Confirm the [factory test service](https://jlcpcb.com/help/article/functional-test-service), insulated test supports, startup plan and bench source. Require pages 1, 2, 25 and one page 3 per board from the [test guide](../output/pdf/Rev10-Bench-Test-Guide.pdf).
 - [ ] Resolve the prebuild items in the [engineering record](../verification/release-checks.txt), including the final stack, high-current return paths, feedback routing, package drawings and derating. Record any outstanding prototype risks and approve a limited engineering build separately.
 
 ## Before classroom use
 
-Require the factory inspection and test records. The advanced tests cover protection, the loaded adapter, low-line recovery, asymmetric loading on J6.1, and temperatures on [owner-installed standoffs](../mechanical/open-board.md). Apply the guide's isolation rules and stop conditions. Page 24 covers student access and contact temperatures.
+Require the factory inspection and test records. The supplier must perform advanced tests covering protection, the loaded adapter, low-line recovery, asymmetric loading on J6.1, and temperatures on [supplier-installed standoffs](../mechanical/open-board.md). Apply the guide's isolation rules and stop conditions. Page 24 covers student access and contact temperatures.
 
-The [thermal model](../simulation/thermal/README.md) predicts 46.2 °C on top and 42.1 °C underneath with all ten rails at 500 mA and 25 °C ambient. At 30 °C ambient the top reaches 51.2 °C. The 45 °C target is exceeded. Set continuous limits from measurements on both units. A thermal switch can stay below its trip point while the PCB is too hot to touch.
+The [cooling study](../simulation/lm76003/README.md) predicts 53.8 or 58.2 °C at 25 °C ambient under ten 500 mA loads. Require the supplier to document idle U4 and U6 temperatures before any load qualification and resolve excessive temperatures. Set continuous limits from measurements on both units. A thermal switch can stay below its trip point while the PCB is too hot to touch.

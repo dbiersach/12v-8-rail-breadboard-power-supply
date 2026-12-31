@@ -1,6 +1,6 @@
 # Rev 10 ten-rail breadboard supply
 
-**Engineering quotation only.** Use the [two-unit RFQ package](quotation/Rev10-turnkey-RFQ.zip) for engineering review. The outer archive includes the assembly files and supporting drawings. Only the inner [Gerber ZIP](jlcpcb/19v-10rail-rev10-gerbers.zip) goes in the PCB fabrication upload. See the [order checklist](quotation/order-checklist.md) before authorizing production.
+**Hold the build and supplier request.** The [U4 and U6 study](simulation/lm76003/README.md) predicts excessive surface temperatures. The [two-unit RFQ package](quotation/Rev10-turnkey-RFQ.zip) covers board assembly and a limited factory test. It excludes required hardware and qualification. Resolve cooling and the [supplier scope](quotation/order-checklist.md) before requesting a complete quote.
 
 **Engineering prototype. Keep it out of student use pending qualification.** Use one [Mean Well GST90A19-P1M](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF) per board, rated 19 V DC, 4.74 A, 90 W. Connect the native 5.5 × 2.5 mm center-positive plug to J1. Use a separate grounded US NEMA 5-15P to IEC C13 cord. Keep this adapter away from the 12 V Rev 5 supply. The Rev 5 supply’s Rev B tester has a different connector layout.
 
@@ -20,9 +20,9 @@ The open board uses the six copper layers and natural convection. Leave the unde
 
 ![REV10 underside with J1 on the right](renders/rev10-3d-bottom.png)
 
-At 25 °C ambient, 19 V at J1 and ten simultaneous 500 mA loads, the [model](simulation/thermal/README.md) predicts 46.2 °C near U5 and 42.1 °C on the rear near U12. Reduced cooling raises the top peak to 51.7 °C. The nominal result exceeds 45 °C. Establish load limits from measurements before student use.
+At 25 °C ambient and ten simultaneous 500 mA loads, the [LM76003 study](simulation/lm76003/README.md) predicts 53.8 °C near U4 using the efficiency curves and 58.2 °C with the BIAS adjustment. Corresponding idle estimates are 45.7 and 50.1 °C. The [guide and reference maps](simulation/thermal/README.md) use the shared 97.5 mW fixed loss and give 46.2 °C at full load. Use the separate loss study for cooling decisions. None of the modeled heatsink arrangements meets the 45 °C full-load target in either curve case.
 
-Use four [35 mm M3 standoffs](mechanical/open-board.md) per board. Keep the bench nonconductive and the space under the board open. Leave the corner holes free for mounting.
+The supplier must install the [35 mm M3 standoffs](mechanical/open-board.md), verify clearance and qualify the final cooling arrangement on a nonconductive surface.
 
 Both faces are exposed. Keep hands, loose metal and unused leads away from both faces during operation. The 60 °C trip cannot prevent a contact burn. Apply page 24 of the [test guide](output/pdf/Rev10-Bench-Test-Guide.pdf) before classroom use.
 
@@ -44,4 +44,4 @@ The six 15 µH positions use [Sunlord MWSA1004S-150MT](verification/inductor-rev
 | Complete assembly | [JLCPCB requirements](jlcpcb/README.md), [installation list](mechanical/integration-bom.csv) and [cost for two](verification/cost-review.md) and [JLCPCB stock coverage](verification/stock-review.md) |
 | Pricing only | [Quotation request](quotation/Rev10-turnkey-RFQ.md) and [supplier package](quotation/Rev10-turnkey-RFQ.zip) |
 
-Keep the local symbol library, Rail6 footprints, models and library tables with the project. Install the KiCad 10 standard footprints and 3D packages. Use a separate test record for each unit. JLCPCB must check the underside and return pages 1, 2, 25 and one bench-source page 3 per board. The order excludes enclosures, mounting hardware, adapters, cords and jumpers. The owner installs the standoffs and performs advanced tests, including the separate adapter checks on page 22.
+Keep the local symbol library, Rail6 footprints, models and library tables with the project. Install the KiCad 10 standard footprints and 3D packages. Use a separate test record for each unit. JLCPCB must check the underside and return pages 1, 2, 25 and one bench-source page 3 per board. The order excludes enclosures, mounting hardware, adapters, cords and jumpers. A supplier must quote and deliver the missing items, install the hardware and complete the advanced tests, including the separate adapter checks on page 22. Any owner assignments in the board-only package or test forms require reassignment before release.

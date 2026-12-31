@@ -1,5 +1,7 @@
 # Rev 10 LTspice studies
 
+For cooling decisions, use the [Rev 10 U4 and U6 loss study](../lm76003/README.md). The reference results here use 97.5 mW of fixed loss for each converter. The separate study uses TI efficiency curves for the two LM76003RNPR stages.
+
 The REV10 circuit uses the same parts and protection settings as REV8. The electrical results here come from REV8. The saved decks do not include six-layer board parasitics.
 
 The [supply runs](results.csv) and [overload runs](trip.csv) use LTspice 26.2.1 for Windows. These are project behavioral models adapted from copies of the Rev 7 studies. They require no external semiconductor model, symbol or licensed library. Keep the project terms with the decks. No third-party device model is included for redistribution.

@@ -204,6 +204,7 @@ def solve(
     blended: bool = False,
     bridge: bool = True,
     output_dir: Path = HERE,
+    rear_trials: dict[str, tuple[float, list[tuple[float, float]]]] | None = None,
 ) -> tuple:
     """Solve the symmetric heat balance for several independent loading patterns."""
     index, active, left, right, values, diag = connections(mask, pitch, blended)
@@ -211,7 +212,7 @@ def solve(
     main = pitch == 0.5 and not blended and bridge
     refs = list(next(iter(loads.values())))
     assert all(set(row) == set(refs) for row in loads.values())
-    probe_sites = main and output_dir == HERE
+    probe_sites = main and output_dir == HERE and not rear_trials
     sites = {name: contact(lands[name], pitch, name) for name in refs}
     # Eliminate the common package node for the eight SOT-23 regulators
     # The conductance scale represents an assumed parallel bundle of leads
@@ -227,6 +228,8 @@ def solve(
     scenarios = [("open", 8, 8)]
     if main:
         scenarios += [("reduced", 5, 6), ("restricted", 3, 4)]
+    if rear_trials:
+        scenarios = [(name, 8, 8) for name in rear_trials]
     summary = []
     fields = {}
     response = []
@@ -234,6 +237,19 @@ def solve(
         sink = np.zeros_like(index, dtype=float)
         sink[0] = hf * active * (pitch / 1000) ** 2
         sink[-1] = hb * active * (pitch / 1000) ** 2
+        if rear_trials:
+            # A 14 mm square bond replaces the air film under its footprint
+            resistance, centers = rear_trials[environment]
+            assert resistance > 0
+            occupied = np.zeros_like(active)
+            for x, y in centers:
+                i, j = round((x - 7) / pitch), round((y - 7) / pitch)
+                size = round(14 / pitch)
+                area = np.s_[j : j + size, i : i + size]
+                assert active[area].size == size**2 and active[area].all()
+                assert not occupied[area].any()
+                occupied[area] = True
+                sink[-1][area] = 1 / (resistance * size**2)
         sink[:, ~active] = 1
         ids = index.ravel()
         matrix = coo_matrix(
