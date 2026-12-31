@@ -1,6 +1,6 @@
-# 12 V breadboard supply with eight rails project rules
+# OpAmp Breadboard Power Supply project rules
 
-The shared rules apply to every project David runs. The 12 V breadboard supply with eight rails section at the end adds to them and wins where they differ.
+The shared rules apply to every project David runs. The OpAmp Breadboard Power Supply section at the end adds to them and wins where they differ.
 
 <!-- SHARED RULES: do not edit this part here. David keeps the master copy outside this repository. Change it there first, then copy it to every project. -->
 
@@ -201,11 +201,11 @@ git config user.email "1501086+dbiersach@users.noreply.github.com"
 
 <!-- END OF SHARED RULES -->
 
-## 12 V breadboard supply rules
+## OpAmp Breadboard Power Supply rules
 
 ### Scope and source of truth
 
-- Use rev5 for the supply and rev5_tester_revB for the tester. Preserve earlier designs in .archive with their revision names. Keep changes local to the requested revision. Use relative links within the project and keep each KiCad project with its local libraries.
+- Use rev10 for the 19 V ten-rail supply. Use rev5 for the 12 V supply and rev5_tester_revB for its tester. Preserve earlier designs in .archive with their revision names. Keep changes local to the requested revision. Use relative links within the project and keep each KiCad project with its local libraries.
 - Use KiCad 10 for schematics and boards and LTspice for circuit simulations. Do not introduce an application build, notebook workflow, virtual environment or package manager for ordinary design work. Existing auxiliary calculations and CSVs are engineering records. Identify their method accurately.
 - Read the root README and the applicable chapters of the theory guide first. Before making an electrical claim, check that the schematic, PCB pad nets, fitted BOM, placement file and component data sheets agree. Treat drawings, calculations, simulations, supplier confirmations and bench measurements as distinct evidence.
 - Preserve exact package suffixes, pad numbers, polarity, units, reference designators, manufacturer part numbers and revision identifiers. If both boards use the same reference, include the board name. Verify socket orientation from the component side.

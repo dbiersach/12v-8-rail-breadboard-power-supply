@@ -29,28 +29,28 @@ endobj
 5 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/passive.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/passive.csv)
 >> /Border [ 0 0 0 ] /Rect [ 341.6661 281.9787 416.6804 296.8245 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/19v-8rail-rev6-schematic.pdf)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/19v-8rail-rev6-schematic.pdf)
 >> /Border [ 0 0 0 ] /Rect [ 69.05209 154.8203 123.3405 169.6661 ] /Subtype /Link /Type /Annot
 >>
 endobj
 7 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/renders/assembly-locator.pdf)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/renders/assembly-locator.pdf)
 >> /Border [ 0 0 0 ] /Rect [ 129.4115 154.8203 227.0787 169.6661 ] /Subtype /Link /Type /Annot
 >>
 endobj
 8 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/mechanical/passive-cooling.pdf)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/mechanical/passive-cooling.pdf)
 >> /Border [ 0 0 0 ] /Rect [ 254.4373 154.8203 335.9092 169.6661 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -69,7 +69,7 @@ endobj
 10 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/results.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/results.csv)
 >> /Border [ 0 0 0 ] /Rect [ 71.34154 335.4218 137.4155 350.2676 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -94,7 +94,7 @@ endobj
 13 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/full.cir)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/full.cir)
 >> /Border [ 0 0 0 ] /Rect [ 61.68235 152.8662 94.08288 167.712 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -148,42 +148,42 @@ endobj
 19 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/comparison/reconnect.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/comparison/reconnect.csv)
 >> /Border [ 0 0 0 ] /Rect [ 70.69911 365.4335 132.9219 379.8707 ] /Subtype /Link /Type /Annot
 >>
 endobj
 20 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/interruption.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/interruption.csv)
 >> /Border [ 0 0 0 ] /Rect [ 54 258.7657 137.0328 272.9104 ] /Subtype /Link /Type /Annot
 >>
 endobj
 21 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/cold.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/cold.csv)
 >> /Border [ 0 0 0 ] /Rect [ 54 232.9611 116.5417 247.1057 ] /Subtype /Link /Type /Annot
 >>
 endobj
 22 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/residual.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/residual.csv)
 >> /Border [ 0 0 0 ] /Rect [ 54 207.1564 139.6911 221.3011 ] /Subtype /Link /Type /Annot
 >>
 endobj
 23 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/bounce.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/bounce.csv)
 >> /Border [ 0 0 0 ] /Rect [ 54 181.3518 168.9073 195.4964 ] /Subtype /Link /Type /Annot
 >>
 endobj
 24 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/fast.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/fast.csv)
 >> /Border [ 0 0 0 ] /Rect [ 54 155.5472 166.6614 169.6918 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -240,7 +240,7 @@ endobj
 31 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/switching.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/switching.csv)
 >> /Border [ 0 0 0 ] /Rect [ 327.0534 206.0986 411.5336 220.9444 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -265,28 +265,28 @@ endobj
 34 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/full-traces.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/full-traces.csv)
 >> /Border [ 0 0 0 ] /Rect [ 71.34154 426.8542 157.4225 441.7 ] /Subtype /Link /Type /Annot
 >>
 endobj
 35 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/full.cir)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/full.cir)
 >> /Border [ 0 0 0 ] /Rect [ 61.68235 331.6136 94.24211 346.4594 ] /Subtype /Link /Type /Annot
 >>
 endobj
 36 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/switching.cir)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/switching.cir)
 >> /Border [ 0 0 0 ] /Rect [ 378.2792 250.8381 455.6856 265.6839 ] /Subtype /Link /Type /Annot
 >>
 endobj
 37 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/README.md)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/README.md)
 >> /Border [ 0 0 0 ] /Rect [ 48 199.2489 116.2064 214.0947 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -305,21 +305,21 @@ endobj
 39 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/results.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/results.csv)
 >> /Border [ 0 0 0 ] /Rect [ 70.69911 660.5628 120.0685 675 ] /Subtype /Link /Type /Annot
 >>
 endobj
 40 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/passive.cir)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/passive.cir)
 >> /Border [ 0 0 0 ] /Rect [ 70.69911 269.8164 157.8357 284.2536 ] /Subtype /Link /Type /Annot
 >>
 endobj
 41 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/passive.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/passive.csv)
 >> /Border [ 0 0 0 ] /Rect [ 186.6444 253.0934 221.1277 267.5306 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -352,21 +352,21 @@ endobj
 45 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/mechanical/passive-cooling.pdf)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/mechanical/passive-cooling.pdf)
 >> /Border [ 0 0 0 ] /Rect [ 71.34154 299.175 179.9727 314.0208 ] /Subtype /Link /Type /Annot
 >>
 endobj
 46 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/mechanical/rev6-heat-sink.step)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/mechanical/rev6-heat-sink.step)
 >> /Border [ 0 0 0 ] /Rect [ 207.3314 299.175 299.9666 314.0208 ] /Subtype /Link /Type /Annot
 >>
 endobj
 47 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/mechanical/pad-centers.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/mechanical/pad-centers.csv)
 >> /Border [ 0 0 0 ] /Rect [ 453.8311 299.175 517.4706 314.0208 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -380,7 +380,7 @@ endobj
 49 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/thermal.cir)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/thermal.cir)
 >> /Border [ 0 0 0 ] /Rect [ 236.3573 135.1489 328.322 149.9947 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -399,14 +399,14 @@ endobj
 51 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/simulation/ltspice/tester.inc)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/simulation/ltspice/tester.inc)
 >> /Border [ 0 0 0 ] /Rect [ 71.34154 302.5898 140.2607 317.4356 ] /Subtype /Link /Type /Annot
 >>
 endobj
 52 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev5_tester_revB/verification/load-sets.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/rev5_tester_revB/verification/load-sets.csv)
 >> /Border [ 0 0 0 ] /Rect [ 222.083 268.197 339.3524 283.0428 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -423,21 +423,21 @@ endobj
 54 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/jlcpcb/19v-8rail-rev6-jlcpcb-bom.csv)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/jlcpcb/19v-8rail-rev6-jlcpcb-bom.csv)
 >> /Border [ 0 0 0 ] /Rect [ 133.8854 438.4416 161.0343 453.0831 ] /Subtype /Link /Type /Annot
 >>
 endobj
 55 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/renders/assembly-locator.pdf)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/renders/assembly-locator.pdf)
 >> /Border [ 0 0 0 ] /Rect [ 167.0218 438.4416 263.3449 453.0831 ] /Subtype /Link /Type /Annot
 >>
 endobj
 56 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/verification/supplier-test-record.md)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/verification/supplier-test-record.md)
 >> /Border [ 0 0 0 ] /Rect [ 474.3407 85.86633 555.4779 100.5078 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -496,21 +496,21 @@ endobj
 64 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/verification/release-checks.txt)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/verification/release-checks.txt)
 >> /Border [ 0 0 0 ] /Rect [ 71.34154 256.5329 147.3163 271.3787 ] /Subtype /Link /Type /Annot
 >>
 endobj
 65 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/quotation/Rev6-turnkey-RFQ.pdf)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/quotation/Rev6-turnkey-RFQ.pdf)
 >> /Border [ 0 0 0 ] /Rect [ 71.34154 158.5609 169.1598 173.4067 ] /Subtype /Link /Type /Annot
 >>
 endobj
 66 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/dbiersach/12v-8-rail-breadboard-power-supply/blob/main/rev6/19v-8rail-rev6-board.step)
+/S /URI /Type /Action /URI (https://github.com/dbiersach/opamp-breadboard-power-supply/blob/main/.archive/rev6/19v-8rail-rev6-board.step)
 >> /Border [ 0 0 0 ] /Rect [ 112.8718 141.3645 183.3193 156.2103 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -904,106 +904,106 @@ xref
 0000000225 00000 n 
 0000370353 00000 n 
 0000387314 00000 n 
-0000387575 00000 n 
-0000387834 00000 n 
-0000388093 00000 n 
-0000388354 00000 n 
-0000388648 00000 n 
-0000388910 00000 n 
-0000389125 00000 n 
-0000432119 00000 n 
-0000432377 00000 n 
-0000432656 00000 n 
-0000471806 00000 n 
-0000471998 00000 n 
-0000472277 00000 n 
-0000520109 00000 n 
-0000520384 00000 n 
-0000520645 00000 n 
-0000520898 00000 n 
-0000521155 00000 n 
-0000521410 00000 n 
-0000521663 00000 n 
-0000521977 00000 n 
-0000522170 00000 n 
-0000522364 00000 n 
-0000522563 00000 n 
-0000522792 00000 n 
-0000522991 00000 n 
-0000523255 00000 n 
-0000523477 00000 n 
-0000571989 00000 n 
-0000572252 00000 n 
-0000572511 00000 n 
-0000572775 00000 n 
-0000573029 00000 n 
-0000573330 00000 n 
-0000573587 00000 n 
-0000573849 00000 n 
-0000574111 00000 n 
-0000574341 00000 n 
-0000688083 00000 n 
-0000705202 00000 n 
-0000705463 00000 n 
-0000705724 00000 n 
-0000705981 00000 n 
-0000706178 00000 n 
-0000706439 00000 n 
-0000706747 00000 n 
-0000707008 00000 n 
-0000707276 00000 n 
-0000707499 00000 n 
-0000707767 00000 n 
-0000708027 00000 n 
-0000708295 00000 n 
-0000708525 00000 n 
-0000708715 00000 n 
-0000708899 00000 n 
-0000709088 00000 n 
-0000709278 00000 n 
-0000709460 00000 n 
-0000709687 00000 n 
-0000709950 00000 n 
-0000710212 00000 n 
-0000710469 00000 n 
-0000710741 00000 n 
-0000711493 00000 n 
-0000727898 00000 n 
-0000728164 00000 n 
-0000729528 00000 n 
-0000730287 00000 n 
-0000749598 00000 n 
-0000749853 00000 n 
-0000751200 00000 n 
-0000751287 00000 n 
-0000751604 00000 n 
-0000751679 00000 n 
-0000751793 00000 n 
-0000751920 00000 n 
-0000752043 00000 n 
+0000387579 00000 n 
+0000387842 00000 n 
+0000388105 00000 n 
+0000388370 00000 n 
+0000388664 00000 n 
+0000388930 00000 n 
+0000389145 00000 n 
+0000432139 00000 n 
+0000432401 00000 n 
+0000432680 00000 n 
+0000471830 00000 n 
+0000472022 00000 n 
+0000472301 00000 n 
+0000520133 00000 n 
+0000520412 00000 n 
+0000520677 00000 n 
+0000520934 00000 n 
+0000521195 00000 n 
+0000521454 00000 n 
+0000521711 00000 n 
+0000522025 00000 n 
+0000522218 00000 n 
+0000522412 00000 n 
+0000522611 00000 n 
+0000522840 00000 n 
+0000523039 00000 n 
+0000523307 00000 n 
+0000523529 00000 n 
+0000572041 00000 n 
+0000572308 00000 n 
+0000572571 00000 n 
+0000572839 00000 n 
+0000573097 00000 n 
+0000573398 00000 n 
+0000573659 00000 n 
+0000573925 00000 n 
+0000574191 00000 n 
+0000574421 00000 n 
+0000688163 00000 n 
+0000705282 00000 n 
+0000705547 00000 n 
+0000705812 00000 n 
+0000706073 00000 n 
+0000706270 00000 n 
+0000706535 00000 n 
+0000706843 00000 n 
+0000707108 00000 n 
+0000707371 00000 n 
+0000707594 00000 n 
+0000707866 00000 n 
+0000708130 00000 n 
+0000708402 00000 n 
+0000708632 00000 n 
+0000708822 00000 n 
+0000709006 00000 n 
+0000709195 00000 n 
+0000709385 00000 n 
+0000709567 00000 n 
+0000709794 00000 n 
+0000710061 00000 n 
+0000710327 00000 n 
+0000710588 00000 n 
+0000710860 00000 n 
+0000711612 00000 n 
+0000728017 00000 n 
+0000728283 00000 n 
+0000729647 00000 n 
+0000730406 00000 n 
+0000749717 00000 n 
+0000749972 00000 n 
+0000751319 00000 n 
+0000751406 00000 n 
+0000751723 00000 n 
+0000751798 00000 n 
+0000751912 00000 n 
+0000752039 00000 n 
 0000752162 00000 n 
-0000752283 00000 n 
-0000752407 00000 n 
-0000752543 00000 n 
-0000752670 00000 n 
-0000752795 00000 n 
-0000752920 00000 n 
-0000753049 00000 n 
-0000753158 00000 n 
-0000753276 00000 n 
-0000753424 00000 n 
-0000755072 00000 n 
-0000757293 00000 n 
-0000759095 00000 n 
-0000760779 00000 n 
-0000762885 00000 n 
-0000765043 00000 n 
-0000767257 00000 n 
-0000768949 00000 n 
-0000771517 00000 n 
-0000773422 00000 n 
-0000775647 00000 n 
-0000778074 00000 n 
+0000752281 00000 n 
+0000752402 00000 n 
+0000752526 00000 n 
+0000752662 00000 n 
+0000752789 00000 n 
+0000752914 00000 n 
+0000753039 00000 n 
+0000753168 00000 n 
+0000753277 00000 n 
+0000753395 00000 n 
+0000753543 00000 n 
+0000755191 00000 n 
+0000757412 00000 n 
+0000759214 00000 n 
+0000760898 00000 n 
+0000763004 00000 n 
+0000765162 00000 n 
+0000767376 00000 n 
+0000769068 00000 n 
+0000771636 00000 n 
+0000773541 00000 n 
+0000775766 00000 n 
+0000778193 00000 n 
 trailer
 <<
 /ID 
@@ -1015,5 +1015,5 @@ trailer
 /Size 106
 >>
 startxref
-780654
+780773
 %%EOF

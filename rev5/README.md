@@ -1,4 +1,4 @@
-# Rev 5 breadboard supply
+# OpAmp Breadboard Power Supply, Rev 5
 
 Use the [fillable bench test guide](output/pdf/Rev5-RevB-Bench-Test-Guide.pdf) to check the Rev 5 supply and Rev B tester when they arrive. Read the shutdown procedure on page 3 before applying power.
 

@@ -848,7 +848,7 @@ TI specifies 28.2 mΩ typical at 12 V, 3 A and a junction temperature of 25 °C.
 | Rev 6 board loss | 1.92 W | 1.78 W | 2.11 W |
 | Reduction from unrounded values | 0.61 W | 0.66 W | 0.70 W |
 
-The [Rev 5 runs](../../rev5/simulation/ltspice/profiles.csv) average 49 to 50 ms. The [Rev 6 runs](../simulation/ltspice/profiles.csv) average 59 to 60 ms. Both use the same switch settings. The input circuit and test connections differ. The loss comparison includes changes in converter current and fuse heating.
+The [Rev 5 runs](../../../rev5/simulation/ltspice/profiles.csv) average 49 to 50 ms. The [Rev 6 runs](../simulation/ltspice/profiles.csv) average 59 to 60 ms. Both use the same switch settings. The input circuit and test connections differ. The loss comparison includes changes in converter current and fuse heating.
 
 #### Where to look for heat
 
@@ -970,7 +970,7 @@ The input design also leaves the connectors unkeyed. The supplier must check ali
 
 A loose connector can pass a voltage check. The meter draws so little current that even a poor contact may drop very little voltage. Switching in a resistor draws enough current to make that drop easier to measure.
 
-![The two plugs on the left accept the Rev 6 test cable. The white blocks on the right are power resistors. This view leaves out the protective guard and switch masks so the components are visible.](../../rev5_tester_revB/renders/tester-B-probe-points.png)
+![The two plugs on the left accept the Rev 6 test cable. The white blocks on the right are power resistors. This view leaves out the protective guard and switch masks so the components are visible.](../../../rev5_tester_revB/renders/tester-B-probe-points.png)
 
 _The two plugs on the left accept the Rev 6 test cable. The white blocks on the right are power resistors. This view leaves out the protective guard and switch masks so the components are visible._
 
@@ -1534,7 +1534,7 @@ The [KiCad project](../kicad/12v-3a-to-8rail-rev6.kicad_pro) contains the editab
 | [BOM](../jlcpcb/12v-3a-to-8rail-rev6-jlcpcb-bom.csv) and [placement file](../jlcpcb/12v-3a-to-8rail-rev6-jlcpcb-cpl.csv) | 158 fitted parts, including three through hole parts. Check library rotations against the actual parts. |
 | [Verification record](../verification/release-checks.txt) | Net assignments, matched parts, paste, holes, copper and ZIP comparison. |
 | [Simulation guide](../simulation/ltspice/README.md) | The test circuits, operating assumptions and data behind the plots. |
-| [Rev B mechanical files](../../rev5_tester_revB/mechanical/) | Guard, supports and mask options. Confirm switch direction before choosing a mask. |
+| [Rev B mechanical files](../../../rev5_tester_revB/mechanical/) | Guard, supports and mask options. Confirm switch direction before choosing a mask. |
 
 #### Device references
 
@@ -1560,4 +1560,4 @@ ST supplies the [LDL1117](https://www.st.com/resource/en/datasheet/ldl1117.pdf) 
 
 ### Rev B tester schematic
 
-[Rev B tester schematic](../../rev5_tester_revB/kicad/rev5-load-tester-revB-schematic.pdf)
+[Rev B tester schematic](../../../rev5_tester_revB/kicad/rev5-load-tester-revB-schematic.pdf)

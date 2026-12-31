@@ -1,4 +1,4 @@
-# Rev 10 ten-rail breadboard supply
+# OpAmp Breadboard Power Supply, Rev 10
 
 **Hold fabrication and student use.** The [quotation package](quotation/Rev10-turnkey-RFQ.zip) specifies two supplier-assembled and tested units. Supplier acceptance, component allocation, contact temperatures and operating limits remain open. See the [order checklist](quotation/order-checklist.md).
 

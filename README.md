@@ -1,4 +1,6 @@
-# Breadboard power supplies
+# OpAmp Breadboard Power Supply
+
+[Rev 10](rev10/README.md) is the 19 V, ten-rail design for op-amp circuits. Its five sockets supply paired positive and negative outputs at 15, 12, 9, 5 and 3.3 V. The [release checks](rev10/verification/release-checks.txt) list the limits that require supplier qualification. The [archive](.archive/README.md) contains the earlier designs and the Rev 10 review.
 
 Rev 5 takes 12 V and supplies seven voltages plus ground. **Keep the 19 V adapter away from Rev 5.** The Rev 6 and Rev 7 prototypes take 19 V and supply eight voltages plus one ground. The Rev B tester plugs directly into Rev 5. Its ground contacts land on live outputs on both 19 V boards. Use a supplier-verified cable for [Rev 6](.archive/rev6/README.md#rev-b-test-cable) or [Rev 7](.archive/rev7/manual/Theory-of-Operation.md#the-rev-b-tester-and-its-return-cable).
 

@@ -4,7 +4,7 @@
 
 ## Required models
 
-Use the shared [model preparation script](../../../../rev5/simulation/ltspice/manufacturer/Prepare-TIModels.ps1) in its own directory under PowerShell 7. Its [model notes](../../../../rev5/simulation/ltspice/manufacturer/README.md) specify the archive checks, local adaptations and licensing. The relative includes reference that directory’s private folder. Keep the original and adapted libraries local under the [TI terms](https://www.ti.com/legal/terms-conditions/terms-of-use.html). No private model is included. The extra ATL431A library produced by the common script is unused.
+Use the shared [model preparation script](../../../../../rev5/simulation/ltspice/manufacturer/Prepare-TIModels.ps1) in its own directory under PowerShell 7. Its [model notes](../../../../../rev5/simulation/ltspice/manufacturer/README.md) specify the archive checks, local adaptations and licensing. The relative includes reference that directory’s private folder. Keep the original and adapted libraries local under the [TI terms](https://www.ti.com/legal/terms-conditions/terms-of-use.html). No private model is included. The extra ATL431A library produced by the common script is unused.
 
 | Designator | TI archive | Model in this study |
 | --- | --- | --- |
