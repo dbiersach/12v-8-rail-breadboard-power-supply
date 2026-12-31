@@ -44,7 +44,7 @@ Five limits apply to this list:
 
 Each converter ramps its output in about 4 ms. A capacitor on the breadboard draws current during that ramp equal to its capacitance times the ramp rate. For +12 V the rate is 12 V / 4 ms = 3 V/ms, so 10 µF draws 30 mA. The 25 mA range trips at 27.1 mA.
 
-I added one capacitor with 50 mΩ of series resistance to every output of [idle.cir](../simulation/ltspice/idle.cir) and recorded the largest shunt current during startup. No other load was connected.
+I added one capacitor with 50 mΩ of series resistance to every output of [idle.cir](../../rev10/simulation/ltspice/idle.cir) and recorded the largest shunt current during startup. No other load was connected.
 
 | Capacitor on each rail | +15 V | +12 V | +9 V | +5 V | +3.3 V | Largest negative rail |
 |---|---:|---:|---:|---:|---:|---:|
@@ -118,7 +118,7 @@ U6 may not need an LM76003 at all. At the highest plug voltage it sees 19.76 + 1
 
 ## 5. Which parts to delete
 
-I grouped all 413 parts by function from the netlist. Costs use the small-lot prices in [two-board-cost.csv](two-board-cost.csv), without assembly losses.
+I grouped all 413 parts by function from the netlist. Costs use the small-lot prices in [two-board-cost.csv](../../rev10/verification/two-board-cost.csv), without assembly losses.
 
 | Function | Parts | Cost per board | Keep? |
 |---|---:|---:|---|
@@ -143,7 +143,7 @@ Deleting the trip logic, U8, U11 and the temperature switches removes 163 parts,
 
 **Voltage lost to protection.** The fuse, bead, shunt and wiring put about 0.25 Ω after the feedback point. At 500 mA that costs 124 mV and causes most of the 2.9% error on -5 V. Fewer series parts would improve the regulation.
 
-**The -3.3 V preload.** R122 and R123 burn 52 mW to stop a 56 mV shift during an input dip. The shift appears only when the model forbids reverse current. The project's [own comparison](../simulation/ltspice/asymmetry/comparison.csv) shows 0.32 mV with the original resistors once a small reverse current is allowed, and U13 is a part that allows it. The precision resistors correct a limit of the model. Return to ordinary feedback values unless a measurement shows a need.
+**The -3.3 V preload.** R122 and R123 burn 52 mW to stop a 56 mV shift during an input dip. The shift appears only when the model forbids reverse current. The project's [own comparison](../../rev10/simulation/ltspice/asymmetry/comparison.csv) shows 0.32 mV with the original resistors once a small reverse current is allowed, and U13 is a part that allows it. The precision resistors correct a limit of the model. Return to ordinary feedback values unless a measurement shows a need.
 
 ## 6. Ten rails at 500 mA each
 

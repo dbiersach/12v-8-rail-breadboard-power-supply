@@ -16,7 +16,7 @@ Read the component side with the power jack on the left. Each three-position soc
 
 **Engineering hold. The 500 mA positions are design targets. The board can restart after cooling. Keep the prototype out of student use until qualification is complete.**
 
-**Burn risk. Keep hands off both faces. U4 and U6 may be too warm to hold even with nothing connected. Apply page 24 of the test guide before student use.**
+**Burn risk. Keep hands off both faces. Apply page 24 before student use.**
 
 ## How to read the two lights beside each pin
 
@@ -80,7 +80,7 @@ Use the Mean Well GST90A19-P1M, rated 19 V DC, 4.74 A, 90 W. Its 5.5 × 2.5 mm c
 
 The grounded US cord connects a NEMA 5-15P plug to the IEC C14 inlet through a C13 connector. The DC negative terminal has no internal bond to protective earth. An instrument can create that bond. Keep protective earth intact.
 
-Mean Well specifies ±4% at the plug, or 18.24 to 19.76 V. At 19 V, the plugtyp.cir model draws 2.51 A with all ten rails at 500 mA. The U4 and U6 losses on page 11 would add 36 to 50 mA. The 4.74 A rating describes what the adapter can supply. Rev 10 limits the current separately.
+Mean Well specifies ±4% at the plug, or 18.24 to 19.76 V. At 19 V, the plugtyp.cir model draws 2.51 A with all ten rails at 500 mA. The 4.74 A rating describes what the adapter can supply. Rev 10 limits the current separately.
 
 ### The first microseconds
 
@@ -90,11 +90,9 @@ L7 opposes a rapid change in current. At 19 V across 10 µH, the initial slope i
 
 ### Reverse blocking and startup
 
-Q2 and Q3 work with U12 to control reverse conduction. R52 through R54 establish the voltage window. R55 sets the nominal U12 limit at 18 / 5.36 = 3.36 A with resistance in kΩ. The auxiliary load bypasses U12. U12 can latch off. Turning SW1 off and on, or removing adapter power, clears that latch. Find the cause first and follow page 8.
+Q2 and Q3 work with U12 to control reverse conduction. R52 through R54 establish the voltage window. R55 sets the nominal U12 limit at 18 / 5.36 = 3.36 A with resistance in kΩ. The auxiliary load bypasses U12. U12 can latch off. Loss of adapter power can clear a stored trip.
 
 With SW1 on, valid input and the shutdown requests released, U12 charges the bus. The model assumes 2 µA into 100 nF at C69 and a voltage gain of 25. This gives 0.5 V/ms, or about 38 ms for 19 V after enable. L6, L5 and the bus capacitors filter switching current.
-
-With a constant 500 mA on all ten rails, the bus may stall before it reaches full voltage. Page 13 gives the startup estimates. No clamp protects the bus from energy pushed back through an output. Page 7 explains that risk.
 
 ### Where to put the reference lead
 
@@ -123,8 +121,6 @@ A buck converter turns its switch on and off to control average inductor current
 | +3.3 V | U2 | L9 | FB13 | F13 | R203 | +3.388 |
 | -3.3 V | U13 | L10 | FB14 | F14 | R204 | -3.369 |
 
-Every converter keeps switching with no load. U4 and U6 lose the most, so they stay warm at idle.
-
 ### The two 9 V feedback dividers
 
 U17 and U18 use LMR51420XFDDCR. R142 and R147 are 10 kΩ. The upper legs R143 + R144 and R148 + R149 each total 140.2 kΩ. With a 0.600 V feedback reference, the magnitude is 0.600 V × (1 + 140.2 kΩ / 10 kΩ) = 9.012 V. This is a nominal divider calculation.
@@ -149,7 +145,7 @@ U18 holds the board return about 9 V above its own ground. Its inductor L13 conn
 
 When the bus is +19 V and the local ground is -9.012 V, U18 sees 28.012 V. At a hypothetical +19.95 V bus the span rises to 28.962 V before ripple and overshoot. Compare captured peaks against the 36 V recommended input limit. Check C312 and C313 at the actual voltage across them.
 
-The -12 V and -15 V converters use the 60 V LM76003RNPR. Their exposed pads sit on separate negative reservoirs. U6 pad 31 connects to -12V_REG and U4 pad 31 to -15V_REG. Conductive cooling hardware or probe clips can short these nodes. The wider span also raises their switching loss. Page 11 estimates the heat.
+The -12 V and -15 V converters use the 60 V LM76003RNPR. Their exposed pads sit on separate negative reservoirs. U6 pad 31 connects to -12V_REG and U4 pad 31 to -15V_REG. Conductive cooling hardware or probe clips can short these nodes.
 
 ### Current stress at the same delivered load
 
@@ -181,7 +177,7 @@ R252 and R253 divide AUX5 by 5.02. U36 buffers the resulting 0.996 V at 5.000 V 
 
 ### A range label is the intended load
 
-SW2 selects a tap on R230 through R234. R235 pulls THRESH toward V_ZERO if the wiper opens. TP25 measures the threshold. The nominal static crossing in amperes is (THRESH minus V_ZERO) / (100 × 0.050 Ω). The crossing lies above the label to allow normal operation. A capacitor on an output can also trip the supply while it charges. See page 13.
+SW2 selects a tap on R230 through R234. R235 pulls THRESH toward V_ZERO if the wiper opens. TP25 measures the threshold. The nominal static crossing in amperes is (THRESH minus V_ZERO) / (100 × 0.050 Ω). The crossing lies above the label to allow normal operation.
 
 | SW2 | TP25 V | Static mA | Modeled ramp mA |
 |---|---|---|---|
@@ -196,17 +192,9 @@ In trip.cir the demand rises from 80% to 130% of the switch label in 50 µs. Mon
 
 Current on J4.1 flows from the socket toward U18. U52 pin 4 senses the socket side. Pins 5 and 2 sit on the regulator side of R209. Pin 3 connects to AUX5. Its supply span approaches 14 V. U52 pin 2 and U18 pin 1 differ by the drop across the intervening filter and fuse.
 
-R264 and D54 limit a negative excursion at U39. Check clamp voltage, leakage, startup, loss of bias and REF margin over temperature.
-
-### What a second supply on an output can do
-
-Suppose a higher voltage is connected to +12 V. U5 typically carries up to 1 A backward and can push that energy into the 19 V bus. U12 blocks the path to the adapter and nothing clamps the bus. It feeds converters limited to 36 V and capacitors C1 and C64 rated at 35 V. U11 blocks reverse current on +5 V. The data sheet for U8 lists no reverse blocking for +15 V. This risk has not been simulated.
-
-**Never connect a bench supply, battery or powered microcontroller board to an output. The trip circuit does not respond to reverse current.**
+R264 and D54 limit a negative excursion at U39. Check clamp voltage, leakage, startup, loss of bias and REF margin over temperature. Reverse feed can escape forward sensing. Do not connect a second supply to a rail.
 
 [TI • INA214C shunt monitor, including DCK pin assignments](https://www.ti.com/lit/ds/symlink/ina210.pdf)
-
-[TI • TPS25921A electronic fuse at U8](https://www.ti.com/lit/ds/symlink/tps25921a.pdf)
 
 ## Shutdown, reset and automatic restart
 
@@ -228,9 +216,9 @@ SW3 pulls the manual reset input of U34 low. D45 and R236 inhibit U12. Releasing
 
 U14, U15, U16 and U19 can each pull ENABLE low. The TMP302ADRLR connections select a nominal 60 °C trip with 10 °C hysteresis. With SW1 on and no stored fault, the supply can restart when the last sensor releases near 50 °C. A hot component can exceed its limit before a sensor trips.
 
-In full.cir, 47.636 W at J1 minus 43.864 W at the sockets leaves 3.772 W on the board. The heat map on page 11 starts from plugtyp.cir, which sets 19 V at the loaded jack. The ten loads draw 500 mA each. The model assigns 47.604 W minus 43.864 W, or about 3.74 W, to the parts that dissipate it. Using TI's losses for U4 and U6 raises that total to about 4.69 W.
+In full.cir, 47.636 W at J1 minus 43.864 W at the sockets leaves 3.772 W on the board. The heat maps on page 11 use plugtyp.cir, which sets 19 V at the loaded jack. The ten loads draw 500 mA each. The model assigns 47.604 W minus 43.864 W, or about 3.74 W, to the parts that dissipate it.
 
-U19 sits 3.3 mm from U5. U15 and U16 sit about 10 mm from U6 and U4, and their pads are estimated to be 9 to 14 °C cooler at full load. Each switch senses its own die. Check U4 and U6 first, then U5, U12, U17 and U18, even if ENABLE stays high.
+U19 sits 3.3 mm from U5. Each switch senses its own die. Check the U17 and U18 areas as well as the input and U5 even if ENABLE stays high.
 
 U12 carries about 2.50 A at full load. Its internal switch dissipates roughly 2.50² × 0.031 = 0.194 W. Nine vias under pad 25 conduct heat to the inner planes and back copper. U14 monitors nearby copper. Its temperature can differ from the hottest point.
 
@@ -258,7 +246,7 @@ The REV8 LTspice decks supply the electrical estimates for the unchanged circuit
 | plugtyp.cir | 2.505 | 47.604 | 43.864 | 18.670 | 8.875 | -8.875 |
 | plugmax.cir | 2.406 | 47.539 | 43.864 | 19.443 | 8.875 | -8.875 |
 
-The averaged models use 27 °C, a 1 µs maximum step and a 275 ms window. Loads rise from 251 to 252 ms, after startup. The table uses 274 to 275 ms averages relative to TP4 and the bus minimum from 250 to 275 ms. Each pair has a separate 35 mΩ return. The normal source dips from 19 V to 18.05 V at 260 ms and recovers at 265 ms.
+The averaged models use 27 °C, a 1 µs maximum step and a 275 ms window. Loads rise from 251 to 252 ms. The table uses 274 to 275 ms averages relative to TP4 and the bus minimum from 250 to 275 ms. Each pair has a separate 35 mΩ return. The normal source dips from 19 V to 18.05 V at 260 ms and recovers at 265 ms.
 
 Idle has no load. Pair loads J4 alone. Other rows load all ten rails at 500 mA. The source model caps recharge at 4.74 A. It omits the actual overload timer and automatic retries. A 500 mA imbalance shifts the remote return by 17.5 mV.
 
@@ -269,8 +257,6 @@ In positive.cir the falling bus pulls TP11 down through C148 and C149. The divid
 Lowline and stress use 18.05 V, a 0.20 Ω cable and half the scaled capacitance. Stress reduces the U12 limit by allowing 10% low device response and 2% high R55. The modeled limit is 2.963 A. Demand is 2.741 A, leaving 222 mA. The control case at 2.68 A loses +15 V, +12 V and +9 V.
 
 Loss adds 1.5 W and uses 53 mΩ for U12. Margin falls to 117 mA. During recovery U12 approaches its limit for 1.577 ms in dip.cir and 0.407 ms in full.cir. Upper uses a 19.95 V source and a 3.769 A limit. These are sensitivity tests.
-
-These decks give every converter 97.5 mW of fixed loss. The page 11 losses would cut the 222 mA margin to about 166 mA and the 117 mA margin to about 61 mA.
 
 **With ten 500 mA loads, the maximum error is 2.91% in the fitted models. The separate trip model passes 40 cases. Bench checks must establish ripple, fault response and temperature before continuous use.**
 
@@ -305,39 +291,27 @@ The six-layer PCB uses 2 oz outer and 1 oz inner copper. Layers 2, 3 and 4 separ
 
 ## Full load on the open board
 
-![Estimated surfaces at 25 °C ambient with all ten rails at 500 mA and TI's losses for U4 and U6. The rear view has J1 at right.](../verification/thermal/converter-loss-25C.png)
+![Estimated surfaces at 25 °C ambient with all ten rails at 500 mA. The rear view has J1 at right.](../verification/thermal/plugtyp-25C.png)
 
-Crosses mark PCB peaks and the table is in °C. The six-layer model uses 0.5 mm cells, 19 V at J1, 4.69 W of loss and 8 W/(m²·K) per face. Standoff height and airflow require measurement.
+Crosses mark PCB peaks. Switch columns give average pad temperatures in °C. The six-layer model uses 0.5 mm cells, 19 V at J1 and 3.739 W of loss from the REV8 plugtyp.cir deck. It assumes 8 W/(m²·K) per face. Standoff height and airflow require measurement.
 
-| Air | Front peak near U4 | Rear peak near U6 | U14 | U15 | U16 | U19 |
+| Air | Front peak near U5 | Rear peak near U12 | U14 | U15 | U16 | U19 |
 |---|---|---|---|---|---|---|
-| 20 | 50.8 | 43.4 | 38.2 | 38.6 | 37.1 | 37.2 |
-| 25 | 55.8 | 48.4 | 43.2 | 43.6 | 42.1 | 42.2 |
-| 30 | 60.8 | 53.4 | 48.2 | 48.6 | 47.1 | 47.2 |
+| 20 | 41.2 | 37.1 | 35.9 | 33.3 | 32.0 | 35.0 |
+| 25 | 46.2 | 42.1 | 40.9 | 38.3 | 37.0 | 40.0 |
+| 30 | 51.2 | 47.1 | 45.9 | 43.3 | 42.0 | 45.0 |
 
-### Why U4 and U6 run hottest
+At 25 °C ambient with weaker cooling, the front peak rises to 51.7 °C. With nominal cooling and 50 mA on each of ±15 V and ±3.3 V, the peak is 36.3 °C near R123. Component cases and switch dies can differ from board temperatures.
 
-Both parts keep switching at every load, across about 34 V at U4 and 31 V at U6. Their losses here were read by eye from TI's forced-PWM curve and interpolated between 24 V and 48 V inputs. BIAS pin 9 connects to the local negative ground, so the 7 mA internal supply also comes from the full span. That adds about 0.15 W at U4 and 0.13 W at U6.
+**Full load exceeds the 45 °C target at 25 °C ambient. At 30 °C the extra-loss case reaches 65.2 °C with shutdown omitted. Never reproduce that stress case on hardware.**
 
-| Case at 25 °C | Loss used for U4 and U6 | Board W | Peak °C | Hottest |
-|---|---|---|---|---|
-| 500 mA on ten rails | 97.5 mW fixed, as on page 9 | 3.74 | 46.2 | U5 |
-| 500 mA on ten rails | TI curve | 4.42 | 51.5 | U6 |
-| 500 mA on ten rails | TI curve plus BIAS | 4.69 | 55.8 | U4 |
-| 50 mA on ±15 and ±3.3 V | TI curve plus BIAS | 2.46 | 49.5 | U4 |
-| No load | TI curve plus BIAS | 2.44 | 49.4 | U4 |
-
-Weaker cooling raises the full-load peak to 62.3 °C. Half the curve loss at 50 mA gives 37.8 °C near R123.
-
-**U4 may exceed the 43 °C contact limit with no load, and the 60 °C test stop at full load in 30 °C air. Measure U4 and U6 first. Never reproduce the extra-loss case, estimated at 68.7 °C.**
-
-[Loss estimate and results](../simulation/thermal/converter_loss/README.md), [maps with the 97.5 mW loss](../verification/thermal/REV10-temperature-maps.pdf) and [model assumptions](../simulation/thermal/README.md).
+[Surface maps](../verification/thermal/REV10-temperature-maps.pdf) and [model assumptions](../simulation/thermal/README.md).
 
 ## Mounting and rear clearance
 
 ![Underside viewed with J1 on the right. Check the actual lead projection and clearances on each board.](../renders/rev10-3d-bottom.png)
 
-The open board sheds heat through both faces. Keep the space below it clear. Inspect the joints under the jack, switches and sockets for bridges, protruding leads or loose metal. Verify all four corner holes are clear. Leave open air above and below U4 and U6.
+The open board sheds heat through both faces. Keep the space below it clear. Inspect the joints under the jack, switches and sockets for bridges, protruding leads or loose metal. Verify all four corner holes are clear.
 
 Use four 35 mm M3 standoffs in the 3.5 mm corner holes on a stable insulating bench. Fit insulating washers and verify that the hardware clears all conductors. Measure the gap between the bench and the lowest lead.
 
@@ -346,41 +320,3 @@ The exposed board can be hot while the thermal switches remain below their trip 
 **Check the supplier record on page 25 before power. Apply pages 21 and 24 of the test guide before considering student access.**
 
 [Mounting requirements](../mechanical/open-board.md) and [test guide](../output/pdf/Rev10-Bench-Test-Guide.pdf).
-
-## Starting with loads or capacitors connected
-
-The page 9 decks add every load after startup. A circuit is often connected before SW1 turns on, and the board restarts by itself after a thermal trip. These ngspice runs use the same averaged models with all ten loads in place from the start.
-
-| Load on each rail | Source | U12 limit A | Time at limit | Result |
-|---|---|---|---|---|
-| Resistor, 500 mA | 19 V at J1 | 3.36 | None | Starts |
-| Resistor, 500 mA | Low line | 2.96 | None | Starts |
-| Constant 500 mA | 19 V at J1 | 3.36 | 5 ms | Starts |
-| Constant 500 mA | Low line | 3.36 | None | Starts |
-| Constant 450 mA | Low line | 2.96 | 0.5 ms | Starts |
-| Constant 400 mA | Low line | 2.96 | None | Starts |
-| Constant 500 mA | 19 V at J1 | 2.96 | 17 ms and continuing | Stalls |
-| Constant 500 mA | Low line | 2.96 | 11 ms and continuing | Stalls |
-
-### Why the bus can stall
-
-The 2.96 A limit assumes a U12 that reads 10% low and an R55 that is 2% high. The converters draw nearly constant power. At 17 V the full load takes about 2.7 A. At 13.6 V it takes about 3.4 A, which is more than the weak limit, so the bus cannot climb. A resistor draws less while its rail is rising.
-
-The solver stopped while the bus was stalled, so the end is unknown. U12 latches off after at least 129 ms at its limit. The added losses on page 11 are not included in these runs.
-
-**Keep each rail at or below 400 mA when all ten start together. Page 27 of the test guide must confirm a limit before anyone relies on it.**
-
-### A charging capacitor counts as load
-
-The current is the capacitance times the rate at which the rail rises. +12 V rises in about 4 ms, so a 10 µF capacitor draws about 10 µF × 12 V / 4 ms = 30 mA. That is above the 27.1 mA trip on the 25 mA range, and all ten rails shut down.
-
-| SW2 | Static trip mA | Capacitance that reaches the trip on +12 V with no other load |
-|---|---|---|
-| 25 mA | 27.1 | 9 µF |
-| 50 mA | 54.1 | 18 µF |
-| 100 mA | 107.0 | 36 µF |
-| 500 mA | 540.6 | 180 µF |
-
-A faster soft start lowers these limits by up to 20%. The modeled negative rails drew 7 to 8 mA per microfarad, more than twice the +12 V figure. Use a higher range or less capacitance, and measure the limit on page 26 of the test guide.
-
-[Cases, method and limits](../verification/document-verification.md).

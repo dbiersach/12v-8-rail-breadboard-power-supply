@@ -2,7 +2,7 @@
 
 At 25 °C ambient with ten 500 mA loads, the board reaches an estimated 51.5 to 55.8 °C near U6 or U4. With no load it reaches 44.9 to 49.4 °C near U4. See the [two-sided map](../../../verification/thermal/converter-loss-25C.png) for the full-load case with the higher loss.
 
-The [averaged circuit model](../../ltspice/supply.inc) gives every converter 97.5 mW of fixed loss. U4 and U6 are LM76003RNPR parts that keep switching at every load across the bus plus their own output. This study replaces the loss at those two parts and keeps every other heat source and cooling assumption.
+The [averaged circuit model](../../../../rev10/simulation/ltspice/supply.inc) gives every converter 97.5 mW of fixed loss. U4 and U6 are LM76003RNPR parts that keep switching at every load across the bus plus their own output. This study replaces the loss at those two parts and keeps every other heat source and cooling assumption.
 
 ## Where the losses come from
 
@@ -29,4 +29,4 @@ The curve cases leave out the BIAS term. The bias cases add about 0.15 W at U4 a
 
 The [balance table](balance.csv) gives temperature rise above ambient in kelvin and includes the reduced and restricted cooling cases. The loss_curve and loss_bias rows add 1.5 W across the ten converters with shutdown omitted. Never reproduce that case on hardware. No board has been measured.
 
-Run [converter_loss.py](../converter_loss.py) with the [thermal dependencies](../README.md#reproduce-the-maps).
+The script reads the solver and saved losses from rev10 and writes only inside rev10_review. Run [converter_loss.py](../converter_loss.py) with the [thermal dependencies](../../../../rev10/simulation/thermal/README.md#reproduce-the-maps).

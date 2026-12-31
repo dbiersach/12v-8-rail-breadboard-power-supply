@@ -4,17 +4,25 @@
 from __future__ import annotations
 
 import subprocess
+import sys
+from pathlib import Path
 
 import numpy as np
+
+# The solver and its inputs belong to rev10, which this script only reads
+REVIEW = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REVIEW.parent / "rev10/simulation/thermal"))
+sys.dont_write_bytecode = True
+
 import temperature_maps as maps
 from board_model import copper_images, solve
-from heat_sources import HERE, ROOT, SWITCHES, powers, read_csv, save_csv
+from heat_sources import CASES, HERE, SWITCHES, allocate, read_csv, save_csv
 from PIL import Image
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
 
-OUT = HERE / "converter_loss"
-MAPS = ROOT / "verification/thermal"
+OUT = REVIEW / "simulation/thermal/converter_loss"
+MAPS = REVIEW / "verification/thermal"
 AMBIENT = 25
 
 # Regulated output magnitude and the coil fed by each LM76003
@@ -80,7 +88,7 @@ def corrected(
 
 def load_cases() -> dict[str, dict[str, float]]:
     """Pair each saved electrical case with both corrected loss estimates."""
-    full = powers()
+    full = {name: allocate(name) for name in CASES}
     light = read_csv(HERE / "light_load/sources.csv")
     saved = {
         "full": (full["plugtyp"], 18.67, True),

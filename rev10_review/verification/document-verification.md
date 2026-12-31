@@ -1,8 +1,8 @@
 # Rev 10 document verification
 
-I checked the [theory guide](../manual/Theory-of-Operation.pdf), the [bench test guide](../output/pdf/Rev10-Bench-Test-Guide.pdf), the [simulations](../simulation/ltspice/README.md) and the [thermal maps](thermal) against the netlist, the PCB file and the manufacturers' data sheets. The circuit stays as designed.
+I checked the original [theory guide](../../rev10/manual/Theory-of-Operation.pdf), the original [bench test guide](../../rev10/output/pdf/Rev10-Bench-Test-Guide.pdf), the [simulations](../../rev10/simulation/ltspice/README.md) and the [thermal maps](../../rev10/verification/thermal) against the netlist, the PCB file and the manufacturers' data sheets. The circuit stays as designed.
 
-**I found no wiring errors. The main concern is heat at U4 and U6, even at light load. The saved thermal maps probably understate it.** The guides also needed three conditions a classroom is likely to meet: capacitors on the outputs, a second supply on an output and startup into a heavy load. Both guides include them. A section near the end lists the files that still need work.
+**I found no wiring errors. The main concern is heat at U4 and U6, even at light load. The saved thermal maps probably understate it.** The guides also needed three conditions a classroom is likely to meet: capacitors on the outputs, a second supply on an output and startup into a heavy load. The updated guides in this folder include them. A section near the end lists what still needs work.
 
 Everything here is calculation or simulation. No Rev 10 board has been built or measured.
 
@@ -10,9 +10,9 @@ Everything here is calculation or simulation. No Rev 10 board has been built or 
 
 | # | Finding | Action |
 |---|---|---|
-| 1 | U4 (-15 V) and U6 (-12 V) probably run hotter than the maps show | Measure both parts first. Both guides carry the higher estimate |
+| 1 | U4 (-15 V) and U6 (-12 V) probably run hotter than the maps show | Measure both parts first. The updated guides carry the higher estimate |
 | 2 | Capacitors on the outputs can trip the supply at turn-on | Theory page 13 explains the limit. Test page 26 measures it |
-| 3 | A second supply on an output could overvoltage the 19 V bus | Both guides warn against it. Simulate the case |
+| 3 | A second supply on an output could overvoltage the 19 V bus | The updated guides warn against it. Simulate the case |
 | 4 | The board may stall if it starts with all ten rails at full load | Theory page 13 gives a provisional 400 mA limit. Test page 27 measures it |
 
 ## What checks out
@@ -38,7 +38,7 @@ I confirmed only pins 1 and 2 of U34, the MAX811L reset chip. Its data sheet wou
 ### Results
 
 - The numbers in both guides match the saved simulation tables, including the page 9 table, the trip thresholds and the 40 overload cases.
-- The saved maps match [surface-temperatures.csv](thermal/surface-temperatures.csv) and [surface-50mA.csv](thermal/surface-50mA.csv). Theory page 11 uses the [U4 and U6 loss estimate](../simulation/thermal/converter_loss/README.md).
+- The saved maps match [surface-temperatures.csv](../../rev10/verification/thermal/surface-temperatures.csv) and [surface-50mA.csv](../../rev10/verification/thermal/surface-50mA.csv). Page 11 of the updated theory guide uses the [U4 and U6 loss estimate](../simulation/thermal/converter_loss/README.md).
 - The numbers in each guide's PDF match its Markdown source.
 - The [design review](design-review.md) lists the earlier reruns in ngspice. LTspice was not available.
 
@@ -137,7 +137,9 @@ To repeat a constant-current run, copy plugtyp.cir or stress.cir, replace each l
 
 These runs use an averaged model and typical enable thresholds. They show a risk to test, not a measured failure.
 
-## What each guide covers
+## What each updated guide covers
+
+These pages refer to the updated [theory guide](../manual/Theory-of-Operation.pdf) and [test guide](../output/pdf/Rev10-Bench-Test-Guide.pdf) in this folder. The originals in rev10 are unchanged.
 
 | Topic | Theory guide | Test guide |
 |---|---|---|
@@ -154,8 +156,8 @@ Page 24 of the test guide sets a 43 °C contact stop, and page 21 applies it to 
 
 | File | Change |
 |---|---|
-| [supply.inc](../simulation/ltspice/supply.inc) | Give U4 and U6 their own fixed loss in place of the shared 97.5 mW, then rerun every deck |
-| [Temperature maps](thermal/REV10-temperature-maps.pdf) and [50 mA maps](thermal/REV10-50mA-maps.pdf) | Redraw after the decks run |
+| [supply.inc](../../rev10/simulation/ltspice/supply.inc) | Give U4 and U6 their own fixed loss in place of the shared 97.5 mW, then rerun every deck |
+| [Temperature maps](../../rev10/verification/thermal/REV10-temperature-maps.pdf) and [50 mA maps](../../rev10/verification/thermal/REV10-50mA-maps.pdf) | Redraw after the decks run |
 | [design-review.md](design-review.md) | Section 3 says the U8 data sheet was unavailable. Finding 3 above answers that question |
 
 ## Order of work

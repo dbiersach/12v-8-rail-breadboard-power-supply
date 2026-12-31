@@ -12,7 +12,7 @@ Read the [socket guide](renders/socket-guide.pdf) with J1 on the left. J2 throug
 
 For a single 9 V battery circuit, J4.3 supplies +9 V and J4.2 carries the return. Leave J4.1 unused. The outer contacts span 18 V. Check the amplifier's total supply limit and input and output ranges.
 
-Disconnect every source and verify discharge before wiring or moving SW2. Never connect a second supply to an output, because it can overvoltage the 19 V bus. A forward overload requests shutdown of all ten rails. A capacitor on an output can also trip the supply at turn-on. SW3 releases the fault memory on reset. A thermal trip can clear automatically. The 25, 50, 100 and 500 mA settings are nominal per-rail targets. R55 is 5.36 kΩ, 1% (C25973). The [low-line study](verification/input-margin.md) predicts regulation at 500 mA on all ten rails when the loads arrive after startup. Keep each rail at or below 400 mA when all ten start together, until page 27 of the test guide confirms a limit. A continuous rating requires bench verification of protection, voltage and temperature with the specified adapter and actual standoffs.
+Disconnect every source and verify discharge before wiring or moving SW2. A forward overload requests shutdown of all ten rails. SW3 releases the fault memory on reset. A thermal trip can clear automatically. The 25, 50, 100 and 500 mA settings are nominal per-rail targets. R55 is 5.36 kΩ, 1% (C25973). The [low-line study](verification/input-margin.md) predicts regulation at 500 mA on all ten rails. A continuous rating requires bench verification of protection, voltage and temperature with the specified adapter and actual standoffs.
 
 ## Fanless cooling for REV10
 
@@ -20,7 +20,7 @@ The open board uses the six copper layers and natural convection. Leave the unde
 
 ![REV10 underside with J1 on the right](renders/rev10-3d-bottom.png)
 
-At 25 °C ambient, 19 V at J1 and ten simultaneous 500 mA loads, the [U4 and U6 loss estimate](simulation/thermal/converter_loss/README.md) puts the top peak at 51.5 to 55.8 °C and the rear at 45.8 to 48.4 °C. Reduced cooling raises the top peak to as much as 62.3 °C. With no load, U4 reaches an estimated 44.9 to 49.4 °C, above the 43 °C contact stop in the test guide. The [model with 97.5 mW of fixed loss per converter](simulation/thermal/README.md) gives 46.2 °C at full load. Measure U4 and U6 first and set load limits from measurements before student use.
+At 25 °C ambient, 19 V at J1 and ten simultaneous 500 mA loads, the [model](simulation/thermal/README.md) predicts 46.2 °C near U5 and 42.1 °C on the rear near U12. Reduced cooling raises the top peak to 51.7 °C. The nominal result exceeds 45 °C. Establish load limits from measurements before student use.
 
 Use four [35 mm M3 standoffs](mechanical/open-board.md) per board. Keep the bench nonconductive and the space under the board open. Leave the corner holes free for mounting.
 
@@ -36,11 +36,11 @@ The six 15 µH positions use [Sunlord MWSA1004S-150MT](verification/inductor-rev
 |---|---|
 | Operation and safety | [Theory PDF](manual/Theory-of-Operation.pdf) and [text](manual/Theory-of-Operation.md) |
 | Open-board mounting | [Standoffs and clearance](mechanical/open-board.md) and [underside view](renders/rev10-3d-bottom.png) |
-| Two-dimensional temperature maps | [25 °C with TI losses at U4 and U6](verification/thermal/converter-loss-25C.png). With the shared 97.5 mW loss: [full load](verification/thermal/REV10-temperature-maps.pdf), [25 °C](verification/thermal/plugtyp-25C.png), [reduced airflow](verification/thermal/reduced-25C.png) and [50 mA cases](verification/thermal/REV10-50mA-maps.pdf) |
+| Two-dimensional temperature maps | [Full load](verification/thermal/REV10-temperature-maps.pdf), [25 °C](verification/thermal/plugtyp-25C.png), [reduced airflow](verification/thermal/reduced-25C.png) and [50 mA cases](verification/thermal/REV10-50mA-maps.pdf) |
 | Python thermal model | [Instructions](simulation/thermal/README.md), [solver](simulation/thermal/board_model.py), [color maps](simulation/thermal/temperature_maps.py) and [surface peaks](verification/thermal/surface-temperatures.csv) |
 | Testing | [Fillable guide](output/pdf/Rev10-Bench-Test-Guide.pdf), [text](output/pdf/Rev10-Bench-Test-Guide.md), [probe map](renders/probe-map.pdf) and [channel table](verification/channels.csv) |
 | KiCad 10 | [Project](kicad/19v-10rail-rev10.kicad_pro), [schematic PDF](19v-10rail-rev10-schematic.pdf), [board](kicad/19v-10rail-rev10.kicad_pcb), [Board STEP](19v-10rail-rev10-board.step) and [layers](renders/layers.pdf) |
-| Engineering | [Simulation assumptions and results](simulation/ltspice/README.md), [design checks](verification/release-checks.txt), [document verification](verification/document-verification.md) and [assembly locator](renders/assembly-locator.pdf) |
+| Engineering | [Simulation assumptions and results](simulation/ltspice/README.md), [design checks](verification/release-checks.txt) and [assembly locator](renders/assembly-locator.pdf) |
 | Complete assembly | [JLCPCB requirements](jlcpcb/README.md), [installation list](mechanical/integration-bom.csv) and [cost for two](verification/cost-review.md) and [JLCPCB stock coverage](verification/stock-review.md) |
 | Pricing only | [Quotation request](quotation/Rev10-turnkey-RFQ.md) and [supplier package](quotation/Rev10-turnkey-RFQ.zip) |
 

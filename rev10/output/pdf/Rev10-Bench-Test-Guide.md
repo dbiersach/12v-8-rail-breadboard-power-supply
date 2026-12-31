@@ -2,7 +2,7 @@
 
 ## Unit record and stop conditions
 
-Use one record per board. The supplier completes pages 1, 2 and 25 before page 3 on a bench supply. The owner installs the standoffs and performs advanced tests on pages 4 to 24, 26 and 27. Explain skipped tests. A blank never means pass.
+Use one record per board. The supplier completes pages 1, 2 and 25 before page 3 on a bench supply. The owner installs the standoffs and performs advanced tests on pages 4 to 24. Explain skipped tests. A blank never means pass.
 
 For advanced tests, use a separate Mean Well GST90A19-P1M (19 V DC, 4.74 A, 90 W) and grounded US cord. Record the ID. The adapter can restart automatically.
 
@@ -28,7 +28,7 @@ Use the preconnected insulated measurement fixture. Check TP1, C61, C70, AUX5 an
 
 Capture any red lights before power removal only if safe. Record the cause and quarantine the unit. Restart requires a reviewed remedy and a fresh unpowered inspection. Thermal shutdown can clear automatically. SW1 alone leaves live circuitry.
 
-**Never connect a second supply or powered device to an output. It can overvoltage the 19 V bus. Burn risk. Apply page 24 limits. Disconnect and allow cooling before handling.**
+**Burn risk. Apply page 24 limits. Disconnect and allow cooling before handling.**
 
 ## Incoming inspection and all 15 contacts
 
@@ -81,14 +81,11 @@ Verify TP23 relative to TP29 and bus inhibition. Set the approved startup limit 
 
 Expect green on and red dark. Check LED8 separately. Hold for a wrong sign, fault, unexpected restart or output beyond ±5%. Isolate per page 1. For advanced testing, repeat this record separately with the adapter only after the polarity and voltage checks on page 22.
 
-After 15 minutes at idle, record U4 and U6 with insulated sensors or a thermal camera. The model puts U4 at 45 to 49 °C in 25 °C air. Stop at 60 °C and report any reading above 43 °C before load tests.
-
 | Record | Reading or evidence |
 |---|---|
 | Source ID and signed plug V |   |
 | J1 V, idle A and AUX5 V |   |
 | Startup limit and trace ID |   |
-| U4 and U6 °C after 15 min idle |   |
 | LED8, switches and final fit |   |
 | Discharge and sign-off |   |
 
@@ -102,7 +99,7 @@ Use a guarded load bank with independent current and energy limits. Each channel
 
 For positive loads, the load input goes to pin 3 and returns to pin 2. For negative loads, its positive input goes to pin 2 and its negative input to pin 1. Use only loads specified for that connection. The signed voltmeter always reads the rail relative to pin 2. Never connect an ordinary common-negative load bank across these outputs.
 
-The Rev 5 supply’s Rev B load tester has a different connector layout. The ten-channel procedure uses independent loads. Obtain a factory-assembled, verified fixture if the available equipment cannot connect directly. Never attach loads to probe pads or change a jumper, switch range or probe under power. Confirm that no load or instrument can source current into an output at any time, including when it powers up.
+The Rev 5 supply’s Rev B load tester has a different connector layout. The ten-channel procedure uses independent loads. Obtain a factory-assembled, verified fixture if the available equipment cannot connect directly. Never attach loads to probe pads or change a jumper, switch range or probe under power.
 
 ### Set acceptance limits before measurements
 
@@ -154,7 +151,7 @@ Compare each of the 33 probe pads with the map and continuity record. Confirm TP
 
 **Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
-Repeat page 3 before loading. Page 27 covers startup with loads connected. In a fixed, guarded fixture capture SW1 off, turn-on, settled idle, turn-off and loss of input. Use TP2 for inlet signals, TP29 for logic and TP4 for the converter bus. Record actual delay, ringing, peak and valley values. Keep the scope grounds isolated.
+Repeat page 3 before loading. In a fixed, guarded fixture capture SW1 off, turn-on, settled idle, turn-off and loss of input. Use TP2 for inlet signals, TP29 for logic and TP4 for the converter bus. Record actual delay, ringing, peak and valley values. Keep the scope grounds isolated.
 
 | Location | Reference | Idle V | Min V | Max V | Timing / trace |
 |---|---|---|---|---|---|
@@ -422,7 +419,7 @@ Use a short differential probe connection. Record bandwidth, coupling, probe att
 
 **Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
-Select 25 mA with all sources removed. Verify the selected tap. At 5.00 V AUX5 the nominal THRESH is 1.131 V relative to TP29. Check the safe operating load first. Use an independently limited ramp on one rail at a time. Keep the other demands at zero. Record the fixture and lead capacitance. Page 26 tests capacitors.
+Select 25 mA with all sources removed. Verify the selected tap. At 5.00 V AUX5 the nominal THRESH is 1.131 V relative to TP29. Check the safe operating load first. Use an independently limited ramp on one rail at a time. Keep the other demands at zero.
 
 Set the ceiling and timeout from the approved plan before starting. End demand at the first trip or the ceiling. If the unit fails to trip, stop and record the failure. Never use the simulated trip current as a required test current. Record the actual red light, time to inhibit, energy and reset result.
 
@@ -452,7 +449,7 @@ Verify all ten outputs decay and the correct red light remains on with AUX5 pres
 
 **Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
-Select 50 mA with all sources removed. Verify the selected tap. At 5.00 V AUX5 the nominal THRESH is 1.266 V relative to TP29. Check the safe operating load first. Use an independently limited ramp on one rail at a time. Keep the other demands at zero. Record the fixture and lead capacitance. Page 26 tests capacitors.
+Select 50 mA with all sources removed. Verify the selected tap. At 5.00 V AUX5 the nominal THRESH is 1.266 V relative to TP29. Check the safe operating load first. Use an independently limited ramp on one rail at a time. Keep the other demands at zero.
 
 Set the ceiling and timeout from the approved plan before starting. End demand at the first trip or the ceiling. If the unit fails to trip, stop and record the failure. Never use the simulated trip current as a required test current. Record the actual red light, time to inhibit, energy and reset result.
 
@@ -482,7 +479,7 @@ Verify all ten outputs decay and the correct red light remains on with AUX5 pres
 
 **Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
-Select 100 mA with all sources removed. Verify the selected tap. At 5.00 V AUX5 the nominal THRESH is 1.531 V relative to TP29. Check the safe operating load first. Use an independently limited ramp on one rail at a time. Keep the other demands at zero. Record the fixture and lead capacitance. Page 26 tests capacitors.
+Select 100 mA with all sources removed. Verify the selected tap. At 5.00 V AUX5 the nominal THRESH is 1.531 V relative to TP29. Check the safe operating load first. Use an independently limited ramp on one rail at a time. Keep the other demands at zero.
 
 Set the ceiling and timeout from the approved plan before starting. End demand at the first trip or the ceiling. If the unit fails to trip, stop and record the failure. Never use the simulated trip current as a required test current. Record the actual red light, time to inhibit, energy and reset result.
 
@@ -512,7 +509,7 @@ Verify all ten outputs decay and the correct red light remains on with AUX5 pres
 
 **Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
-Select 500 mA with all sources removed. Verify the selected tap. At 5.00 V AUX5 the nominal THRESH is 3.699 V relative to TP29. Check the safe operating load first. Use an independently limited ramp on one rail at a time. Keep the other demands at zero. Record the fixture and lead capacitance. Page 26 tests capacitors.
+Select 500 mA with all sources removed. Verify the selected tap. At 5.00 V AUX5 the nominal THRESH is 3.699 V relative to TP29. Check the safe operating load first. Use an independently limited ramp on one rail at a time. Keep the other demands at zero.
 
 Set the ceiling and timeout from the approved plan before starting. End demand at the first trip or the ceiling. If the unit fails to trip, stop and record the failure. Never use the simulated trip current as a required test current. Record the actual red light, time to inhibit, energy and reset result.
 
@@ -580,7 +577,7 @@ Never overheat the assembled board to force a trip or desolder a switch. Use sep
 | U16 |   |   |   |   |   |   |
 | U19 |   |   |   |   |   |   |
 
-U14 monitors the input, U19 monitors U5, U15 sits near U6 and U16 near U4. The model puts U15 and U16 about 10 °C or more below U4 and U6. Check C90 through C93. THERM_BIAS has no test pad. Fit a probe to C90 pad 1 with power removed and measure it relative to TP2. The nominal full-load model gives 2.33 V. Check for false trips, leakage and reliable restart with all four outputs connected.
+U14 monitors the input, U19 monitors U5, and U15 and U16 cover the lower rows. Check C90 through C93. Measure THERM_BIAS relative to TP2. The nominal full-load model gives 2.33 V. Check for false trips, leakage and reliable restart with all four outputs connected.
 
 ### Common shutdown path
 
@@ -601,7 +598,7 @@ After final release, expect automatic restart only with SW1 on, valid input and 
 
 **Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
-Use the GST90A19-P1M, M3 standoffs and insulated sensors in still air up to 30 °C. Record height, gap, airflow, emissivity and stability. Pass individual tests first. Save a copy at idle, with 50 mA on ±15 V and ±3.3 V, then with ten 500 mA loads. Start at 25 °C. The model puts the full-load peak at 52 to 56 °C there and 57 to 61 °C at 30 °C.
+Use the GST90A19-P1M, M3 standoffs and insulated sensors in still air at 30 °C. Record height, gap, airflow, emissivity and stability. Pass individual tests before ten 500 mA loads.
 
 **Stop at 60 °C on the board including uncertainty, any lower limit, a page 24 contact limit, thermal cycling, loss of regulation or unsafe rise. A trip under normal load fails the test.**
 
@@ -623,15 +620,13 @@ Use the GST90A19-P1M, M3 standoffs and insulated sensors in still air up to 30 �
 | L4 (-5 V) |   |   |   |   |   |
 | L9 (+3.3 V) |   |   |   |   |   |
 | L10 (-3.3 V) |   |   |   |   |   |
-| U4 (-15 V) |   |   |   |   |   |
-| U6 (-12 V) |   |   |   |   |   |
 | U5, U3, U7 |   |   |   |   |   |
 | Other ICs and coils |   |   |   |   |   |
 | Shunts and fuses |   |   |   |   |   |
 | Sockets and leads |   |   |   |   |   |
 | Standoffs and adapter case |   |   |   |   |   |
 
-Map both faces. Check U4, U6, U5, U12, U17, U18 and adjacent copper against the four switch readings. Check junctions and coil margin below 125 °C. After isolation and cooling inspect solder, sockets, supports and labels.
+Map both faces. Check U5, U12, U17, U18 and adjacent copper against the four switch readings. Check junctions and coil margin below 125 °C. After isolation and cooling inspect solder, sockets, supports and labels.
 
 | Record | Reading or evidence |
 |---|---|
@@ -660,7 +655,7 @@ Repeat proven load levels in small steps under page 4 limits. Measure TP3 relati
 | 500 mA |   |   |   |   |   |
 | Warm steady load |   |   |   |   |   |
 
-Expect 2.51 to 2.56 A at J1 with 19.00 V and ten 500 mA loads, depending on the loss in U4 and U6. Apply the approved limits. Log case, J1 and F1 temperatures on page 21. Compare startup and noise with the bench source.
+Expect about 2.51 A at J1 with 19.00 V and ten 500 mA loads in plugtyp.cir. Apply the approved limits. Log case, J1 and F1 temperatures on page 21. Compare startup and noise with the bench source.
 
 **Stop for wrong polarity, steady plug voltage outside 18.24 to 19.76 V, cycling, abnormal heat or an unexpected restart. Isolate per page 1. Never force the adapter into overload.**
 
@@ -689,8 +684,6 @@ Complete page 24 before classroom approval. Keep factory and advanced testing se
 | Temperature switches, page 20 |   |   |   |
 | Thermal soak, page 21 |   |   |   |
 | Paired adapter, page 22 |   |   |   |
-| Capacitors at turn-on, page 26 |   |   |   |
-| Loads at turn-on, page 27 |   |   |   |
 
 Do not assign a continuous load without stable regulation and temperature at the actual simultaneous load, approved margins and repeatable protection. List the maximum per-rail current and combined watts separately. Record the lowest permitted input and adapter model. Any missing safety evidence keeps classroom use on hold.
 
@@ -698,7 +691,6 @@ Do not assign a continuous load without stable regulation and temperature at the
 |---|---|
 | Qualified loads by socket |   |
 | Combined limit and restrictions |   |
-| Startup load and capacitance limits |   |
 | Adapter and operating conditions |   |
 | Unresolved work and report IDs |   |
 | Unit ID, name and date |   |
@@ -716,13 +708,9 @@ Fit insulated sensors before power. During the approved page 21 sequence, record
 
 **Use 43 °C including uncertainty as a provisional project stop for surfaces students can hold. Apply any lower applicable limit. Stop and isolate if a limit is reached, a support moves or heating continues unsafely. Record peak temperatures for each accessible material and likely contact time.**
 
-The model puts U4 at 45 to 49 °C with no load in 25 °C air. If the measurement confirms it, fit a guard, change U4 and U6 or restrict access before students use the board.
-
 | Location | Material | Peak °C | Error ±°C | Limit °C | Evidence |
 |---|---|---|---|---|---|
-| U4 (-15 V) |   |   |   |   |   |
-| U6 (-12 V) |   |   |   |   |   |
-| Other top parts and PCB |   |   |   |   |   |
+| Top components and PCB |   |   |   |   |   |
 | Rear PCB and leads |   |   |   |   |   |
 | Jack and plug body |   |   |   |   |   |
 | J2 through J6 and leads |   |   |   |   |   |
@@ -770,76 +758,3 @@ Use stable insulating supports and leave air space below the board. Check for in
 | Attachment file references |   |
 | Exceptions and resolution |   |
 | Disposition, signature and date |   |
-
-## Capacitors on the outputs at turn-on
-
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
-
-Find how much capacitance each range accepts when SW1 turns on. A charging capacitor counts as load, and one trip shuts down all ten rails. Leave loads at zero. Test one rail and one capacitor at a time. Copy this page for each range and value.
-
-Use a capacitor rated for at least twice the rail voltage. On a positive rail its positive lead goes to pin 3 and its negative lead to pin 2. On a negative rail its positive lead goes to pin 2 and its negative lead to pin 1. After each run, isolate and verify that the added capacitor has discharged.
-
-| Range | Values to test µF | Estimated +12 V limit µF | Largest value that never tripped µF |
-|---|---|---|---|
-| 25 mA | 1, 4.7 and 10 | 9 |   |
-| 50 mA | 4.7, 10 and 22 | 18 |   |
-| 100 mA | 10, 22 and 47 | 36 |   |
-| 500 mA | 47, 100 and 220 | 180 |   |
-
-Capture the shunt voltage and the rail as it rises. Start with the smallest value. Expect lower limits on the negative rails.
-
-| Rail | µF | Peak mA | Rise ms | Red light | Result |
-|---|---|---|---|---|---|
-| J2.3   +15 V |   |   |   |   |   |
-| J2.1   -15 V |   |   |   |   |   |
-| J3.3   +12 V |   |   |   |   |   |
-| J3.1   -12 V |   |   |   |   |   |
-| J4.3   +9 V |   |   |   |   |   |
-| J4.1   -9 V |   |   |   |   |   |
-| J5.3   +5 V |   |   |   |   |   |
-| J5.1   -5 V |   |   |   |   |   |
-| J6.3   +3.3 V |   |   |   |   |   |
-| J6.1   -3.3 V |   |   |   |   |   |
-
-A trip is a result to record. It does not mean the board failed. The smallest passing value across the ten rails, less an approved margin, becomes the student limit for that range.
-
-| Record | Reading or evidence |
-|---|---|
-| Range, capacitor type and rating |   |
-| Fixture capacitance and trace IDs |   |
-| Discharge, limits and result |   |
-
-## Starting and restarting with loads connected
-
-**Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
-
-Pass pages 9 to 13 first. Find the largest load into which the board starts every time. Select 500 mA and connect all ten loads with power removed. Apply the same demand to every rail, then turn on SW1. The model stalls with a constant 500 mA on all ten rails if the U12 limit is near 2.96 A.
-
-Work down the table and stop at the first failure. Resistors draw less while a rail rises, so they are the easier case. A constant-current load must be active before SW1 turns on.
-
-| Load on each rail | J1 V | Peak J1 A | Time at limit ms | TP3 min V | All rails up? |
-|---|---|---|---|---|---|
-| Resistor, 125 mA |   |   |   |   |   |
-| Resistor, 250 mA |   |   |   |   |   |
-| Resistor, 375 mA |   |   |   |   |   |
-| Resistor, 500 mA |   |   |   |   |   |
-| Constant 300 mA |   |   |   |   |   |
-| Constant 400 mA |   |   |   |   |   |
-| Constant 450 mA |   |   |   |   |   |
-| Constant 500 mA |   |   |   |   |   |
-
-Repeat at 18.24 V from the isolated bench source, with its current limit above the U12 limit and approved on page 4. Read the minimum of TP3 after the bus first reaches 15 V.
-
-**Stop if J1 current stays near the U12 limit for more than 50 ms, a rail stalls or the supply cycles.**
-
-### Automatic restart under load
-
-With an approved load running, use the isolated sink from page 20 to pull ENABLE low. Release it after all ten rails fall below 0.5 V. This imitates a restart after a thermal trip. Record whether every rail returns. If U12 latches off, turn SW1 off, isolate and find the cause.
-
-| Record | Reading or evidence |
-|---|---|
-| Load type, source and current limit |   |
-| U12 limit measured |   |
-| Restart under load |   |
-| Largest load that starts every time |   |
-| Trace IDs, discharge and result |   |
