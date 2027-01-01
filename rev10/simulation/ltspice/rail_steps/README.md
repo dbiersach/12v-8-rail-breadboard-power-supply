@@ -2,6 +2,10 @@
 
 **Keep fabrication and student use on hold.** The modeled voltage at the load can leave the provisional ±5% window during a fast change even when the settled voltage passes. A separate protection model predicts possible shutdowns. The installed leads, load capacitance and response of the assembled board need supplier qualification.
 
+The [startup and fault study](protection/README.md) connects the shunt monitors to the shutdown circuit. With 50 nH per conductor and 10 µF directly across each load, capacitor charging trips the simulated supply on the 25 and 50 mA settings. The load steps below start after charging and cannot establish startup compatibility.
+
+The [coil and motor cases](inductive/README.md) distinguish an opening at the load from power returning through intact leads. The [behavioral targets](protected_outputs/README.md) cover protection timing and switching ripple. The [routed design study](../../../engineering/protected/README.md) covers startup, component tolerances, switch and copper loss, a floating return, motor faults and 16 heatsinks.
+
 ## What reaches the load
 
 The five positive loads increase together, followed by the five negative loads. Each pair shares its own return lead to the center contact. When current changes, voltage develops across both lead inductances. The load capacitor supplies some current during the rise and can send current back during release. The voltage and current oscillations decay in these simulations.

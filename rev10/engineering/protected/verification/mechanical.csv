@@ -1,0 +1,23 @@
+reference,front_x_left_mm,front_y_bottom_mm,rear_x_left_mm,rear_y_top_mm,site
+HS1,109.5,89.5,255.5,25.5,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS2,87.0,89.5,278.0,25.5,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS3,64.5,89.5,300.5,25.5,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS4,42.0,89.5,323.0,25.5,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS5,109.5,67.0,255.5,48.0,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS6,87.0,67.0,278.0,48.0,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS7,64.5,67.0,300.5,48.0,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS8,42.0,67.0,323.0,48.0,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS9,109.5,44.5,255.5,70.5,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS10,87.0,44.5,278.0,70.5,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS11,64.5,44.5,300.5,70.5,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS12,42.0,44.5,323.0,70.5,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS13,109.5,22.0,255.5,93.0,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS14,87.0,22.0,278.0,93.0,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS15,64.5,22.0,300.5,93.0,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+HS16,42.0,22.0,323.0,93.0,14 x 14 x 10 mm sink with 0.25 mm insulating bond
+H1,6.0,6.0,359.0,109.0,M3 insulated support
+H2,179.0,6.0,186.0,109.0,M3 insulated support
+H3,6.0,109.0,359.0,6.0,M3 insulated support
+H4,179.0,109.0,186.0,6.0,M3 insulated support
+MH1,359.0,109.0,6.0,6.0,M3 insulated support
+MH2,359.0,6.0,6.0,109.0,M3 insulated support

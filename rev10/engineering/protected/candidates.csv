@@ -1,0 +1,20 @@
+part,code,role,units_per_board,net_qty_two_boards,stock_snapshot,USD_per_unit,decision,catalog
+INA296A4IDDFR,C20345449,monitor,10,20,251,2.8683,engineering candidate,https://jlcpcb.com/partdetail/C20345449
+INA214CIDCKR,C2058326,monitor,10,20,2656,0.8764,different footprint and error budget,https://jlcpcb.com/partdetail/C2058326
+INA296A4IDR,C22384889,monitor,10,20,141,3.2073,higher cost and larger package,https://jlcpcb.com/partdetail/C22384889
+INA296A4IDGKR,C22433235,monitor,10,20,14,4.3327,short stock,https://jlcpcb.com/partdetail/C22433235
+REF3433IDBVR,C882722,reference,1,2,4808,2.978,engineering candidate,https://jlcpcb.com/partdetail/C882722
+TLV70036DDCR,C507267,monitor supply,1,2,741,0.1666,engineering candidate,https://jlcpcb.com/partdetail/C507267
+TPS7A2036PDQNR,C2861231,monitor supply,1,2,6093,0.4019,higher cost,https://jlcpcb.com/partdetail/C2861231
+XC6206P362MR,C351446,monitor supply,1,2,81125,0.0213,unverified UMW alternative,https://jlcpcb.com/partdetail/C351446
+SS34,C8678,freewheel,10,20,3256063,0.0344,confirm repetitive pulses leakage and temperature,https://jlcpcb.com/partdetail/C8678
+XSD1690-058,C286230,underside heatsink,16,32,835,0.195,confirm drawing and mounted performance,https://jlcpcb.com/partdetail/C286230
+RT0603BRD0775KL,C723587,R113,1,2,132028,0.0292,75k upper divider,https://jlcpcb.com/partdetail/C723587
+TNPW060310K1BEEA,C4353204,R112,1,2,6540,0.0826,10.1k nominal selected,https://jlcpcb.com/partdetail/C4353204
+RN73H1JTTD1012B50,C4210852,R112,1,2,0,0.0539,10.1k unavailable,https://jlcpcb.com/partdetail/C4210852
+RN731JTTD9881A10,C4298911,R112,1,2,0,0.368,9.88k unavailable,https://jlcpcb.com/partdetail/C4298911
+RT0603BRD0710KL,C95204,R112,1,2,1508193,0.0253,10k selection only,https://jlcpcb.com/partdetail/C95204
+RT0603BRD0710K2L,C515735,R112,1,2,17473,0.0302,10.2k selection only,https://jlcpcb.com/partdetail/C515735
+RT0603BRD07536RL,C861466,R230,1,2,229,0.0279,536 ohm,https://jlcpcb.com/partdetail/C861466
+TNPW0603536RBETA,C1722316,R230,1,2,0,0.2689,536 ohm unavailable,https://jlcpcb.com/partdetail/C1722316
+RT0603BRD07487RL,C861427,R231,1,2,2040,0.0305,487 ohm,https://jlcpcb.com/partdetail/C861427
