@@ -19,7 +19,6 @@ from scipy.sparse.linalg import splu
 
 WIDTH, HEIGHT = 185, 115
 SCALE = 20
-VIA_COUNT = 738
 COPPER = 390.0
 FR4 = 0.30
 PLATING = 0.020
@@ -29,11 +28,10 @@ PROBES = ["U12", "L5", "L6", "Q2", "F1", "L7"] + STAGES
 GERBERS = ROOT / "gerbers"
 
 
-def copper_images(file_path: Path | None = None) -> np.ndarray:
+def copper_images() -> np.ndarray:
     """Rasterize six KiCad sheets at 50 µm in component-side coordinates."""
     layers = []
-    if file_path is None:
-        file_path = ROOT / "renders/layers.pdf"
+    file_path = ROOT / "renders/layers.pdf"
     for page in range(1, 7):
         args = [
             "pdftoppm",
@@ -44,9 +42,9 @@ def copper_images(file_path: Path | None = None) -> np.ndarray:
             "-y",
             "360",
             "-W",
-            str(WIDTH*SCALE),
+            "3700",
             "-H",
-            str(HEIGHT*SCALE),
+            "2300",
             "-singlefile",
             "-f",
             str(page),
@@ -102,7 +100,7 @@ def vias() -> list[tuple[float, float, float]]:
             diameter = tools[text]
         elif (match := re.fullmatch(r"X([\d.]+)Y-([\d.]+)", text)) and diameter <= 0.30:
             result.append((float(match[1]) - 30, 133 - float(match[2]), diameter))
-    assert len(result) == VIA_COUNT
+    assert len(result) == 738
     return result
 
 

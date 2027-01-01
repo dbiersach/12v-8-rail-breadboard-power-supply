@@ -1,5 +1,0 @@
-(fp_lib_table
-  (version 7)
-  (lib (name "Rail6")(type "KiCad")(uri "${KIPRJMOD}/../../kicad/Rail6.pretty")(options "")(descr "Local footprints"))
-(lib (name "HS")(type "KiCad")(uri "${KIPRJMOD}/HS.pretty")(options "")(descr "Heatsink"))
-)
