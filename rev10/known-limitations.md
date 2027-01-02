@@ -50,7 +50,7 @@ With J1 on the left and components facing you, pin 3 is positive, pin 2 is commo
 
 **Students** should identify both supply and return on the unpowered wiring diagram. **Teachers** should check the device’s total supply rating and polarity. For a +9 V circuit, J4.3 supplies the circuit and J4.2 carries the return. Leave J4.1 unused. The 19 V adapter belongs to Rev 10 only. Never use the Rev B tester on Rev 10.
 
-[Socket diagram and all five voltage spans](manual/Theory-of-Operation.pdf#page=3)
+[Socket diagram and all five voltage spans](manual/Theory-of-Operation.pdf#page=16)
 
 ### 6. SW2 cannot cap instantaneous current or protect every component
 
