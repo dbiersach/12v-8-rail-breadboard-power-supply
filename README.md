@@ -69,6 +69,8 @@ The [order checklist](rev10/quotation/order-checklist.md) covers two complete, s
 
 ## Rev 5 supply and Rev B load tester
 
+The [Rev 5 and Rev B classroom guide](rev5/known-limitations.md) ranks the hazards for both boards and explains why seven correct voltage readings can hide a missing tester return.
+
 The supplier uses a separate copy of the [bench test guide](rev5/output/pdf/Rev5-RevB-Bench-Test-Guide.pdf) for each pair and checks each board separately before connecting them. The [inrush assessment](rev5/manual/Theory-of-Operation.md#p76) covers startup current. The [cooling options](rev5/manual/Theory-of-Operation.md#p77) address heat from the input diode D1.
 
 ![Rev 5 power supply, component side](rev5/renders/board-top.png)
@@ -148,7 +150,7 @@ The [switching model](rev10/simulation/ltspice/rail_steps/switching.csv) checks 
 
 ### Rev 5 manufacturer model comparison
 
-The [TI model study](rev5/simulation/ltspice/manufacturer/) uses five public libraries for U1, U3, U4, U7, U8, U9 and U10. The models for the three linear regulators and U11 still use approximations. The [preparation script](rev5/simulation/ltspice/manufacturer/Prepare-TIModels.ps1) downloads the libraries from TI and keeps them outside version control. [Appendix C of the guide](rev5/manual/Theory-of-Operation.md#p65) explains the adaptations and compares the waveforms on [pages 65 to 70 of the PDF](rev5/manual/Theory-of-Operation.pdf#page=79).
+The [TI model study](rev5/simulation/ltspice/manufacturer/) uses five public libraries for U1, U3, U4, U7, U8, U9 and U10. The models for the three linear regulators and U11 still use approximations. The [preparation script](rev5/simulation/ltspice/manufacturer/Prepare-TIModels.ps1) downloads the libraries from TI and keeps them outside version control. [Appendix C of the guide](rev5/manual/Theory-of-Operation.md#p65) explains the adaptations and compares the waveforms on [pages 65 to 70 of the PDF](rev5/manual/Theory-of-Operation.pdf#page=80).
 
 Each 1.2 ms simulation starts with charged capacitors and adds loads at 25 µs intervals. A [separate startup case](rev5/simulation/ltspice/manufacturer/startup.cir) follows the first 5 ms with the board discharged and all tester switches open. These short runs cannot establish efficiency under sustained load or the time needed for all seven outputs to settle.
 

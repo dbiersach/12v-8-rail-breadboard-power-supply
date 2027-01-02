@@ -1,6 +1,8 @@
 # OpAmp Breadboard Power Supply, Rev 5
 
-Use the [fillable bench test guide](output/pdf/Rev5-RevB-Bench-Test-Guide.pdf) to check the Rev 5 supply and Rev B tester when they arrive. Read the shutdown procedure on page 3 before applying power.
+Students and teachers should read the [known limitations and gotchas](known-limitations.md) before using the Rev 5 supply or Rev B tester. The guide covers burns, unexpected restarts, ground connections and load limits.
+
+The supplier uses the [fillable bench test guide](output/pdf/Rev5-RevB-Bench-Test-Guide.pdf) to check each supply and tester pair. Page 3 covers shutdown, discharge and stop conditions.
 
 The Rev 5 [theory guide](manual/Theory-of-Operation.md) and [PDF](manual/Theory-of-Operation.pdf) cover the supply and the [Rev B load tester](../rev5_tester_revB/kicad/). Use the [pin table](manual/Theory-of-Operation.md#p5) to check the individual outputs and the limits that apply when several rails share a load.
 

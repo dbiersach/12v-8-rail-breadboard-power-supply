@@ -1,6 +1,6 @@
 # Rev 5 with TI transient models and the Rev B tester
 
-[Appendix C of the theory guide](../../../manual/Theory-of-Operation.md#p65) compares two simulations of the same brief changes in load on [pages 65 to 70 of the PDF](../../../manual/Theory-of-Operation.pdf#page=79). Five Texas Instruments (TI) libraries model seven ICs, including all four switching converters. The other four ICs use the approximations from the [parent study](../README.md). These runs start with charged capacitors and use different timing from the 50 ms study that starts with a discharged board.
+[Appendix C of the theory guide](../../../manual/Theory-of-Operation.md#p65) compares two simulations of the same brief changes in load on [pages 65 to 70 of the PDF](../../../manual/Theory-of-Operation.pdf#page=80). Five Texas Instruments (TI) libraries model seven ICs, including all four switching converters. The other four ICs use the approximations from the [parent study](../README.md). These runs start with charged capacitors and use different timing from the 50 ms study that starts with a discharged board.
 
 ## Preparing the libraries and running LTspice
 
