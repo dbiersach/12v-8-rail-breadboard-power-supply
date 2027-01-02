@@ -1,5 +1,7 @@
 # Rev 10 theory of operation
 
+[Component, pin and signal labels from A to Z](#how-to-read-component-and-pad-labels)
+
 ## Five sockets for ten supply rails
 
 Read the component side with the power jack on the left. Each three-position socket has positive voltage at the top, ground in the middle and negative voltage at the bottom. Pin 3 is at the top. Pin 1 is the square pad at the bottom.
@@ -412,3 +414,209 @@ As bus voltage falls, a converter delivering constant power draws more input cur
 The switching estimates omit some converter noise, pickup and coupling. The supplier must record lead resistance, ripple bandwidth, noise floor, overshoot, recovery and temperature for each allowed configuration. A stable unloaded voltage cannot establish those limits.
 
 [J6 load steps](../simulation/ltspice/j6_flyback/README.md) · [Weak-source cases](../simulation/ltspice/startup/results.csv) · [Known limitations for the classroom](../known-limitations.md)
+
+## How to read component and pad labels
+
+A reference designator is a part label. The letters tell you the type and the number identifies the individual part. F1 is a fuse, L7 is an inductor, SW1 is a switch and TP23 is a test point.
+
+A dot selects one contact. J4.3 means pin 3 of connector J4. A wire name such as U4_FB identifies the feedback connection of U4. Read the full label because the same letters can mean different things on a part, a pin or a wire.
+
+[Schematic](../19v-10rail-rev10-schematic.pdf) · [Front and rear markings](../renders/layers.pdf#page=9) · [Probe pad map](../renders/probe-map.pdf) · [Parts list](../jlcpcb/19v-10rail-rev10-jlcpcb-bom.csv)
+
+| Label | Meaning | Example or use on Rev 10 |
+|---|---|---|
+| 1x3 | One row of three contacts | Each output socket has two supply contacts and a center return. |
+| 2N7002 | Transistor part number | Q3, Q5 and Q6 are N-channel switching transistors. |
+| 3V3 | 3.3 volts | The V marks the decimal point. -3V3_REG is the negative 3.3 V regulator node. |
+| A | Ampere | 4.74 A is the adapter rating. A in a diode symbol means anode. |
+| A, A1, A2 | Anode | A1 and A2 are the two anodes of D40. K is their common cathode. |
+| A, B, C, D | Switch contacts | On SW2 these identify the 25, 50, 100 and 500 mA positions in order. SW3 uses A and B. |
+| A to V | Drawing coordinates | Letters on the sheet border and numbers 1 to 23 locate symbols. They have no electrical connection. |
+| ADAPTER | External power source | J1 accepts 19 V direct current. The center contact is positive. |
+| AGND | Analog ground | Reference for sensitive circuitry. On U4 it follows -15V_REG, not the socket center. |
+| AUTO | Automatic | THERMAL AUTO RESET means the outputs can return after cooling without a button press. |
+| AUX | Auxiliary | A separate supply runs the protection circuitry. AUX5 is its regulated 5 V output. |
+| AUX5 | Auxiliary 5 V supply | Feeds the protection circuits even with SW1 off while input power is present. See TP23. |
+| AUXOFF | Auxiliary path control | U11 can signal a second power path to turn off. Pin 3 is unused here. |
+| AUX_RAW | Unregulated auxiliary feed | From D46 to R250, ahead of the 5 V regulator. |
+| B | Revision letter | Rev B in the warning refers to the Rev 5 load tester. Do not mate it with Rev 10. |
+| B3U-1000P | Pushbutton part number | SW3 is the momentary reset switch. |
+| BAS70H | Schottky diode part number | D50 through D54 limit negative excursions at the comparator inputs. |
+| BAT54C | Dual Schottky diode | D40 through D44 combine pairs of stored faults onto TRIP. |
+| BAT54WS | Schottky diode | D45 links the reset signal to the shutdown circuit. |
+| BGATE, B_GATE | Blocking transistor gate | U12 pin 3 drives the gate of Q2. BGATE is the wire name and B_GATE is the pin name. |
+| BIAS | Bias supply | Power for internal circuitry. U4 and U6 connect this pin to their own local returns. |
+| BIAS_D | Bias feed after a diode | D17 feeds R70 at this point. |
+| BIAS_L | Lower bias divider node | Junction of R72 and R73 in the temperature switch supply. |
+| BIAS_M | Middle bias divider node | Junction of R70 and R71 in the same supply. |
+| BLOCK | Reset inhibit path | R236 and D45 hold ENABLE low during reset. |
+| BOOT | Bootstrap supply | A capacitor between BOOT and SW powers the upper switch driver. U4_BOOT belongs to U4. |
+| BUS | Shared supply line | +19V_BUS feeds the converters after input protection and filtering. |
+| C | Capacitor | C324 stores charge on the positive 3.3 V branch. |
+| C | Collector or degrees Celsius | C on an optocoupler is the collector. The note 60 C means 60 °C. |
+| CB | Bootstrap capacitor pin | U1 pin 6 connects to the bootstrap capacitor. See BOOT. |
+| CENTER + | Center positive | The adapter plug has positive voltage on the inner contact relative to its sleeve. |
+| CL | Clamp node | +3V3_CL joins R203, F13 and D55. The negative rail uses -3V3_CL. |
+| CLK1, CLK2 | Clock inputs | A rising edge on RESET_N clocks zero into the two memory channels. |
+| CLR1, CLR2 | Clear inputs | A low level clears a memory channel. Rev 10 holds these pins high. |
+| COM, COM1, COM2 | Common switch contacts | COM is the moving contact of SW1. SW2 ties COM1 and COM2 to THRESH. |
+| CTL | Control | SW_CTL connects SW1 to R59 in the enable path. |
+| D | Diode | D55 is the positive J6 flyback diode. Some other D parts suppress voltage spikes. |
+| D | Drain | D on a field-effect transistor is the drain. On Q2 it connects to HV_IN. |
+| D1, D2 | Data inputs | Inside U30 these are tied low. D2 beside a diode symbol identifies a different part. |
+| DAMP_IN | Input damping branch | Junction of R57 and C70. This branch reduces input ringing. |
+| DC | Direct current | 19 V DC identifies the adapter output at J1. |
+| DC-005-5A-2.5 | Jack part number | J1 accepts a 5.5 × 2.5 mm plug. |
+| DISCONNECT | Remove all sources | Before rewiring, isolate all sources and verify discharge. SW1 alone leaves circuits live. |
+| DIV | Divider | ZERO_DIV is the voltage set by two resistors before U36 buffers it. |
+| DROP | Voltage drop network | Junction of R250 and R251 in the auxiliary regulator feed. |
+| DRV | Driver output | U12 drives Q3 to help turn off Q2 during a reverse input condition. |
+| DVDT | Voltage change per unit time | Also written dV/dt. A capacitor on this pin controls how quickly the output voltage rises. |
+| E | Emitter | The output transistor of an optocoupler has a collector C and an emitter E. |
+| E.D.A. | Electronic design automation | KiCad E.D.A. in the title block identifies the design software. |
+| EL357N-B | Optocoupler part number | U40 through U49 use light to transfer shutdown commands between local references. |
+| EN, ENABLE | Enable | EN controls one converter. ENABLE controls the input switch U12 and appears at TP28. |
+| ENUV | Enable and undervoltage | U8 and U11 use this pin to set the minimum input for operation. |
+| EP | Exposed pad | Metal pad beneath a chip. U4 pad 31 connects to -15V_REG, so it is electrically live. |
+| F | Fuse | F1 is the 4 A input fuse. The 1 identifies the fuse. Its rating is printed separately. |
+| F | Farad | A capacitance unit after a number. See nF and uF. |
+| FB | Ferrite bead | FB13 reduces high-frequency noise in the positive 3.3 V branch. |
+| FB | Feedback | A regulator compares this input with its reference. U2_FB names that connection on U2. |
+| FILTER | Noise reduction network | The input filter uses inductors and capacitors to reduce switching noise. |
+| FL1 to FL10 | Fault lamp connections | Each links a resistor to a red indicator. FL1 connects R220 to LED10. |
+| FLT | Fault indication | U8_FLT operates LED8 beside FLT on the board. A bar above FLT means a low level signals a fault. |
+| FLT | Filtered rail suffix | +12V_FLT is between FB11 and F11. Here FLT identifies filtered power, not a fault signal. |
+| FQ1 to FQ10 | Stored fault outputs | FQ1 is the first memory output. It feeds the trip circuit and the red lamp resistor. |
+| FUSED | After the input fuse | +19V_FUSED is on the protected side of F1. TP1 connects here. |
+| G | Gate | The control terminal of a field-effect transistor. Q2 pin 4 is its gate. |
+| GND | Ground or common return | All five socket centers share TP4. A chip’s GND pin can instead use its own local reference. |
+| GND_IN | Input return | J1 sleeve, TP2 and TP29 share this node. L5 connects it to the output return GND. |
+| GST90A19-P1M | Adapter model | The specified Mean Well adapter provides 19 V DC at up to 4.74 A. |
+| H | Mounting hole | H1 through H4 take the four corner supports. These holes are not test points. |
+| H | Henry | Unit of inductance. For example, 10uH means 10 microhenries. |
+| HS | Heatsink | HS1 through HS16 are bonded to the underside in a four-by-four grid. |
+| HV_IN | High-voltage input node | The board’s name for the connection from Q2 to U12 pins 1 and 2. |
+| HYST | Hysteresis | The difference between trip and release temperatures. The nominal gap here is 10 °C. |
+| Hz | Hertz | One cycle per second. See kHz and MHz. |
+| Id | Identifier | Id 1/1 in the schematic title block means sheet 1 of 1. |
+| ILIM, ILM | Current limit setting | A resistor sets the protection threshold. R55 connects to U12_ILM at U12 pin 10. |
+| IMON | Current monitor output | U12 pin 13 can report current. Rev 10 leaves it disconnected. |
+| IN, INPUT | Input | VIN and IN identify incoming power on many chips. +19V_IN is the jack side of F1. |
+| IN+, IN- | Signal input pair | Plus and minus mark the noninverting and inverting inputs. The numbers in IN1+ through IN4- select a comparator. |
+| INA214C | Current monitor | U20 through U27, U51 and U52 measure the small voltage across each shunt. |
+| IN_SYS | System input pin | U12 pin 5 connects to SYS_IN on the source side of Q2. |
+| ITIMER | Overcurrent timer | U11 pin 10 sets the response interval for excess current. No external timing capacitor is fitted. |
+| J | Jack or connector | J1 is the adapter inlet. J2 through J6 are output sockets. J4.3 means pin 3 of J4. |
+| J2 to J6 | Socket suffix on a wire | +9V_J4 reaches J4 pin 3. Its return is J4 pin 2. The suffix identifies the socket. |
+| K | Cathode | K identifies the cathode of a diode or of the light source inside an optocoupler. |
+| k | Kilo, one thousand | On a resistor, 10k means 10,000 ohms. The lowercase k matters. |
+| kHz | Kilohertz | 500 kHz means 500,000 switching cycles per second. |
+| KiCad | Design software | The name in the title block. The .kicad_sch file contains the schematic. |
+| KILL | Shutdown control | Q6 pulls this line low to turn on the optocouplers that disable the converters. See TP27. |
+| L | Inductor or choke | L7 is the 10 µH input choke. It opposes sudden changes in current. L5 is a two-winding choke. |
+| LC | Inductor and capacitor filter | +19V_LC connects L6, C54 and L5 in the input filter. |
+| LDO_IN | Low-dropout regulator input | The supply entering U35 pin 1. U35 produces AUX5. |
+| LED | Light-emitting diode | LED4 is the green +3.3 V light. LED13 is its red trip light. LED4_A names the green diode’s anode. |
+| LIM0 to LIM4 | Current-limited feeds | Each feeds a pair of optocouplers through a resistor. LIM0 connects R240 to U40. |
+| LM76003RNPR | Switching regulator | U4 and U6 generate -15 V and -12 V using their own local returns. |
+| LMR51420XFDDCR | Switching regulator | The eight converters other than U4 and U6 use this device. |
+| M | Mega, one million | 1M on R235 means one million ohms. Lowercase m means one thousandth. |
+| m | Milli, one thousandth | The m in mA and mR divides the base unit by 1,000. |
+| mA | Milliampere | TRIP mA gives the nominal per-rail setting on SW2. 100 mA equals 0.1 A. |
+| MAX811L | Reset supervisor | U34 controls the reset delay and accepts the manual reset request. |
+| MHz | Megahertz | 100 MHz means 100 million cycles per second. The ferrite bead rating uses this frequency. |
+| MID | Midpoint | U4_MID is the junction of R138 and R139 in the feedback network. |
+| mm | Millimeter | The bare board measures 185 × 115 mm. The plug dimensions also use millimeters. |
+| MODE | Operating mode | On U12 this selects fault behavior. On the converters it selects how they switch. |
+| MON5 to MON8, MON10 | Monitor signals | Negative-channel signals before the input protection resistors. MON5 leaves U24 and feeds R260. |
+| mR | Milliohm | 50mR means 0.050 Ω. At 0.5 A that resistor drops 25 mV. |
+| MR_N | Manual reset, active low | SW3 pulls this input of U34 low through the PUSH connection. |
+| N | Active-low suffix | An ending such as _N in RESET_N means the signal takes effect at a low voltage. |
+| NC | No connection | A pin that has no assigned circuit function. Follow the device drawing for each NC pin. |
+| nF | Nanofarad | 100nF is 0.1 µF. These are two ways to mark the same capacitance. |
+| NQ1, NQ2 | Inverted memory outputs | Each is the opposite of its corresponding Q output. These pins are unused here. |
+| OC1 to OC10 | Overcurrent signals | A low level requests a trip. OC1 monitors +15 V and OC10 monitors -9 V. |
+| OFF | Off position | SW1 holds the main supply off. J1 and the auxiliary supply can remain live. |
+| ON | On position or indicator | SW1 requests power. A green ON light indicates local voltage, even if a lead has broken. |
+| OPA333 | Operational amplifier | U36 buffers the reference voltage for the current monitors. |
+| OPEN AIR | Cooling by natural airflow | Keep fin channels clear. The spaces between heatsinks let air circulate. |
+| OPT0 to OPT4 | Optocoupler pair links | OPT0 joins the light sources inside U40 and U41 in series. These links carry shutdown current. |
+| OS102011MA1QN1 | Slide switch part number | SW1 controls the main supply through SW_CTL. |
+| OUT, OUT1 to OUT4 | Output | OUT may be a power pin or a signal. OUT1 through OUT4 are comparator outputs. |
+| OUT on a rail | Output stage | +3V3_OUT is on the converter side of R203. The socket is farther along at +3V3_J6. |
+| OUTPUT | Supply delivered to a load | POSITIVE OUTPUT PROTECTION refers to the switches on +15 V and +5 V. |
+| OV | Overvoltage | U12_OV names the connection to U12’s overvoltage protection input. |
+| OVLO | Overvoltage lockout | U11 turns the protected path off when its voltage exceeds the selected limit. |
+| OVP | Overvoltage protection | The protection input on U8 and U12. The connected divider sets the threshold. |
+| PGND | Power ground | Return for switching current. On U4, PGND is -15V_REG. It is not a socket ground. |
+| PGOOD | Power good | A status output. Its presence on a symbol does not mean the board uses it. |
+| PGTH | Power-good threshold | U12 compares this input with an internal reference for PGOOD. Pin 15 connects to GND_IN. |
+| PRE | Before protection | +15V_PRE reaches U8 before its electronic switch. TP5 is on this node. |
+| PRE1, PRE2 | Preset inputs | A low overcurrent signal sets the corresponding memory output high and records the fault. |
+| PUSH | Pushbutton signal | SW3 connects PUSH to GND_IN to request a reset from U34. |
+| PVIN | Power input voltage | Input to the power stage of U4 and U6. Their PVIN pins connect to +19V_BUS. |
+| Q | Transistor | Q2 is the input blocking transistor. G, D and S mean gate, drain and source. |
+| Q1, Q2 | Stored logic outputs | Inside U30 they hold the first two fault states. Q2 beside a separate transistor identifies that part. |
+| R | Resistor | R203 is a current-sensing resistor. Its value is 50mR, or 0.050 Ω. |
+| R in a value | Ohms | 10R means 10 Ω. On a bead, 220R@100MHz specifies impedance at 100 MHz. |
+| RAW | Unregulated supply | AUX_RAW names the auxiliary feed before the series resistors and regulator. |
+| REF | Reference input | On an INA214C, REF sets the output for zero current. It connects to V_ZERO. |
+| REG | Regulated node | +9V_REG is the converter reservoir before the output filter. -9V_REG is also U18’s local return. |
+| RESET | Reset control | SW3 requests a reset of stored trips. Thermal restart can occur without pressing it. |
+| RESET_N | Reset signal, active low | U34 drives this line. Its rising edge clears the stored faults when the fault inputs allow it. |
+| REV | Revision | REV 10 identifies this board and its matching schematic. |
+| RT | Timing resistor pin | A resistor can set switching frequency. U4 and U6 leave RT open for the default frequency. |
+| S | Source | The source terminal of a field-effect transistor. Q2’s source pins connect to SYS_IN. |
+| SENSE1 to SENSE10 | Comparator input signals | Each represents current on one rail. SENSE5 is the protected signal after R260. |
+| SET0, SET1 | Temperature selection pins | The connections on U14, U15, U16 and U19 select a nominal 60 °C trip. |
+| SET25 to SET500 | Trip selector taps | SET25, SET50, SET100 and SET500 feed SW2. The numbers refer to milliamperes. |
+| SHDN | Shutdown input | Pulling U12 pin 12 low disables the main path. Its board connection is ENABLE. |
+| SHUTDOWN | Power inhibition | A shutdown request stops the main supply. Stored charge and auxiliary power can remain. |
+| SLEEVE | Outer jack contact | J1 pin 2 is the adapter return. TIP is the positive contact. |
+| SLEW | Voltage rise control | U11_SLEW and U12_SLEW connect to DVDT pins to control startup rise time. |
+| SMBJ22CA | Surge suppressor | D2 is the bidirectional suppressor across the fused adapter input. |
+| SMBJ5.0A | Surge suppressor | D13 limits voltage spikes on the +5 V branch. |
+| SN74HC74 | Dual memory chip | Two clocked storage elements per chip hold the trip indications. |
+| SS | Soft start | The SS pin controls how quickly power rises. U8_SS is the soft-start connection on U8. |
+| SS14D07VG4 | Selector part number | SW2 selects one of four current settings for all ten monitors. |
+| SS34 | Schottky diode | A part number. D55 and D56 use this diode for flyback protection at J6. |
+| SS/TRK | Soft start and tracking | U4 and U6 use their internal startup ramps with pin 11 left open. |
+| SW | Switch | SW1 controls the main supply, SW2 selects the trip range and SW3 requests reset. |
+| SW on a converter | Switching node | U4_SW carries pulses between U4 and its inductor. Its voltage changes rapidly. |
+| SW on a supply | Switched supply | +19V_SW leaves U12. +15V_SW leaves U8. Both feed filters. |
+| SW_CTL | Switch control | SW1 pulls this line to GND_IN in the OFF position. |
+| SWITCH | Jack switch contact | J1 pin 3 is the jack’s switched contact. It connects to GND_IN on this board. |
+| SYNC | Synchronization | An external clock can set the switching rhythm on a converter that uses this input. |
+| SYNC/MODE | Synchronization and mode | U4 and U6 tie this pin to VCC to select forced switching. |
+| SYS | System | The input path uses both SYS_IN as a wire name and IN_SYS as a pin name. |
+| SYS_IN | System input | The supply node after L7. It connects to U12’s IN_SYS pin. |
+| THERM | Thermal | Identifies the temperature switch circuit in the name THERM_BIAS. |
+| THERMAL AUTO RESET | Restart after cooling | The supply can restart when the last hot switch releases and no fault remains latched. |
+| THERM_BIAS | Temperature sensor supply | Feeds the four temperature switches. Their signals can disable U12. |
+| THRESH | Trip threshold | SW2 selects the voltage at TP25. All ten current channels use it. |
+| TIP | Center jack contact | The positive adapter connection on J1 pin 1. The sleeve carries the return. |
+| TLV1704A | Four comparators | U28, U29 and U39 compare the current signals with THRESH. |
+| TMP302ADRLR | Temperature switch | U14, U15, U16 and U19 can each stop the main supply when hot. |
+| TP | Test point | TP23 is the AUX5 probe pad. V(TP23) minus V(TP29) is nominally +5 V. TP29 is on GND_IN. |
+| TPS25921ADR | Electronic fuse | U8 protects the positive 15 V path. Its fault output drives LED8. |
+| TPS259470ARPWR | Electronic fuse | U11 protects the positive 5 V path. |
+| TPS26630RGER | Electronic fuse | U12 limits current in the main input path and controls Q2. |
+| TPS7B6950-Q1 | Voltage regulator | U35 generates the 5 V auxiliary supply. |
+| TRIP | Overload shutdown request | A stored fault drives Q5 and Q6 through TRIP. The red lights identify affected channels. |
+| TRK | Tracking | Part of SS/TRK. The rise of one supply can follow a reference where a tracking circuit is fitted. |
+| U | Integrated circuit or module | U12 is an electronic fuse. U40 is an optocoupler. U12.10 means pin 10 of U12. |
+| uF | Microfarad (µF) | 22uF means 22 microfarads. The schematic uses u in place of µ. |
+| uH | Microhenry (µH) | 10uH on L7 is its inductance. One microhenry is one millionth of a henry. |
+| UV | Undervoltage | U11_UV is the voltage sensing connection to U11’s ENUV input. |
+| UVLO | Undervoltage lockout | U12 inhibits operation when the input falls below its selected threshold. |
+| V | Volt | Voltage is a difference between two points. +3.3 V at J6.3 uses J6.2 as its reference. |
+| V+, V- | Supply pins | Positive and negative power connections on a chip. On U36, V- connects to GND_IN. |
+| VCC | Positive supply or bias | On U30 this is AUX5. On U4 the pin supplies internal circuitry relative to -15V_REG. |
+| VEE | Lower supply pin | The comparator chips connect VEE to GND_IN. |
+| VIN | Input voltage | The supply pin of a converter. U1 receives its power from +19V_BUS. |
+| VS | Supply voltage | The VS pin of each temperature switch connects to THERM_BIAS. |
+| V_ZERO | Zero-current reference | U36 buffers this voltage at TP24. It is about 0.996 V when AUX5 is 5.000 V. |
+| W | Watt | Unit of power. The 1W marking gives a resistor’s power rating. |
+| x | By or times | 185 x 115 mm gives the board dimensions. 5.5 x 2.5 gives the plug diameters in millimeters. |
+| XR10N06S | Transistor part number | Q2 is the N-channel transistor in the reverse blocking circuit. |
+| ZERO_DIV | Zero-reference divider | R252 and R253 set the input to U36, which drives V_ZERO. |
