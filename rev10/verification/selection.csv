@@ -9,7 +9,7 @@ C1623,CL10B474KA8NNNC,C_0603_1608Metric,"C175,C187",Use the LM76003 bootstrap va
 C23630,CL10A225KO8NNNC,C_0603_1608Metric,"C176,C188",Use the LM76003 VCC bypass value at both sites.
 C15849,CL10A105KB8NNNC,C_0603_1608Metric,C247,Retain the auxiliary supply output capacitor and verify stability under bias.
 C8833,SMBJ22CA,D_SMB,D2,Retain bidirectional clamp and verify pulse energy at J1.
-C8678,SS34,D_SMA,"D10,D15,D17,D20,D21,D22,D23,D24,D25,D26,D27,D28,D29,D46",A lower current diode needs a surge and reverse leakage check.
+C8678,SS34,D_SMA,"D10,D15,D17,D20,D21,D22,D23,D24,D25,D26,D27,D28,D29,D46,D55,D56",A lower current diode needs a surge and reverse leakage check.
 C113974,SMBJ5.0A,D_SMB,D13,Preserve +5 V protection polarity and breakdown range at J5.
 C37704,"BAT54C,215",SOT-23,"D40,D41,D42,D43,D44",Five common-cathode pairs combine ten fault signals.
 C124205,BAT54WS-7-F,D_SOD-323,D45,Check reset interlock leakage and forward drop before changing D45.

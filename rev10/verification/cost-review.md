@@ -1,6 +1,8 @@
 # Component cost for two Rev 10 units
 
-The [December 31 JLCPCB quantity prices](two-board-cost.csv) total $136.3164 for 1,223 parts including estimated assembly losses, or $68.16 per board before assembly. The [selection table](selection.csv) records the package and qualification reason for each line. The [stock snapshot](stock-coverage.csv) provides exact listing links. No allocation or price is guaranteed.
+The [December 31 JLCPCB quantity prices](two-board-cost.csv) total $136.4544 for 1,227 parts including estimated assembly losses, or $68.23 per board before assembly. The [selection table](selection.csv) records the package and qualification reason for each line. The [stock snapshot](stock-coverage.csv) provides exact listing links. No allocation or price is guaranteed.
+
+D55 and D56 share the [MDD SS34 reel](https://jlcpcb.com/partdetail/C8678) with fourteen other positions. Four pieces for two boards add $0.138 at the snapshot price. The lot allows eight extra pieces. Confirm actual losses, placement charges and availability. The [LGE SS34](https://jlcpcb.com/partdetail/LGE-SS34/C432300) lists at $0.0846 each in the first tier and would require a separate extended part and qualification.
 
 R118 and R123 cost $0.4130 and $0.2272 per lot including losses. The two additional C12891 placements per board add four pieces at $0.0615, or $0.2460 per lot, without another capacitor feeder. TD03G1780BT has no confirmed stock for this build. Keep the precise negative divider for its preload and drift limits. A lower resistance fuse or shunt requires a new fault and surge qualification. See the [loss comparison](../simulation/ltspice/switching/resistance/README.md).
 

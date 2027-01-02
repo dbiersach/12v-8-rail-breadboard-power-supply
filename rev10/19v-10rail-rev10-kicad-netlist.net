@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "kicad/19v-10rail-rev10.kicad_sch")
-		(date "2026-12-31T09:16:11")
+		(date "2027-01-01T18:37:20")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -8895,6 +8895,110 @@
 				(tstamps "/")
 			)
 			(tstamps "6ecb0727-6ac3-5b78-8fe0-00dbab88632d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D55")
+			(value "SS34")
+			(footprint "Diode_SMD:D_SMA")
+			(description "Schottky diode")
+			(fields
+				(field
+					(name "LCSC") "C8678")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schottky diode")
+			)
+			(libsource
+				(lib "rail8")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C8678")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-10rail-rev10")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-10rail-rev10.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "52057991-c76a-54df-aad0-2faa6bf756bc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D56")
+			(value "SS34")
+			(footprint "Diode_SMD:D_SMA")
+			(description "Schottky diode")
+			(fields
+				(field
+					(name "LCSC") "C8678")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schottky diode")
+			)
+			(libsource
+				(lib "rail8")
+				(part "D")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C8678")
+			)
+			(property
+				(name "Sheetname")
+				(value "19v-10rail-rev10")
+			)
+			(property
+				(name "Sheetfile")
+				(value "19v-10rail-rev10.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4e74de83-8ffd-579e-996b-5492ef5a469c")
 			(units
 				(unit
 					(name "A")
@@ -26176,10 +26280,68 @@
 	(nets
 		(net
 			(code "1")
-			(name "+3V3_FLT")
+			(name "+3V3_CL")
+			(class "Power")
+			(node
+				(ref "D55")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "F13")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R203")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U23")
+				(pin "5")
+				(pinfunction "IN-_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "+3V3_J6")
+			(class "Power")
+			(node
+				(ref "F13")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP18")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "+3V3_OUT")
 			(class "Power")
 			(node
 				(ref "C145")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C146")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
@@ -26191,59 +26353,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "F13")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
 				(ref "FB13")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "2")
-			(name "+3V3_J6")
-			(class "Power")
-			(node
-				(ref "J6")
-				(pin "3")
-				(pinfunction "3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R203")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "TP18")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U23")
-				(pin "5")
-				(pinfunction "IN-_5")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "3")
-			(name "+3V3_OUT")
-			(class "Power")
-			(node
-				(ref "C146")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "F13")
 				(pin "2")
 				(pinfunction "2_2")
 				(pintype "passive")
@@ -27446,39 +27556,16 @@
 		)
 		(net
 			(code "27")
-			(name "-3V3_FLT")
+			(name "-3V3_CL")
 			(class "Power")
 			(node
-				(ref "C157")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C325")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "F14")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "FB14")
+				(ref "D56")
 				(pin "2")
 				(pinfunction "2_2")
 				(pintype "passive")
 			)
-		)
-		(net
-			(code "28")
-			(name "-3V3_J6")
-			(class "Power")
 			(node
-				(ref "J6")
+				(ref "F14")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
@@ -27490,12 +27577,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "TP19")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
 				(ref "U24")
 				(pin "4")
 				(pinfunction "IN+_4")
@@ -27503,9 +27584,38 @@
 			)
 		)
 		(net
+			(code "28")
+			(name "-3V3_J6")
+			(class "Power")
+			(node
+				(ref "F14")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP19")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
 			(code "29")
 			(name "-3V3_OUT")
 			(class "Power")
+			(node
+				(ref "C157")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "C158")
 				(pin "1")
@@ -27519,7 +27629,13 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "F14")
+				(ref "C325")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "FB14")
 				(pin "2")
 				(pinfunction "2_2")
 				(pintype "passive")
@@ -30201,6 +30317,18 @@
 			)
 			(node
 				(ref "D29")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D55")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D56")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")

@@ -1,0 +1,58 @@
+* Rev 10 | p_coil_flyback_fine
+Cbank g 0 33.0u Rser=3m ic=3.329411764705882
+Lbead g filt 350n Rser=25m
+Cfilter filt 0 11.0u Rser=5m ic=3.329411764705882
+Csecond filt 0 11.0u Rser=5m ic=3.329411764705882
+Vjoinf filt local 0
+
+Cload local 0 11.0u Rser=5m ic=3.329411764705882
+Rled local led 1000
+Dled led 0 green
+.model green D(Ron=50 Roff=1G Vfwd=2.1)
+Rshunt local tap 50m
+Lcoil sw g 10u Rser=30m ic=0.48
+Dlow 0 sw body
+.model body D(Ron=50m Roff=100Meg Vfwd=0.65)
+Dreg 0 g MDD_SS34
+* MDD SS34 SMA curve estimate, with about 500 pF at 4 V
+.model MDD_SS34 D(Is=2.4u N=1.14 Rs=0.044 Cjo=1.4n Vj=0.6 M=0.5 Eg=0.69 Xti=2 Bv=40 Ibv=0.5m Tnom=25)
+Rcontact tap pre 12m
+Cstray out 0 2n ic=3.32941
+Rtest out 0 10Meg
+Rprotection pre fused 78m
+Rroute fused out 47m
+Llead out dut 50n Rser=10m
+Lret ret 0 50n Rser=10m
+.options plotwinsize=0 numdgt=8 method=gear threads=1 reltol=0.0002 trtol=1 abstol=100p vntol=0.1u
+.temp 27
+.save V(g) V(pre) V(out) V(dut) V(ret) V(local) I(Rshunt) V(tap)
+Lmotor dut ret 100m Rser=6.6 ic=0.48
+.tran 0 8m 0 50n uic
+.meas tran fly MIN V(out) FROM 1u TO 8m
+.meas tran monitor MIN V(tap) FROM 1u TO 8m
+.meas tran tail FIND I(Rshunt) AT=5m
+
+
+Dcatch 0 pre MDD_SS34
+.save I(Rprotection) I(Dreg)
+.save I(Dcatch)
+
+.meas tran shunt_pk MAX abs(I(Rshunt)) FROM 1u TO 8m
+.meas tran fuse_pk MAX abs(I(Rprotection)) FROM 1u TO 8m
+.meas tran fuse_end AVG abs(I(Rprotection)) FROM 7.9m TO 8m
+.meas tran supply_end AVG V(dut,ret) FROM 7.9m TO 8m
+.meas tran reg_end AVG V(g) FROM 7.9m TO 8m
+.meas tran shunt_end AVG abs(I(Rshunt)) FROM 7.9m TO 8m
+.meas tran shunt_i2t INTEG (I(Rshunt)*I(Rshunt)) FROM 1u TO 8m
+.meas tran fuse_i2t INTEG (I(Rprotection)*I(Rprotection)) FROM 1u TO 8m
+.meas tran tapmin MIN V(tap) FROM 1u TO 8m
+.meas tran localmin MIN V(local) FROM 1u TO 8m
+.meas tran reg_diode AVG I(Dreg) FROM 7.9m TO 8m
+.meas tran diode_pk MAX I(Dcatch) FROM 1u TO 8m
+.meas tran diode_end AVG I(Dcatch) FROM 7.9m TO 8m
+.meas tran diode_w AVG (I(Dcatch)*(-V(pre))) FROM 7.9m TO 8m
+
+.meas tran tail_rms RMS I(Rshunt) FROM 2m TO 8m
+.meas tran late_d INTEG I(Dcatch) FROM 2m TO 8m
+
+.end

@@ -1,0 +1,38 @@
+* Rev 10 | n_noise500_flyback_nom
+Cbank g 0 44.0u Rser=3m ic=3.338461538461538
+Lbead 0 filt 350n Rser=25m
+Cfilter filt g 11.0u Rser=5m ic=-3.338461538461538
+Csecond filt g 11.0u Rser=5m ic=-3.338461538461538
+Vjoinf filt local 0
+
+Cload local g 11.0u Rser=5m ic=-3.338461538461538
+Rled g led 1000
+Dled led local green
+.model green D(Ron=50 Roff=1G Vfwd=2.1)
+Rshunt local tap 50m
+Dreg 0 g MDD_SS34
+* MDD SS34 SMA curve estimate, with about 500 pF at 4 V
+.model MDD_SS34 D(Is=2.4u N=1.14 Rs=0.044 Cjo=1.4n Vj=0.6 M=0.5 Eg=0.69 Xti=2 Bv=40 Ibv=0.5m Tnom=25)
+Rcontact tap pre 12m
+Cstray out g 2n ic=-3.33846
+Rtest out g 10Meg
+Rprotection pre fused 78m
+Rroute fused out 47m
+Llead out dut 50n Rser=10m
+Lret ret g 50n Rser=10m
+.options plotwinsize=0 numdgt=8 method=gear threads=1 reltol=0.0002 trtol=1 abstol=100p vntol=0.1u
+.temp 27
+Vreg g 0 3.33846 AC 1
+Cdut dut ret 10u Rser=20m
+Iload dut ret -500m
+.noise V(dut,ret) Vreg dec 100 10 20Meg
+.meas noise rmswide INTEG V(onoise) FROM 10 TO 20Meg
+.meas noise rmsaudio INTEG V(onoise) FROM 10 TO 20k
+
+
+Dcatch pre g MDD_SS34
+Iblocal local g 35u
+Ibtap tap g 35u
+
+
+.end

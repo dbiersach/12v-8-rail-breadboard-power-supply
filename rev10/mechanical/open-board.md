@@ -14,6 +14,16 @@ The [Hxchen M3 × 35 mm + 6 mm pack](https://www.amazon.com/Hxchen-Female-Thread
 
 For brass posts, use thin nylon washers (about 0.5 mm thick and 7 mm outside diameter). Verify full nut engagement with the actual board and washer thicknesses. Use a stable, nonconductive, nonslip surface. Keep metal fasteners clear of all conductors. The mounting holes provide no ground connection.
 
+## Underside heatsinks
+
+The supplier installs 16 [XSD188-541 heatsinks](https://jlcpcb.com/partdetail/XSD-XSD188541/C286200) (C286200) per board. Each aluminum body measures 20 × 20 × 15.3 mm. The [position table](heatsink-positions.csv) covers HS1 through HS16 separately from the 417 soldered parts. With J1 at the right in the [rear view](../renders/rev10-3d-bottom.png), HS1 is at the upper left of the array. Read across each row, then down. The centers lie 66.5, 93.5, 120.5 and 147.5 mm from the left edge and 12, 39, 66 and 93 mm from the top. The 27 mm pitch leaves 7 mm between bases.
+
+![The 16 heatsinks viewed from below](../renders/rev10-3d-bottom-angle.png)
+
+After soldering, cleaning and inspecting the underside, the supplier bonds each flat base to intact solder mask with a 20 × 20 mm electrically insulating thermal bond, nominally 0.25 mm thick. Keep the bond clear of ink, exposed metal and solder joints. Verify that capped vias are flush. Submit the bond specification, placement tolerance and installation process for approval. Include material, installation and qualification in the quote. The supplier verifies isolation and retention through thermal cycling and transport with the fins facing down. Stop if any heatsink is loose.
+
+The nominal projection below the PCB is 15.55 mm. With 35 mm clearance to the base, the fins leave 19.45 mm before tolerances. The supplier measures the actual gap to the base and guard, keeps the channels clear and checks temperatures on the finished assembly. The [STEP model](../19v-10rail-rev10-board.step) shows nominal geometry. The [XSD drawing](https://www.lcsc.com/datasheet/C286200.pdf) controls part dimensions.
+
 ## Supplier inspection before applying power
 
 1. Follow [page 1 of the guide](../output/pdf/Rev10-Bench-Test-Guide.pdf#page=1). Disconnect all sources, verify discharge and allow the board to cool. Inspect both faces and account for every piece of hardware.

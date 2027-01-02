@@ -1,5 +1,7 @@
 # Rev 10 LTspice studies
 
+Use the [J6 flyback study](j6_flyback/README.md) for D55, D56, F13 and F14, including reversed sources, and the [startup generator](startup/start_loads.py) for ten-rail turn-on with these clamps. The general supply and individual switching decks simplify the J6 path and can place fuse resistance before the shunt. Use the dedicated decks for clamp or fuse currents.
+
 The [Rev 10 switching study](switching/README.md) covers all ten rails individually. U4 and U6 use TI's LM76003 transient model. The other eight use an approximate switching controller. The [mixed-load study](mixed_load/README.md) uses averaged converters to examine simultaneous loads.
 
 For cooling decisions, use the [Rev 10 U4 and U6 loss study](../lm76003/README.md). The reference results here use 97.5 mW of fixed loss for each converter. The separate study uses TI efficiency curves for the two LM76003RNPR stages.

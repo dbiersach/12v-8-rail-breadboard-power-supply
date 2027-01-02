@@ -1,6 +1,6 @@
 # Rev 10 component availability for two assembled supplies
 
-The December 31, 2026 [JLCPCB snapshot](stock-coverage.csv) lists all 72 exact part numbers for two boards. Each board uses 407 surface-mount and eight through-hole parts. The lot needs 830 placements plus 393 estimated extras. Confirm real assembly loss, minimums and allocation before release. The table controls where quantities differ from earlier candidate comparisons below.
+The December 31, 2026 [JLCPCB snapshot](stock-coverage.csv) lists all 72 exact part numbers for two boards. Each board uses 409 surface-mount and eight through-hole parts. The lot needs 834 placements plus 393 estimated extras. Confirm real assembly loss, minimums and allocation before release. The table controls where quantities differ from earlier candidate comparisons below.
 
 R118 has the least coverage. [Yageo 23.2 kΩ](https://www.lcsc.com/product-detail/C861244.html) has 45 listed for ten required. [Yageo 178 Ω](https://www.lcsc.com/product-detail/C861166.html) at R123 has 767 for eight. Both are 0603 thin film, 0.1%, 100 mW and ±25 ppm/°C. At 0.600 V across 39 Ω, R123 dissipates about 42 mW. Verify hot derating and divider accuracy at the highest local temperature. Keep R122 at 39 Ω, C4311743. C324 and C325 use the same 25 V 22 µF Samsung CL31A226KAHNNNE as C145 and C157. Verify bias, temperature, aging and effective capacitance before release.
 

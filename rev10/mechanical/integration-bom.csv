@@ -1,5 +1,7 @@
 Scope,Quantity_per_unit,Item,Required supplier work
 Required,1,Complete board,"Source and install all 415 placements. Inspect and test the board. Include factory records and photographs."
+Required,16,XSD XSD188-541 (C286200),"Supply and install HS1 through HS16 after soldering and inspection. Use heatsink-positions.csv and 27 mm centers on the underside. Verify all 16 attachments."
+Required,16,Electrically insulating thermal bonds,"Supply and fit one 20 x 20 mm bond per heatsink. Nominal thickness 0.25 mm. Submit the material and process for approval and verify insulation and retention."
 Required,4,Mounting sets,"Install 35 mm M3 male-female standoffs with nuts and two insulating washers per post. Provide all mating screws and check engagement."
 Required,1,Insulating base and ventilated guard,"Design and machine both parts. Supply and install all fasteners and insulating spacers. Maintain socket access and clearance under leads. Obtain drawing approval before fabrication."
 Required,4,Nonslip feet,"Install on the base and verify stability under connector loads."

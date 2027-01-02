@@ -32,7 +32,7 @@ Capture any red lights before power removal only if safe. Record the cause and q
 
 ## Incoming inspection and all 15 contacts
 
-Apply page 1. Use the netlist and verified fixture, J1 at left. Check 415 parts, polarity and solder. Verify R55 (5.36 kΩ, 1%, C25973). R122 (39 Ω, C4311743) and R123 (178 Ω, C861166) require 0.1%, ±25 ppm/°C. Verify R118 (23.2 kΩ) and C324/C325 (22 µF). Check 10 µH C408487 at L1, L4, L9 and L10. Check 10 µH C408516 at L7. Verify 15 µH C151872 at L2, L3, L8, L11, L12, L13. Check the 19 V DC, 4.74 A legend. Confirm J1 center to pin 1, sleeve to GND_IN, F1 continuity, SW1 travel, all four SW2 tap connections and free SW3 return.
+Apply page 1. Use the netlist and verified fixture, J1 at left. Check 417 parts, polarity and solder. Inspect D55 and D56 bands on pad 1. Verify F13 and F14 continuity from J6.3 to D55 pin 1 and J6.1 to D56 pin 2. Verify R55 (5.36 kΩ, 1%, C25973). R122 (39 Ω, C4311743) and R123 (178 Ω, C861166) require 0.1%, ±25 ppm/°C. Verify R118 (23.2 kΩ) and C324/C325 (22 µF). Check 10 µH C408487 at L1, L4, L9 and L10. Check 10 µH C408516 at L7. Verify 15 µH C151872 at L2, L3, L8, L11, L12, L13. Check the 19 V DC, 4.74 A legend. Confirm J1 center to pin 1, sleeve to GND_IN, F1 continuity, SW1 travel, all four SW2 tap connections and free SW3 return.
 
 Check J1 with a 5.5 × 2.5 mm center-positive fixture plug. Secure the board on insulating supports. Keep the solder joints clear. Verify clearance and stability.
 
@@ -751,7 +751,7 @@ Compare the finished board with the drawings. Check all eight through-hole parts
 
 Check the supplier records for filled and capped vias. Inspect for bridges, loose metal, damage and solder projections. Verify clearance from all conductors to the fixture. Do not pierce the mask or apply high voltage to the assembled electronics.
 
-Use stable insulating supports and leave air space below the board. Check for interference at the socket openings. Resolve exceptions before page 3.
+Verify all 16 heatsinks, insulating bonds and fin clearance above the insulating supports. Check socket access. Record the minimum gap and resolve exceptions before page 3.
 
 | Record | Reading or evidence |
 |---|---|

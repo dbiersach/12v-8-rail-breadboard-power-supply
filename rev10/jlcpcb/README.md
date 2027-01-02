@@ -1,10 +1,10 @@
 # Rev 10 manufacturing requirements for quotation
 
-Quote two open, fully populated REV10 boards. JLCPCB must source, install and solder all [415 parts per board](19v-10rail-rev10-jlcpcb-bom.csv) in the [placement file](19v-10rail-rev10-jlcpcb-cpl.csv). No customer-supplied parts, omitted placements, loose board hardware or substitutions. Identify any unsupported operation before accepting the job. This package authorizes no build.
+Quote two open, fully populated REV10 boards. JLCPCB must source, install and solder all [417 parts per board](19v-10rail-rev10-jlcpcb-bom.csv) in the [placement file](19v-10rail-rev10-jlcpcb-cpl.csv). No customer-supplied parts, omitted placements, loose board hardware or substitutions. Identify any unsupported operation before accepting the job. This package authorizes no build.
 
 ## Underside inspection
 
-Attach the [engineering package](../quotation/Rev10-turnkey-RFQ.pdf) and supporting files under Other requirements. Use the [board model](../19v-10rail-rev10-board.step) and [underside view](../renders/rev10-3d-bottom.png) for inspection. The underside carries through-hole solder joints. Leave it free of heatsinks, thermal tape and other added hardware. Complete the inspection record on page 25 before power.
+Attach the [engineering package](../quotation/Rev10-turnkey-RFQ.pdf) and supporting files under Other requirements. Use the [board model](../19v-10rail-rev10-board.step) and [underside view](../renders/rev10-3d-bottom.png) for inspection. Inspect the through-hole solder joints before bonding 16 XSD188-541 heatsinks (C286200) to the underside. Follow the [installation instructions](../mechanical/open-board.md) and [positions](../mechanical/heatsink-positions.csv). Quote this mechanical work separately from the 417 soldered parts. Complete the inspection record on page 25 before power.
 
 ## Fabrication
 
@@ -22,13 +22,15 @@ Fit [FOJAN FRC2512F47R0TS](https://jlcpcb.com/partdetail/C3000771) at R250 and R
 
 Fit [Sunlord MWSA1004S-100MT](https://jlcpcb.com/partdetail/C408487) at L1, L4, L9 and L10 (10 µH, 30 mΩ maximum). Confirm eight pieces for the pair plus any factory losses. The two converter values share the same footprint. Verify the feeder assignments by part number. Use only [MWSA1205S-100MT](https://jlcpcb.com/partdetail/C408516) at L7 (10 µH, 22 mΩ maximum, two pieces per order). Confirm all three reel IDs, placement overlays and solder fillets before release.
 
-Install 407 surface-mount parts on top. The eight wave-solder positions are J1 (C381115), J2 through J6 (C2897385), SW1 (C226259) and SW2 (C22435638). Confirm insertion, wave pallet clearance, solderability and full actuator travel. SW3 is surface mount. Leave TP1 through TP33 exposed with no paste or parts. Use the [probe map](../renders/probe-map.pdf) and [pad coordinates](../verification/probe-pads.csv) for fixture access.
+Install D55 and D56 (MDD SS34, C8678) with the band on pad 1. D55 faces +3V3_CL at its cathode. D56 faces GND at its cathode. Verify continuity from J6.3 through F13 to D55 pin 1 and from J6.1 through F14 to D56 pin 2. Check fuse continuity independently of the socket test pads.
+
+Install 409 surface-mount parts on top. The eight wave-solder positions are J1 (C381115), J2 through J6 (C2897385), SW1 (C226259) and SW2 (C22435638). Confirm insertion, wave pallet clearance, solderability and full actuator travel. SW3 is surface mount. Leave TP1 through TP33 exposed with no paste or parts. Use the [probe map](../renders/probe-map.pdf) and [pad coordinates](../verification/probe-pads.csv) for fixture access.
 
 The placement origin is the lower left in millimeters. Use the JLCPCB CPL for placement. The KiCad file serves only as a coordinate cross-check. Match the CPL origin to the profile at Gerber X = 30 mm and Y = -133 mm. Relative to [KiCad](../verification/placement-kicad.csv), shift J1 by (-2.95, -2.35) mm, SW1 by (0, -2) mm and J2 through J6 by (0, +2.54) mm. Socket rotations in the placement file are 90°, a -90° adjustment. Green LEDs use a 180° adjustment. Confirm the library rotations against the [assembly locator](../renders/assembly-locator.pdf), [top view](../renders/rev10-3d-top.png), manufacturer drawings and placement preview. Some STEP bodies show approximate envelopes.
 
 With J1 left and components up, face all five [HCTL sockets](https://datasheet.lcsc.com/datasheet/pdf/257354a5e367715fc15840c0c48ae88f.pdf) toward the right edge. Center contacts sit at X = 175.25 mm, Y = 98.5, 78.5, 58.5, 38.5 and 18.5 mm respectively. The positive pin 3 sits above center ground pin 2. Negative pin 1 uses the square pad below it. Verify full insertion, 1.02 mm holes and 2.54 mm pitch. Compare the [socket guide](../renders/socket-guide.pdf) to the actual part.
 
-Fit [RT0603BRD0723K2L](https://jlcpcb.com/partdetail/C861244) at R118 (23.2 kΩ) and [RT0603BRD07178RL](https://jlcpcb.com/partdetail/C861166) at R123 (178 Ω). Both are Yageo 0603, 0.1%, ±25 ppm/°C, top side, 180°. Their X coordinate is 47.350 mm. Y is 77.350 and 37.850 mm respectively. Keep Vishay TNPW060339R0BEEA (C4311743, 39 Ω) at R122. Verify all three reel IDs. Fit CL31A226KAHNNNE (C12891) at C324 and C325, X 69.100 mm, Y 80.050 and 40.550 mm, top, 90°. Inspect pad 1 on +3V3_FLT and -3V3_FLT respectively. Pad 2 returns to GND.
+Fit [RT0603BRD0723K2L](https://jlcpcb.com/partdetail/C861244) at R118 (23.2 kΩ) and [RT0603BRD07178RL](https://jlcpcb.com/partdetail/C861166) at R123 (178 Ω). Both are Yageo 0603, 0.1%, ±25 ppm/°C, top side, 180°. Their X coordinate is 47.350 mm. Y is 77.350 and 37.850 mm respectively. Keep Vishay TNPW060339R0BEEA (C4311743, 39 Ω) at R122. Verify all three reel IDs. Fit CL31A226KAHNNNE (C12891) at C324 and C325, X 69.100 mm, Y 80.050 and 40.550 mm, top, 90°. Inspect pad 1 on +3V3_OUT and -3V3_OUT respectively. Pad 2 returns to GND.
 
 Verify the [J1 legend](../renders/j1-adapter.png) on the finished assembly. The 19 V DC and 4.74 A markings specify the adapter. Keep the 5.5 × 2.5 mm size and center-positive marking visible. Check the back legend for the same voltage, current and polarity.
 

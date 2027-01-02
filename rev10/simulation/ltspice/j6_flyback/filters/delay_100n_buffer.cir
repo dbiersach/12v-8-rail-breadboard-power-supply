@@ -1,0 +1,47 @@
+* Rev 10 | delay_100n_buffer
+* Rev 10 | delay_100n
+* Nominal forward sense, comparator input only
+Vstep src 0 PWL(0 0 10u 0 10.1u 1)
+.temp 27
+.options method=gear plotwinsize=0 threads=1
+.tran 0 20m 0 100n
+
+Bsmall sensesmall 0 V=limit(.996016+5*V(src)*0.05,0,4.95)
+Rsmall sensesmall monsmall 1k
+Csmall monsmall 0 5.305n
+Rfsmall outsmall cmpsmall 22k
+Cfsmall cmpsmall 0 100n
+.meas tran delay_small TRIG V(src) VAL=.5 RISE=1 TARG V(cmpsmall) VAL=1.1315 RISE=1
+
+Blarge senselarge 0 V=limit(.996016+5*V(src)*1,0,4.95)
+Rlarge senselarge monlarge 1k
+Clarge monlarge 0 5.305n
+Rflarge outlarge cmplarge 22k
+Cflarge cmplarge 0 100n
+.meas tran delay_large TRIG V(src) VAL=.5 RISE=1 TARG V(cmplarge) VAL=3.699 RISE=1
+
+Bshort senseshort 0 V=limit(.996016+5*V(src)*1,0,4.95)
+Rshort senseshort monshort 1k
+Cshort monshort 0 5.305n
+Rfshort outshort cmpshort 22k
+Cfshort cmpshort 0 100n
+.meas tran delay_short TRIG V(src) VAL=.5 RISE=1 TARG V(cmpshort) VAL=1.1315 RISE=1
+
+Bmild sensemild 0 V=limit(.996016+5*V(src)*0.6,0,4.95)
+Rmild sensemild monmild 1k
+Cmild monmild 0 5.305n
+Rfmild outmild cmpmild 22k
+Cfmild cmpmild 0 100n
+.meas tran delay_mild TRIG V(src) VAL=.5 RISE=1 TARG V(cmpmild) VAL=3.699 RISE=1
+
+
+Ebufsmall outsmall 0 monsmall 0 1
+
+Ebuflarge outlarge 0 monlarge 0 1
+
+Ebufshort outshort 0 monshort 0 1
+
+Ebufmild outmild 0 monmild 0 1
+.model sh D(Is=2n N=1.14 Rs=12 Cjo=2p BV=70)
+
+.end

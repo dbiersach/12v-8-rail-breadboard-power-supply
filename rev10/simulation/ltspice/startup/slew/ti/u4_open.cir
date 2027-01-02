@@ -1,0 +1,44 @@
+* Rev 10 startup sensitivity | u4_open
+Vbus src g PWL(0 13.0 2.0m 14.0)
+Rin src bus 50m
+Cin bus g 10u Rser=5m ic=13.0
+Cloc bus 0 10.22u Rser=5m ic=12.778
+Rtop g fb 140200
+Rbottom fb 0 10000
+Ren bus en 100k
+Rlow en 0 10k
+.include ../../../switching/private/lm76003.lib
+Cboot boot sw 470n ic=0
+Cvcc vcc 0 2.2u ic=0
+Xreg 0 0 0 0 boot en fb nc0 nc1 nc2 nc3 nc4 nc5 nc6 0 0 0 0 pg bus bus bus rt ss sw sw sw sw sw vcc vcc LM76003_TRANS MODE=0 FASTSS=0
+Lcoil sw g 15u Rser=45m
+Cbank g 0 110u Rser=3m ic=-.222
+Lbead 0 filt 350n Rser=25m
+Cfilter filt g 22u Rser=5m ic=.222
+Rprotection filt local 78m
+
+Cload local g 22u Rser=5m ic=.222
+Rled g led 10000
+Dled led local green
+.model green D(Ron=50 Roff=1G Vfwd=2.1)
+Rshunt local tap 50m
+Rcontact tap out 20m
+Rreturn ret g 35m
+Cext ret out 10u Rser=20m ic=-.222
+Ibias 0 local 65u
+Dcatch 0 g MDD_SS34
+.model MDD_SS34 D(Is=2.4u N=1.14 Rs=0.044 Cjo=1.4n Vj=0.6 M=0.5 Eg=0.69 Xti=2 Bv=40 Ibv=0.5m Tnom=25)
+Bamp mon 0 V=limit(.996016-5*I(Rshunt),0,4.95)
+Rdelay mon filtmon 1k
+Cdelay filtmon 0 5.305n ic=.996016
+.options plotwinsize=0 method=trap threads=1 reltol=0.003 trtol=7 abstol=1n vntol=10u
+.temp 27
+.tran 0 2m 0 50n uic
+.save V(g) V(ret) V(out) V(sw) V(filtmon) I(Rshunt) V(en) V(ss) I(Lcoil)
+.meas tran pre AVG V(out,ret) FROM 200u TO 300u
+.meas tran lo MIN V(out,ret) FROM 100u TO 2m
+.meas tran amp MAX V(filtmon) FROM 100u TO 2m
+.meas tran peak MAX (-I(Rshunt)) FROM 100u TO 2m
+.meas tran over INTEG (if(V(filtmon)>1.1315,1,0)) FROM 100u TO 2m
+.meas tran ind MAX I(Lcoil) FROM 100u TO 2m
+.end

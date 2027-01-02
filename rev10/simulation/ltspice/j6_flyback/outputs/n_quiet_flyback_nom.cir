@@ -1,0 +1,77 @@
+* Rev 10 | n_quiet_flyback_nom
+* Rev 10 U13 -3.3 V base with converter ground at zero | routed
+Vbus src g 19
+Dfeed src bus feed
+.model feed D(Ron=50m Roff=1G Vfwd=0)
+Cbulk bus g 200u Rser=300m
+Cin bus g 5.0u Rser=5m
+Cloc bus 0 5.11u Rser=5m
+Rtop g fb 178
+Rbottom fb 0 39
+Ren bus en 40.2k
+Rlow en 0 10k
+.param gain=1
+.include peak_pwm.inc
+Lcoil sw g 10u Rser=30m
+Cbank g 0 44.0u Rser=3m
+Lbead 0 filt 350n Rser=25m
+Cfilter filt g 11.0u Rser=5m
+Csecond filt g 11.0u Rser=5m
+Vjoinf filt local 0
+
+Cload local g 11.0u Rser=5m
+Rled g led 1000
+Dled led local green
+.model green D(Ron=50 Roff=1G Vfwd=2.1)
+Rshunt local tap 50m
+Dreg 0 g MDD_SS34
+* MDD SS34 SMA curve estimate, with about 500 pF at 4 V
+.model MDD_SS34 D(Is=2.4u N=1.14 Rs=0.044 Cjo=1.4n Vj=0.6 M=0.5 Eg=0.69 Xti=2 Bv=40 Ibv=0.5m Tnom=25)
+Rcontact tap pre 12m
+Cstray out g 2n
+Rtest out g 10Meg
+Rprotection pre fused 78m
+Rroute fused out 47m
+Llead out dut 50n Rser=10m
+Lret ret g 50n Rser=10m
+.options plotwinsize=0 numdgt=8 method=gear threads=1 reltol=0.0002 trtol=1 abstol=100p vntol=0.1u
+.temp 27
+.save V(g) V(pre) V(out) V(dut) V(ret) V(local) I(Rshunt) V(tap)
+Cdut dut ret 10u Rser=20m
+Iload dut ret PWL(0 -25m 3.5m -25m 3.51m -500m 5.5m -500m 5.51m -25m)
+.ic V(g)=3.338461538 V(integral)=0.55 I(Lcoil)=30m
+.tran 0 6.01m 0 10n
+.meas tran low AVG V(dut,ret) FROM 3.3m TO 3.5m
+.meas tran low_pp PP V(dut,ret) FROM 3.3m TO 3.5m
+.meas tran high AVG V(dut,ret) FROM 5.3m TO 5.5m
+.meas tran high_pp PP V(dut,ret) FROM 5.3m TO 5.5m
+.meas tran port_pp PP V(out,g) FROM 5.3m TO 5.5m
+.meas tran dip MIN V(ret,dut) FROM 3.5m TO 5.5m
+.meas tran peak MAX V(ret,dut) FROM 5.5m TO 6.0m
+.meas tran imax MAX (-I(Rshunt)) FROM 3.5m TO 5.5m
+.meas tran shut AVG (-I(Rshunt)) FROM 3.3m TO 3.5m
+.meas tran fuse_drop AVG V(pre,out) FROM 5.3m TO 5.5m
+
+
+
+
+Dcatch pre g MDD_SS34
+Iblocal local g 35u
+Ibtap tap g 35u
+.save I(Rprotection) I(Dreg)
+.save I(Dcatch)
+.meas tran imin MIN (-I(Rshunt)) FROM 3.3m TO 6m
+
+* Behavioral gain and bandwidth limit for a 100 V/V monitor
+Vzero z 0 0.996
+Bmon target 0 V=limit(0.996+100*V(tap,local),0.02,4.95)
+Rbw target mon 1k
+Cbw mon 0 5.305n ic=1.121
+Bdec check 0 V=if(V(mon)>3.699,1,0)
+Rcomp check vtrip 1k
+Ccomp vtrip 0 808p
+.save V(mon) V(vtrip)
+.meas tran attempt MAX V(vtrip) FROM 3.3m TO 6m
+
+
+.end

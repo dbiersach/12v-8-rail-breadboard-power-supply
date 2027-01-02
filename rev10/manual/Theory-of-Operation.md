@@ -127,7 +127,7 @@ U17 and U18 use LMR51420XFDDCR. R142 and R147 are 10 kΩ. The upper legs R143 + 
 
 TP30 and TP31 reach the reservoirs. FB18 and FB19 attenuate switching noise. F18 and F19 are 1 A fuses. R208 and R209 feed TP32 and TP33 on the socket side. A shunt drops 25 mV at 500 mA. Fuse, bead and conductor resistance add to that drop.
 
-On J4, 78 mΩ for the fuse, 25 mΩ for the bead, 50 mΩ for the shunt and a 20 mΩ path allowance give 173 mΩ. A 500 mA load drops 86.5 mV before control error. On J6 the model allows 50 mΩ for copper and the outgoing connection. R118 sets +3.329 V with R117. C324 and C325 add 22 µF each before F13 and F14.
+On J4, 78 mΩ for the fuse, 25 mΩ for the bead, 50 mΩ for the shunt and a 20 mΩ path allowance give 173 mΩ. A 500 mA load drops 86.5 mV before control error. The J6 flyback model allows 59 mΩ for the path between shunt and load, excluding the fuse and the external lead. R118 sets +3.329 V with R117. C324 and C325 add 22 µF each before F13 and F14.
 
 ### Why U13 draws current at idle
 
@@ -289,7 +289,7 @@ The six-layer PCB uses 2 oz outer and 1 oz inner copper. Layers 2, 3 and 4 separ
 
 [Analog Devices • MAX811 reset supervisor](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX811-MAX812.pdf)
 
-## Full load on the open board
+## Full load without heatsinks
 
 ![Rev 10 thermal estimate with 500 mA per rail and 25 °C air. The rear view has J1 at right.](../verification/thermal/lm76003-full.png)
 
@@ -311,7 +311,7 @@ The four light loads are ±15 V and ±3.3 V. At 30 °C ambient the full-load BIA
 
 ![Underside viewed with J1 on the right. Check the actual lead projection and clearances on each board.](../renders/rev10-3d-bottom.png)
 
-The open board sheds heat through both faces. Keep the space below it clear. Inspect the joints under the jack, switches and sockets for bridges, protruding leads or loose metal. Verify all four corner holes are clear.
+The supplier fits 16 XSD188-541 heatsinks on 27 mm centers with insulating thermal bonds. Inspect jack, switch and socket joints for bridges and loose metal. Keep fins and mounting holes clear.
 
 The supplier installs four 35 mm M3 standoffs in the 3.5 mm corner holes on a stable insulating bench. The supplier fits insulating washers and verifies that the hardware clears all conductors. Measure the gap between the bench and the lowest lead.
 
@@ -343,4 +343,10 @@ With ten constant-current loads present from turn-on, the weak-source model reac
 
 **No loaded-start rating applies. Start unloaded and enable only approved loads after regulation. The supplier records capacitance and startup limits on pages 26 and 27 of the test guide.**
 
-[Startup and reverse-current models](../simulation/ltspice/startup/README.md) and [J6 regulation](../simulation/ltspice/switching/resistance/README.md).
+### J6 flyback and the 25 mA setting
+
+D55 and D56 provide a path for winding current at J6 when the converters turn off. D55 conducts from J6.2 through F13 to J6.3. D56 conducts from J6.1 through F14 to J6.2. The winding must remain connected at both ends. D23 and D24 clamp the converter reservoirs. A matching external voltage can feed the board. A reversed supply can heat the diode before the fuse opens, or hold it on below the fuse rating.
+
+In the 25 mA setting, a discharged 10 µF load alone crosses the modeled threshold on +12 V and all five negative rails. The longest crossing lasts about 4 ms on +12 V. A 1 µF capacitor on each output with 20 mA per rail stays below threshold in the nominal model. The supplier must verify each load and lead combination.
+
+[J6 protection study](../simulation/ltspice/j6_flyback/README.md) and [startup and reverse-current models](../simulation/ltspice/startup/README.md) and [J6 regulation](../simulation/ltspice/switching/resistance/README.md).

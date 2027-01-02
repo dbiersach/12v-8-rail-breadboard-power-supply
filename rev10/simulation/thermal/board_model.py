@@ -100,7 +100,7 @@ def vias() -> list[tuple[float, float, float]]:
             diameter = tools[text]
         elif (match := re.fullmatch(r"X([\d.]+)Y-([\d.]+)", text)) and diameter <= 0.30:
             result.append((float(match[1]) - 30, 133 - float(match[2]), diameter))
-    assert len(result) == 738
+    assert len(result) == 750
     return result
 
 
@@ -206,6 +206,7 @@ def solve(
     output_dir: Path = HERE,
     rear_trials: dict[str, tuple[float, list[tuple[float, float]]]] | None = None,
     air_trials: dict[str, tuple[float, float]] | None = None,
+    bond_mm: float = 14.0,
 ) -> tuple:
     """Solve the symmetric heat balance for several independent loading patterns."""
     index, active, left, right, values, diag = connections(mask, pitch, blended)
@@ -232,7 +233,8 @@ def solve(
     if rear_trials:
         scenarios = [(name, 8, 8) for name in rear_trials]
     if air_trials:
-        assert not rear_trials
+        if rear_trials:
+            assert air_trials.keys() == rear_trials.keys()
         scenarios = [(name, hf, hb) for name, (hf, hb) in air_trials.items()]
     summary = []
     fields = {}
@@ -242,13 +244,14 @@ def solve(
         sink[0] = hf * active * (pitch / 1000) ** 2
         sink[-1] = hb * active * (pitch / 1000) ** 2
         if rear_trials:
-            # A 14 mm square bond replaces the air film under its footprint
+            # Each square bond replaces the air film under its footprint
             resistance, centers = rear_trials[environment]
             assert resistance > 0
             occupied = np.zeros_like(active)
             for x, y in centers:
-                i, j = round((x - 7) / pitch), round((y - 7) / pitch)
-                size = round(14 / pitch)
+                i = round((x - bond_mm / 2) / pitch)
+                j = round((y - bond_mm / 2) / pitch)
+                size = round(bond_mm / pitch)
                 area = np.s_[j : j + size, i : i + size]
                 assert active[area].size == size**2 and active[area].all()
                 assert not occupied[area].any()

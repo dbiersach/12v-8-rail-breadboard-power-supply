@@ -1,10 +1,23 @@
 # Rev 10 cooling decision for U4 and U6
 
-**Hold the build pending supplier qualification.** Rev 10 uses fanless operation without heatsinks. The 45 °C PCB goal is optional. The [test guide](../../output/pdf/Rev10-Bench-Test-Guide.pdf#page=24) applies a separate provisional 43 °C stop including uncertainty for surfaces students can hold. Qualify the guard and assembly at idle before sustained load. PCB peaks, accessible surfaces and junction temperatures differ.
+**Hold the build pending supplier qualification.** The 45 °C PCB goal is optional. The [test guide](../../output/pdf/Rev10-Bench-Test-Guide.pdf#page=24) applies a separate provisional 43 °C stop including uncertainty for surfaces students can hold. Qualify the guard and assembly at idle before sustained load. PCB peaks, accessible surfaces and junction temperatures differ.
 
 The [BIAS, mode and frequency study](modes/README.md) compares automatic operation, lower switching frequencies and improved airflow with all ten outputs retained. A direct connection from board GND to BIAS exceeds the modeled negative pin limit during startup.
 
-## Open board in 25 °C air
+## Board with 16 XSD188-541 heatsinks
+
+Run [installed_sinks.py](installed_sinks.py) with the loss logs and copper layers used by summarize.py. The six-layer solver uses a 0.5 mm grid and the [16 centers](../../mechanical/heatsink-positions.csv) on 27 mm pitch. Each 20 × 20 mm bond replaces the rear air film under its base. The [temperature estimates](installed_sinks.csv) reuse the averaged electrical losses. They exclude prolonged clamp current, external faults and junction heating above the board.
+
+The open case assumes 37.67 K/W from each contact to ambient, including the bond and downward-facing fins. The weak case assumes 60 K/W. Both use 8 W/(m²·K) on each exposed face. The guard case assumes 80 K/W with 5 and 6 W/(m²·K) on the front and rear. These are sensitivity assumptions. The supplier must verify the bond, airflow and temperatures.
+
+| Open air at 25 °C | Curve peak | Peak with BIAS allowance | Hottest sensor pad with BIAS allowance |
+|---|---:|---:|---:|
+| Idle | 41.4 °C | 45.2 °C | 31.7 °C |
+| 500 mA on each rail, plugtyp | 45.3 °C | 49.1 °C | 36.3 °C |
+
+With the guard assumptions at 30 °C ambient, the plugtyp BIAS case reaches 59.8 °C on the front and 51.3 °C on the rear. The warmest sensor pad averages 47.2 °C. A nominal 60 °C switch can stay closed while a surface exceeds its contact limit.
+
+## Board without heatsinks in 25 °C air
 
 The [electrical results](electrical.csv) come from Rev 10 LTspice copies. The [temperature table](temperatures.csv) gives steady PCB surface peaks, heat leaving each face and average pad temperatures. All temperatures below are estimates. The two curve cases explore uncertainty about the internal supply. They do not bound the actual temperatures.
 

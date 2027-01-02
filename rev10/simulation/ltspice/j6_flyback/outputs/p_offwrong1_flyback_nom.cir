@@ -1,0 +1,58 @@
+* Rev 10 | p_offwrong1_flyback_nom
+Cbank g 0 33.0u Rser=3m ic=0
+Lbead g filt 350n Rser=25m
+Cfilter filt 0 11.0u Rser=5m ic=0
+Csecond filt 0 11.0u Rser=5m ic=0
+Vjoinf filt local 0
+
+Cload local 0 11.0u Rser=5m ic=0
+Rled local led 1000
+Dled led 0 green
+.model green D(Ron=50 Roff=1G Vfwd=2.1)
+Rshunt local tap 50m
+Lcoil sw g 10u Rser=30m ic=0
+Dlow 0 sw body
+.model body D(Ron=50m Roff=100Meg Vfwd=0.65)
+Dreg 0 g MDD_SS34
+* MDD SS34 SMA curve estimate, with about 500 pF at 4 V
+.model MDD_SS34 D(Is=2.4u N=1.14 Rs=0.044 Cjo=1.4n Vj=0.6 M=0.5 Eg=0.69 Xti=2 Bv=40 Ibv=0.5m Tnom=25)
+Rcontact tap pre 12m
+Cstray out 0 2n ic=0
+Rtest out 0 10Meg
+Rprotection pre fused 78m
+Rroute fused out 47m
+Llead out dut 50n Rser=10m
+Lret ret 0 50n Rser=10m
+.options plotwinsize=0 numdgt=8 method=gear threads=1 reltol=0.0002 trtol=1 abstol=100p vntol=0.1u
+.temp 27
+.save V(g) V(pre) V(out) V(dut) V(ret) V(local) I(Rshunt) V(tap)
+Vext supply ret PWL(0 0 0.02m 0 0.03m -5)
+Rext supply arm 1
+Vconnect enable 0 PWL(0 0 0.019m 0 0.02m 1)
+Sconnect arm dut enable 0 join
+.model join SW(Ron=1m Roff=100Meg Vt=0.5 Vh=-0.45)
+.save I(Rext)
+
+Dcatch 0 pre MDD_SS34
+.save I(Rprotection) I(Dreg)
+.save I(Dcatch)
+.tran 0 4.01m 0 50n uic
+.save I(Rprotection) I(Dreg) I(Dcatch)
+
+.meas tran shunt_pk MAX abs(I(Rshunt)) FROM 1u TO 4m
+.meas tran fuse_pk MAX abs(I(Rprotection)) FROM 1u TO 4m
+.meas tran fuse_end AVG abs(I(Rprotection)) FROM 3.9m TO 4m
+.meas tran supply_end AVG V(dut,ret) FROM 3.9m TO 4m
+.meas tran reg_end AVG V(g) FROM 3.9m TO 4m
+.meas tran shunt_end AVG abs(I(Rshunt)) FROM 3.9m TO 4m
+.meas tran shunt_i2t INTEG (I(Rshunt)*I(Rshunt)) FROM 1u TO 4m
+.meas tran fuse_i2t INTEG (I(Rprotection)*I(Rprotection)) FROM 1u TO 4m
+.meas tran tapmin MIN V(tap) FROM 1u TO 4m
+.meas tran localmin MIN V(local) FROM 1u TO 4m
+.meas tran reg_diode AVG I(Dreg) FROM 3.9m TO 4m
+.meas tran diode_pk MAX I(Dcatch) FROM 1u TO 4m
+.meas tran diode_end AVG I(Dcatch) FROM 3.9m TO 4m
+.meas tran diode_w AVG (I(Dcatch)*(-V(pre))) FROM 3.9m TO 4m
+
+
+.end

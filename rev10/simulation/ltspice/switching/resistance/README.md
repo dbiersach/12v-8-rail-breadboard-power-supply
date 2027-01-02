@@ -1,10 +1,10 @@
 # Rev 10 output resistance and J6 regulation
 
-The **routed** cases represent the Rev 10 J6 layout. U2 uses 5.1 kΩ and 23.2 kΩ. U13 uses 39 Ω and 178 Ω. Nominal feedback targets are +3.32941 V and -3.33846 V. C324 and C325 parallel the pre-fuse capacitors. The wider traces reduce series loss. The divider shifts the voltage set point. The extra capacitors reduce simulated ripple. Neither removes the shunt drop.
+The **routed** cases isolate divider, copper and filter effects. They place the fuse before the shunt and omit D55 and D56. For the installed fuse positions and clamp currents, use the [J6 flyback study](../../j6_flyback/README.md). U2 uses 5.1 kΩ and 23.2 kΩ. U13 uses 39 Ω and 178 Ω. Nominal feedback targets are +3.32941 V and -3.33846 V. C324 and C325 parallel the pre-fuse capacitors. The wider traces reduce series loss. The divider shifts the voltage set point. The extra capacitors reduce simulated ripple. Neither removes the shunt drop.
 
 Trace resistance uses 0.2463 mΩ per square at 70 µm copper. Summing length divided by width for the main load sections gives 11.06 + 22.25 = 33.31 mΩ on J6.3 and 17.14 + 15.60 = 32.74 mΩ on J6.1. The reference widths give 54.26 and 47.84 mΩ respectively. This screen omits pads, vias, short bead connections, sense branches and parallel planes. The 40 mΩ board allowance and 60 mΩ reference are estimates. Verify each path hot.
 
-The supplier lead goal is 10 mΩ each way including mating contacts. With the 40 mΩ board allowance, 25 mΩ bead, 78 mΩ fuse and 50 mΩ shunt, the single-load loop totals 213 mΩ. A 475 mA increase gives 101.2 mV. With ordinary 20 and 35 mΩ connections the change is 117.8 mV. At the reference widths with ordinary leads the estimate is 127.3 mV. The label fitted in the comparison files means the reference divider and single filter capacitor without the explicit copper allowance. Use routed for the installed parts.
+The supplier lead goal is 10 mΩ each way including mating contacts. With the 40 mΩ board allowance, 25 mΩ bead, 78 mΩ fuse and 50 mΩ shunt, the single-load loop totals 213 mΩ. A 475 mA increase gives 101.2 mV. With ordinary 20 and 35 mΩ connections the change is 117.8 mV. At the reference widths with ordinary leads the estimate is 127.3 mV. The label fitted in the comparison files means the reference divider and single filter capacitor without the explicit copper allowance. Use routed for the feedback values.
 
 | Base switching model | 25 mA | 500 mA | Maximum window span | Peak load-step excursion |
 |---|---:|---:|---:|---:|

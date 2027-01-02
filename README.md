@@ -11,7 +11,7 @@
 
 ## Rev 10 supply for a 19 V adapter
 
-**Fabrication and student use are on hold.** The supplier must qualify the [185 × 115 mm board](rev10/kicad/19v-10rail-rev10.kicad_pcb), guard, leads and adapter together. The [order checklist](rev10/quotation/order-checklist.md) covers two complete units. The [release checks](rev10/verification/release-checks.txt) identify the design and manufacturing questions that remain open.
+**The Rev 10 design is frozen. Fabrication and student use remain on hold.** The [185 × 115 mm six-layer board](rev10/kicad/19v-10rail-rev10.kicad_pcb) has ten rails, four selectable trip settings, flyback diodes at J6 and 16 underside heatsinks. The [final design review](rev10/simulation/final-review.md) covers the limits of the protection and cooling. No bench measurements establish a continuous current rating, noise floor or ripple limit.
 
 The design specifies a Mean Well GST90A19-P1M adapter (19 V DC, 4.74 A) with a 5.5 × 2.5 mm center-positive plug and a grounded US power cord. The adapter rating describes the source. The board has its own input and output limits.
 
@@ -33,9 +33,13 @@ For example, a circuit designed for one 9 V battery takes +9 V from J4.3 and ret
 
 ### Rev 10 protection and test limits
 
-SW2 selects 25, 50, 100 or 500 mA as the intended load per rail. A 500 mA setting does not establish a continuous rating. The green ON light draws current before the sensing resistor, so it can stay lit when a lead breaks. A red TRIP light records a forward overload, which requests shutdown of all ten rails. The board can restart automatically after a thermal trip.
+SW2 selects a nominal trip setting of 25, 50, 100 or 500 mA per rail. A forward overload on one rail requests shutdown of all ten rails. The red TRIP light identifies the affected rail. The green ON light draws current before the sensing resistor, so it can stay lit when a lead breaks. The board can restart automatically after a thermal trip.
 
 The supplier must disconnect all sources and verify discharge before changing connections or moving SW2. Start without external demand. Never parallel outputs or feed a socket from another source. The [startup study](rev10/simulation/ltspice/startup/README.md) covers capacitor charging, reverse current and failure to start under load.
+
+**Startup trips.** At 25 mA, charging 10 µF alone can request shutdown on +12 V or any negative rail in the [startup model](rev10/simulation/ltspice/startup/charging.csv). With 10 µF and 20 mA of steady demand per rail, the [ten-rail simulation](rev10/simulation/ltspice/startup/range100/README.md) predicts five rails above threshold at 50 mA and none at 100 mA. The separate -15 V model crosses the 100 mA threshold at 12 µF and 20 mA under unfavorable startup conditions. These crossings do not tell us whether the hardware will latch. Consider 100 mA only for circuits that can tolerate the higher fault current.
+
+**External power and inductive loads.** D55 and D56 give a connected winding at J6 a [flyback path](rev10/simulation/ltspice/j6_flyback/README.md) through F13 or F14. That path requires both leads to stay connected. The diodes cannot block an external supply. Even with Rev 10 off, a reversed 5 V source can overstress [current monitors U23 and U24](rev10/simulation/ltspice/j6_flyback/monitor/README.md). The trip circuit cannot guarantee protection for the board or a connected circuit.
 
 | Topic | Rev 10 guide |
 |---|---|
@@ -47,17 +51,19 @@ The supplier must disconnect all sources and verify discharge before changing co
 
 ### Rev 10 board temperatures in open air
 
-The six-layer board uses natural convection without heatsinks. In a 25 °C room, the [U4 and U6 study](rev10/simulation/lm76003/README.md) estimates peak board temperatures of 45.7 or 50.1 °C at idle and 53.2 or 57.6 °C with ten 500 mA loads. The estimates differ because the model uses two assumptions about the power drawn by the regulators’ internal circuits.
+The supplier installs 16 XSD188-541 heatsinks in a [4 × 4 grid on 27 mm centers](rev10/mechanical/open-board.md). The board relies on natural convection. The [thermal model](rev10/simulation/lm76003/installed_sinks.csv) includes two estimates of the regulators’ internal power draw. In 25 °C air, the higher estimate puts the peak board temperature at 45.2 °C at idle and 49.1 °C with ten 500 mA loads. Simultaneous full load is a stress case.
 
-![Calculated Rev 10 front and rear temperatures with ten 500 mA loads in 25 °C air](rev10/verification/thermal/lm76003-full.png)
+![Rev 10 underside with 16 XSD188-541 heatsinks in four rows of four](rev10/renders/rev10-3d-bottom-angle.png)
 
-The supplier must measure both faces and the accessible surfaces at idle before applying loads. A thermal sensor can remain cooler than the hottest part of the board. The [surface maps](rev10/verification/thermal/Rev10-LM76003-surfaces.pdf) show where to check.
+At the modeled 49.1 °C peak, the [hottest sensor pad](rev10/simulation/thermal/sensor_sites/README.md) reaches only 36.3 °C. The nominal 60 °C thermal shutdown cannot establish safe touch temperatures. The supplier must measure both faces and accessible surfaces with the heatsinks and guard installed, starting at idle.
 
 ### Rev 10 mounting and inspection
 
 The supplier mounts each board on four 35 mm M3 standoffs with insulating washers and nuts, then fits the insulating base, nonslip feet and ventilated guard. The [mounting instructions](rev10/mechanical/open-board.md) specify the clearances. The supplier checks the lowest soldered lead against the base and verifies that the guard leaves all five sockets accessible.
 
 The [installation list](rev10/mechanical/integration-bom.csv) covers the hardware, adapter, grounded cord and output leads. The supplier records the underside inspection on [page 25 of the test guide](rev10/output/pdf/Rev10-Bench-Test-Guide.pdf#page=25) before applying power.
+
+The [order checklist](rev10/quotation/order-checklist.md) covers two complete, supplier-assembled and tested units. The [release checks](rev10/verification/release-checks.txt) list the remaining manufacturing and qualification requirements, including startup, fault response, voltage regulation, ripple and noise with the specified adapter and leads.
 
 ## Rev 5 supply and Rev B load tester
 

@@ -15,6 +15,27 @@ SWITCHING = BASE / "switching"
 sys.path.insert(0, str(SWITCHING / "resistance"))
 from compare_paths import make_copy
 
+SS34 = (
+    ".model MDD_SS34 D(Is=2.4u N=1.14 Rs=0.044 Cjo=1.4n Vj=0.6 M=0.5 "
+    "Eg=0.69 Xti=2 Bv=40 Ibv=0.5m Tnom=25)"
+)
+
+
+def j6_protection(model: str) -> str:
+    """Put the J6 fuses between the clamps and the socket in the startup model."""
+    for index, stage, rail, filtered in [(3, 2, "p3v3", "f33"), (4, 13, "n3v3", "nf33")]:
+        fuse = f"RF{stage}x {filtered} {rail}_local 78m"
+        lead = f"Rw{index} {rail}_tap {rail}_out 50m"
+        assert model.count(fuse) == model.count(lead) == 1
+        model = model.replace(fuse, f"Vjoin{index} {filtered} {rail}_local 0")
+        model = model.replace(
+            lead,
+            f"Rtrace{index} {rail}_tap {rail}_cl 12m\n"
+            f"RF{stage}x {rail}_cl {rail}_fused 78m\n"
+            f"Rw{index} {rail}_fused {rail}_out 47m",
+        )
+    return model + f"\nD55 0 p3v3_cl MDD_SS34\nD56 n3v3_cl 0 MDD_SS34\n{SS34}\n"
+
 
 def startup(milliamps: int, weak: bool, capacitance: int = 0) -> Path:
     """Apply a smoothed constant-current load from turn-on or charge a capacitor."""
@@ -29,7 +50,7 @@ def startup(milliamps: int, weak: bool, capacitance: int = 0) -> Path:
     deck = [
         header,
         ".param curve_scale=1 bias_a=7m",
-        model,
+        j6_protection(model),
         ".include ../../../lm76003/loss.inc",
     ]
     measures = []
@@ -83,6 +104,12 @@ def startup(milliamps: int, weak: bool, capacitance: int = 0) -> Path:
 def reverse() -> Path:
     """Model sustained injection on J6.3 with a source-only bus and a local reservoir."""
     source = make_copy(2, "routed", "base").read_text()
+    assert "Rprotection filt local 78m" in source and "Rcontact tap out 50m" in source
+    source = source.replace("Rprotection filt local 78m", "Vjoin filt local 0")
+    source = source.replace(
+        "Rcontact tap out 50m",
+        f"Rtrace tap cl 12m\nD55 0 cl MDD_SS34\nRF13 cl fused 78m\nRcontact fused out 47m\n{SS34}",
+    )
     source = source.replace("../../../peak_pwm.inc", "../../switching/peak_pwm.inc")
     source = source.replace(
         "Rin src bus 50m",

@@ -1,0 +1,55 @@
+* Rev 10 J6 | n_coil_reference
+* Rev 10 J6 | n_coil_base
+* Rev 10 J6 | n_coil_stock
+Cbank g 0 44.0u Rser=3m ic=3.338461538461538
+Lbead 0 filt 350n Rser=25m
+Cfilter filt g 11.0u Rser=5m ic=-3.338461538461538
+Csecond filt g 11.0u Rser=5m ic=-3.338461538461538
+Rprotection filt local 78m
+
+Cload local g 11.0u Rser=5m ic=-3.338461538461538
+Rled g led 1000
+Dled led local green
+.model green D(Ron=50 Roff=1G Vfwd=2.1)
+Rshunt local tap 50m
+Lcoil sw g 10u Rser=30m ic=0.48
+Dlow 0 sw body
+.model body D(Ron=50m Roff=100Meg Vfwd=0.65)
+Dreg 0 g MDD_SS34
+* MDD SS34 SMA curve estimate, with about 500 pF at 4 V
+.model MDD_SS34 D(Is=2.4u N=1.14 Rs=0.044 Cjo=1.4n Vj=0.6 M=0.5 Eg=0.69 Xti=2 Bv=40 Ibv=0.5m Tnom=25)
+Rcontact tap pre 50m
+Cstray out g 2n ic=-3.33846
+Rtest out g 10Meg
+Vthrough pre out 0
+Llead out dut 50n Rser=10m
+Lret ret g 50n Rser=10m
+.options plotwinsize=0 numdgt=8 method=gear threads=1 reltol=0.0001 trtol=1 abstol=100p vntol=0.1u
+.temp 27
+Rdiv g 0 217
+.save V(g) V(pre) V(out) V(dut) V(ret) V(local) I(Rshunt) V(tap)
+Lmotor dut ret 100m Rser=6.6 ic=-0.48
+.tran 0 8m 0 20n uic
+.meas tran fly MIN V(g,out) FROM 1u TO 8m
+.meas tran monitor MIN V(g,tap) FROM 1u TO 8m
+.meas tran tail FIND I(Rshunt) AT=5m
+
+.save I(Rprotection) I(Dreg)
+
+.save V(sw)
+.meas tran sw_end AVG V(sw) FROM 7.9m TO 8m
+.meas tran ref_low MIN V(tap,local) FROM 1u TO 8m
+.meas tran shunt_pk MAX abs(I(Rshunt)) FROM 1u TO 8m
+.meas tran fuse_pk MAX abs(I(Rprotection)) FROM 1u TO 8m
+.meas tran fuse_end AVG abs(I(Rprotection)) FROM 7.9m TO 8m
+.meas tran supply_end AVG V(dut,ret) FROM 7.9m TO 8m
+.meas tran reg_end AVG (-V(g)) FROM 7.9m TO 8m
+.meas tran shunt_end AVG abs(I(Rshunt)) FROM 7.9m TO 8m
+.meas tran shunt_i2t INTEG (I(Rshunt)*I(Rshunt)) FROM 1u TO 8m
+.meas tran fuse_i2t INTEG (I(Rprotection)*I(Rprotection)) FROM 1u TO 8m
+.meas tran tapmin MIN V(tap,g) FROM 1u TO 8m
+.meas tran localmin MIN V(local,g) FROM 1u TO 8m
+.meas tran reg_diode AVG I(Dreg) FROM 7.9m TO 8m
+
+
+.end
