@@ -41,38 +41,37 @@ Each green LED draws current before the 0.050 Ω sensing resistor. A broken jump
 
 ### Five return contacts share one electrical node
 
-Each center contact connects to TP4. Use the center contact of the selected socket for the circuit return. The sockets share ground and cannot be stacked in series as isolated batteries. A second instrument can create another return path.
+All five pin 2 contacts share TP4. Use the center contact of the selected socket as the return. Never stack the outputs in series. A second instrument can complete an unintended return path and hide a broken lead.
 
 The HCTL housing is nominally 3 × 2.54 mm + 0.40 mm = 8.02 mm wide. With 20 mm between centers, the nominal clear space is 11.98 mm. The contacts are recessed. The rectangular housings do not key a jumper to a voltage or polarity.
 
 **Switch off and disconnect every source before changing leads or SW2. Follow the discharge checks in the test manual. A dark light does not establish zero voltage.**
 
-## One 9 V battery or a split supply
+## Voltage between socket pins
 
-A single 9 V battery has two terminals. An amplifier that expects that battery gets its positive supply from J4.3 and its negative supply terminal from J4.2. Leave J4.1 unused. Remove the battery and any other source first.
+Read J4 with the components facing you and the power jack on the left. The +9 V and -9 V labels each refer to the center pin. The voltage across your circuit depends on which two pins it spans.
 
-### What changes when the signal crosses zero
+### A circuit that needs +9 V
 
-Suppose the signal needs to swing 1 V above and below its resting level. An amplifier powered from 0 V and +9 V cannot normally drive its output to -1 V. A circuit that biases the signal at +4.5 V instead asks for +3.5 V through +5.5 V. Its circuit return stays at J4.2.
+The positive input connects to J4.3. The circuit return connects to J4.2. Leave J4.1 unused. The circuit sees V(J4.3) minus V(J4.2), or +9 V minus 0 V = +9 V.
 
-Equal resistors across +9 V and GND give 4.5 V at the midpoint with no load. The midpoint moves if the circuit draws current from it. Use a suitable buffer if the experiment needs a low-impedance reference. A signal reference cannot replace a power return.
+### An amplifier that needs ±9 V
 
-### Using two polarities
+The positive supply input uses J4.3, the negative supply input uses J4.1 and the signal common uses J4.2. The voltage from the negative supply pin to the positive supply pin spans +9 V minus (-9 V) = 18 V. Check the amplifier’s total supply rating before approving the circuit.
 
-For a circuit designed for ±9 V, J4.3 feeds V+, J4.1 feeds V- and J4.2 connects to signal common. V(J4.3) minus V(J4.1) is +9 V minus -9 V = +18 V. The intended signal can rest at 0 V and swing from -1 V to +1 V if the amplifier permits it.
+| Socket | Top to center | Bottom to center | Top to bottom |
+|---|---|---|---|
+| J2 | +15 V | -15 V | 30 V |
+| J3 | +12 V | -12 V | 24 V |
+| J4 | +9 V | -9 V | 18 V |
+| J5 | +5 V | -5 V | 10 V |
+| J6 | +3.3 V | -3.3 V | 6.6 V |
 
-| Example | Positive supply | Negative supply | Circuit return | Total |
-|---|---|---|---|---|
-| One battery | J4.3 | J4.2 | J4.2 | 9 V |
-| Two batteries in series | J4.3 | J4.1 | J4.2 | 18 V |
+**The bottom contact is a live negative rail. Using it as the return for a +9 V circuit applies 18 V. A grounded probe clip there can also short the rail through another instrument. Keep protective earth intact.**
 
-Check the exact part and suffix. TI specifies 1.8 V to 5.5 V total for TLV9002. Neither J4 connection suits it. For any amplifier, check the input common-mode range, output swing at the intended load, bypass capacitors and allowable supply transients.
+These examples explain polarity. Student use remains on hold. The supplier verifies each return separately with all sources disconnected and discharge confirmed. See test guide pages 1, 2 and 5.
 
-**Never apply 18 V across a circuit intended for one 9 V battery. A regulated supply also differs from a battery in fault current, source resistance, noise and ground connections.**
-
-[TI • Single-supply op amp design](https://www.ti.com/lit/an/slyt189/slyt189.pdf)
-
-[TI • TLV9002 supply limits](https://www.ti.com/lit/ds/symlink/tlv9002.pdf)
+[Tektronix    /    Ground references and operator protection](https://www.tek.com/en/documents/technical-brief/floating-oscilloscope-measurements-and-operator-protection)
 
 ## From the 19 V jack to the converter bus
 
@@ -127,7 +126,7 @@ U17 and U18 use LMR51420XFDDCR. R142 and R147 are 10 kΩ. The upper legs R143 + 
 
 TP30 and TP31 reach the reservoirs. FB18 and FB19 attenuate switching noise. F18 and F19 are 1 A fuses. R208 and R209 feed TP32 and TP33 on the socket side. A shunt drops 25 mV at 500 mA. Fuse, bead and conductor resistance add to that drop.
 
-On J4, 78 mΩ for the fuse, 25 mΩ for the bead, 50 mΩ for the shunt and a 20 mΩ path allowance give 173 mΩ. A 500 mA load drops 86.5 mV before control error. The J6 flyback model allows 59 mΩ for the path between shunt and load, excluding the fuse and the external lead. R118 sets +3.329 V with R117. C324 and C325 add 22 µF each before F13 and F14.
+On J4 the 78 mΩ fuse, 25 mΩ bead, 50 mΩ shunt and 20 mΩ path drop 86.5 mV at 500 mA. J6 allows 59 mΩ for traces and contacts, excluding fuse and leads. R118 and R117 set +3.329 V. C324 and C325 add 22 µF each before F13 and F14.
 
 ### Why U13 draws current at idle
 
@@ -289,64 +288,127 @@ The six-layer PCB uses 2 oz outer and 1 oz inner copper. Layers 2, 3 and 4 separ
 
 [Analog Devices • MAX811 reset supervisor](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX811-MAX812.pdf)
 
-## Full load without heatsinks
+## Temperatures with 16 heatsinks
 
-![Rev 10 thermal estimate with 500 mA per rail and 25 °C air. The rear view has J1 at right.](../verification/thermal/lm76003-full.png)
+U14, U15, U16 and U19 respond to the temperature at their own locations. A hot spot can lie beyond the area each switch monitors. The table compares the peak on each face with the warmest sensor pad average. All cases include the 16 underside heatsinks and regulator bias current.
 
-TI Figure 32 gives forced-PWM buck efficiency. The model interpolates loss at the inverting stages’ local voltages and winding currents. The BIAS case adds a 7 mA supply adjustment. Both use 0.5 mm cells and 8 W/(m²·K) per face. Neither sets a guaranteed temperature.
-
-| At 25 °C | Curve front | BIAS front | BIAS rear | Warmest sensor pad |
+| Cooling and ambient | Load | Front peak | Rear peak | Sensor pad |
 |---|---|---|---|---|
-| No load | 45.7 °C | 50.1 °C | 42.0 °C | 36.7 °C |
-| Four at 50 mA | 45.2 °C | 49.3 °C | 41.9 °C | 36.7 °C |
-| Ten at 500 mA | 53.2 °C | 57.6 °C | 49.3 °C | 44.0 °C |
+| Open air, 25 °C | Idle | 45.2 °C | 36.8 °C | 31.7 °C |
+| Open air, 25 °C | Four at 50 mA | 44.2 °C | 36.7 °C | 31.6 °C |
+| Open air, 25 °C | Ten at 500 mA | 49.1 °C | 40.1 °C | 36.3 °C |
+| Guard, 30 °C | Idle | 53.5 °C | 45.2 °C | 40.1 °C |
+| Guard, 30 °C | Ten at 500 mA | 59.8 °C | 51.3 °C | 47.2 °C |
 
-The four light loads are ±15 V and ±3.3 V. At 30 °C ambient the full-load BIAS estimate reaches 62.6 °C. These are PCB temperatures. Verify component, junction and contact limits separately. The 45 °C goal does not set the safety limits.
+### How much heat can the switches miss?
 
-**The supplier must check U4 and U6 at idle before loading. Stop at the page 24 contact limit or any lower limit. Keep the board out of student use.**
+In the guarded full-load model, the front reaches 59.8 °C while the hottest sensor pad reaches 47.2 °C. That 12.6 °C difference is large enough for a hot spot to go undetected. The switches have a nominal 60 °C threshold. They can release near 50 °C and permit an automatic restart.
 
-[Surface maps](../verification/thermal/Rev10-LM76003-surfaces.pdf) and [model assumptions](../simulation/lm76003/README.md).
+With an extra 0.5 W of simulated loss at U4 in the guarded full-load case, the board reaches 72.8 °C while the warmest sensor pad reaches 48.0 °C. Moving the sensors to the candidate sites raises that reading to 49.0 °C. This calculation illustrates a localized fault. Never reproduce it on hardware.
+
+### What the temperatures mean
+
+The four light loads are ±15 V and ±3.3 V. The 0.5 mm thermal grid uses the fitted copper, vias and simulated losses. The LM76003 model adds a 7 mA bias allowance. A change in converter loss can make the idle case warmer than a light load. Guard airflow and bond resistance remain assumptions.
+
+These are steady PCB estimates. They do not predict the temperature of a chip junction, a fin or the outside of a guard. The supplier must measure those surfaces and verify the installed cooling path on each unit.
+
+**Check idle first. Stop at 60 °C on the board, at the provisional 43 °C limit for surfaces students can hold including uncertainty, or at any lower applicable limit. See test guide pages 21 and 24.**
+
+[Installed array](../simulation/lm76003/installed_sinks.csv) · [Sensor locations and local heating](../simulation/thermal/sensor_sites/README.md)
 
 ## Mounting and rear clearance
 
-![Underside viewed with J1 on the right. Check the actual lead projection and clearances on each board.](../renders/rev10-3d-bottom.png)
+![Underside of the frozen Rev 10 board with J1 on the right and 16 heatsinks.](../renders/rev10-3d-bottom.png)
 
-The supplier fits 16 XSD188-541 heatsinks on 27 mm centers with insulating thermal bonds. Inspect jack, switch and socket joints for bridges and loose metal. Keep fins and mounting holes clear.
+The supplier checks the 417 soldered parts, including eight through-hole positions, before attaching the 16 XSD188-541 heatsinks. The four rows and four columns have 27 mm center spacing. The 20 mm bases leave 7 mm channels for airflow.
 
-The supplier installs four 35 mm M3 standoffs in the 3.5 mm corner holes on a stable insulating bench. The supplier fits insulating washers and verifies that the hardware clears all conductors. Measure the gap between the bench and the lowest lead.
+Each heatsink uses a 20 × 20 mm electrically insulating thermal bond, nominally 0.25 mm thick. With the 15.3 mm heatsinks and 35 mm M3 standoffs, the nominal clearance to the insulating base is 19.45 mm. The supplier measures the actual minimum at the fins, the longest soldered lead and the guard.
 
-The exposed board can be hot while the thermal switches remain below their trip temperatures. A metal tool or loose wire can short a live circuit. Disconnect power and verify discharge before moving leads.
+**The supplier installs the base, washers, fasteners, nonslip feet and ventilated guard. Keep loose metal out of the assembly. A loose heatsink, damaged bond or blocked channel takes the unit out of service.**
 
-**Check the supplier record on page 25 before power. Apply pages 21 and 24 of the test guide before considering student access.**
+[Mounting requirements](../mechanical/open-board.md) · [Heatsink positions](../mechanical/heatsink-positions.csv) · [Supplier inspection](../output/pdf/Rev10-Bench-Test-Guide.pdf#page=25)
 
-[Mounting requirements](../mechanical/open-board.md) and [test guide](../output/pdf/Rev10-Bench-Test-Guide.pdf).
+## External power and J6 flyback
 
-## External loads, stored energy and startup
+**Never feed a socket from a second supply, powered USB device or signal source. Never parallel outputs. A disconnected J1 cannot stop another source from driving the board. Treat these cases as simulations only.**
 
-**Use one source per circuit. Never parallel outputs or feed an output from a battery, another supply, a powered USB board or a signal source. Remove all power and verify discharge before changing wiring.**
+### A coil needs a closed path
 
-### Where reverse current goes
+When a converter turns off, current in a connected winding continues in the same direction. The voltage across the winding reverses. At J6 the appropriate diode can conduct until the winding releases its stored energy. The loop includes the corresponding fuse and both external leads.
 
-With forced PWM, reverse inductor current can charge the input bus. In a single-channel switching approximation, 250 mA applied back into J6.3 raises a source-only 200 µF bus from 19.0 to 19.6 V in about 3 ms. Other board loads and protection can change the result. Never reproduce this fault on a board.
+| Winding | Current path during flyback |
+|---|---|
+| Positive side | J6.2 to D55, F13 and J6.3, then through the winding to J6.2 |
+| Negative side | J6.1 to F14, D56 and J6.2, then through the winding to J6.1 |
 
-U8 does not give J2.3 guaranteed reverse isolation. U11 on J5.3 cannot isolate the other nine rails. A reverse shunt signal may never cross the positive overload threshold. Input protection cannot discharge every output.
+An open lead or fuse breaks this path. D23 and D24 clamp the converter reservoirs. D55 and D56 serve J6 only. A spinning motor can return power with the normal polarity and leave the flyback diode off. Do not use the board for motors, relays or coils.
 
-### Capacitors draw current during startup
+### Why the overload lamp can stay dark
 
-A 10 µF load charging by 12 V in 4 ms draws 30 mA on average. In the Rev 10 startup model the peak through R201 is 31.9 mA. Compare it with the measured 25 mA range threshold and delay. A small steady load can trip during charging.
+The monitors detect forward current. A source driving current backward may never raise the sense voltage above the trip threshold. In a single-channel switching approximation, 250 mA fed into J6.3 raises a source-only 200 µF bus from 19.0 to 19.6 V in about 3 ms. Other loads change that result. U8 and U11 cannot isolate all ten rails.
 
-A capacitor downstream of a shunt can deliver a large pulse directly into a fault. For example, 47 µF at 12 V stores 3.38 mJ. The shunt, fuse and input shutdown cannot interrupt a local discharge path. Never test with a direct short.
+### The two monitors have different ground references
 
-### Start without external demand
+U23 pin 2 uses GND_IN. With Rev 10 off, a reversed 5 V source through 1 Ω at J6.3 produces a modeled peak of 19.76 mA at a sense pin. TI allows excursions beyond the voltage range only with pin current limited to 5 mA. A 100 mH winding starting at 480 mA gives 4.87 mA at 27 °C, leaving little margin.
 
-With ten constant-current loads present from turn-on, the weak-source model reaches regulation at 400 mA each. At 450 and 500 mA the bus averages only 13.71 and 11.34 V over 271 to 275 ms. Falling bus voltage increases input current for the same output power. A resistive load draws less as voltage falls.
+U24 pin 2 follows the negative rail at R204 pin 1. Driving J6.1 positive can lift that reference above AUX5 and V_ZERO. With both nodes held at board ground, the model gives -0.462 V at the supply and REF pins relative to pin 2. Sense resistors cannot correct that reversal.
 
-**No loaded-start rating applies. Start unloaded and enable only approved loads after regulation. The supplier records capacitance and startup limits on pages 26 and 27 of the test guide.**
+The generic INA214 model cannot establish survival. Some temperature and negative-rail cases use input clamps alone because the full simulation stalled. The supplier must review these faults separately.
 
-### J6 flyback and the 25 mA setting
+[J6 monitor fault models](../simulation/ltspice/j6_flyback/monitor/README.md) · [Startup and reverse feed](../simulation/ltspice/startup/README.md)
 
-D55 and D56 provide a path for winding current at J6 when the converters turn off. D55 conducts from J6.2 through F13 to J6.3. D56 conducts from J6.1 through F14 to J6.2. The winding must remain connected at both ends. D23 and D24 clamp the converter reservoirs. A matching external voltage can feed the board. A reversed supply can heat the diode before the fuse opens, or hold it on below the fuse rating.
+[TI INA214    /    Absolute maximum ratings, section 5.1](https://www.ti.com/lit/ds/symlink/ina210.pdf)
 
-In the 25 mA setting, a discharged 10 µF load alone crosses the modeled threshold on +12 V and all five negative rails. The longest crossing lasts about 4 ms on +12 V. A 1 µF capacitor on each output with 20 mA per rail stays below threshold in the nominal model. The supplier must verify each load and lead combination.
+## Charging current and nuisance trips
 
-[J6 protection study](../simulation/ltspice/j6_flyback/README.md) and [startup and reverse-current models](../simulation/ltspice/startup/README.md) and [J6 regulation](../simulation/ltspice/switching/resistance/README.md).
+SW2 sets one threshold for all ten monitors. Any channel can request shutdown of the entire board. A load capacitor draws real current while charging, even if the circuit needs almost no current afterward. The trip circuit cannot distinguish a charging pulse from an overload of the same shape.
+
+### Why a +12 V load can trip the 25 mA setting
+
+A 10 µF capacitor charging by 12 V in 4 ms draws 30 mA on average. The Rev 10 charge_p12_10u_0m_1u.cir model gives a 31.9 mA peak at R201 and almost 4 ms above threshold. The nominal static crossing is 27.1 mA. Tested separately in simulation, all five negative rails also cross with 10 µF alone.
+
+### How much the range changes startup
+
+Each row gives the number of channels above threshold out of ten. Every rail has the listed capacitance to its own center return and the same steady demand. The averaged model keeps the converters on to count crossings. Hardware may stop at the first request.
+
+| Capacitance per rail | Steady load per rail | 50 mA range | 100 mA range |
+|---|---|---|---|
+| 1 µF | 20 mA | 0 | 0 |
+| 10 µF | 20 mA | 5 | 0 |
+| 10 µF | 40 mA | 5 | 0 |
+| 10 µF | 80 mA | 10 | 1 |
+| 22 µF | 0 mA | 7 | 5 |
+
+A nominal 10 µF part can reach 12 µF at +20% tolerance. In u4_half_12u_20m.cir, the separate -15 V switching model with reduced internal capacitance and precharge crosses the 100 mA setting for 5.54 µs total at 20 mA. The model cannot tell us whether the latch responds.
+
+### Why raising the setting can cause damage
+
+A higher setting also allows more fault current before shutdown. A capacitor beyond the shunt can release energy directly into a short. For example, 47 µF at 12 V stores 3.38 mJ. The trip circuit cannot interrupt that local path. Never short a rail or raise SW2 to clear a trip.
+
+**The teacher must specify an approved range, load and lead set. The supplier records charging, trip timing and actual latch response on test guide pages 26 to 28. A startup result alone cannot establish fault protection.**
+
+[25 mA charging cases](../simulation/ltspice/startup/charging.csv) · [50 and 100 mA comparisons](../simulation/ltspice/startup/range100/README.md)
+
+## Voltage at the experiment
+
+The converter regulates a point on the board. The circuit on the breadboard sees the difference between the voltage at the end of the supply lead and the voltage at the end of its return. Resistance in both leads matters. A shared return also carries the imbalance between the two sides of a split load.
+
+### Why J6 has little room for extra resistance
+
+On the positive side, current flows through R203 and F13 to J6.3. On the negative side, it flows from J6.1 through F14 and R204. The center return is J6.2. TP18 and TP19 are on the socket sides of the fuses. C324 and C325 add 22 µF each on the converter sides of the shunts.
+
+The nominal J6 switching models predict a drop of about 110 mV in voltage magnitude when demand rises from 25 to 500 mA. In the higher-resistance cases the rails approach zero as closely as +3.140 V and -3.145 V. The provisional 5% lower limit is 3.135 V in magnitude.
+
+Another 10 mΩ anywhere in a 500 mA loop costs 5 mV. That equals the entire modeled positive margin in this case. Contact heating, a long lead or a damaged return can change the result. Measure at both the socket and the load. A green light cannot establish correct delivery.
+
+### Why a circuit can run but fail to start
+
+As bus voltage falls, a converter delivering constant power draws more input current. With ten constant-current loads at turn-on, the weak-source model reaches regulation at 400 mA each. At 450 and 500 mA each, the bus averages only 13.71 and 11.34 V over 271 to 275 ms. None of these cases establishes a loaded-start rating.
+
+**Begin with demand disabled in an approved, prewired fixture. Enable only approved loads after regulation. Never connect a live lead. Equipment that cannot delay its demand needs a separately verified start profile.**
+
+### What remains unmeasured
+
+The switching estimates omit some converter noise, pickup and coupling. The supplier must record lead resistance, ripple bandwidth, noise floor, overshoot, recovery and temperature for each allowed configuration. A stable unloaded voltage cannot establish those limits.
+
+[J6 load steps](../simulation/ltspice/j6_flyback/README.md) · [Weak-source cases](../simulation/ltspice/startup/results.csv) · [Known limitations for the classroom](../known-limitations.md)

@@ -29,9 +29,11 @@ With the components facing you and J1 on the left, [J2 through J6](rev10/renders
 | J5 | +5 V | GND | -5 V | 10 V |
 | J6 | +3.3 V | GND | -3.3 V | 6.6 V |
 
-For example, a circuit designed for one 9 V battery takes +9 V from J4.3 and returns current through J4.2. J4.1 stays unused. Connecting the same circuit across J4.3 and J4.1 would apply 18 V. The [single and split supply examples](rev10/manual/Theory-of-Operation.md#one-9-v-battery-or-a-split-supply) show both connections.
+For a +9 V circuit, J4.3 supplies the circuit and J4.2 carries the return. Leave J4.1 unused. The [voltage between the outer pins](rev10/manual/Theory-of-Operation.md#voltage-between-socket-pins) is 18 V.
 
 ### Rev 10 protection and test limits
+
+The [classroom guide to known limitations](rev10/known-limitations.md) ranks the hazards students and teachers need to recognize and explains what to do if an output disappears or a fault light comes on.
 
 SW2 selects a nominal trip setting of 25, 50, 100 or 500 mA per rail. A forward overload on one rail requests shutdown of all ten rails. The red TRIP light identifies the affected rail. The green ON light draws current before the sensing resistor, so it can stay lit when a lead breaks. The board can restart automatically after a thermal trip.
 

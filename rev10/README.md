@@ -12,7 +12,9 @@ The [six-layer stack](verification/stackup.md) uses epoxy-filled, copper-capped 
 
 Read the [socket guide](renders/socket-guide.pdf) with J1 on the left. J2 through J6 provide ±15 V, ±12 V, ±9 V, ±5 V and ±3.3 V from top to bottom. Each recessed female socket has positive pin 3 above ground pin 2 and negative pin 1 below. The five grounds share TP4. Each signed pin has a green ON light and red TRIP light in the same row. A green light cannot verify voltage at the experiment.
 
-For a single 9 V battery circuit, J4.3 supplies +9 V and J4.2 carries the return. Leave J4.1 unused. The outer contacts span 18 V. Check the amplifier's total supply limit and input and output ranges.
+For a +9 V circuit, J4.3 supplies +9 V and J4.2 carries the return. Leave J4.1 unused. The [outer contacts span 18 V](manual/Theory-of-Operation.md#voltage-between-socket-pins). Check the amplifier's total supply limit and input and output ranges.
+
+The [classroom guide to known limitations](known-limitations.md) ranks the hazards and explains what students and teachers should do when a lead comes loose, the supply stops or the readings look wrong.
 
 Disconnect every source and verify discharge before wiring or moving SW2. A forward overload requests shutdown of all ten rails. SW3 releases the fault memory on reset. A thermal trip can clear automatically. The 25, 50, 100 and 500 mA settings are nominal per-rail targets. R55 is 5.36 kΩ, 1% (C25973). The [low-line study](verification/input-margin.md) predicts regulation at 500 mA on all ten rails. A continuous rating requires bench verification of protection, voltage and temperature with the specified adapter and actual standoffs.
 

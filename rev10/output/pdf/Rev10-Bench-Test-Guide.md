@@ -2,7 +2,7 @@
 
 ## Unit record and stop conditions
 
-The supplier’s test engineer completes one record per board. Complete pages 1, 2 and 25 before page 3. Install all supports. Review pages 4, 24, 26 and 27 before load tests. Explain every skipped check. A blank never means pass.
+The supplier’s test engineer keeps one record per unit. Complete pages 1, 2 and 25 before page 3. Install all supports. Review pages 4 and 24 to 29 before load tests. Explain skipped checks. A blank never means pass. Student use remains on hold pending qualification.
 
 For advanced tests, use a separate Mean Well GST90A19-P1M (19 V DC, 4.74 A, 90 W) and grounded US cord. Record the ID. The adapter can restart automatically.
 
@@ -32,7 +32,7 @@ Capture any red lights before power removal only if safe. Record the cause and q
 
 ## Incoming inspection and all 15 contacts
 
-Apply page 1. Use the netlist and verified fixture, J1 at left. Check 417 parts, polarity and solder. Inspect D55 and D56 bands on pad 1. Verify F13 and F14 continuity from J6.3 to D55 pin 1 and J6.1 to D56 pin 2. Verify R55 (5.36 kΩ, 1%, C25973). R122 (39 Ω, C4311743) and R123 (178 Ω, C861166) require 0.1%, ±25 ppm/°C. Verify R118 (23.2 kΩ) and C324/C325 (22 µF). Check 10 µH C408487 at L1, L4, L9 and L10. Check 10 µH C408516 at L7. Verify 15 µH C151872 at L2, L3, L8, L11, L12, L13. Check the 19 V DC, 4.74 A legend. Confirm J1 center to pin 1, sleeve to GND_IN, F1 continuity, SW1 travel, all four SW2 tap connections and free SW3 return.
+Apply page 1. With J1 at left, check polarity and all 417 soldered parts against the BOM and placement list. Verify R55 (5.36 kΩ, 1%, C25973), R118 (23.2 kΩ), R122 (39 Ω, C4311743), R123 (178 Ω, C861166) and C324/C325 (22 µF). Require 0.1% and ±25 ppm/°C for R118, R122 and R123. Check 10 µH C408487 at L1, L4, L9 and L10, 10 µH C408516 at L7 and 15 µH C151872 at L2, L3, L8, L11, L12 and L13. Verify the 19 V DC, 4.74 A legend, J1 center to pin 1, sleeve to GND_IN, F1 continuity, SW1 travel, all SW2 taps and SW3 return.
 
 Check J1 with a 5.5 × 2.5 mm center-positive fixture plug. Secure the board on insulating supports. Keep the solder joints clear. Verify clearance and stability.
 
@@ -57,6 +57,8 @@ Verify six layers, 185 × 115 mm, four 3.5 mm holes and 20 mm socket spacing. Ch
 | Shunt and local ground checks |   |
 | J1 fit and fixture isolation |   |
 | Disposition and initials |   |
+
+Inspect D55 and D56 bands on pad 1. Verify F13 and F14 continuity from J6.3 to D55 pin 1 and J6.1 to D56 pin 2.
 
 Inspect U12 pad 25 and U4 and U6 pad 31. Verify isolation of all five negative local returns from hardware. L5 gives a DC path between TP2 and TP4. Check for a separate unintended bypass around the winding.
 
@@ -151,7 +153,7 @@ Compare each of the 33 probe pads with the map and continuity record. Confirm TP
 
 **Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
-Repeat page 3 before loading. In a fixed, guarded fixture capture SW1 off, turn-on, settled idle, turn-off and loss of input. Use TP2 for inlet signals, TP29 for logic and TP4 for the converter bus. Record actual delay, ringing, peak and valley values. Keep the scope grounds isolated.
+Repeat page 3 before loading. In the fixed guarded fixture, capture SW1 off, startup, idle, turn-off and loss of input. Reference inlet to TP2, logic to TP29 and bus to TP4. Record delay, ringing and extrema. Use rated differential probes. Preserve protective earth.
 
 | Location | Reference | Idle V | Min V | Max V | Timing / trace |
 |---|---|---|---|---|---|
@@ -598,7 +600,7 @@ After final release, expect automatic restart only with SW1 on, valid input and 
 
 **Before changing leads, probes, fixtures or SW2, isolate and verify discharge on page 1. Keep clear of both faces during powered checks. Stop at the first unsafe condition.**
 
-Use the GST90A19-P1M and installed supports in still air. Check idle first, then 50 mA on ±15 V and ±3.3 V. Start at room temperature. Require approval before 30 °C or higher loads.
+Use the GST90A19-P1M, guard, base and all 16 heatsinks in still air. Check idle first, then 50 mA on ±15 V and ±3.3 V. Start at room temperature. Require approval before 30 °C or heavier loads.
 
 **Stop at 60 °C on the board including uncertainty, any lower limit, a page 24 contact limit, thermal cycling, loss of regulation or unsafe rise. A trip under normal load fails the test.**
 
@@ -626,7 +628,7 @@ Use the GST90A19-P1M and installed supports in still air. Check idle first, then
 | Sockets and leads |   |   |   |   |   |
 | Standoffs and adapter case |   |   |   |   |   |
 
-Map both faces. Check U4, U6, U5, U12, U17, U18 and adjacent copper against the four switch readings. Check junctions and coil margin below 125 °C. After isolation and cooling inspect solder, sockets, supports and labels.
+Map both faces. Compare U4, U6, U5, U12, U17, U18 and nearby copper with the four switches. Log fins and guard on page 29. Check junctions and coils below 125 °C. Isolate and cool before inspection.
 
 | Record | Reading or evidence |
 |---|---|
@@ -671,7 +673,7 @@ Expect about 2.56 A at J1 with 19.00 V and ten 500 mA loads in plugtyp.cir with 
 
 ## Disposition and operating limits
 
-Complete page 24 before classroom approval. Keep factory and advanced testing separate. Identify the tested adapter, cables, mounting configuration and environmental limits. Record each unit independently. A test on one board does not qualify the other board.
+Complete pages 24 to 29 before classroom approval. Separate factory checks from qualification. Link pages 28 and 29 to the startup and thermal records. Record the adapter, cables, mounting and room limits. Each unit needs its own evidence.
 
 | Evidence | Record ID | Pass / fail / open | Restrictions |
 |---|---|---|---|
@@ -703,7 +705,7 @@ Do not assign a continuous load without stable regulation and temperature at the
 
 **Both faces are exposed. Never check temperature by touch. Withhold student use until contact, short-circuit and stability risks pass review.**
 
-Isolate per page 1. Check all four standoffs and measure clearance under the lowest lead. Check for sliding, tipping, detached metal, loose leads, accidental bridges and access to hot parts. Record what a student could touch, including from below. Hold the unit if risks remain.
+Isolate per page 1. Check the standoffs, insulating base, feet, fasteners, guard and clearance under fins and leads. Check for sliding, tipping, loose metal and accidental bridges. Identify reachable surfaces from all sides, including underneath. Hold the unit if risks remain.
 
 Fit insulated sensors before power. During the approved page 21 sequence, record ambient, the highest approved room temperature and cooldown. Keep hands and tools clear. Never move probes or leads under power.
 
@@ -740,7 +742,7 @@ For uncoated metal, EN ISO 13732-1 gives burn thresholds of 51 °C at one minute
 | Drill and plating report |   |
 | Optical and X-ray records |   |
 
-Compare the finished board with the drawings. Check all eight through-hole parts, the 3.5 mm mounting holes and the rear mask. Record actual clearance from the longest lead to the insulated fixture. Reference the photos and inspection reports.
+Before bonding heatsinks, check all eight through-hole joints, rear mask and four 3.5 mm mounting holes. Compare the 409 surface-mount parts with the placement file. Attach underside photos and inspection reports. Measure the minimum clearance from the longest lead to the insulated fixture.
 
 | Area | Joint | Mask | Gap mm | Isolation | Result | Photo |
 |---|---|---|---|---|---|---|
@@ -751,7 +753,7 @@ Compare the finished board with the drawings. Check all eight through-hole parts
 
 Check the supplier records for filled and capped vias. Inspect for bridges, loose metal, damage and solder projections. Verify clearance from all conductors to the fixture. Do not pierce the mask or apply high voltage to the assembled electronics.
 
-Verify all 16 heatsinks, insulating bonds and fin clearance above the insulating supports. Check socket access. Record the minimum gap and resolve exceptions before page 3.
+Verify 16 XSD188-541 units on 27 mm centers, insulating bonds and clear channels. Record minimum fin clearance to the base. Hold for any loose sink, damaged bond or blocked socket before page 3.
 
 | Record | Reading or evidence |
 |---|---|
@@ -768,7 +770,7 @@ Complete pages 1 to 5, 24 and 25. Obtain an approved energy ceiling, current lim
 
 Begin with no added capacitance. With power removed, fit one approved discharged capacitor across the selected output and its center return. Check voltage rating, polarity and ESR. Start with the smallest approved value. Record the current waveform, trip, delay and any restart. Stop at the first trip or limit. Isolate and verify discharge between cases.
 
-At J3.3 a modeled 10 µF draws 31.9 mA peak during startup. A trip depends on the measured threshold and delay. Never raise the range to override a failure. Record the load and capacitance limit for each approved combination.
+The +12 V model predicts 31.9 mA peak with 10 µF. All five negative rails can also cross the 25 mA threshold. Record the actual latch state separately on page 28. Never raise the range to override a failure. Document the approved lead and capacitance limits.
 
 | Record | Reading or evidence |
 |---|---|
@@ -812,9 +814,78 @@ Establish unloaded startup first. Apply approved loads after regulation as a con
 | Resistive |   |   |   |   |   |   |
 | Regulated |   |   |   |   |   |   |
 
-The weak-source simulation fails to regulate at 450 and 500 mA on every rail at turn-on. Even 400 mA is unqualified. A successful delayed-load check cannot qualify loaded startup.
+With demand at turn-on, the weak-source model stalls at 450 and 500 mA per rail. Even 400 mA is unqualified. Record the start profile on page 28. Delayed loading cannot qualify a loaded start.
 
 | Record | Reading or evidence |
 |---|---|
 | Permitted startup conditions and limits |   |
 | Discharge verified, engineer and date |   |
+
+## Startup current and the trip latch
+
+**Use this sheet for an approved case on pages 26 or 27. Apply page 1 before every change. Do not reproduce a fault simulation, raise SW2 to clear a trip, hot-plug a load or force a second start.**
+
+Use the existing guarded fixture and approved limits. Connect rated differential probes only while isolated and discharged. Use the socket center for the signed rail, TP29 for TP24 and TP25, and TP4 for TP3. Keep protective earth intact. A load that can feed the board is unsuitable.
+
+| Case | Value and units |
+|---|---|
+| Unit, case ID, page and engineer |   |
+| Rail, return and lead set ID |   |
+| SW2 setting and load profile |   |
+| Measured µF, ESR and initial V |   |
+| Cutoff limits and approval ID |   |
+
+### Separate the request from the outcome
+
+Attach time-aligned traces for shunt current, the protected comparator input, TP25, TP3 and the signed output. Record the peak and total time above threshold separately from any red LED, loss of regulation or latch. If a signal is inaccessible, mark it open. Keep the fixture unchanged.
+
+| Signal or event | Measured value and units | Trace or photo ID |
+|---|---|---|
+| TP24 and TP25 relative to TP29 |   |   |
+| Peak current and sense voltage |   |   |
+| Time above the measured TP25 |   |   |
+| Trip light and latch state |   |   |
+| TP3 and output decay or recovery |   |   |
+| Disposition and restrictions |   |   |
+
+The Rev 10 model gives five crossings at 50 mA and none at 100 mA with 10 µF and 20 mA per rail. A separate -15 V case at 12 µF and 20 mA exceeds the 100 mA threshold for 5.54 µs. These are examples, never acceptance limits or requests to reproduce the conditions.
+
+**Stop on the first trip, restart, stalled bus, missing rail or other limit. Isolate per page 1. Preserve the evidence and hold the unit for review. No automatic retry or reset into a fault.**
+
+[Rev 10 startup evidence](../../simulation/ltspice/startup/range100/README.md)
+
+## Guard, heatsinks and fault review
+
+**Apply pages 1, 21, 24 and 25. Use their approved sequence only. Stop at 60 °C on the board, 43 °C including uncertainty on surfaces a student can hold, or any lower applicable limit. Isolate and allow cooling.**
+
+Record guard, airflow and load for each approved condition. Compare the hot spot and sensor pad at the same time. Attach the map and cooldown record. Never force overheating or remove the guard under power.
+
+| Installed assembly | Reading or evidence |
+|---|---|
+| Unit, operator and condition ID |   |
+| Ambient, load set and duration |   |
+| Guard, bond lot and attachment ID |   |
+| Minimum fin gap and lead gap |   |
+
+| Location | Peak °C | ± °C | Limit °C | Evidence and result |
+|---|---|---|---|---|
+| Hottest front location |   |   |   |   |
+| U4 and U6 vicinity |   |   |   |   |
+| Warmest switch area |   |   |   |   |
+| Rear mask and hottest fin |   |   |   |   |
+| Guard and accessible base |   |   |   |   |
+| Sockets, leads and controls |   |   |   |   |
+
+### J6 and the limits of this test
+
+Check D55, D56, F13 and F14 on page 2 and J6.2 continuity without parallel paths on page 5. Never test with a motor, coil, external source at a socket, reverse feed or a direct short.
+
+Record the engineering review of U23 input current, U24 supply and REF reversal, and fuse and diode heating. Mark unresolved risks open. Any separate fault investigation requires its own approved procedure. Hold student use while safety evidence is missing.
+
+| Review | Record ID or decision |
+|---|---|
+| J6 evidence and open risks |   |
+| Restrictions and page 23 decision |   |
+| Responsible engineer and date |   |
+
+[Thermal study](../../simulation/thermal/sensor_sites/README.md) · [Monitor fault study](../../simulation/ltspice/j6_flyback/monitor/README.md)
