@@ -4,7 +4,215 @@ Theory of operation • Rev 5 supply and Rev B load tester
 
 Dave Biersach
 
-Both boards are prototypes. [Chapter 5](#p45) gives the test engineer the limits and precautions for every circuit in this guide.
+## One supply for a breadboard lab
+
+A sensor circuit may need +3.3 V while an operational amplifier (op-amp) in the same experiment needs positive and negative supplies. Rev 5 puts those voltages on one breadboard supply. Students can study a signal that swings above and below ground without having to set up a separate bench supply for each voltage.
+
+One regulated 12 V DC adapter feeds seven outputs. The board provides +3.3 V and three pairs of voltages, ±5 V, ±12 V and ±15 V. The eighth rail in the name is the common ground. Some outputs share a converter, so drawing current from one can affect another.
+
+### Why the supply has a separate load tester
+
+The Rev B load tester lets the test engineer check how well the supply holds each voltage as the load changes. Eleven switches select known resistor loads. Test posts on both sides of the switches let the engineer compare the rail voltage with the voltage that reaches the resistors.
+
+### Where the 227 mA label beside S4 comes from
+
+On the tester, S4 connects the +5 V rail to R5. With 5.00 V across 22 Ω, the calculated current is 5.00 V / 22 Ω, or about 227 mA. Current returns through the load ground at TST10 and plug P3 to J3 on the supply.
+
+TST3 and TST6 sense ground through a different plug, P2. Even with P3 disconnected, all seven voltages can look right with the loads off. The supplier must check the return from TST10 to supply TP4 with power disconnected and discharge confirmed.
+
+**Both boards are prototypes.** The supplier must establish continuous ratings by testing. Never close all eleven switches. The resistors can cause burns. [Chapter 5](#p45) gives the test sequence, load restrictions and stop conditions.
+
+[Label table](#component-pin-and-signal-labels) · [Supply top](#rev-5-supply-top-silkscreen) · [Supply bottom](#rev-5-supply-bottom-silkscreen) · [Tester top](#rev-b-tester-top-silkscreen) · [Tester bottom](#rev-b-tester-bottom-silkscreen) · [Contents](#contents)
+
+## Component, pin and signal labels
+
+The letters in a part label tell you the type of part. The number picks out one part on that board. Supply R1 sets a voltage. Tester R1 draws current from the +15 V rail.
+
+A dot selects a pin. J2.6 means pin 6 of supply socket J2. An underscore joins parts of a wire name. U1_FB is the feedback connection of U1.
+
+[Rev 5 schematic](../12v-3a-to-8rail-rev5-schematic.pdf) · [Rev B schematic](../../rev5_tester_revB/kicad/rev5-load-tester-revB-schematic.pdf) · [Component index](#p62) · [Data sheets](#p63)
+
+| Label | Meaning | Example on the supply or tester |
+|---|---|---|
+| 1x4, 1x9 | One row of contacts | Tester P3 has four pins for supply J3. P2 has nine pins for J2. |
+| 2-3 | Closed switch contacts | On the tester, ON joins pin 2 to pin 3. The supplier verifies the direction with power disconnected. |
+| 3V3 | 3.3 volts | The V marks the decimal point. +3V3_OUT at supply J2.5 becomes +3V3 at tester P2.5. |
+| ±5 V | Pair of 5 V outputs | +5V_OUT at J2.6 and -5V_OUT at J2.3 share the same ground. The full span is 10 V. |
+| 8-RAIL | Seven voltages and ground | Rev 5 counts the common ground once. J2 brings it out on two contacts. |
+| ±12 V | Pair of 12 V outputs | +12V_OUT is on J2.8 and -12V_OUT on J2.2. Each voltage uses J2.4 or J2.7 as its reference. |
+| +12V_IN | Adapter input | J1 feeds F1. The input return is GND_IN. The regulated +12V_OUT on J2.8 comes from U5. |
+| +12V_SW | Switched adapter voltage | Q1 passes the input from +12V_D to L6 when enabled. This node precedes the input filter. |
+| ±15 V | Pair of 15 V outputs | +15V_OUT is on J2.9 and -15V_OUT on J2.1. Both share the same ground. Their full span is 30 V. |
+| +15V_SW | Switched boost voltage | U8 feeds FB2 and U5 here. The +15V_OUT line reaches J2.9 after FB2. |
+| +136 mA, +194 mA | Added load current | The plus sign before a current means an extra load. S11 adds about 136 mA of load on the negative 15 V rail. |
+| 0805 | Package size | On the supply, 10R 0805 specifies a 10 Ω resistor in an 0805 body. R22 through R25 stay empty. |
+| A | Ampere or anode | 3A means 3 amperes. A on U9 and U10 identifies the anode, pin 3. |
+| A1, A4 | Drawing sheet sizes | A1 in the supply title block and A4 on the tester describe paper sizes. |
+| AGND | Analog ground | U3 pin 6 provides the reference for the control circuit. It connects to supply GND. |
+| ANALOG | Tester load profile | S1, S2, S3, S9, S10 and S11. The other switches stay off. See page 51 for the sequence and limits. |
+| AO4421 | Transistor part number | Supply Q1 switches the input path between +12V_D and +12V_SW. |
+| ATL431AIDBZR | Shunt reference | U9 and U10 compare a fraction of the input voltage with an internal reference. |
+| A to K | Drawing coordinates | Letters and numbers along the sheet edges locate parts. The tester uses rows A to D. |
+| AUXOFF | Auxiliary channel control | U11 pin 3 can control a second power path. Rev 5 leaves this output open. |
+| B | Base or revision letter | Q2_B goes to the base of supply Q2. TESTER B identifies the tester revision. See GND B for the sense contact. |
+| BASE | Tester load profile | S1, S3, S4, S6, S7, S9 and S10. The other switches stay off. See page 51. |
+| BOOT | Bootstrap supply | U1_BOOT, U4_BOOT and U7_BOOT feed the internal switch drivers. Each bootstrap capacitor returns to its own SW node. |
+| BUS | Shared power line | +12V_BUS feeds the converters after L5. Its test pad is TP3, with TP4 as the return. |
+| BZT52C15 | Zener diode | D14 limits the voltage between the gate and source of Q1. |
+| C | Capacitor or collector | Supply C64 stores charge on the input side of Q1. The C pin of transistor Q2 is its collector. |
+| C57_A to C60_A | Unused junctions | C57_A, C58_A, C59_A and C60_A join pads for optional damping parts. The crossed positions stay empty. |
+| CENTER + | Positive center contact | The adapter plug has a positive center and a negative outer sleeve. See TIP and SLEEVE. |
+| CLK | Clock input | The CLK part of RT/CLK denotes an external timing signal. Rev 5 uses a resistor instead. |
+| COM | Common switch contact | Pin 2 on supply SW1 and tester S1 through S11. It connects to one of the other two pins. |
+| COMP | Loop compensation | U3_COMP, U4_COMP and U7_COMP connect to parts that shape the regulator response to a load change. |
+| CZ | Compensation junction | U3_CZ, U4_CZ and U7_CZ each join a resistor and capacitor in a feedback network. |
+| D | Diode or drain | D1 is the supply input diode. D on Q1 means drain. The suffix in +12V_D identifies the node after D1. |
+| DC | Direct current | 12V DC describes the adapter output. DC VOLTS marks the tester’s voltage measurement area. |
+| DC-005-A200 | Barrel jack model | Supply J1 accepts the specified 5.5 × 2.1 mm center-positive plug. |
+| DIGITAL | Tester load profile | The Base set plus S5 and S8. S2 and S11 stay off. See page 51. |
+| DNP | Do not populate | Crosses mark parts the supplier leaves out. A bare test pad can also carry this flag and remain usable. |
+| DVDT | Voltage change per unit time | C67 on U11 pin 7 controls how quickly the +5 V output rises. The wire is U11_SLEW. |
+| E | Emitter | Q2 pin 2 connects the emitter to +12V_D. |
+| E.D.A. | Electronic design automation | The KiCad title block identifies the software used to draw each schematic. |
+| EN | Enable | U1_EN and U7_EN control converter startup. U4 pin 3 is open. U3 pin 3 connects to +12V_BUS. |
+| ENUV | Enable and low-voltage cutoff | U8 pin 3 uses U8_UV. U11 pin 1 uses U11_UV. Each circuit checks its own input voltage. |
+| EP | Exposed pad | The pad on U3 connects to GND. U4 and U7 have pads on -15V_PRE and -5V_PRE. Never ground those pads. |
+| F | Fuse or farad | F1 is a resettable input fuse. F3 and F4 protect negative outputs. In 10uF, F means farad. |
+| FB | Ferrite bead or feedback | FB1 to FB4 filter outputs. U1_FB, U3_FB, U4_FB and U7_FB carry voltage information back to the converters. |
+| FLT | Fault or filtered voltage | U8_FLT drives red LED8 when low. U11 pin 4 is unused. +5V_FLT, -5V_FLT and -15V_FLT are power lines after beads. |
+| FREQ | Frequency setting | R5 on U3_FREQ sets the switching frequency of the boost converter. |
+| FUSED | After the fuse | +12V_FUSED runs from F1 to D1. It can remain live with SW1 off. |
+| G | Gate | Q1_G goes to the gate of Q1. R21 connects it to Q1_SWG on the switch side. |
+| GND | Ground reference | Supply J2.4, J2.7, TP4 and all four J3 pins share ground. On U4 and U7 the GND pins sit at negative voltages. |
+| GND A, GND B | Tester sense labels | GND A is TST6 through P2.4. GND B is TST3 through P2.7. Both sense voltage. Load current returns through P3. |
+| GND_IN | Adapter return | The sleeve of J1 and TP2 share GND_IN. A winding of L5 connects it to GND at TP4. |
+| HOT | Burn hazard | The tester load resistors heat up under load. Keep the guard in place and allow the parts to cool. |
+| IC | Integrated circuit | Each U number identifies a chip. Supply U1 and U3 perform different conversions. |
+| Id | Sheet identifier | 1/1 in a drawing title block means sheet one of one. |
+| ILIM | Current limit setting | R19 on U8_ILIM sets the limit for U8, ahead of the +15 V output and the +12 V regulator. |
+| ILM | Current limit and monitor | R50 on U11_ILM sets the +5 V protection threshold. The pin voltage also reflects load current. |
+| IN | Input | +12V_IN starts at J1.1. IN on U6 is -15V_PRE. The tester’s IN power limit applies at the supply input. |
+| ITIMER | Overcurrent timing | U11 pin 10 sets the delay for an overload. Rev 5 leaves it open. |
+| J | Jack or socket | J1 takes the 12 V adapter. J2 carries the outputs and two grounds. J3 provides four ground contacts. |
+| K | Cathode | U9_K and U10_K identify the cathodes of the two voltage references. |
+| k | Thousand | 75k on supply R1 means 75,000 Ω. An uppercase K on a pin has a different meaning. |
+| L | Inductor or left | L1 to L4 store energy in the converters. L5 and L6 filter the input. L beside a tester switch means left. |
+| L78M12CDT-TR | Positive linear regulator | U5 takes +15V_SW at its input and supplies +12V_OUT. |
+| LC | Inductor and capacitor filter | +12V_LC lies between inductor L6 and the common-mode choke L5. |
+| LDL1117S33R | 3.3 V linear regulator | U2 takes +5V_PRE and supplies +3V3_OUT at J2.5. |
+| LED | Light-emitting diode | LED1 through LED7 indicate output voltages. LED8 indicates a fault at U8. A lit lamp cannot verify a lead. |
+| LED1_A | -15 V lamp anode | R26 feeds LED1 from GND. Its cathode goes to -15 V. |
+| LED2_A | -12 V lamp anode | R27 feeds LED2 from GND. Its cathode goes to -12 V. |
+| LED3_A | -5 V lamp anode | R28 feeds LED3 from GND. Its cathode goes to -5 V. |
+| LED4_A | +3.3 V lamp anode | R29 feeds LED4 from +3.3 V. Its cathode goes to GND. |
+| LED5_A | +5 V lamp anode | R30 feeds LED5 from +5 V. Its cathode goes to GND. |
+| LED6_A | +12 V lamp anode | R31 feeds LED6 from +12 V. Its cathode goes to GND. |
+| LED7_A | +15 V lamp anode | R32 feeds LED7 from +15 V. Its cathode goes to GND. |
+| LED8_A | Fault lamp anode | R33 feeds LED8 from +15V_PRE. U8_FLT pulls the cathode low to light the lamp. |
+| LOAD1 | +15 V after S1 | TST11 connects to R1 and R2 in parallel. |
+| LOAD2 | +15 V after S2 | TST12 connects to R3 in series with R16. |
+| LOAD3 | +12 V after S3 | TST13 connects to R4. |
+| LOAD4 | +5 V after S4 | TST14 connects to R5. The load returns to TST10. |
+| LOAD5 | +5 V after S5 | TST15 connects to R6 in parallel with the series pair R7 and R18. |
+| LOAD6 | +3.3 V after S6 | TST16 connects to R8. |
+| LOAD7 | -5 V after S7 | TST17 connects to R9. |
+| LOAD8 | -5 V after S8 | TST18 connects to R10 in parallel with the series pair R11 and R19. |
+| LOAD9 | -12 V after S9 | TST19 connects to R12. |
+| LOAD10 | -15 V after S10 | TST20 connects to R13 and R14 in parallel. |
+| LOAD11 | -15 V after S11 | TST21 connects to R15 in series with R17. |
+| LOAD GND | Tester load return | TST10 and all four P3 pins carry the combined return current to J3. TST3 and TST6 cannot replace P3. |
+| L / R | Left and right | The letters mark the ends of a tester switch. The supplier checks the ON direction with a meter before applying power. |
+| mA | Milliampere | 1,000 mA equals 1 A. The +136 mA marking at S2 means additional nominal current on +15 V. |
+| MAX | Maximum | 20 W TOTAL MAX refers to all Rev 5 outputs together. The test engineer must stay below 20 W out and 30 W in. |
+| MC79M12CDTRKG | Negative linear regulator | U6 takes -15V_PRE at pin 2 and supplies -12V_OUT at pin 3. |
+| MHz | Megahertz | 100 MHz is 100 million cycles per second. The bead value 220R@100MHz refers to impedance at that frequency. |
+| mm | Millimeter | The adapter plug has a 5.5 mm outside diameter and a 2.1 mm bore. |
+| MMBT3906 | Transistor part number | Supply Q2 acts on the gate of Q1 when the input voltage rises too high. |
+| NC | Reserved pin (no connect) | On U3 the manufacturer requires pins 10 and 14 to connect to ground. Both connect to GND on Rev 5. |
+| nF | Nanofarad | 100nF means 100 billionths of a farad. C4 is one example. |
+| OFF | Open load or disabled supply | A tester switch joins pins 2 and 1, leaving its load disconnected. Supply SW1 does not isolate J1 or C64. |
+| ON | Selected contact | Tester ON joins pins 2 and 3. Supply SW1 uses pins 2 and 1 for ON. The two switch types differ. |
+| OS102011MA1QN1 | Slide switch model | SW1 controls the supply input transistor Q1. |
+| OUT | Output | The suffix marks a socket output such as +5V_OUT. On a chip, OUT is the pin that supplies power to the next stage. |
+| OV | High-voltage sense node | U8_OV and U11_OV carry divided input voltages to the overvoltage pins. |
+| OVLO | Overvoltage lockout | U11 pin 2 senses U11_OV. Excess input voltage can switch off the +5 V path. |
+| OVP | Overvoltage protection | U8 pin 8 senses U8_OV. It monitors the voltage at the input to U8. |
+| P | Mating plug | Tester P2 mates with J2 on the supply. P3 mates with J3. Both connectors are necessary. |
+| pF | Picofarad | 100pF means 100 trillionths of a farad. C6 has this value. |
+| PGND | Power ground | U3 pins 11 to 13 carry switching current to the ground plane. |
+| PINS | Direction of the plugs | The arrows point toward the mating edge. The square pad at the bottom of each group identifies pin 1. |
+| PRE | Before output protection or filtering | +5V_PRE, +15V_PRE, -5V_PRE and -15V_PRE are internal nodes. The socket voltages can differ under load. |
+| PTC | Positive temperature coefficient | The resistance of a resettable fuse rises as it heats. A brief overload can pass before the fuse heats up. |
+| Q | Transistor | Q1 switches input power. Q2 helps turn Q1 off if the input voltage rises too high. |
+| R | Resistor, ohms or right | Supply R1 sets feedback. Tester R1 draws current. 100R means 100 Ω. R beside a tester switch means right. |
+| REF | Reference input | U9_R and U10_R connect to REF on U9 and U10. Each divider sets a voltage threshold. |
+| RESET ALL OFF | Tester switch instruction | The engineer returns all eleven switches to OFF between sets. Rev B has no reset button. |
+| REV | Revision | REV 5 identifies the supply. The letter B identifies the matching load tester. |
+| RT, RT/CLK | Timing resistor or clock | U4_RT and U7_RT connect to pin 4 of each converter. The timing resistors set their switching frequencies. |
+| S | Load switch or source | Tester S1 through S11 select loads. S on supply Q1 means source, on +12V_D. |
+| SENSE_A | Ground sense A | Tester TST6 reaches supply J2.4 through P2.4. The tester keeps this connection separate from LOAD GND. |
+| SENSE_B | Ground sense B | Tester TST3 reaches supply J2.7 through P2.7. It can read correctly even with the P3 return open. |
+| SH | Shield solder pad | SH1 to SH8 are bare grounded pads on the supply. They have no fitted parts. |
+| SLEEVE | Outer barrel contact | Supply J1 pin 2 connects the outside of the adapter plug to GND_IN. |
+| SLEW | Output rise rate | U11_SLEW connects C67 to the DVDT pin on U11. |
+| SMA | Surface-mount diode package | SS36 SMA identifies the diode type and package at D4. |
+| SMBJ24A | Transient suppressor | D2 sits between +12V_D and GND_IN to limit short voltage spikes. |
+| SMBJ5.0A | Transient suppressor | D13 sits across +5V_OUT and GND at the socket. |
+| SS | Soft start | U3_SS and U8_SS connect to capacitors that control startup. SS in a diode part number has a different meaning. |
+| SS-12D10-G050 | Tester switch model | S1 through S11 use this switch. The supplier verifies which direction closes contacts 2 and 3. |
+| SS34 | Schottky diode | Supply D3 conducts from the switching node of U3 toward +15V_PRE. |
+| SS36 | Schottky diode | D4 belongs to the -15 V converter around U4. |
+| SS54C | Schottky diode | D1 sits in series with the adapter input after F1. |
+| SW | Switch or switching node | SW1 is the supply switch. U1_SW, U3_SW, U4_SW and U7_SW are rapidly changing voltages at the converters. |
+| SWG | Gate control through SW1 | Q1_SWG joins supply SW1 pin 1 to R21 in the control path for Q1. |
+| SWITCH | Jack contact | J1 pin 3 is the jack’s switched contact. Rev 5 connects it to GND_IN. |
+| SW OUT | Switched output | Tester TST11 through TST21 connect to the resistor side of S1 through S11. |
+| SYNC | Synchronization | U3 pin 5 can accept clock timing. It connects to GND here, so R5 sets the frequency. |
+| T1 to T6 | Printed test pad labels | T1 and T2 appear on the back. The actual TP1 and TP2 pads are on top. T3 through T6 identify TP3 through TP6. |
+| TIP | Center contact | J1 pin 1 receives the positive 12 V input. The sleeve provides the return. |
+| TP | Supply test point | TP1 uses TP2 as its reference. TP3, TP5 and TP6 use TP4. The tester uses TST numbers. |
+| TPS25921ADR | Electronic fuse | U8 controls the +15 V path that also supplies U5. Its fault signal drives LED8. |
+| TPS259470ARPWR | Electronic fuse | U11 limits current and opposes reverse flow on +5 V. Never drive this output from another source. |
+| TPS54302DDCR | Step-down converter | U1 produces +5V_PRE from the converter bus. |
+| TPS54560DDAR | Inverting stages | U4 and U7 use this regulator to produce -15V_PRE and -5V_PRE. |
+| TPS55340RTER | Step-up converter | U3 raises the bus voltage to +15V_PRE. |
+| TRIM16 to TRIM19 | Series resistor junctions | TRIM16, TRIM17, TRIM18 and TRIM19 lead to fixed 10 Ω resistors. They set the load values for S2, S11, S5 and S8. |
+| TST | Tester measurement post | TST4 is on the +5 V rail. TST14 is after S4. The voltage across R5 is V(TST14) minus V(TST10). |
+| U | Integrated circuit | The number identifies the chip. In U1.4 the dot selects pin 4, the feedback input of U1. |
+| uF | Microfarad (µF) | The drawing uses u for micro. 10uF means 10 millionths of a farad. |
+| uH | Microhenry (µH) | 10uH is the inductance of L1. One microhenry is a millionth of a henry. |
+| USB | Universal Serial Bus | A USB connection can bring power into a circuit. Keep USB power separate from the +5 V output. |
+| UV | Low-voltage sense node | U8_UV and U11_UV feed the ENUV pins of the two electronic fuses. |
+| V | Volt | The sign gives polarity relative to the reference. Tester TST9 is nominally -15 V relative to TST3. |
+| VBUS | USB bus power | The rear warning prohibits tying the USB power conductor to the Rev 5 +5 V rail. |
+| V DC | Volts of direct current | The supply requires regulated 12 V DC. Keep the 19 V adapter away from Rev 5. |
+| VIN | Voltage input | U1, U3, U4 and U7 receive +12V_BUS at VIN. U4 and U7 measure it relative to their own negative rails. |
+| W | Watt | 100R 10W marks a 100 Ω resistor rated at 10 W. At 15 V it dissipates 2.25 W. |
+| x | By | In 5.5 x 2.1 mm the two numbers describe the outside and inside diameters of the plug. |
+
+## Rev 5 supply, top silkscreen
+
+With J1 on the left, J3 is the upper socket on the right. J2 pin 1 is the square pad at the bottom, beside the -15V marking.
+
+![Rev 5 supply, top silkscreen before assembly](../renders/rev5-2d-top.png)
+
+## Rev 5 supply, bottom silkscreen
+
+J1 is on the right in this view. The T1 and T2 markings are on the back, but the TP1 and TP2 pads are on the component side.
+
+![Rev 5 supply, bottom silkscreen before assembly](../renders/rev5-2d-bottom.png)
+
+## Rev B tester, top silkscreen
+
+P3 is above P2 on the left. Follow S4 across the board from TST4 to the switched post TST14 and the outline of R5.
+
+![Rev B tester, top silkscreen before assembly](../../rev5_tester_revB/renders/tester-B-2d-top.png)
+
+## Rev B tester, bottom silkscreen
+
+P3 and P2 are on the right. The printed switch sets refer to the S numbers on the component side. See [page 51](#p51) for the permitted combinations.
+
+![Rev B tester, bottom silkscreen before assembly](../../rev5_tester_revB/renders/tester-B-2d-bottom.png)
 
 ## Contents
 
